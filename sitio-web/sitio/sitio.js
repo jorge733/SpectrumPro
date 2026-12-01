@@ -23,6 +23,16 @@
     for (const x of items) { const n = String(x.lista || '').trim() || 'Equipo'; if (!g.has(n)) g.set(n, []); g.get(n).push(x); }
     return [...g].filter(([, xs]) => xs.length);
   }
+  // Fechas del Cine Club (AAAA-MM-DD, hora local).
+  const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+  const hoyISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  function fechaLarga(iso) {
+    const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return null;
+    const d = new Date(+m[1], m[2] - 1, +m[3]);
+    return { dia: String(d.getDate()), mes: MESES[d.getMonth()].slice(0, 3), texto: `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}` };
+  }
   const waLink = (n, txt) => `https://wa.me/${n}${txt ? '?text=' + encodeURIComponent(txt) : ''}`;
 
   /* ---------- Plantillas por tipo ---------- */
@@ -55,6 +65,19 @@
         <div class="cuerpo"><h3>${esc(x.titulo)}</h3>${x.nota ? `<span class="horario">${esc(x.nota)}</span>` : ''}
         ${parrafos(x.texto)}
         ${lista.length ? `<ul class="detalles">${lista.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}</div></article>`;
+    },
+    // Cine Club: «subtitulo» = fecha (AAAA-MM-DD), «nota» = hora y lugar, «lista» = detalles, «enlace» = tráiler o inscripción.
+    funcion: (x, i) => {
+      const lista = String(x.lista || '').split('\n').map(s => s.trim()).filter(Boolean);
+      const f = fechaLarga(x.subtitulo);
+      const yt = ytId(x.enlace);
+      return `<article class="funcion revelar" style="--k:${SUAVES[i % SUAVES.length]};--kc:${COLORES[i % COLORES.length]};--i:${i % 3}">
+        <div class="afiche">${x.imagen ? `<img src="${esc(x.imagen)}" alt="Afiche de ${esc(x.titulo)}" loading="lazy">` : `<span class="sin-afiche" aria-hidden="true">${esc(x.titulo)}</span>`}
+          ${f ? `<span class="boleto"><b>${esc(f.dia)}</b><span>${esc(f.mes)}</span></span>` : ''}${i === 0 ? '<span class="proxima">Próxima función</span>' : ''}</div>
+        <div class="cuerpo">${f ? `<span class="cuando">${esc(f.texto)}${x.nota ? ' · ' + esc(x.nota) : ''}</span>` : x.nota ? `<span class="cuando">${esc(x.nota)}</span>` : ''}
+        <h3>${esc(x.titulo)}</h3>${parrafos(x.texto)}
+        ${lista.length ? `<ul class="detalles">${lista.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}
+        ${x.enlace ? `<a class="enlace-flecha" href="${esc(x.enlace)}" target="_blank" rel="noopener">${yt ? 'Ver tráiler ▶' : 'Inscríbete →'}</a>` : ''}</div></article>`;
     },
     mentoria: (x, i) => `<article class="tarjeta revelar" style="--i:${i}"><h3>${esc(x.titulo)}</h3>${x.subtitulo ? `<span class="quien">Con ${esc(x.subtitulo)}</span>` : ''}${parrafos(x.texto)}</article>`,
     modulo: (x, i) => `<article class="tarjeta revelar" style="--i:${i}"><h3>${esc(x.titulo)}</h3>${x.subtitulo ? `<span class="quien">Con ${esc(x.subtitulo)}</span>` : ''}${parrafos(x.texto)}</article>`,
@@ -131,6 +154,8 @@
       const tipo = el.dataset.lista;
       let items = porTipo[tipo] || [];
       if (el.dataset.filtro) items = items.filter(x => x.subtitulo === el.dataset.filtro);
+      // Cartelera: por fecha y solo las funciones de hoy en adelante.
+      if (tipo === 'funcion') { const hoy = hoyISO(); items = items.filter(x => !/^\d{4}-\d{2}-\d{2}$/.test(x.subtitulo || '') || x.subtitulo >= hoy).sort((a, b) => String(a.subtitulo).localeCompare(String(b.subtitulo)) || (a.orden - b.orden)); }
       if (el.dataset.max) items = items.slice(0, Number(el.dataset.max));
       const html = tipo === 'equipo'
         ? porGrupo(items).map(([n, xs]) => `<div class="grupo-equipo"><h3 class="eyebrow">${esc(n)}</h3><div class="equipo">${xs.map((x, i) => PLANTILLAS.equipo(x, i)).join('')}</div></div>`).join('')

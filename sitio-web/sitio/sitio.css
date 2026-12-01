@@ -304,6 +304,26 @@ body.p-comunidad {
 .verano .detalles { list-style: none; margin: auto 0 0; padding: 12px 0 0; border-top: 1px solid var(--linea); display: flex; flex-wrap: wrap; gap: 8px; }
 .verano .detalles li { font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--k); color: var(--sobre); }
 
+/* Cine Club: cartelera */
+.funciones { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.funcion { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); overflow: hidden; display: flex; flex-direction: column; transition: translate .35s var(--ease), box-shadow .35s var(--ease); min-width: 0; }
+.funcion:hover { translate: 0 -6px; box-shadow: 0 22px 44px rgb(var(--sombra) / .14); }
+.funcion .afiche { position: relative; aspect-ratio: 2 / 3; margin: 10px 10px 0; border-radius: calc(var(--radio) - 8px); overflow: hidden; background: var(--k); display: grid; place-items: center; }
+.funcion .afiche img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.funcion:hover .afiche img { transform: scale(1.04); }
+.funcion .sin-afiche { padding: 24px; text-align: center; font: 400 clamp(26px, 3vw, 34px)/1.05 var(--display); letter-spacing: -.03em; color: var(--sobre); text-wrap: balance; }
+.funcion .boleto { position: absolute; top: 12px; left: 12px; display: grid; place-items: center; min-width: 64px; padding: 8px 10px; border-radius: 14px; background: #fff; color: var(--sobre); border: 2px solid var(--sobre); box-shadow: 4px 4px 0 var(--sobre); line-height: 1; }
+.funcion .boleto b { font: 400 30px/1 var(--display); letter-spacing: -.03em; }
+.funcion .boleto span { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; margin-top: 4px; }
+.funcion .proxima { position: absolute; right: 12px; bottom: 12px; padding: 6px 12px; border-radius: 999px; background: var(--sobre); color: #fff; font-size: 13px; font-weight: 700; }
+.funcion .cuerpo { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.funcion .cuando { font-weight: 700; font-size: 14px; color: var(--acento); }
+.funcion h3 { font-size: 22px; }
+.funcion p { color: var(--suave); font-size: 16px; }
+.funcion .detalles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.funcion .detalles li { font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--k); color: var(--sobre); }
+.funcion .enlace-flecha { margin-top: auto; padding-top: 6px; }
+
 /* Chips */
 .chips { display: flex; flex-wrap: wrap; gap: 12px; }
 .chip { display: inline-flex; padding: 16px 26px; border-radius: 999px; background: var(--k, var(--p5)); color: var(--sobre); font: 400 clamp(20px, 2vw, 26px)/1 var(--display); letter-spacing: -.02em; }

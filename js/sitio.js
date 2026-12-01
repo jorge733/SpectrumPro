@@ -54,6 +54,11 @@ const TIPOS = {
   verano: { nombre: 'Talleres de verano', nuevo: 'Nuevo taller de verano', pagina: 'Formación', ruta: '/formacion#verano', foto: 'Ilustración (opcional)', campos: {
     titulo: ['Nombre del taller *', 0], subtitulo: ['Fechas (ej: 14, 16 y 18 de diciembre)', 0], nota: ['Días y horario (ej: Lunes a viernes · 10:00 a 13:00)', 0],
     texto: ['Objetivo o descripción', 4], lista: ['Detalles: edad, colación, jornada extendida… (uno por línea)', 3] } },
+  // Cine Club: «subtitulo» = fecha (AAAA-MM-DD, del selector de fecha). El sitio las ordena por fecha y oculta las ya pasadas.
+  funcion: { nombre: 'Cine Club', nuevo: 'Nueva función', pagina: 'Formación', ruta: '/formacion#cineclub', foto: 'Afiche de la película (vertical)', porFecha: true, campos: {
+    titulo: ['Película *', 0], subtitulo: ['Fecha de la función *', 'fecha'], nota: ['Hora y lugar (ej: 18:00 · Sala Spectrum)', 0],
+    texto: ['Sinopsis o de qué conversaremos', 4], lista: ['Detalles: duración, edad sugerida, entrada liberada… (uno por línea)', 3],
+    enlace: ['Tráiler (YouTube) o enlace de inscripción', 0] } },
   modulo: { nombre: 'Módulos FormaPro', nuevo: 'Nuevo módulo', pagina: 'Formación', ruta: '/formacion#formapro', campos: {
     titulo: ['Nombre del módulo *', 0], subtitulo: ['Con (quién lo dicta)', 0], texto: ['Descripción', 4] } },
   mentoria: { nombre: 'Mentorías', nuevo: 'Nueva mentoría', pagina: 'Formación', ruta: '/formacion#mentorias', campos: {
@@ -86,7 +91,12 @@ ui.subidasSitio ??= [];      // fotos subidas que aún no se guardan (se borran 
 ui.qSitio ??= '';
 
 const T = () => S.sitio?.textos || {};
-const elementos = tipo => S.sitio.elementos.filter(e => e.tipo === tipo).sort((a, b) => (a.orden - b.orden) || a.titulo.localeCompare(b.titulo, 'es'));
+const elementos = tipo => S.sitio.elementos.filter(e => e.tipo === tipo).sort((a, b) =>
+  (TIPOS[tipo]?.porFecha ? String(a.subtitulo).localeCompare(String(b.subtitulo)) : 0) || (a.orden - b.orden) || a.titulo.localeCompare(b.titulo, 'es'));
+// Fecha de una función del Cine Club (AAAA-MM-DD) para mostrarla en la lista: «vie 12 dic 2026».
+const DIAS_CORTOS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const fechaFuncion = f => { const m = String(f || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return f || ''; const d = new Date(+m[1], m[2] - 1, +m[3]); return `${DIAS_CORTOS[d.getDay()]} ${d.getDate()} ${MESES[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; };
+const hoyISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const elemento = id => S.sitio?.elementos.find(e => e.id === id);
 const enBorrador = k => Object.prototype.hasOwnProperty.call(ui.borradorSitio, k);
 // Valor guardado (o el original del HTML si nadie lo ha editado).
@@ -252,7 +262,7 @@ function panelPaginas() {
 // Atajos a las listas que se muestran dentro de una sección.
 const LISTAS_EN = {
   nosotros_valores: 'valor', nosotros_equipo: 'equipo', formacion_verano: 'verano', formacion_talleres: 'taller', formacion_mentorias: 'mentoria',
-  formacion_formapro: 'modulo', formacion_actividades: 'actividad', arte_arte_terapia: 'apoyo', arte_terapia_ocupaciona: 'apoyo',
+  formacion_formapro: 'modulo', formacion_cineclub: 'funcion', formacion_actividades: 'actividad', arte_arte_terapia: 'apoyo', arte_terapia_ocupaciona: 'apoyo',
   productora_servicios: 'servicio', productora_producciones: 'produccion', inicio_producciones: 'produccion',
   productora_clientes: 'cliente', inicio_cabeza: 'cinta',
 };
@@ -355,19 +365,20 @@ function panelLista(tipo) {
   return `<section class="tarjeta">
     <h2><span>${esc(t.nombre)}</span><small>${visibles} de ${lista.length} visibles · <a class="enlace-texto" href="${SITIO_URL}${t.ruta}" target="_blank" rel="noopener">Ver en ${esc(t.pagina)} ↗</a></small></h2>
     <div class="controles-lista">
-      <p class="nota-suave">Toca un elemento para editarlo. Con las flechas cambias el orden; con el ojo lo muestras u ocultas.</p>
+      <p class="nota-suave">${t.porFecha ? 'Toca una función para editarla; con el ojo la muestras u ocultas. Se ordenan solas por fecha y, pasado el día, dejan de verse en el sitio.' : 'Toca un elemento para editarlo. Con las flechas cambias el orden; con el ojo lo muestras u ocultas.'}</p>
       <button type="button" class="btn" data-sitio-nuevo="${tipo}">+ ${esc(t.nuevo)}</button>
     </div>
     ${lista.length > 6 ? buscador('sitio-' + tipo, 'Buscar en ' + t.nombre.toLowerCase()) : ''}
     ${lista.length ? `<div data-filtrable="sitio-${tipo}"><ul class="lista productos">${lista.map((e, i) => `
       <li class="fila-click ${e.visible ? '' : 'oculto'}" data-sitio-elemento="${e.id}" ${qAttr(e.titulo, e.subtitulo, e.nota, e.visible ? '' : 'oculto')}>
         ${t.foto ? (foto(e) ? `<img class="miniatura${tipo === 'cliente' ? ' contener' : ''}" src="${esc(urlImagen(foto(e)))}" alt="" loading="lazy">` : '<span class="miniatura vacia">Sin foto</span>') : ''}
-        <div class="txt"><b>${esc(e.titulo)}</b>${e.subtitulo || e.texto ? `<small>${esc(e.subtitulo || e.texto.slice(0, 90) + (e.texto.length > 90 ? '…' : ''))}</small>` : ''}</div>
-        <span class="chips">${e.visible ? '' : '<span class="chip chip-neutro">Oculto</span>'}</span>
+        <div class="txt"><b>${esc(e.titulo)}</b>${t.porFecha ? `<small>${esc([fechaFuncion(e.subtitulo), e.nota].filter(Boolean).join(' · '))}</small>`
+          : e.subtitulo || e.texto ? `<small>${esc(e.subtitulo || e.texto.slice(0, 90) + (e.texto.length > 90 ? '…' : ''))}</small>` : ''}</div>
+        <span class="chips">${e.visible ? '' : '<span class="chip chip-neutro">Oculto</span>'}${t.porFecha && e.subtitulo < hoyISO() ? '<span class="chip chip-neutro" title="Ya no se muestra en el sitio">Ya pasó</span>' : ''}</span>
         <span class="mover">
           <button type="button" data-visible-sitio="${e.id}" aria-label="${e.visible ? 'Ocultar' : 'Mostrar'} ${esc(e.titulo)}" title="${e.visible ? 'Ocultar del sitio' : 'Mostrar en el sitio'}">${e.visible ? '👁' : '🚫'}</button>
-          <button type="button" data-mover-sitio="${e.id}" data-dir="-1" aria-label="Subir ${esc(e.titulo)}" ${i === 0 ? 'disabled' : ''}>↑</button>
-          <button type="button" data-mover-sitio="${e.id}" data-dir="1" aria-label="Bajar ${esc(e.titulo)}" ${i === lista.length - 1 ? 'disabled' : ''}>↓</button>
+          ${t.porFecha ? '' : `<button type="button" data-mover-sitio="${e.id}" data-dir="-1" aria-label="Subir ${esc(e.titulo)}" ${i === 0 ? 'disabled' : ''}>↑</button>
+          <button type="button" data-mover-sitio="${e.id}" data-dir="1" aria-label="Bajar ${esc(e.titulo)}" ${i === lista.length - 1 ? 'disabled' : ''}>↓</button>`}
         </span>
       </li>`).join('')}</ul>${sinResultados('Nada coincide con la búsqueda.')}</div>` : `<p class="vacio">Aún no hay elementos. Crea el primero con «${esc(t.nuevo)}».</p>`}
   </section>`;
@@ -592,6 +603,7 @@ function abrirElemento(tipo, id = null, copiaDe = null) {
   editando = { id, tipo, imagen: e?.imagen || '', fotoNueva: null };
   const campoE = (c, [etq, f]) => {
     const v = e?.[c] ?? '';
+    if (f === 'fecha') return `<label class="ancho">${esc(etq)}<input name="${c}" type="date" value="${esc(v)}" required></label>`;
     if (Array.isArray(f)) return `<label class="ancho">${esc(etq)}<select name="${c}">${f.map(o => `<option ${o === (v || f[0]) ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>`;
     return `<label class="ancho">${esc(etq)}${f ? `<textarea name="${c}" rows="${f}" maxlength="${LARGOS[c]}">${esc(v)}</textarea>`
       : `<input name="${c}" maxlength="${LARGOS[c]}" value="${esc(v)}" autocomplete="off"${c === 'enlace' ? ' type="url" placeholder="https://…"' : c === 'nota' && tipo === 'equipo' ? ' type="email"' : ''}${c === 'titulo' ? ' required' : ''}></label>`}`;
@@ -693,6 +705,7 @@ document.addEventListener('submit', async ev => {
   if (editando.tipo === 'produccion' && !ytId(e.enlace)) return mostrar('Pega el enlace del video de YouTube.');
   if (editando.tipo === 'taller' && e.enlace && !ytId(e.enlace)) return mostrar('El video del resultado debe ser un enlace de YouTube.');
   if (editando.tipo === 'equipo' && e.nota && !esCorreo(e.nota)) return mostrar('Revisa el correo.');
+  if (t.porFecha && !/^\d{4}-\d{2}-\d{2}$/.test(e.subtitulo)) return mostrar('Elige la fecha de la función.');
   if (t.fotoObligatoria && !e.imagen && !editando.fotoNueva) return mostrar('Sube el logo o elígelo de la galería.');
   const btn = ev.submitter;
   const fotoNueva = editando.fotoNueva;
