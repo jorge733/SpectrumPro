@@ -16,7 +16,7 @@
   const telefono = n => { const m = String(n).match(/^56(9)(\d{4})(\d{4})$/); return m ? `+56 ${m[1]} ${m[2]} ${m[3]}` : '+' + n; };
   const iniciales = n => String(n || '').replace(/\(.*?\)/g, '').trim().split(/\s+/).slice(0, 2).map(p => p[0] || '').join('').toUpperCase();
   // Grupos del equipo en el orden en que se muestran; los que no estén aquí van al final.
-  const GRUPOS_EQUIPO = ['Dirección', 'Encargados de área', 'Terapeutas y talleristas', 'En formación'];
+  const GRUPOS_EQUIPO = ['Equipo', 'Arte y apoyo', 'En formación'];
   const GRUPO_FORMACION = 'En formación';
   function porGrupo(items) {
     const g = new Map(GRUPOS_EQUIPO.map(n => [n, []]));
@@ -38,7 +38,7 @@
   /* ---------- Plantillas por tipo ---------- */
   const PLANTILLAS = {
     valor: (x, i) => `<article class="valor revelar" style="--kc:${COLORES[i % COLORES.length]};--i:${i}"><span class="punto" aria-hidden="true"></span><div><h3>${esc(x.titulo)}</h3><p>${esc(x.texto)}</p></div></article>`,
-    // «lista» = grupo (Dirección, Encargados de área…). Quienes están «En formación» comparten un mismo color de fondo.
+    // «lista» = grupo (Equipo, Arte y apoyo…). Quienes están «En formación» comparten un mismo color de fondo.
     equipo: (x, i) => `<article class="persona revelar" style="--i:${i % 4};--kc:${x.lista === GRUPO_FORMACION ? 'var(--c5)' : COLORES[i % COLORES.length]}">
         <div class="foto">${x.imagen ? `<img src="${esc(x.imagen)}" alt="Retrato de ${esc(x.titulo)}" loading="lazy" width="480" height="480">` : `<span class="iniciales" aria-hidden="true">${esc(iniciales(x.titulo))}</span>`}</div>
         <h3>${esc(x.titulo)}</h3>${x.subtitulo ? `<span class="cargo">${esc(x.subtitulo)}</span>` : ''}

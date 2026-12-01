@@ -45,7 +45,7 @@ const AVISO = [
    Cada tipo dice en qué página aparece y qué significa cada campo para él. */
 const TIPOS = {
   equipo: { nombre: 'Equipo', nuevo: 'Nueva persona', pagina: 'Nosotros', ruta: '/nosotros#equipo', foto: 'Retrato (cuadrado)', campos: {
-    titulo: ['Nombre *', 0], subtitulo: ['Cargo', 0], lista: ['Grupo', ['Dirección', 'Encargados de área', 'Terapeutas y talleristas', 'En formación']], texto: ['Presentación («Conocer más»)', 5], nota: ['Correo', 0] } },
+    titulo: ['Nombre *', 0], subtitulo: ['Cargo', 0], lista: ['Grupo', ['Equipo', 'Arte y apoyo', 'En formación']], texto: ['Presentación («Conocer más»)', 5], nota: ['Correo', 0] } },
   valor: { nombre: 'Valores', nuevo: 'Nuevo valor', pagina: 'Nosotros', ruta: '/nosotros#valores', campos: {
     titulo: ['Valor *', 0], texto: ['Frase', 2] } },
   taller: { nombre: 'Talleres', nuevo: 'Nuevo taller', pagina: 'Formación', ruta: '/formacion#talleres', foto: 'Ilustración', campos: {
