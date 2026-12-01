@@ -564,6 +564,7 @@
       ['refer', 'Referentes Culturales', 'Formación general', [], '', '', '', '#8C6D1F', []],
       ['corp', 'Expresión Corporal y Creación Escénica', 'Formación general', [], '', '', '', '#D94F70', []],
       ['vocal', 'Expresión Corporal y Creación Escénica: expresión vocal', 'Formación general', [], '', '', '', '#B03A5B', []],
+      ['fisica', 'Preparación Física y Habilidades Sociales', 'Formación general', [], '', '', 'Gabriela Banderas', '#3F8F5A', []],
       ['arteter', 'Arte Terapia', 'Arte y Apoyo', [], '', '', 'Vicente Bernal y Paula Jiménez', '#7C4DCC', []],
       ['m-dib', 'Mentoría de Dibujo Digital o Análogo', 'Mentorías', [], '', '', 'Naru Torres', '#E65EBE', []],
       ['m-vj', 'Mentoría de Creación de Videojuegos y Animación 3D', 'Mentorías', [], '', '', 'Bruno Díaz', '#00BC70', []],
