@@ -4,7 +4,8 @@
    «Plantillas posteos (Post de Instagram 4:5)»: Montserrat Bold, fondo negro o foto,
    paleta de seis colores y etiquetas de color. Cada post tiene una o más láminas
    (carrusel); cada lámina usa una plantilla. Se dibuja en <canvas> a tamaño real y se
-   descarga en PNG. Usa las utilidades globales de app.js ($, esc, toast, confirmar…). */
+   descarga en PNG. La plantilla «Video (reel)» dibuja un video con la gráfica encima y se
+   descarga como video (MP4 si el navegador lo permite, si no WebM), grabando el lienzo. Usa las utilidades globales de app.js ($, esc, toast, confirmar…). */
 
 (() => {
 
@@ -23,7 +24,7 @@ const FONDOS = ['negro', 'blanco', ...VIVOS];
 const FORMATOS_POST = {
   post: { w: 1080, h: 1350, nombre: 'Post vertical 4:5', zona: { arriba: 60, abajo: 60 } },
   cuadrado: { w: 1080, h: 1080, nombre: 'Post cuadrado 1:1', zona: { arriba: 50, abajo: 50 } },
-  historia: { w: 1080, h: 1920, nombre: 'Historia o portada de reel 9:16', zona: { arriba: 250, abajo: 320 } },
+  historia: { w: 1080, h: 1920, nombre: 'Reel o historia 9:16', zona: { arriba: 250, abajo: 320 } },
 };
 const LOGO_OPC = { auto: 'Automático', color: 'A color', blanco: 'Blanco', negro: 'Negro', ninguno: 'Sin logo' };
 const ALINEAR = { center: 'Centrado', left: 'A la izquierda' };
@@ -63,6 +64,29 @@ function imagen(src) {
   img.src = src;
   return null;
 }
+
+// Videos: un <video> por archivo para la vista previa (sin sonido). Al grabar el reel se usa
+// otro <video> aparte («videoGrabando») para no pelear con la vista previa.
+const videos = new Map();     // src → { el, listo }
+let videoGrabando = null;     // { src, el } mientras se graba
+const MAX_VIDEO_MB = 50, MAX_REEL_S = 180;
+function video(src) {
+  if (!src) return null;
+  if (videoGrabando?.src === src) return videoGrabando.el;
+  let v = videos.get(src);
+  if (!v) {
+    const el = document.createElement('video');
+    el.muted = true; el.playsInline = true; el.preload = 'auto'; el.crossOrigin = 'anonymous';
+    v = { el, listo: false };
+    videos.set(src, v);
+    el.addEventListener('loadeddata', () => { v.listo = true; pedirPintado(); });
+    el.addEventListener('seeked', () => pedirPintado());
+    el.addEventListener('error', () => { videos.delete(src); });
+    el.src = src;
+  }
+  return v.listo ? v.el : null;
+}
+const MEDIOS = ['foto1', 'foto2', 'foto3', 'video1'];
 
 /* ---------- dibujo: texto ---------- */
 function maquetar(ctx, texto, ancho, px) {
@@ -135,24 +159,26 @@ function etiqueta(ctx, texto, x, y, { fondo, px, alto, minAncho = 0, maxAncho = 
 }
 
 /* ---------- dibujo: fotos y logo ---------- */
-function foto(ctx, f, x, y, w, h, vacio = '#cfcbdc') {
-  const img = imagen(f?.src);
+function foto(ctx, f, x, y, w, h, vacio = '#cfcbdc', esVideo = false) {
+  const el = esVideo ? video(f?.src) : imagen(f?.src);
+  const nw = esVideo ? el?.videoWidth : el?.naturalWidth, nh = esVideo ? el?.videoHeight : el?.naturalHeight;
   ctx.save();
   ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
-  if (!img) {
+  if (!el || !nw || !nh) {
     ctx.fillStyle = vacio; ctx.fillRect(x, y, w, h);
     if (vacio !== PC.papel) {
       ctx.fillStyle = 'rgba(30,27,52,.45)';
       ctx.font = fuentePost(Math.min(40, w / 8)); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(f?.src ? 'Cargando foto…' : 'Sube una foto', x + w / 2, y + h / 2);
+      const que = esVideo ? 'video' : 'foto';
+      ctx.fillText(f?.src ? `Cargando ${que}…` : `Sube ${esVideo ? 'un' : 'una'} ${que}`, x + w / 2, y + h / 2);
       ctx.textAlign = 'left';
     }
   } else {
     const zoom = Math.max(1, Number(f.zoom) || 1);
-    const escala = Math.max(w / img.naturalWidth, h / img.naturalHeight) * zoom;
-    const iw = img.naturalWidth * escala, ih = img.naturalHeight * escala;
+    const escala = Math.max(w / nw, h / nh) * zoom;
+    const iw = nw * escala, ih = nh * escala;
     const px = (Number(f.x ?? 50)) / 100, py = (Number(f.y ?? 50)) / 100;
-    ctx.drawImage(img, x - (iw - w) * px, y - (ih - h) * py, iw, ih);
+    ctx.drawImage(el, x - (iw - w) * px, y - (ih - h) * py, iw, ih);
   }
   ctx.restore();
 }
@@ -409,6 +435,50 @@ const PLANTILLAS = {
       logo(ctx, d.logo, W, H, Z, false);
     },
   },
+
+  reel: {
+    nombre: 'Video (reel)',
+    desc: 'Un video a pantalla completa con título, etiquetas de color y logo encima. Se descarga como video para subirlo como reel.',
+    video: true,
+    base: { titulo: '', colorTexto: 'blanco', etiqueta1: 'Spectrumpro', color1: 'amarillo', etiqueta2: 'Detrás de escena', color2: 'rosado', posicion: 'abajo', oscurecer: '0', logo: 'blanco' },
+    campos: [
+      { k: 'video1', tipo: 'video', etiqueta: 'Video' },
+      { k: 'titulo', tipo: 'area', etiqueta: 'Título sobre el video (opcional)', filas: 2 },
+      { k: 'colorTexto', tipo: 'color', etiqueta: 'Color del título', opciones: ['blanco', 'amarillo', 'rosado', 'celeste', 'verde', 'rojo', 'morado', 'negro', 'arcoiris'] },
+      { k: 'etiqueta1', tipo: 'texto', etiqueta: 'Etiqueta pequeña (opcional)' },
+      { k: 'color1', tipo: 'color', etiqueta: 'Color etiqueta pequeña', opciones: [...VIVOS, 'blanco', 'grafito'] },
+      { k: 'etiqueta2', tipo: 'texto', etiqueta: 'Etiqueta grande (opcional)' },
+      { k: 'color2', tipo: 'color', etiqueta: 'Color etiqueta grande', opciones: [...VIVOS, 'blanco', 'grafito'] },
+      { k: 'posicion', tipo: 'opcion', etiqueta: 'Posición del texto', opciones: { abajo: 'Abajo', centro: 'Al centro', arriba: 'Arriba' } },
+      { k: 'oscurecer', tipo: 'opcion', etiqueta: 'Oscurecer el video', opciones: { 0: 'No', 20: 'Un poco', 40: 'Bastante' } },
+      { k: 'logo', tipo: 'opcion', etiqueta: 'Logo', opciones: LOGO_OPC },
+    ],
+    pintar(ctx, d, W, H, Z) {
+      foto(ctx, d.video1, 0, 0, W, H, '#cfcbdc', true);
+      const os = Number(d.oscurecer) || 0;
+      if (os) { ctx.fillStyle = `rgba(0,0,0,${os / 100})`; ctx.fillRect(0, 0, W, H); }
+      const tit = (d.titulo || '').trim(), e1 = (d.etiqueta1 || '').trim(), e2 = (d.etiqueta2 || '').trim();
+      const ancho = W - 160;
+      const t = tit ? ajustarTexto(ctx, tit, ancho, H * 0.3, 84, 36, 1.25) : null;
+      const altoTit = t ? t.lineas.length * t.px * 1.25 : 0;
+      ctx.font = fuentePost(50); const w1 = e1 ? Math.max(420, ctx.measureText(e1).width + 68) : 0;
+      ctx.font = fuentePost(62); const w2 = e2 ? Math.max(420, ctx.measureText(e2).width + 68) : 0;
+      const grupoW = Math.min(W - 80, Math.max(w1, e2 ? 70 + w2 : 0));
+      const x0 = (W - grupoW) / 2, altoEt = (e1 ? 100 : 0) + (e2 ? 106 : 0);
+      const sep = t && altoEt ? 40 : 0, altoTotal = altoTit + sep + altoEt;
+      let y = d.posicion === 'arriba' ? Z.arriba + 60 : d.posicion === 'centro' ? (H - altoTotal) / 2 : H - Z.abajo - 60 - altoTotal;
+      if (t) {
+        const colores = d.colorTexto === 'arcoiris' ? ARCOIRIS.map(hexDe) : null;
+        ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 18;
+        escribir(ctx, t.lineas, { x: 80, y, ancho, px: t.px, interlineado: 1.25, alinear: 'center', color: hexDe(d.colorTexto), colores });
+        ctx.restore();
+        y += altoTit + sep;
+      }
+      if (e1) { etiqueta(ctx, e1, x0, y, { fondo: d.color1, px: 50, alto: 100, minAncho: 420, maxAncho: W - 80 }); y += 100; }
+      if (e2) etiqueta(ctx, e2, e1 ? x0 + 70 : x0, y, { fondo: d.color2, px: 62, alto: 106, minAncho: 420, maxAncho: W - 80 - (e1 ? 70 : 0) });
+      logo(ctx, d.logo, W, H, Z, false);
+    },
+  },
 };
 
 function pintarBloque(ctx, d, W, H, Z, { corte, lado, papel: conPapel }) {
@@ -446,17 +516,26 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 const nuevaLamina = (plantilla = 'portada', previa = {}) => {
   const lam = { uid: uid(), plantilla, ...JSON.parse(JSON.stringify(PLANTILLAS[plantilla].base)) };
   // Al cambiar de plantilla se conservan el texto y las fotos que encajen.
-  for (const k of ['texto', 'foto1', 'foto2', 'foto3']) if (previa[k] && PLANTILLAS[plantilla].campos.some(c => c.k === k)) lam[k] = previa[k];
+  for (const k of ['texto', ...MEDIOS]) if (previa[k] && PLANTILLAS[plantilla].campos.some(c => c.k === k)) lam[k] = previa[k];
   return lam;
 };
 const nuevoPost = () => ({ id: null, titulo: 'Post sin título', formato: 'post', laminas: [nuevaLamina('portada')] });
 const lamina = () => EP.post.laminas[EP.activa];
+const esReel = (lam = lamina()) => !!PLANTILLAS[lam?.plantilla]?.video;
+const tramo = f => {
+  const dur = Number(f?.duracion) || MAX_REEL_S;
+  const inicio = Math.min(Math.max(0, Number(f?.inicio) || 0), Math.max(0, dur - 0.5));
+  const fin = Math.min(dur, inicio + MAX_REEL_S, Math.max(inicio + 0.5, Number(f?.fin) || dur));
+  return { inicio, fin, dur };
+};
+const segundos = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 
 /* ---------- pintado ---------- */
 function pintarLamina(canvas, lam, formato, ancho = null) {
   const F = FORMATOS_POST[formato] || FORMATOS_POST.post;
   const k = ancho ? ancho / F.w : 1;
-  canvas.width = Math.round(F.w * k); canvas.height = Math.round(F.h * k);
+  const cw = Math.round(F.w * k), ch = Math.round(F.h * k);
+  if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
   const ctx = canvas.getContext('2d');
   ctx.setTransform(k, 0, 0, k, 0, 0);
   ctx.clearRect(0, 0, F.w, F.h);
@@ -473,6 +552,37 @@ function pedirPintado() {
     pintarLamina(lienzo, lamina(), EP.post.formato);
     EP.post.laminas.forEach((l, i) => { const c = $(`#ep-mini-${l.uid}`); if (c) pintarLamina(c, l, EP.post.formato, 144); });
   });
+}
+
+/* ---------- vista previa del video ---------- */
+let reproduciendo = null;   // el <video> que se está reproduciendo en la vista previa
+function pausarVista() {
+  if (!reproduciendo) return;
+  reproduciendo.pause(); reproduciendo = null;
+  const b = $('[data-ep="play"]'); if (b) b.textContent = '▶ Reproducir';
+}
+function reproducirVista() {
+  const f = lamina().video1;
+  const el = video(f?.src);
+  if (!el) { toast('El video aún se está cargando.'); return; }
+  const { inicio, fin } = tramo(f);
+  if (el.currentTime < inicio || el.currentTime >= fin - 0.05) el.currentTime = inicio;
+  reproduciendo = el;
+  el.play().catch(() => pausarVista());
+  const b = $('[data-ep="play"]'); if (b) b.textContent = '❚❚ Pausa';
+  const paso = () => {
+    if (reproduciendo !== el || !$('#ep-lienzo')) { if (reproduciendo === el) pausarVista(); return; }
+    const t = tramo(lamina().video1);
+    if (el.currentTime >= t.fin || el.ended) { el.currentTime = t.inicio; if (el.paused) el.play().catch(() => {}); }
+    pedirPintado();
+    requestAnimationFrame(paso);
+  };
+  requestAnimationFrame(paso);
+}
+// Muestra en la vista previa el cuadro del segundo indicado (al mover «Inicio» o «Fin»).
+function mostrarSegundo(f, t) {
+  const el = video(f?.src);
+  if (el && !reproduciendo) el.currentTime = Math.max(0, t);
 }
 
 /* ---------- vista ---------- */
@@ -503,17 +613,24 @@ function vistaPosts(el) {
 }
 
 function pintarEstudio(c) {
-  const p = EP.post;
+  pausarVista();
+  const p = EP.post, reel = esReel();
+  const F = FORMATOS_POST[p.formato];
   c.innerHTML = `
     <div class="estudio">
       <section class="estudio-vista" aria-label="Vista previa">
         <div class="ep-lienzo-caja ep-${p.formato}"><canvas id="ep-lienzo" aria-label="Vista previa de la lámina ${EP.activa + 1}"></canvas></div>
         <div class="ep-acciones">
-          <button type="button" class="btn" data-ep="descargar">Descargar lámina</button>
+          ${reel ? `
+          <button type="button" class="btn btn-sec" data-ep="play" ${lamina().video1?.src ? '' : 'disabled'}>▶ Reproducir</button>
+          <button type="button" class="btn" data-ep="descargar-video" ${lamina().video1?.src ? '' : 'disabled'}>Descargar video</button>
+          <button type="button" class="btn btn-sec" data-ep="descargar">Descargar portada (PNG)</button>` : `
+          <button type="button" class="btn" data-ep="descargar">Descargar lámina</button>`}
           ${p.laminas.length > 1 ? `<button type="button" class="btn btn-sec" data-ep="descargar-todo">Descargar las ${p.laminas.length} (ZIP)</button>` : ''}
           <button type="button" class="btn btn-sec" data-ep="compartir" hidden>Compartir…</button>
         </div>
-        <p class="nota-suave">Se descarga en PNG a ${FORMATOS_POST[p.formato].w}×${FORMATOS_POST[p.formato].h} px, el tamaño que usa Instagram.</p>
+        ${reel ? `<p class="nota-suave">El video se descarga a ${F.w}×${F.h} px con la gráfica encima${p.formato === 'historia' ? '' : '. Para un reel usa el formato «Reel o historia 9:16»'}. La grabación dura lo mismo que el tramo elegido: mantén esta pestaña abierta y a la vista mientras se graba.</p>`
+          : `<p class="nota-suave">Se descarga en PNG a ${F.w}×${F.h} px, el tamaño que usa Instagram.${p.laminas.some(l => esReel(l)) ? ' En el ZIP, las láminas de video van como imagen de portada.' : ''}</p>`}
       </section>
 
       <section class="tarjeta estudio-panel pila">
@@ -568,7 +685,7 @@ function pintarEstudio(c) {
     pintarLamina(cv, muestra, 'post', 120);
   });
   const compartir = $('[data-ep="compartir"]', c);
-  try { compartir.hidden = !(navigator.canShare && navigator.canShare({ files: [new File([''], 'a.png', { type: 'image/png' })] })); } catch { compartir.hidden = true; }
+  try { compartir.hidden = reel || !(navigator.canShare && navigator.canShare({ files: [new File([''], 'a.png', { type: 'image/png' })] })); } catch { compartir.hidden = true; }
   pedirPintado();
 }
 
@@ -608,6 +725,31 @@ function campoHTML(f, lam) {
       </div>` : ''}
     </div>`;
   }
+  if (f.tipo === 'video') {
+    const fv = v || {};
+    const { inicio, fin, dur } = tramo(fv);
+    return `
+    <div class="ancho ep-foto" data-ep-foto="${f.k}">
+      <span class="ep-lbl">${esc(f.etiqueta)} <small>· MP4, MOV o WebM de hasta ${MAX_VIDEO_MB} MB</small></span>
+      <div class="ep-foto-fila">
+        ${fv.src ? `<video src="${esc(fv.src)}" class="ep-foto-mini" muted playsinline preload="metadata" aria-hidden="true"></video>` : '<span class="ep-foto-mini ep-foto-vacia" aria-hidden="true"></span>'}
+        <label class="btn btn-sec btn-peq ep-subir">${fv.src ? 'Cambiar video' : 'Subir video'}<input type="file" accept="video/mp4,video/quicktime,video/webm,video/*" data-ep-video="${f.k}" hidden></label>
+        ${fv.src ? `<button type="button" class="btn btn-sec btn-peq" data-ep-quitar-foto="${f.k}">Quitar</button>` : ''}
+      </div>
+      ${fv.src ? `
+      <div class="ep-ajustes">
+        <label>Zoom<input type="range" min="1" max="3" step="0.01" value="${fv.zoom || 1}" data-ep-ajuste="${f.k}" data-prop="zoom"></label>
+        <label>Horizontal<input type="range" min="0" max="100" step="1" value="${fv.x ?? 50}" data-ep-ajuste="${f.k}" data-prop="x"></label>
+        <label>Vertical<input type="range" min="0" max="100" step="1" value="${fv.y ?? 50}" data-ep-ajuste="${f.k}" data-prop="y"></label>
+      </div>
+      <div class="ep-ajustes">
+        <label>Inicio (segundos)<input type="number" min="0" max="${dur.toFixed(1)}" step="0.1" value="${inicio.toFixed(1)}" data-ep-ajuste="${f.k}" data-prop="inicio"></label>
+        <label>Fin (segundos)<input type="number" min="0" max="${dur.toFixed(1)}" step="0.1" value="${fin.toFixed(1)}" data-ep-ajuste="${f.k}" data-prop="fin"></label>
+        <label>Sonido<select data-ep-ajuste="${f.k}" data-prop="sonido"><option value="1" ${Number(fv.sonido ?? 1) ? 'selected' : ''}>Con sonido</option><option value="0" ${Number(fv.sonido ?? 1) ? '' : 'selected'}>Sin sonido</option></select></label>
+      </div>
+      <p class="nota-suave" id="ep-dur-${f.k}">El video dura ${segundos(dur)}; el reel usará ${segundos(fin - inicio)} (del ${segundos(inicio)} al ${segundos(fin)}). Máximo ${MAX_REEL_S / 60} minutos.</p>` : ''}
+    </div>`;
+  }
   return '';
 }
 
@@ -637,6 +779,21 @@ async function prepararFoto(archivo) {
   } finally { URL.revokeObjectURL(url); }
 }
 
+function duracionVideo(src) {
+  return new Promise((res, rej) => {
+    const el = document.createElement('video');
+    el.preload = 'metadata'; el.muted = true;
+    el.onloadedmetadata = () => {
+      if (Number.isFinite(el.duration)) return res(el.duration);
+      // Algunos WebM no traen la duración: se pide el final para que el navegador la calcule.
+      el.ontimeupdate = () => { el.ontimeupdate = null; res(Number.isFinite(el.duration) ? el.duration : MAX_REEL_S); };
+      el.currentTime = 1e7;
+    };
+    el.onerror = () => rej(new Error('Este navegador no puede leer ese video. Prueba con un MP4 (H.264); los videos HEVC del iPhone a veces solo se abren en Safari.'));
+    el.src = src;
+  });
+}
+
 /* ---------- exportar ---------- */
 const slug = s => sinTildes(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'post';
 const lienzoABlob = (cv, tipo = 'image/png', q) => new Promise(res => cv.toBlob(res, tipo, q));
@@ -644,6 +801,7 @@ async function renderizar(lam) {
   const cv = document.createElement('canvas');
   // Las fotos de esa lámina tienen que estar cargadas antes de dibujar.
   await Promise.all(['foto1', 'foto2', 'foto3'].map(k => lam[k]?.src && esperarImagen(lam[k].src)));
+  if (esReel(lam) && lam.video1?.src) await esperarVideo(lam.video1);
   pintarLamina(cv, lam, EP.post.formato);
   return cv;
 }
@@ -656,6 +814,104 @@ function esperarImagen(src) {
     mirar();
   });
 }
+// Espera a que el video de la vista previa tenga un cuadro listo; si está quieto, se ubica en «Inicio».
+function esperarVideo(f) {
+  return new Promise(res => {
+    const t0 = Date.now();
+    const mirar = () => {
+      const el = video(f.src);
+      if (el) {
+        if (reproduciendo === el || Math.abs(el.currentTime - tramo(f).inicio) < 0.05) return res();
+        el.addEventListener('seeked', () => res(), { once: true });
+        el.currentTime = tramo(f).inicio;
+        return setTimeout(res, 3000);
+      }
+      if (!videos.has(f.src) || Date.now() - t0 > 15000) return res();
+      setTimeout(mirar, 80);
+    };
+    mirar();
+  });
+}
+
+/* Graba el reel: dibuja cada cuadro del video con la gráfica en un lienzo a tamaño real y lo
+   graba con MediaRecorder, junto con el sonido del video. Tarda lo mismo que el tramo elegido. */
+function tipoGrabacion() {
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) return null;
+  // Primero MP4 con H.264 (lo que pide Instagram); si no hay, WebM; «video/mp4» a secas queda al final
+  // porque en algunos navegadores graba VP9 dentro de MP4.
+  return ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/mp4;codecs=avc1',
+    'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'].find(t => MediaRecorder.isTypeSupported(t)) || null;
+}
+async function grabarReel(lam, alAvanzar) {
+  const f = lam.video1;
+  if (!f?.src) throw new Error('Primero sube un video.');
+  const tipo = tipoGrabacion();
+  if (!tipo) throw new Error('Este navegador no puede grabar el video. Usa Chrome, Edge o Safari actualizados.');
+  await prepararRecursos();
+  pausarVista();
+  const formato = EP.post.formato, F = FORMATOS_POST[formato];
+  const { inicio, fin } = tramo(f);
+  const el = document.createElement('video');
+  el.playsInline = true; el.preload = 'auto'; el.crossOrigin = 'anonymous';
+  el.src = f.src;
+  await new Promise((res, rej) => { el.onloadeddata = res; el.onerror = () => rej(new Error('No se pudo leer el video.')); });
+  el.currentTime = inicio;
+  await new Promise(res => { el.addEventListener('seeked', res, { once: true }); setTimeout(res, 3000); });
+
+  const cv = document.createElement('canvas');
+  cv.width = F.w; cv.height = F.h;
+  videoGrabando = { src: f.src, el };
+  const pintar = () => pintarLamina(cv, lam, formato);
+  const stream = cv.captureStream(30);
+  let ac = null;
+  el.muted = true;
+  if (Number(f.sonido ?? 1)) {
+    try {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      const destino = ac.createMediaStreamDestination();
+      ac.createMediaElementSource(el).connect(destino);   // no se conecta a los parlantes: se graba en silencio
+      el.muted = false;
+      await ac.resume();
+      destino.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+    } catch { el.muted = true; }
+  }
+  const rec = new MediaRecorder(stream, { mimeType: tipo, videoBitsPerSecond: 8_000_000, audioBitsPerSecond: 160_000 });
+  const trozos = [];
+  rec.ondataavailable = e => { if (e.data?.size) trozos.push(e.data); };
+  const detenido = new Promise(res => { rec.onstop = res; });
+  try {
+    pintar();
+    rec.start(500);
+    await el.play();
+    await new Promise(res => {
+      const paso = () => {
+        pintar();
+        alAvanzar?.(Math.min(1, Math.max(0, (el.currentTime - inicio) / (fin - inicio))));
+        if (el.ended || el.currentTime >= fin) return res();
+        requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    });
+  } finally {
+    el.pause();
+    if (rec.state !== 'inactive') rec.stop();
+    await detenido;
+    stream.getTracks().forEach(t => t.stop());
+    ac?.close().catch(() => {});
+    videoGrabando = null;
+    el.removeAttribute('src'); el.load();
+  }
+  const mime = tipo.split(';')[0];
+  return { blob: new Blob(trozos, { type: mime }), ext: mime === 'video/mp4' ? 'mp4' : 'webm' };
+}
+async function descargarVideo(boton) {
+  const { blob, ext } = await grabarReel(lamina(), p => { boton.textContent = `Grabando… ${Math.round(p * 100)} %`; });
+  if (!blob.size) throw new Error('No se pudo grabar el video. Vuelve a intentarlo.');
+  const n = EP.post.laminas.length > 1 ? '-' + String(EP.activa + 1).padStart(2, '0') : '';
+  descargarBlob(`${slug(EP.post.titulo)}${n}.${ext}`, blob);
+  toast(ext === 'mp4' ? 'Video listo' : 'Video listo en WebM. Si Instagram no lo acepta, descárgalo desde Chrome o Safari actualizados para obtener MP4.');
+}
+
 const nombreArchivo = i => `${slug(EP.post.titulo)}${EP.post.laminas.length > 1 ? '-' + String(i + 1).padStart(2, '0') : ''}.png`;
 async function descargarLamina() {
   await prepararRecursos();
@@ -705,7 +961,7 @@ async function guardarPost() {
   for (const lam of p.laminas) {
     const copia = { ...lam };
     delete copia.uid; delete copia.nueva;
-    for (const k of ['foto1', 'foto2', 'foto3']) {
+    for (const k of MEDIOS) {
       const f = lam[k];
       if (!f?.src) { delete copia[k]; continue; }
       let ref = refsFoto.get(f.src);
@@ -717,6 +973,10 @@ async function guardarPost() {
       }
       refs.push(ref);
       copia[k] = { src: ref, zoom: f.zoom || 1, x: f.x ?? 50, y: f.y ?? 50 };
+      if (k === 'video1') {
+        const { inicio, fin, dur } = tramo(f);
+        Object.assign(copia[k], { inicio, fin, duracion: dur, sonido: Number(f.sonido ?? 1) });
+      }
     }
     laminas.push(copia);
   }
@@ -737,7 +997,7 @@ async function abrirPost(id) {
   for (const l of fila.datos?.laminas || []) {
     if (!PLANTILLAS[l.plantilla]) continue;
     const lam = { ...PLANTILLAS[l.plantilla].base, ...l, uid: uid() };
-    for (const k of ['foto1', 'foto2', 'foto3']) {
+    for (const k of MEDIOS) {
       if (!l[k]?.src) continue;
       const url = await D.fotoPost(l[k].src);
       refsFoto.set(url, l[k].src);
@@ -786,6 +1046,11 @@ document.addEventListener('click', async ev => {
     const k = x.dataset.epPlantilla;
     if (k === lamina().plantilla) return;
     EP.post.laminas[EP.activa] = { ...nuevaLamina(k, lamina()), uid: lamina().uid };
+    // Un reel va en 9:16: si el post tiene una sola lámina, se cambia el formato solo.
+    if (PLANTILLAS[k].video && EP.post.formato !== 'historia' && EP.post.laminas.length === 1) {
+      EP.post.formato = 'historia';
+      toast('Formato cambiado a «Reel o historia 9:16».');
+    }
     marcarSucio(); render(); return;
   }
   if ((x = el('[data-ep-color]'))) {
@@ -794,7 +1059,9 @@ document.addEventListener('click', async ev => {
   }
   if ((x = el('[data-ep-quitar-foto]'))) {
     delete lamina()[x.dataset.epQuitarFoto];
-    marcarSucio(); pintarCampos(); pedirPintado(); return;
+    marcarSucio();
+    if (esReel()) render(); else { pintarCampos(); pedirPintado(); }
+    return;
   }
   if ((x = el('[data-ep-abrir]'))) {
     if (EP.sucio && !(await confirmar('¿Abrir otro post?', 'El post que estás editando tiene cambios sin guardar y se perderán.', 'Abrir sin guardar'))) return;
@@ -847,6 +1114,13 @@ document.addEventListener('click', async ev => {
       botonOcupado(x, true, 'Preparando…');
       try { await descargarLamina(); } catch (e) { toast(e.message, 'error'); } finally { botonOcupado(x, false); }
       break;
+    case 'play':
+      if (reproduciendo) pausarVista(); else reproducirVista();
+      break;
+    case 'descargar-video':
+      botonOcupado(x, true, 'Preparando…');
+      try { await descargarVideo(x); } catch (e) { toast(e.message, 'error'); } finally { botonOcupado(x, false); }
+      break;
     case 'descargar-todo':
       botonOcupado(x, true, 'Preparando ZIP…');
       try { await descargarTodo(); } catch (e) { toast(e.message, 'error'); } finally { botonOcupado(x, false); }
@@ -869,7 +1143,15 @@ document.addEventListener('input', ev => {
   if (t.dataset.epAjuste) {
     const f = lamina()[t.dataset.epAjuste];
     if (!f) return;
-    f[t.dataset.prop] = Number(t.value);
+    const prop = t.dataset.prop;
+    if ((prop === 'inicio' || prop === 'fin') && t.value === '') return;
+    f[prop] = Number(t.value);
+    if (prop === 'inicio' || prop === 'fin') {
+      const r = tramo(f);
+      mostrarSegundo(f, prop === 'inicio' ? r.inicio : r.fin - 0.05);
+      const nota = $(`#ep-dur-${t.dataset.epAjuste}`);
+      if (nota) nota.textContent = `El video dura ${segundos(r.dur)}; el reel usará ${segundos(r.fin - r.inicio)} (del ${segundos(r.inicio)} al ${segundos(r.fin)}). Máximo ${MAX_REEL_S / 60} minutos.`;
+    }
     marcarSucio(); pedirPintado();
   }
 });
@@ -880,6 +1162,36 @@ document.addEventListener('change', async ev => {
   if (t.id === 'ep-formato') { EP.post.formato = t.value; marcarSucio(); render(); return; }
   // Los selectores pueden mostrar u ocultar campos (p. ej. número de fotos).
   if (t.dataset.epCampo && t.tagName === 'SELECT') { pintarCampos(); return; }
+  // Al salir de «Inicio» o «Fin» se muestran los valores ya corregidos.
+  if (t.dataset.epAjuste && (t.dataset.prop === 'inicio' || t.dataset.prop === 'fin')) {
+    const f = lamina()[t.dataset.epAjuste];
+    if (f) {
+      // Se corrigen los valores en su sitio (sin redibujar, para no perder el foco al pasar al otro campo).
+      const r = tramo(f); f.inicio = r.inicio; f.fin = r.fin;
+      const caja = t.closest('[data-ep-foto]');
+      for (const prop of ['inicio', 'fin']) { const i = caja?.querySelector(`[data-prop="${prop}"]`); if (i && i !== document.activeElement) i.value = r[prop].toFixed(1); }
+      if (t !== document.activeElement) t.value = r[t.dataset.prop].toFixed(1);
+    }
+    return;
+  }
+  if (t.dataset.epVideo) {
+    const archivo = t.files?.[0];
+    if (!archivo) return;
+    if (!/^video\//.test(archivo.type) && !/\.(mp4|mov|m4v|webm)$/i.test(archivo.name)) { toast('Ese archivo no es un video. Usa MP4, MOV o WebM.', 'error'); return; }
+    if (archivo.size > MAX_VIDEO_MB * 1024 * 1024) { toast(`El video pesa demasiado (máximo ${MAX_VIDEO_MB} MB). Acórtalo o expórtalo en menor calidad.`, 'error'); return; }
+    const k = t.dataset.epVideo, lam = lamina();
+    const src = URL.createObjectURL(archivo);
+    try {
+      const dur = await conCarga(() => duracionVideo(src));
+      blobsNuevos.set(src, archivo);
+      lam[k] = { src, zoom: 1, x: 50, y: 50, inicio: 0, fin: Math.min(dur, MAX_REEL_S), duracion: dur, sonido: 1 };
+      if (dur > MAX_REEL_S) toast(`El video dura más de ${MAX_REEL_S / 60} minutos: se usarán los primeros ${MAX_REEL_S / 60}. Puedes cambiar «Inicio» y «Fin».`);
+      marcarSucio();
+      if (lam === lamina()) render();
+      else pedirPintado();
+    } catch (e) { URL.revokeObjectURL(src); toast(e.message, 'error'); }
+    return;
+  }
   if (t.dataset.epArchivo) {
     const archivo = t.files?.[0];
     if (!archivo) return;

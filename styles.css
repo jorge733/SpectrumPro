@@ -704,7 +704,10 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .86rem; }
 .ep-subir { cursor: pointer; }
 .ep-ajustes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
 .ep-ajustes label { display: flex; flex-direction: column; gap: 2px; font-size: .74rem; color: var(--muted); }
-.ep-ajustes input { width: 100%; accent-color: var(--accent); }
+.ep-ajustes input, .ep-ajustes select { width: 100%; accent-color: var(--accent); }
+.campos .ep-foto { grid-column: 1 / -1; }
+video.ep-foto-mini { object-fit: cover; }
+.ep-foto .nota-suave { margin: 8px 0 0; }
 .ep-pie { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 16px; }
 .ep-guardados { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .ep-guardado { display: flex; flex-direction: column; gap: 10px; padding: 12px; }

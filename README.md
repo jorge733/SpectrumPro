@@ -370,14 +370,15 @@ Sección **Posts** del menú, visible solo para dirección. Arma posts de Instag
 | Morado | `#8d5dc5` |
 | Grafito (etiquetas oscuras) | `#21221c` |
 
-**Plantillas:** Título grande · Foto con etiquetas (1 a 3 fotos) · Foto con ficha (talleres, horarios) · Foto arriba y bloque de color · Presentación del equipo · Frases y testimonios · Texto arriba y foto abajo · Foto con titulares.
+**Plantillas:** Título grande · Foto con etiquetas (1 a 3 fotos) · Foto con ficha (talleres, horarios) · Foto arriba y bloque de color · Presentación del equipo · Frases y testimonios · Texto arriba y foto abajo · Foto con titulares · **Video (reel)**.
 
 - Cada post tiene de 1 a 20 **láminas** (carrusel) y cada lámina usa la plantilla que se elija.
-- **Formatos:** vertical 4:5 (1080×1350), cuadrado (1080×1080) e historia o portada de reel (1080×1920).
+- **Formatos:** vertical 4:5 (1080×1350), cuadrado (1080×1080) y reel o historia (1080×1920).
+- **Reels:** la plantilla **Video (reel)** recibe un video (MP4, MOV o WebM de hasta 50 MB) y le pone encima un título, las etiquetas de color y el logo. Se ajusta con zoom y posición, se elige el tramo con **Inicio** y **Fin** (máximo 3 minutos) y si lleva o no el sonido original. **Reproducir** muestra la vista previa en movimiento y **Descargar video** lo graba a 1080×1920 en MP4 (WebM en navegadores que no graban MP4); la grabación tarda lo mismo que el tramo, así que hay que dejar la pestaña abierta y a la vista. **Descargar portada (PNG)** baja el cuadro de inicio para usarlo de portada. Al elegir esta plantilla en un post de una sola lámina, el formato cambia solo a 9:16.
 - Las fotos se suben desde el computador o el celular y se ajustan con zoom y posición.
 - **Descargar** baja la lámina en PNG a tamaño real; con varias láminas también se baja todo en ZIP. En el celular aparece **Compartir…** para mandarlas directo a Instagram.
 - **Guardar** deja el post en la pestaña **Guardados** para editarlo o reutilizarlo después.
 
 ### Activarlo en Supabase
 
-En **SQL Editor**, ejecuta `supabase/migrations/20261126000000_estudio_posts.sql`. Crea la tabla `posts` y el bucket privado `posts` de Storage para las fotos, ambos accesibles solo para dirección (políticas RLS con `es_admin()`).
+En **SQL Editor**, ejecuta `supabase/migrations/20261126000000_estudio_posts.sql`. Crea la tabla `posts` y el bucket privado `posts` de Storage para las fotos, ambos accesibles solo para dirección (políticas RLS con `es_admin()`). Para guardar **videos** de reels, ejecuta también `supabase/migrations/20261201030000_posts_videos.sql`: deja que el bucket acepte MP4, MOV y WebM de hasta 50 MB.

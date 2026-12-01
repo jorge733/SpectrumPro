@@ -259,7 +259,7 @@
         ok(await sb.from('posts').delete().eq('id', id));
       },
       async subirFotoPost(postId, blob) {
-        const ext = blob.type === 'image/png' ? 'png' : 'jpg';
+        const ext = { 'image/png': 'png', 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/webm': 'webm' }[blob.type] || (blob.type.startsWith('video/') ? 'mp4' : 'jpg');
         const ruta = `${postId}/${crypto.randomUUID()}.${ext}`;
         ok(await sb.storage.from('posts').upload(ruta, blob, { contentType: blob.type || 'image/jpeg', upsert: false }));
         return 'sb:' + ruta;
@@ -1093,6 +1093,7 @@
       },
       async subirFotoPost(postId, blob) {
         if (!esAdmin()) prohibido();
+        if (blob.type.startsWith('video/') && blob.size > 4 * 1024 * 1024) throw new Error('En la demostración solo se pueden guardar videos de hasta 4 MB (el navegador no tiene más espacio). Puedes descargar el reel igual sin guardarlo.');
         return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(blob); });
       },
       async fotoPost(ref) { return ref; },
