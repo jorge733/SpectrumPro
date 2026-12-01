@@ -1044,6 +1044,116 @@ window.SITIO_RESPALDO = {
    "imagen": "/sitio/img/co-podcast-dale-la-vuelta.webp",
    "enlace": "https://open.spotify.com/episode/6JPgPpsNeLEncmHVOfNXi6",
    "orden": 4
+  },
+  {
+   "tipo": "verano",
+   "titulo": "Taller de Animación Digital (8 horas)",
+   "subtitulo": "11, 12, 18 y 19 de diciembre",
+   "texto": "Programa práctico intensivo de 8 horas en total, repartidas en dos fines de semana (viernes y sábado).",
+   "lista": "14 años o más",
+   "nota": "Viernes y sábado · 16:00 a 18:00",
+   "imagen": "/sitio/img/ta-3d.webp",
+   "enlace": "",
+   "orden": 1
+  },
+  {
+   "tipo": "verano",
+   "titulo": "Taller de Animación Stop Motion (8 horas)",
+   "subtitulo": "11, 12, 18 y 19 de diciembre",
+   "texto": "Programa práctico intensivo de 8 horas en total, repartidas en dos fines de semana (viernes y sábado).",
+   "lista": "8 a 12 años",
+   "nota": "Viernes y sábado · 11:00 a 13:00",
+   "imagen": "/sitio/img/ta-stopmotion.webp",
+   "enlace": "",
+   "orden": 2
+  },
+  {
+   "tipo": "verano",
+   "titulo": "Taller de Creación de Videojuegos",
+   "subtitulo": "14, 16, 18 y 21 de diciembre",
+   "texto": "Diseñar y programar un nivel propio sobre una plantilla base en Construct 3, integrando arte y lógica al ritmo de cada participante para ensamblar un videojuego continuo jugado en grupo.",
+   "lista": "",
+   "nota": "Lunes, miércoles y viernes · 11:00 a 13:00",
+   "imagen": "/sitio/img/ta-videojuegos.webp",
+   "enlace": "",
+   "orden": 3
+  },
+  {
+   "tipo": "verano",
+   "titulo": "Taller de Corto de Títeres de Navidad",
+   "subtitulo": "14, 16 y 18 de diciembre",
+   "texto": "Combinar el oficio teatral de confección y manipulación de títeres con el lenguaje audiovisual (cámara, iluminación y sonido) para rodar un cortometraje navideño en equipo.",
+   "lista": "",
+   "nota": "Lunes, miércoles y viernes · 15:30 a 18:30",
+   "imagen": "/sitio/img/ta-titeres.webp",
+   "enlace": "",
+   "orden": 4
+  },
+  {
+   "tipo": "verano",
+   "titulo": "Taller de Creación de Máscaras",
+   "subtitulo": "14 y 21 de diciembre",
+   "texto": "Fomentar la expresión personal, la comunicación y la regulación emocional a través del arteterapia, construyendo y pintando una máscara tridimensional en cartón y papel en un entorno libre de juicios.",
+   "lista": "Arte Terapia",
+   "nota": "Lunes · 11:00 a 12:45",
+   "imagen": "/sitio/img/ta-escena.webp",
+   "enlace": "",
+   "orden": 5
+  },
+  {
+   "tipo": "verano",
+   "titulo": "Semana Intensiva: Universo Tolkien",
+   "subtitulo": "15 al 18 de diciembre",
+   "texto": "Explorar la mitología de la Tierra Media mediante el diseño artístico y manual de un juego de aventuras colectivo (tablero, fichas, dados y cartas), culminando en una partida teatralizada sin competencia.",
+   "lista": "",
+   "nota": "Martes a viernes · 9:00 a 13:00",
+   "imagen": "/sitio/img/ta-rol.webp",
+   "enlace": "",
+   "orden": 6
+  },
+  {
+   "tipo": "verano",
+   "titulo": "Taller de Preparación Física y Habilidades Sociales",
+   "subtitulo": "15 de diciembre",
+   "texto": "Fortalecer el autocuidado físico y mental, reducir el tiempo frente a pantallas y potenciar el vínculo social presencial mediante una caminata activa, juegos cooperativos y picnic saludable en plazas cercanas a Spectrum.",
+   "lista": "Incluye colación",
+   "nota": "Martes · 9:00 a 13:00",
+   "imagen": "",
+   "enlace": "",
+   "orden": 7
+  },
+  {
+   "tipo": "verano",
+   "titulo": "Taller de Creación de Videojuegos",
+   "subtitulo": "4, 6, 8 y 11 de enero",
+   "texto": "Desarrollar habilidades de diseño visual en pixel art y programación lógica creando una sala propia con desafíos y sonido, para unir todas las creaciones en un único videojuego colectivo.",
+   "lista": "",
+   "nota": "Lunes, miércoles y viernes · 11:00 a 12:45",
+   "imagen": "/sitio/img/ta-videojuegos.webp",
+   "enlace": "",
+   "orden": 8
+  },
+  {
+   "tipo": "verano",
+   "titulo": "Taller de Cortometraje de Verano 1",
+   "subtitulo": "4 al 8 de enero",
+   "texto": "Vivir el proceso real de producción cinematográfica asumiendo roles activos frente y detrás de cámara, fortaleciendo el trabajo colaborativo y la autonomía en set para estrenar una película original en familia.",
+   "lista": "Viernes: jornada extendida de 10:00 a 18:00",
+   "nota": "Lunes a viernes · 10:00 a 13:00",
+   "imagen": "/sitio/img/ta-pipiripiolo.webp",
+   "enlace": "",
+   "orden": 9
+  },
+  {
+   "tipo": "verano",
+   "titulo": "Taller de Cortometraje de Verano 2",
+   "subtitulo": "11 al 15 de enero",
+   "texto": "Crear y filmar un cortometraje colectivo desde la lluvia de ideas hasta el rodaje en estudio, potenciando las habilidades sociales y la creatividad grupal en un ambiente estructurado.",
+   "lista": "Viernes: jornada extendida de 10:00 a 18:00",
+   "nota": "Lunes a viernes · 10:00 a 13:00",
+   "imagen": "/sitio/img/ta-pipiripiolo.webp",
+   "enlace": "",
+   "orden": 10
   }
  ]
 };

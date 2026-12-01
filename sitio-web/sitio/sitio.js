@@ -37,6 +37,15 @@
           ${x.enlace ? `<p class="resultado"><a class="enlace-flecha" href="${esc(x.enlace)}" target="_blank" rel="noopener">Ver video ▶</a></p>` : ''}
         </details>` : ''}</div></article>`;
     },
+    // Talleres de verano: «subtitulo» = fechas, «nota» = días y horario, «lista» = detalles (edad, colación…).
+    verano: (x, i) => {
+      const lista = String(x.lista || '').split('\n').map(s => s.trim()).filter(Boolean);
+      return `<article class="verano revelar" style="--k:${SUAVES[i % SUAVES.length]};--kc:${COLORES[i % COLORES.length]};--i:${i % 3}">
+        <div class="franja">${x.subtitulo ? `<span class="fechas">${esc(x.subtitulo)}</span>` : ''}${x.imagen ? `<img src="${esc(x.imagen)}" alt="" loading="lazy">` : ''}</div>
+        <div class="cuerpo"><h3>${esc(x.titulo)}</h3>${x.nota ? `<span class="horario">${esc(x.nota)}</span>` : ''}
+        ${parrafos(x.texto)}
+        ${lista.length ? `<ul class="detalles">${lista.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}</div></article>`;
+    },
     mentoria: (x, i) => `<article class="tarjeta revelar" style="--i:${i}"><h3>${esc(x.titulo)}</h3>${x.subtitulo ? `<span class="quien">Con ${esc(x.subtitulo)}</span>` : ''}${parrafos(x.texto)}</article>`,
     modulo: (x, i) => `<article class="tarjeta revelar" style="--i:${i}"><h3>${esc(x.titulo)}</h3>${x.subtitulo ? `<span class="quien">Con ${esc(x.subtitulo)}</span>` : ''}${parrafos(x.texto)}</article>`,
     apoyo: (x, i) => `<article class="tarjeta revelar" style="--i:${i}">${x.subtitulo ? `<span class="quien">${esc(x.subtitulo)}</span>` : ''}<h3>${esc(x.titulo)}</h3>${x.nota ? `<span class="encargada">Con ${esc(x.nota)}</span>` : ''}${parrafos(x.texto)}</article>`,
@@ -350,9 +359,9 @@
   pintar(guardado() || RESPALDO);
   desdeSupabase().then(d => {
     if (!d.elementos.length && !Object.keys(d.textos).length) return; // migración sin ejecutar aún
-    // Listas nuevas (cinta, clientes, recursos, episodios) mientras no se ejecute la migración que las carga: se usa el respaldo.
-    // (versión 3: recursos y episodios de la página Comunidad).
-    if (Number(d.textos.version_contenido || 0) < 3) {
+    // Listas nuevas (cinta, clientes, recursos, episodios, verano) mientras no se ejecute la migración que las carga: se usa el respaldo.
+    // (versión 3: recursos y episodios de la página Comunidad; versión 4: talleres de verano).
+    if (Number(d.textos.version_contenido || 0) < 4) {
       const hay = new Set(d.elementos.map(x => x.tipo));
       d.elementos.push(...RESPALDO.elementos.filter(x => !hay.has(x.tipo)));
     }

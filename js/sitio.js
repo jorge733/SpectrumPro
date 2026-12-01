@@ -51,6 +51,9 @@ const TIPOS = {
   taller: { nombre: 'Talleres', nuevo: 'Nuevo taller', pagina: 'Formación', ruta: '/formacion#talleres', foto: 'Ilustración', campos: {
     titulo: ['Nombre del taller *', 0], subtitulo: ['Con (quién lo dicta)', 0], texto: ['Descripción', 4],
     lista: ['Objetivos (uno por línea)', 4], nota: ['Resultado', 2], enlace: ['Video del resultado (YouTube)', 0] } },
+  verano: { nombre: 'Talleres de verano', nuevo: 'Nuevo taller de verano', pagina: 'Formación', ruta: '/formacion#verano', foto: 'Ilustración (opcional)', campos: {
+    titulo: ['Nombre del taller *', 0], subtitulo: ['Fechas (ej: 14, 16 y 18 de diciembre)', 0], nota: ['Días y horario (ej: Lunes a viernes · 10:00 a 13:00)', 0],
+    texto: ['Objetivo o descripción', 4], lista: ['Detalles: edad, colación, jornada extendida… (uno por línea)', 3] } },
   modulo: { nombre: 'Módulos FormaPro', nuevo: 'Nuevo módulo', pagina: 'Formación', ruta: '/formacion#formapro', campos: {
     titulo: ['Nombre del módulo *', 0], subtitulo: ['Con (quién lo dicta)', 0], texto: ['Descripción', 4] } },
   mentoria: { nombre: 'Mentorías', nuevo: 'Nueva mentoría', pagina: 'Formación', ruta: '/formacion#mentorias', campos: {
@@ -248,7 +251,7 @@ function panelPaginas() {
 }
 // Atajos a las listas que se muestran dentro de una sección.
 const LISTAS_EN = {
-  nosotros_valores: 'valor', nosotros_equipo: 'equipo', formacion_talleres: 'taller', formacion_mentorias: 'mentoria',
+  nosotros_valores: 'valor', nosotros_equipo: 'equipo', formacion_verano: 'verano', formacion_talleres: 'taller', formacion_mentorias: 'mentoria',
   formacion_formapro: 'modulo', formacion_actividades: 'actividad', arte_arte_terapia: 'apoyo', arte_terapia_ocupaciona: 'apoyo',
   productora_servicios: 'servicio', productora_producciones: 'produccion', inicio_producciones: 'produccion',
   productora_clientes: 'cliente', inicio_cabeza: 'cinta',

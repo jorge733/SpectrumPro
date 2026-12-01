@@ -522,32 +522,38 @@ window.SITIO_CAMPOS = {
        "defecto": "Inscríbete en los talleres"
       },
       {
-       "clave": "formacion_cabeza_indice",
+       "clave": "formacion_cabeza_indice6",
        "etiqueta": "Enlace del índice 1",
+       "tipo": "linea",
+       "defecto": "Verano"
+      },
+      {
+       "clave": "formacion_cabeza_indice",
+       "etiqueta": "Enlace del índice 2",
        "tipo": "linea",
        "defecto": "Talleres"
       },
       {
        "clave": "formacion_cabeza_indice2",
-       "etiqueta": "Enlace del índice 2",
+       "etiqueta": "Enlace del índice 3",
        "tipo": "linea",
        "defecto": "Mentorías"
       },
       {
        "clave": "formacion_cabeza_indice3",
-       "etiqueta": "Enlace del índice 3",
+       "etiqueta": "Enlace del índice 4",
        "tipo": "linea",
        "defecto": "FormaPro"
       },
       {
        "clave": "formacion_cabeza_indice4",
-       "etiqueta": "Enlace del índice 4",
+       "etiqueta": "Enlace del índice 5",
        "tipo": "linea",
        "defecto": "SpectrumOnline"
       },
       {
        "clave": "formacion_cabeza_indice5",
-       "etiqueta": "Enlace del índice 5",
+       "etiqueta": "Enlace del índice 6",
        "tipo": "linea",
        "defecto": "Actividades"
       },
@@ -557,6 +563,42 @@ window.SITIO_CAMPOS = {
        "tipo": "imagen",
        "defecto": "/sitio/img/ta-videojuegos.webp",
        "alt": ""
+      }
+     ]
+    },
+    {
+     "clave": "formacion_verano",
+     "nombre": "Temporada de verano",
+     "campos": [
+      {
+       "clave": "formacion_verano_antetitulo",
+       "etiqueta": "Antetítulo",
+       "tipo": "linea",
+       "defecto": "Temporada de verano"
+      },
+      {
+       "clave": "formacion_verano_titulo",
+       "etiqueta": "Título",
+       "tipo": "linea",
+       "defecto": "Talleres de verano"
+      },
+      {
+       "clave": "formacion_verano_texto",
+       "etiqueta": "Texto",
+       "tipo": "linea",
+       "defecto": "Talleres intensivos de diciembre y enero, con fechas cerradas y cupos limitados. Escríbenos para conocer valores y reservar tu lugar."
+      },
+      {
+       "clave": "formacion_verano_boton",
+       "etiqueta": "Botón 1",
+       "tipo": "linea",
+       "defecto": "Inscríbete"
+      },
+      {
+       "clave": "formacion_verano_boton2",
+       "etiqueta": "Botón 2",
+       "tipo": "linea",
+       "defecto": "Pide información"
       }
      ]
     },
@@ -1223,13 +1265,6 @@ window.SITIO_CAMPOS = {
        "etiqueta": "Botón 2",
        "tipo": "linea",
        "defecto": "Ver recursos"
-      },
-      {
-       "clave": "comunidad_cabeza_imagen",
-       "etiqueta": "Imagen",
-       "tipo": "imagen",
-       "defecto": "/assets/logo.svg",
-       "alt": ""
       }
      ]
     },

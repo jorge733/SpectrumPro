@@ -288,6 +288,20 @@ body.p-comunidad {
 .taller .resultado { margin-top: 12px; color: var(--tinta); font-size: 16px; }
 .taller .resultado b { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--acento); }
 
+/* Talleres de verano */
+.veranos { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.verano { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); overflow: hidden; display: flex; flex-direction: column; transition: translate .35s var(--ease), box-shadow .35s var(--ease); min-width: 0; }
+.verano:hover { translate: 0 -6px; box-shadow: 0 22px 44px rgb(var(--sombra) / .14); }
+.verano .franja { background: var(--k); margin: 10px 10px 0; border-radius: calc(var(--radio) - 8px); padding: 18px 20px; min-height: 96px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.verano .fechas { font: 400 clamp(20px, 2vw, 24px)/1.1 var(--display); letter-spacing: -.02em; color: var(--sobre); }
+.verano .franja img { height: 76px; width: auto; flex: none; }
+.verano .cuerpo { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.verano h3 { font-size: 22px; }
+.verano .horario { font-weight: 700; font-size: 14px; color: var(--acento); }
+.verano p { color: var(--suave); font-size: 16px; }
+.verano .detalles { list-style: none; margin: auto 0 0; padding: 12px 0 0; border-top: 1px solid var(--linea); display: flex; flex-wrap: wrap; gap: 8px; }
+.verano .detalles li { font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--k); color: var(--sobre); }
+
 /* Chips */
 .chips { display: flex; flex-wrap: wrap; gap: 12px; }
 .chip { display: inline-flex; padding: 16px 26px; border-radius: 999px; background: var(--k, var(--p5)); color: var(--sobre); font: 400 clamp(20px, 2vw, 26px)/1 var(--display); letter-spacing: -.02em; }
