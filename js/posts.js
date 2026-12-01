@@ -20,6 +20,9 @@ const PC_NOMBRE = {
 const ARCOIRIS = ['rosado', 'celeste', 'verde', 'rojo', 'amarillo', 'morado'];
 const VIVOS = ['amarillo', 'rosado', 'celeste', 'verde', 'rojo', 'morado'];
 const FONDOS = ['negro', 'blanco', ...VIVOS];
+// Carpeta compartida de Google Drive con las fotos y videos para armar posts.
+const DRIVE_FOTOS_URL = 'https://drive.google.com/drive/folders/1HbdfJODGLHENXlWYWUUjD22wCYVKGPQU?usp=sharing';
+
 const FORMATOS_POST = {
   post: { w: 1080, h: 1350, nombre: 'Post vertical 4:5', zona: { arriba: 60, abajo: 60 } },
   cuadrado: { w: 1080, h: 1080, nombre: 'Post cuadrado 1:1', zona: { arriba: 50, abajo: 50 } },
@@ -517,6 +520,10 @@ function pintarEstudio(c) {
       </section>
 
       <section class="tarjeta estudio-panel pila">
+        <div class="ep-drive">
+          <div><b>Fotos y videos</b><small class="muted">Toda la galería del equipo en Google Drive.</small></div>
+          <a class="btn btn-sec btn-peq" href="${DRIVE_FOTOS_URL}" target="_blank" rel="noopener noreferrer">Abrir carpeta en Drive ↗</a>
+        </div>
         <div class="campos">
           <label>Nombre del post<input id="ep-titulo" value="${esc(p.titulo)}" maxlength="140" autocomplete="off"></label>
           <label>Formato
