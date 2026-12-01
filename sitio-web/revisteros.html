@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Revisteros Tomo 4 · Revista audiovisual juvenil · SpectrumPro</title>
+<meta name="description" content="Revisteros Tomo 4: reportajes, personajes, videojuegos, animación, películas y juegos escritos por jóvenes apasionados por el mundo audiovisual.">
+<meta name="theme-color" content="#151a33">
+<link rel="canonical" href="https://spectrumpro.cl/revisteros">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SpectrumPro">
+<meta property="og:locale" content="es_CL">
+<meta property="og:url" content="https://spectrumpro.cl/revisteros">
+<meta property="og:title" content="Revisteros Tomo 4">
+<meta property="og:description" content="Muchas miradas, distintas voces y un mismo entusiasmo por el mundo audiovisual.">
+<meta property="og:image" content="https://spectrumpro.cl/assets/og/sitio.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icono-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+/* Layout: revista juvenil de cine — portada tipo claqueta, sumario fijo, secciones como "rollos" con tarjetas que enlazan a cada sitio */
+:root{
+  --bg:#f3f4f8; --paper:#ffffff; --ink:#151a33; --muted:#5a6079;
+  --line:#d9dce8; --clap:#ffcf24; --accent:#e0336f; --accent-ink:#ffffff;
+  --display:"Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1224; --paper:#181c33; --ink:#eef0fa; --muted:#a3a8c3;
+  --line:#2c3150; --clap:#ffd43d; --accent:#ff5c93; --accent-ink:#14060c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1224; --paper:#181c33; --ink:#eef0fa; --muted:#a3a8c3;
+  --line:#2c3150; --clap:#ffd43d; --accent:#ff5c93; --accent-ink:#14060c; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.05}
+.label{font:500 .72rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* Portada */
+.cover{background:var(--ink);color:var(--bg);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);padding-bottom:3rem}
+.cover .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem;align-items:end}
+.mast{font:800 clamp(3rem,10vw,7.2rem)/.9 var(--display);letter-spacing:-.035em;margin:.6rem 0 1rem}
+.mast span{color:var(--clap)}
+.cover p.lead{font-size:1.15rem;max-width:34ch;opacity:.85;margin:0}
+.cover .label{color:var(--clap)}
+.clapper{border-radius:10px;overflow:hidden;background:#1f2442;border:2px solid #2f355c;font-family:var(--mono);color:#eef0fa;max-width:100%}
+.clapper .stripes{height:34px;background:repeating-linear-gradient(-45deg,#f6f6f6 0 22px,#151a33 22px 44px)}
+.clapper dl{display:grid;grid-template-columns:1fr 1fr;margin:0}
+.clapper div{padding:.75rem 1rem;border-top:1px solid #2f355c}
+.clapper div:nth-child(odd){border-right:1px solid #2f355c}
+.clapper dt{font-size:.66rem;letter-spacing:.14em;color:#9aa0c4;text-transform:uppercase}
+.clapper dd{margin:.2rem 0 0;font-size:1.05rem;color:#ffd43d}
+.clapper .wide{grid-column:1/-1;border-right:0!important}
+
+/* Sumario */
+.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.toc .wrap{display:flex;gap:.5rem;overflow-x:auto;padding-block:.7rem;scrollbar-width:none}
+.toc a{flex:none;text-decoration:none;font:600 .85rem/1 var(--body);padding:.55rem .85rem;border:1px solid var(--line);border-radius:999px;background:var(--paper);white-space:nowrap}
+.toc a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Editorial */
+.editorial{padding-block:4rem 2rem}
+.editorial .wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:2.5rem}
+.editorial h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:.5rem 0 1rem;max-width:22ch}
+.editorial .text{max-width:65ch}
+.editorial .text p{margin:0 0 1rem}
+.editorial .text p:first-of-type::first-letter{font:800 3.4rem/.8 var(--display);float:left;margin:.35rem .5rem 0 0;color:var(--accent)}
+.sign{font-family:var(--display);font-weight:800;font-size:1.2rem}
+.news{display:grid;gap:.75rem;margin-top:1.5rem}
+.news div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}
+.news strong{display:block;font-family:var(--display);font-size:1.05rem}
+.news span{font-size:.9rem;color:var(--muted)}
+
+/* Secciones */
+.sec{padding-block:2.5rem;border-top:1px solid var(--line);scroll-margin-top:60px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.sec h2{font-size:clamp(1.6rem,3.6vw,2.3rem);letter-spacing:-.02em}
+.sec .tag{color:var(--muted);max-width:52ch;margin:.4rem 0 0}
+.count{font:500 .75rem var(--mono);color:var(--muted);letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem}
+.card{position:relative;display:flex;flex-direction:column;gap:.45rem;min-height:150px;padding:1.1rem 1.1rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:12px;text-decoration:none;transition:transform .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card .kind{font:500 .68rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.card h3{font-size:1.3rem;letter-spacing:-.01em}
+.card p{margin:0;font-size:.92rem;color:var(--muted)}
+.card .go{margin-top:auto;font:600 .85rem var(--body);display:flex;align-items:center;gap:.35rem}
+.card .go::after{content:"→";transition:transform .15s}
+.card:hover .go::after{transform:translateX(4px)}
+
+/* A fondo destacado */
+.feature{display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center;background:var(--ink);color:var(--bg);border-radius:16px;padding:2rem;text-decoration:none}
+.feature .kind{color:var(--clap);font:500 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.feature h3{font-size:clamp(1.6rem,4vw,2.4rem);margin:.4rem 0}
+.feature p{margin:0;opacity:.8;max-width:50ch}
+.feature .btn{background:var(--clap);color:#151a33;font-weight:600;padding:.8rem 1.2rem;border-radius:999px;white-space:nowrap}
+.feature:hover .btn{background:var(--accent);color:var(--accent-ink)}
+
+/* Juegos */
+.games .card{background:var(--clap);border-color:transparent;color:#151a33}
+.games .card .kind,.games .card p{color:#4a3d00}
+.games .card:hover{border-color:#151a33}
+
+footer{padding-block:3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+@media (max-width:760px){
+  .cover .wrap,.editorial .wrap{grid-template-columns:1fr}
+  .feature{grid-template-columns:1fr}
+  .feature .btn{justify-self:start}
+}
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="wrap">
+    <div>
+      <div class="label">Revista audiovisual juvenil</div>
+      <h1 class="mast">Revis&shy;teros<br><span>Tomo 4</span></h1>
+      <p class="lead">Muchas miradas, distintas voces y un mismo entusiasmo por el mundo audiovisual.</p>
+    </div>
+    <div class="clapper" aria-label="Ficha de la edición">
+      <div class="stripes"></div>
+      <dl>
+        <div><dt>Producción</dt><dd>Revisteros</dd></div>
+        <div><dt>Tomo</dt><dd>04</dd></div>
+        <div><dt>Secciones</dt><dd>9</dd></div>
+        <div><dt>Artículos</dt><dd>17</dd></div>
+        <div class="wide"><dt>Novedad</dt><dd>Nace “A Fondo”</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sumario">
+  <div class="wrap">
+    <a href="#editorial">Editorial</a>
+    <a href="#actividades">Actividades</a>
+    <a href="#personajes">Personajes</a>
+    <a href="#videojuegos">Videojuegos</a>
+    <a href="#animacion">Animación</a>
+    <a href="#reportajes">Reportajes</a>
+    <a href="#peliculas">Películas y directores</a>
+    <a href="#a-fondo">A Fondo</a>
+    <a href="#juegos">Juegos</a>
+  </div>
+</nav>
+
+<main>
+  <section class="editorial" id="editorial">
+    <div class="wrap">
+      <aside>
+        <div class="label">Editorial</div>
+        <div class="news">
+          <div><strong>Vuelve</strong><span>Juegos y Trivias, la sección favorita del tomo anterior.</span></div>
+          <div><strong>Nuevo</strong><span>A Fondo: temas que merecen más tiempo.</span></div>
+        </div>
+      </aside>
+      <div class="text">
+        <h2>Bienvenidos a un nuevo tomo de Revisteros</h2>
+        <p>Te invitamos a recorrer otra vez las páginas de Revisteros, que llega a su cuarto tomo con nuevas historias, ideas y curiosidades. El cine, las series, los videojuegos y la animación siguen siendo nuestra fuente de inspiración.</p>
+        <p>En esta edición mantenemos la sección de Juegos y Trivias, que tanto les gustó, y estrenamos A Fondo, un espacio para profundizar en los temas que nos apasionan.</p>
+        <p>Revisteros es un proyecto colectivo: cada joven que escribe aporta algo distinto, y esas diferencias hacen más rica cada edición. ¡Que disfrutes este nuevo tomo!</p>
+        <p class="sign">— La Gabi</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <p class="label" style="margin:1rem 0 0">Grandes temas · Un espacio para explorar historias, personajes y mundos que despiertan nuestra curiosidad</p>
+  </div>
+
+  <section class="sec" id="actividades"><div class="wrap">
+    <div class="sec-head"><div><h2>Nuestras actividades</h2><p class="tag">Lo que hicimos y vivimos como equipo.</p></div><span class="count">2 ARTÍCULOS</span></div>
+    <div class="grid">
+      <a class="card" href="https://sites.google.com/view/infinityrun/p%C3%A1gina-principal" target="_blank" rel="noopener"><span class="kind">Actividad</span><h3>Infinity Run</h3><span class="go">Leer</span></a>
+      <a class="card" href="https://sites.google.com/view/museo-del-sonido/p%C3%A1gina-principal" target="_blank" rel="noopener"><span class="kind">Actividad</span><h3>Museo del Sonido</h3><span class="go">Leer</span></a>
+    </div>
+  </div></section>
+
+  <section class="sec" id="personajes"><div class="wrap">
+    <div class="sec-head"><div><h2>Grandes personajes</h2><p class="tag">Quienes dejaron huella en la pantalla.</p></div><span class="count">1 ARTÍCULO</span></div>
+    <div class="grid">
+      <a class="card" href="https://sites.google.com/view/chespiritoch/p%C3%A1gina-principal" target="_blank" rel="noopener"><span class="kind">Personaje</span><h3>Chespirito</h3><p>Roberto Gómez Bolaños, creador de El Chavo del 8 y El Chapulín Colorado.</p><span class="go">Leer</span></a>
+    </div>
+  </div></section>
+
+  <section class="sec" id="videojuegos"><div class="wrap">
+    <div class="sec-head"><div><h2>Acerca de videojuegos</h2><p class="tag">Mundos para jugar y para conocer.</p></div><span class="count">2 ARTÍCULOS</span></div>
+    <div class="grid">
+      <a class="card" href="https://sites.google.com/view/guardians-tales/p%C3%A1gina-principal" target="_blank" rel="noopener"><span class="kind">Videojuego</span><h3>Guardian Tales</h3><p>Aventura y acción con estética retro.</p><span class="go">Leer</span></a>
+      <a class="card" href="https://sites.google.com/view/warhammer1234/p%C3%A1gina-principal" target="_blank" rel="noopener"><span class="kind">Videojuego</span><h3>Warhammer 40K</h3><p>Un universo de ciencia ficción entre miniaturas y videojuegos.</p><span class="go">Leer</span></a>
+    </div>
+  </div></section>
+
+  <section class="sec" id="animacion"><div class="wrap">
+    <div class="sec-head"><div><h2>Estudios de animación</h2><p class="tag">Las casas detrás de las películas que nos marcaron.</p></div><span class="count">2 ARTÍCULOS</span></div>
+    <div class="grid">
+      <a class="card" href="https://sites.google.com/view/pixardsny/p%C3%A1gina-principal" target="_blank" rel="noopener"><span class="kind">Estudio</span><h3>Pixar</h3><p>El estudio de Toy Story, Up e Intensa-Mente.</p><span class="go">Leer</span></a>
+      <a class="card" href="https://sites.google.com/view/workdreams/p%C3%A1gina-principal" target="_blank" rel="noopener"><span class="kind">Estudio</span><h3>DreamWorks</h3><p>El estudio de Shrek y Cómo entrenar a tu dragón.</p><span class="go">Leer</span></a>
+    </div>
+  </div></section>
+
+  <section class="sec" id="reportajes"><div class="wrap">
+    <div class="sec-head"><div><h2>Reportajes</h2><p class="tag">Investigamos cómo funciona el mundo audiovisual.</p></div><span class="count">5 ARTÍCULOS</span></div>
+    <div class="grid">
+      <a class="card" href="https://sites.google.com/view/elsonidodelcine/p%C3%A1gina-principal" target="_blank" rel="noopener"><span class="kind">Reportaje</span><h3>El sonido en el cine</h3><p>Lo que escuchamos también cuenta la historia.</p><span class="go">Leer</span></a>
+      <a class="card" href="https://sites.google.com/view/animadasseries/p%C3%A1gina-principal" target="_blank" rel="noopener"><span class="kind">Reportaje</span><h3>Series animadas de generaciones</h3><p>Las series que acompañaron a cada generación.</p><span class="go">Leer</span></a>
+      <a class="card" href="https://sites.google.com/view/ficcionciencia/p%C3%A1gina-principal" target="_blank" rel="noopener"><span class="kind">Reportaje</span><h3>Ciencia ficción</h3><p>Un género que imagina el futuro.</p><span class="go">Leer</span></a>
+      <a class="card" href="https://sites.google.com/view/como-surgen-las-pelculas/p%C3%A1gina-principal" target="_blank" rel="noopener"><span class="kind">Reportaje</span><h3>¿Cómo surgen las películas?</h3><p>De la idea a la pantalla.</p><span class="go">Leer</span></a>
+      <a class="card" href="https://sites.google.com/view/laiaysusinflencias/p%C3%A1gina-principal" target="_blank" rel="noopener"><span class="kind">Reportaje</span><h3>La IA y sus influencias</h3><p>Cómo la inteligencia artificial cambia lo que vemos.</p><span class="go">Leer</span></a>
+    </div>
+  </div></section>
+
+  <section class="sec" id="peliculas"><div class="wrap">
+    <div class="sec-head"><div><h2>Películas y directores</h2><p class="tag">Reseñas y perfiles para tu próxima función.</p></div><span class="count">4 ARTÍCULOS</span></div>
+    <div class="grid">
+      <a class="card" href="https://sites.google.com/view/lainvitacin/p%C3%A1gina-principal" target="_blank" rel="noopener"><span class="kind">Película</span><h3>La invitación</h3><span class="go">Leer</span></a>
+      <a class="card" href="https://sites.google.com/view/cristopher-nolan/p%C3%A1gina-principal" target="_blank" rel="noopener"><span class="kind">Director</span><h3>Christopher Nolan</h3><p>El director de Interestelar, El origen y Oppenheimer.</p><span class="go">Leer</span></a>
+      <a class="card" href="https://sites.google.com/view/diggger/p%C3%A1gina-principal" target="_blank" rel="noopener"><span class="kind">Película</span><h3>Digger</h3><span class="go">Leer</span></a>
+      <a class="card" href="https://sites.google.com/view/caballo-salvaje-nueve/p%C3%A1gina-principal" target="_blank" rel="noopener"><span class="kind">Película</span><h3>Caballo salvaje nueve</h3><span class="go">Leer</span></a>
+    </div>
+  </div></section>
+
+  <section class="sec" id="a-fondo"><div class="wrap">
+    <div class="sec-head"><div><h2>A Fondo <span class="label" style="vertical-align:middle;color:var(--accent)">Nueva sección</span></h2><p class="tag">Historias que merecen más tiempo. Reportajes y lecturas para profundizar en temas que nos apasionan.</p></div></div>
+    <a class="feature" href="https://sites.google.com/view/videojuegoshistoria1/p%C3%A1gina-principal" target="_blank" rel="noopener">
+      <div><span class="kind">A Fondo · Lectura larga</span><h3>Historia de los videojuegos</h3><p>Desde las primeras máquinas hasta las consolas de hoy.</p></div>
+      <span class="btn">Leer el reportaje →</span>
+    </a>
+  </div></section>
+
+  <section class="sec games" id="juegos"><div class="wrap">
+    <div class="sec-head"><div><h2>Juegos</h2><p class="tag">Desafíos, aventuras y entretenciones para poner a prueba tu imaginación y pasarlo bien.</p></div><span class="count">3 JUEGOS</span></div>
+    <div class="grid">
+      <a class="card" href="https://app-sorteos.com/play/t49OtIBc" target="_blank" rel="noopener"><span class="kind">Juego</span><h3>Trivia</h3><p>¿Cuánto sabes de cine y series?</p><span class="go">Jugar</span></a>
+      <a class="card" href="https://puzzel.org/es/wordseeker/play?p=-P64sxesi58wSKWKmh8D" target="_blank" rel="noopener"><span class="kind">Juego</span><h3>Sopa de letras</h3><p>Encuentra las palabras escondidas.</p><span class="go">Jugar</span></a>
+      <a class="card" href="https://puzzel.org/es/memory/play?p=-P654jzJmEZbTZ7dOMlu" target="_blank" rel="noopener"><span class="kind">Juego</span><h3>Memorice</h3><p>Encuentra todas las parejas.</p><span class="go">Jugar</span></a>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <span><strong style="font-family:var(--display);color:var(--ink)">Revisteros · Tomo 4</strong> — una revista hecha por jóvenes.</span>
+  <span><a href="#editorial">Volver arriba ↑</a> · <a href="/">Ir a SpectrumPro</a></span>
+</div></footer>
+</body>
+</html>
