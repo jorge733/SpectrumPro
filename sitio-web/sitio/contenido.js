@@ -267,7 +267,7 @@ window.SITIO_RESPALDO = {
   {
    "tipo": "equipo",
    "titulo": "Josue Lacomas",
-   "subtitulo": "",
+   "subtitulo": "Asistente audiovisual",
    "texto": "Apoya el desarrollo técnico y logístico de las producciones: equipos, cámaras e iluminación listos para operar. Capacitado por SpectrumPro.",
    "lista": "En formación",
    "nota": "",
