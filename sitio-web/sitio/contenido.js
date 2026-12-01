@@ -271,7 +271,7 @@ window.SITIO_RESPALDO = {
    "texto": "Apoya el desarrollo técnico y logístico de las producciones: equipos, cámaras e iluminación listos para operar. Capacitado por SpectrumPro.",
    "lista": "En formación",
    "nota": "",
-   "imagen": "",
+   "imagen": "/sitio/img/eq-josue-lacomas.webp",
    "enlace": "",
    "orden": 17
   },
