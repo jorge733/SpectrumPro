@@ -675,6 +675,9 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .86rem; }
 .ep-lienzo-caja { width: 100%; max-width: 460px; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 30px rgb(30 27 52 / .18); background: #000; line-height: 0; }
 .ep-lienzo-caja.ep-historia { max-width: 340px; }
 .ep-lienzo-caja canvas { width: 100%; height: auto; display: block; }
+.ep-drive { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; }
+.ep-drive div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ep-drive small { font-size: .8rem; }
 .ep-acciones { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .estudio-vista .nota-suave { text-align: center; }
 .ep-laminas { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; scrollbar-width: thin; }
