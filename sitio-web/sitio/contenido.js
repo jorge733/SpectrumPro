@@ -293,7 +293,7 @@ window.SITIO_RESPALDO = {
    "texto": "",
    "lista": "En formación",
    "nota": "",
-   "imagen": "",
+   "imagen": "/sitio/img/eq-fernando-garay.webp",
    "enlace": "",
    "orden": 19
   },
