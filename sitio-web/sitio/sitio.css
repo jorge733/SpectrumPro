@@ -57,7 +57,7 @@ h3 { line-height: 1.1; letter-spacing: -.015em; }
 .btn:active { transform: translateY(0); box-shadow: none; }
 .btn svg { width: 19px; height: 19px; flex: none; }
 .btn.oscuro { background: var(--tinta); color: var(--papel); }
-.btn.claro { background: #fff; color: #fff; }
+.btn.claro { background: #fff; color: var(--sobre); }
 .btn.violeta { background: var(--c5); color: #fff; }
 .btn.wa { background: var(--wa); color: #fff; }
 .btn.borde { border-color: currentColor; background: transparent; }
