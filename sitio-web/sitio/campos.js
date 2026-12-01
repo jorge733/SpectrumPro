@@ -1254,7 +1254,7 @@ window.SITIO_CAMPOS = {
        "clave": "comunidad_bienvenida",
        "etiqueta": "Texto de bienvenida",
        "tipo": "parrafos",
-       "defecto": "Nace este espacio con una convicción simple pero profunda: la neurodivergencia no es un déficit que corregir, sino una forma distinta de estar en el mundo que merece ser reconocida, comprendida y celebrada.\nGran parte de lo que aquí encontrarás —podcasts, webinars, entrevistas, columnas— ha sido producido por jóvenes autistas que se han formado en SpectrumPro en el oficio de contar historias a través del lenguaje audiovisual.\nTambién encontrarás entrevistas a especialistas y protagonistas, columnas de opinión que interpelan, podcasts que profundizan y webinars que conectan. Queremos que sea una ventana a lo que ocurre en el mundo sobre neurodivergencia: investigaciones, políticas públicas, experiencias comunitarias y debates que enriquecen la conversación local. No buscamos entregar respuestas cerradas, sino abrir preguntas y sostener un diálogo honesto sobre la diferencia, el talento y los desafíos reales de la inclusión en Chile."
+       "defecto": "Este espacio nace de una convicción: la neurodivergencia no es un déficit que corregir, sino una forma distinta de estar en el mundo que merece ser reconocida y celebrada.\nAquí encontrarás podcasts, webinars, entrevistas y columnas, muchos creados por jóvenes autistas formados en SpectrumPro, junto a voces de especialistas y lo que ocurre en el mundo sobre neurodivergencia. No buscamos respuestas cerradas, sino un diálogo honesto sobre la diferencia, el talento y la inclusión en Chile."
       },
       {
        "clave": "comunidad_video",
