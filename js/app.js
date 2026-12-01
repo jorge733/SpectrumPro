@@ -1384,7 +1384,7 @@ async function abrirFormulario(id = null) {
   filtroChecks($('#f-talleres'), 'f-talleres', 'Buscar taller');
   for (const c of CAMPOS_FICHA) { const inp = $('#f-' + c); if (inp) inp.value = a ? (a[c] ?? '') : ''; }
   $('#f-rut').value = formatearRut($('#f-rut').value);
-  $('#f-tutorTelefono').value = formatearTel($('#f-tutorTelefono').value);
+  $('#f-tutorTelefono').value = limpiarTel($('#f-tutorTelefono').value);
   for (const k of CONTACTOS_EMERG) {
     const c = leerEmergencia(a?.[k]);
     $(`#f-${k}-nombre`).value = c.nombre;
@@ -1475,6 +1475,8 @@ function formatearTel(v) {
   const d = digitosTel(t);
   return ['+56', d.slice(0, 1), d.slice(1, 5), d.slice(5, 9)].filter(Boolean).join(' ');
 }
+// Un campo que solo tiene el prefijo («+56») o nada se trata como vacío.
+const limpiarTel = v => (esTelExtranjero(v) || digitosTel(v)) ? formatearTel(v).trim() : '';
 const telValido = v => !v || esTelExtranjero(v) || digitosTel(v).length === 9;
 /* ---------- Contactos de emergencia ----------
    Se guardan en la misma columna de texto como «Nombre · Parentesco · Teléfono».
@@ -1549,13 +1551,13 @@ $('#form-alumno').addEventListener('submit', async ev => {
     if (!rutValido(datos.rut)) return mostrar('El RUT no es válido: revisa los números y el dígito verificador.');
   }
   for (const [n, k] of CONTACTOS_EMERG.entries()) {
-    const c = { nombre: $(`#f-${k}-nombre`).value.replace(/·/g, '-'), parentesco: $(`#f-${k}-parentesco`).value.replace(/·/g, '-'), telefono: formatearTel($(`#f-${k}-telefono`).value).trim() };
+    const c = { nombre: $(`#f-${k}-nombre`).value.replace(/·/g, '-'), parentesco: $(`#f-${k}-parentesco`).value.replace(/·/g, '-'), telefono: limpiarTel($(`#f-${k}-telefono`).value) };
     if (!telValido(c.telefono)) return mostrar(`El teléfono del contacto de emergencia ${n + 1} debe tener 9 dígitos (por ejemplo +56 9 1234 5678).`);
     if ((c.parentesco || c.telefono) && !c.nombre.trim()) return mostrar(`Falta el nombre del contacto de emergencia ${n + 1}.`);
     datos[k] = unirEmergencia(c);
   }
   if (datos.tutorTelefono) {
-    datos.tutorTelefono = formatearTel(datos.tutorTelefono).trim();
+    datos.tutorTelefono = limpiarTel(datos.tutorTelefono);
     if (!telValido(datos.tutorTelefono)) return mostrar('El teléfono de la persona responsable debe tener 9 dígitos (por ejemplo +56 9 1234 5678).');
   }
   if (datos.tutorEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.tutorEmail)) return mostrar('Revisa el correo de la persona responsable.');
