@@ -260,7 +260,7 @@ window.SITIO_RESPALDO = {
    "texto": "",
    "lista": "En formación",
    "nota": "",
-   "imagen": "",
+   "imagen": "/sitio/img/eq-francisco-balbi.webp",
    "enlace": "",
    "orden": 16
   },
