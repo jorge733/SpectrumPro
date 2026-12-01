@@ -552,8 +552,14 @@ window.SITIO_CAMPOS = {
        "defecto": "SpectrumOnline"
       },
       {
-       "clave": "formacion_cabeza_indice5",
+       "clave": "formacion_cabeza_indice7",
        "etiqueta": "Enlace del índice 6",
+       "tipo": "linea",
+       "defecto": "Cine Club"
+      },
+      {
+       "clave": "formacion_cabeza_indice5",
+       "etiqueta": "Enlace del índice 7",
        "tipo": "linea",
        "defecto": "Actividades"
       },
@@ -714,6 +720,36 @@ window.SITIO_CAMPOS = {
        "etiqueta": "Texto de SpectrumOnline",
        "tipo": "parrafos",
        "defecto": "Espacio abierto a públicos diversos enfocado en la creación de un proyecto animado colectivo, abarcando desde el diseño gráfico, storytelling y guion, hasta las voces y la animación. El proceso combina sesiones grupales online con tareas que los participantes suben a la plataforma para el desarrollo del proyecto."
+      }
+     ]
+    },
+    {
+     "clave": "formacion_cineclub",
+     "nombre": "Cine Club",
+     "campos": [
+      {
+       "clave": "formacion_cineclub_antetitulo",
+       "etiqueta": "Antetítulo",
+       "tipo": "linea",
+       "defecto": "Cine Club"
+      },
+      {
+       "clave": "formacion_cineclub_titulo",
+       "etiqueta": "Título",
+       "tipo": "linea",
+       "defecto": "Cartelera"
+      },
+      {
+       "clave": "formacion_cineclub_texto",
+       "etiqueta": "Texto",
+       "tipo": "linea",
+       "defecto": "Vemos una película juntos y luego conversamos sobre ella. Estas son las próximas funciones."
+      },
+      {
+       "clave": "formacion_cineclub_boton",
+       "etiqueta": "Botón",
+       "tipo": "linea",
+       "defecto": "Reserva tu lugar"
       }
      ]
     },
