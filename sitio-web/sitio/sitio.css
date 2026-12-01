@@ -34,7 +34,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: .98; ma
 h3 { line-height: 1.1; letter-spacing: -.015em; }
 :focus-visible { outline: 3px solid var(--c4); outline-offset: 3px; border-radius: 8px; }
 [hidden] { display: none !important; }
-::selection { background: var(--c2); color: var(--sobre); }
+::selection { background: var(--c2); color: #fff; }
 .saltar { position: absolute; left: -999px; top: 8px; background: #fff; color: #000; padding: 8px 14px; border-radius: 8px; z-index: 100; }
 .saltar:focus { left: 12px; }
 
@@ -57,7 +57,7 @@ h3 { line-height: 1.1; letter-spacing: -.015em; }
 .btn:active { transform: translateY(0); box-shadow: none; }
 .btn svg { width: 19px; height: 19px; flex: none; }
 .btn.oscuro { background: var(--tinta); color: var(--papel); }
-.btn.claro { background: #fff; color: var(--sobre); }
+.btn.claro { background: #fff; color: #fff; }
 .btn.violeta { background: var(--c5); color: #fff; }
 .btn.wa { background: var(--wa); color: #fff; }
 .btn.borde { border-color: currentColor; background: transparent; }
@@ -106,7 +106,7 @@ h3 { line-height: 1.1; letter-spacing: -.015em; }
 .sello text { font: 700 10.4px var(--texto); letter-spacing: .14em; text-transform: uppercase; fill: currentColor; }
 .sello .logo { width: 38%; height: auto; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sello { background: #fff; color: var(--sobre); } }
-:root[data-theme="dark"] .sello { background: #fff; color: var(--sobre); }
+:root[data-theme="dark"] .sello { background: #fff; color: #fff; }
 
 /* Cinta de disciplinas */
 .cinta-caja { overflow: hidden; padding-block: 28px; }
@@ -191,7 +191,7 @@ h3 { line-height: 1.1; letter-spacing: -.015em; }
 .cabeza .caja { background: var(--k); color: var(--sobre); border-radius: calc(var(--radio) + 8px); padding: clamp(32px, 6vw, 80px); display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; position: relative; overflow: hidden; }
 .cabeza h1 { font-size: clamp(39px, 6.8vw, 99px); line-height: .92; letter-spacing: -.035em; }
 .cabeza .intro { color: rgb(23 21 31 / .78); }
-.cabeza .eyebrow { color: var(--sobre); }
+.cabeza .eyebrow { color: #fff; }
 .pipiripiolo { display: block; width: clamp(180px, 20vw, 260px); height: auto; margin-top: 36px; background: var(--c2); border-radius: 26px; padding: 18px; border: 3px solid #fff; box-shadow: 8px 8px 0 #fff; transform: rotate(-4deg); }
 .cabeza .ave { width: clamp(180px, 22vw, 300px); height: auto; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 50%; padding: 22px; border: 3px solid var(--sobre); box-shadow: 8px 8px 0 var(--sobre); transform: rotate(-5deg); }
 /* El logo va dentro de un círculo (span): así el borde redondo no lo recorta; con un 16 % de margen entra entero. */
@@ -226,7 +226,7 @@ body.p-comunidad {
 .p-comunidad .declaracion .video { box-shadow: 10px 10px 0 var(--kk); }
 /* Sobre las cajas claras (cabecera y suscripción) los botones vuelven a ser tinta oscura. */
 .p-comunidad .cabeza .btn.oscuro, .p-comunidad .suscripcion .btn.oscuro { background: var(--sobre); color: #fff; }
-.p-comunidad .cabeza .btn.borde { border-color: var(--sobre); color: var(--sobre); }
+.p-comunidad .cabeza .btn.borde { border-color: var(--sobre); color: #fff; }
 
 /* Tarjetas genéricas */
 .grilla { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
@@ -256,9 +256,11 @@ body.p-comunidad {
 .valor p { color: var(--suave); font-size: 16px; }
 
 /* Equipo */
+.equipos { display: grid; gap: 56px; }
 .equipo { display: grid; gap: 34px 22px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
 .persona { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .persona .foto { aspect-ratio: 1; border-radius: 22px; overflow: hidden; background: var(--kc, var(--c5)); margin-bottom: 12px; }
+.persona .foto .iniciales { display: grid; place-items: center; width: 100%; height: 100%; font: 400 clamp(48px, 6vw, 72px)/1 var(--display); letter-spacing: -.02em; color: #fff; }
 .persona .foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
 .persona:hover .foto img { transform: scale(1.06); }
 .persona h3 { font-size: 19px; }
@@ -293,14 +295,14 @@ body.p-comunidad {
 .verano { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); overflow: hidden; display: flex; flex-direction: column; transition: translate .35s var(--ease), box-shadow .35s var(--ease); min-width: 0; }
 .verano:hover { translate: 0 -6px; box-shadow: 0 22px 44px rgb(var(--sombra) / .14); }
 .verano .franja { background: var(--k); margin: 10px 10px 0; border-radius: calc(var(--radio) - 8px); padding: 18px 20px; min-height: 96px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-.verano .fechas { font: 400 clamp(20px, 2vw, 24px)/1.1 var(--display); letter-spacing: -.02em; color: var(--sobre); }
+.verano .fechas { font: 400 clamp(20px, 2vw, 24px)/1.1 var(--display); letter-spacing: -.02em; color: #fff; }
 .verano .franja img { height: 76px; width: auto; flex: none; }
 .verano .cuerpo { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .verano h3 { font-size: 22px; }
 .verano .horario { font-weight: 700; font-size: 14px; color: var(--acento); }
 .verano p { color: var(--suave); font-size: 16px; }
 .verano .detalles { list-style: none; margin: auto 0 0; padding: 12px 0 0; border-top: 1px solid var(--linea); display: flex; flex-wrap: wrap; gap: 8px; }
-.verano .detalles li { font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--k); color: var(--sobre); }
+.verano .detalles li { font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--k); color: #fff; }
 
 /* Chips */
 .chips { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -416,7 +418,7 @@ a.contacto-item:hover { translate: 0 -5px; rotate: -.5deg; box-shadow: 0 20px 40
 .reaccion span { font-size: 20px; line-height: 1; }
 .reaccion b { min-width: 1ch; }
 .reaccion:hover { transform: translateY(-2px); border-color: var(--kk); }
-.reaccion[aria-pressed="true"] { background: var(--k); border-color: var(--sobre); color: var(--sobre); }
+.reaccion[aria-pressed="true"] { background: var(--k); border-color: var(--sobre); color: #fff; }
 .reaccion:disabled { opacity: .6; cursor: wait; transform: none; }
 .reaccion:focus-visible, .form-comentario :focus-visible { outline: 3px solid var(--c5); outline-offset: 2px; }
 .titulo-comentarios, .form-comentario h4 { font: 700 13px/1.2 var(--texto); letter-spacing: .12em; text-transform: uppercase; color: var(--suave); margin: 6px 0 0; }
@@ -429,7 +431,7 @@ a.contacto-item:hover { translate: 0 -5px; rotate: -.5deg; box-shadow: 0 20px 40
 .comentarios .respuesta { margin-top: 6px; margin-left: 14px; padding: 10px 14px; border-left: 4px solid var(--c5); background: var(--blanco); border-radius: 0 12px 12px 0; display: grid; gap: 4px; }
 .comentarios .marca { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: var(--c5); color: #fff; padding: 3px 8px; border-radius: 999px; }
 .p-comunidad .comentarios .respuesta { border-left-color: var(--kk); }
-.p-comunidad .comentarios .marca { background: var(--kk); color: var(--sobre); }
+.p-comunidad .comentarios .marca { background: var(--kk); color: #fff; }
 .form-comentario { display: grid; gap: 12px; background: var(--papel); border-radius: 16px; padding: 16px; }
 .form-comentario .fila { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 .form-comentario label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
@@ -444,7 +446,7 @@ a.contacto-item:hover { translate: 0 -5px; rotate: -.5deg; box-shadow: 0 20px 40
 .form-comentario .mensaje.error { background: #fde0e2; color: #8a1020; }
 .suscripcion { background: var(--c4); color: var(--sobre); display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: clamp(28px, 4vw, 56px); align-items: center; }
 .suscripcion .intro { color: rgb(23 21 31 / .8); }
-.suscripcion .eyebrow { color: var(--sobre); }
+.suscripcion .eyebrow { color: #fff; }
 .suscripcion .circulo.a { background: var(--c2); } .suscripcion .circulo.b { background: var(--c5); }
 .caja-form { background: #fff; color: #17151f; border-radius: 24px; padding: clamp(22px, 3vw, 32px); box-shadow: 8px 8px 0 var(--sobre); }
 .form-suscripcion { display: grid; gap: 16px; }

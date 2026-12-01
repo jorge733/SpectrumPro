@@ -14,13 +14,23 @@
   const ytId = u => (String(u || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [])[1];
   const ytMiniatura = u => ytId(u) ? `https://i.ytimg.com/vi/${ytId(u)}/hqdefault.jpg` : '';
   const telefono = n => { const m = String(n).match(/^56(9)(\d{4})(\d{4})$/); return m ? `+56 ${m[1]} ${m[2]} ${m[3]}` : '+' + n; };
+  const iniciales = n => String(n || '').replace(/\(.*?\)/g, '').trim().split(/\s+/).slice(0, 2).map(p => p[0] || '').join('').toUpperCase();
+  // Grupos del equipo en el orden en que se muestran; los que no estén aquí van al final.
+  const GRUPOS_EQUIPO = ['Dirección', 'Encargados de área', 'Terapeutas y talleristas', 'En formación'];
+  const GRUPO_FORMACION = 'En formación';
+  function porGrupo(items) {
+    const g = new Map(GRUPOS_EQUIPO.map(n => [n, []]));
+    for (const x of items) { const n = String(x.lista || '').trim() || 'Equipo'; if (!g.has(n)) g.set(n, []); g.get(n).push(x); }
+    return [...g].filter(([, xs]) => xs.length);
+  }
   const waLink = (n, txt) => `https://wa.me/${n}${txt ? '?text=' + encodeURIComponent(txt) : ''}`;
 
   /* ---------- Plantillas por tipo ---------- */
   const PLANTILLAS = {
     valor: (x, i) => `<article class="valor revelar" style="--kc:${COLORES[i % COLORES.length]};--i:${i}"><span class="punto" aria-hidden="true"></span><div><h3>${esc(x.titulo)}</h3><p>${esc(x.texto)}</p></div></article>`,
-    equipo: (x, i) => `<article class="persona revelar" style="--i:${i % 4};--kc:${COLORES[i % COLORES.length]}">
-        <div class="foto">${x.imagen ? `<img src="${esc(x.imagen)}" alt="Retrato de ${esc(x.titulo)}" loading="lazy" width="480" height="480">` : ''}</div>
+    // «lista» = grupo (Dirección, Encargados de área…). Quienes están «En formación» comparten un mismo color de fondo.
+    equipo: (x, i) => `<article class="persona revelar" style="--i:${i % 4};--kc:${x.lista === GRUPO_FORMACION ? 'var(--c5)' : COLORES[i % COLORES.length]}">
+        <div class="foto">${x.imagen ? `<img src="${esc(x.imagen)}" alt="Retrato de ${esc(x.titulo)}" loading="lazy" width="480" height="480">` : `<span class="iniciales" aria-hidden="true">${esc(iniciales(x.titulo))}</span>`}</div>
         <h3>${esc(x.titulo)}</h3>${x.subtitulo ? `<span class="cargo">${esc(x.subtitulo)}</span>` : ''}
         ${x.texto ? `<details><summary>Conocer más</summary>${parrafos(x.texto)}${x.nota ? `<p class="correo">${esc(x.nota)}</p>` : ''}</details>` : ''}
       </article>`,
@@ -122,7 +132,9 @@
       let items = porTipo[tipo] || [];
       if (el.dataset.filtro) items = items.filter(x => x.subtitulo === el.dataset.filtro);
       if (el.dataset.max) items = items.slice(0, Number(el.dataset.max));
-      const html = items.map((x, i) => PLANTILLAS[tipo](x, i)).join('');
+      const html = tipo === 'equipo'
+        ? porGrupo(items).map(([n, xs]) => `<div class="grupo-equipo"><h3 class="eyebrow">${esc(n)}</h3><div class="equipo">${xs.map((x, i) => PLANTILLAS.equipo(x, i)).join('')}</div></div>`).join('')
+        : items.map((x, i) => PLANTILLAS[tipo](x, i)).join('');
       // Si Supabase trae lo mismo que ya está pintado, no se toca (así no vuelve a animarse).
       if (el._fuente !== html) { el._fuente = html; el.innerHTML = html; }
       const caja = el.closest('[data-si-hay]');
