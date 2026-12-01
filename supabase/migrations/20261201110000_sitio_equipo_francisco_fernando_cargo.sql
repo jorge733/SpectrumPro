@@ -4,10 +4,13 @@
 
 update public.sitio_elementos e set
   subtitulo = case when coalesce(e.subtitulo, '') = '' then v.subtitulo else e.subtitulo end,
-  texto     = case when coalesce(e.texto, '') = '' then v.texto else e.texto end
+  texto     = case when coalesce(e.texto, '') = ''
+                     -- versión anterior de la presentación de Francisco, por si ya se ejecutó
+                     or e.texto = 'Prepara las colaciones y comidas de talleres, rodajes y actividades, cuidando la higiene, la presentación y el trabajo en equipo en la cocina. Capacitado por SpectrumPro.'
+                   then v.texto else e.texto end
 from (values
   ('Francisco Balbi', 'Cocinero',
-   'Prepara las colaciones y comidas de talleres, rodajes y actividades, cuidando la higiene, la presentación y el trabajo en equipo en la cocina. Capacitado por SpectrumPro.'),
+   'Prepara las colaciones y comidas de talleres, rodajes y eventos, cuidando la higiene, la presentación y el trabajo en equipo en la cocina. Capacitado por SpectrumPro.'),
   ('Fernando Garay', 'Animador Digital',
    'Da vida a personajes e ideas con animación digital: dibuja, anima cuadro a cuadro y suma movimiento a las piezas audiovisuales. Capacitado por SpectrumPro.')
 ) as v(titulo, subtitulo, texto)

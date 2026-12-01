@@ -257,7 +257,7 @@ window.SITIO_RESPALDO = {
    "tipo": "equipo",
    "titulo": "Francisco Balbi",
    "subtitulo": "Cocinero",
-   "texto": "Prepara las colaciones y comidas de talleres, rodajes y actividades, cuidando la higiene, la presentación y el trabajo en equipo en la cocina. Capacitado por SpectrumPro.",
+   "texto": "Prepara las colaciones y comidas de talleres, rodajes y eventos, cuidando la higiene, la presentación y el trabajo en equipo en la cocina. Capacitado por SpectrumPro.",
    "lista": "En formación",
    "nota": "",
    "imagen": "/sitio/img/eq-francisco-balbi.webp",
