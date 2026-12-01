@@ -853,8 +853,14 @@ window.SITIO_CAMPOS = {
        "defecto": "Arte Terapia"
       },
       {
-       "clave": "arte_cabeza_indice2",
+       "clave": "arte_cabeza_indice3",
        "etiqueta": "Enlace del índice 2",
+       "tipo": "linea",
+       "defecto": "Consulta individual: Psicología"
+      },
+      {
+       "clave": "arte_cabeza_indice2",
+       "etiqueta": "Enlace del índice 3",
        "tipo": "linea",
        "defecto": "Terapia Ocupacional"
       },
@@ -888,6 +894,36 @@ window.SITIO_CAMPOS = {
        "etiqueta": "Texto de Arte Terapia",
        "tipo": "parrafos",
        "defecto": "Actividades dirigidas por terapeutas profesionales (psicólogos/as, terapeutas ocupacionales, etc.) con foco terapéutico explícito a partir del arte. Busca promover y fortalecer las habilidades sociales y comunicativas, la integración sensorial, la autocomprensión y la autoestima, mediante talleres artísticos individuales o en grupos pequeños."
+      }
+     ]
+    },
+    {
+     "clave": "arte_psicologia",
+     "nombre": "Consulta individual",
+     "campos": [
+      {
+       "clave": "arte_psicologia_antetitulo",
+       "etiqueta": "Antetítulo",
+       "tipo": "linea",
+       "defecto": "Consulta individual"
+      },
+      {
+       "clave": "arte_psicologia_titulo",
+       "etiqueta": "Título",
+       "tipo": "linea",
+       "defecto": "Psicología"
+      },
+      {
+       "clave": "arte_psicologia_texto",
+       "etiqueta": "Texto",
+       "tipo": "linea",
+       "defecto": "Atención uno a uno con Vicente Bernal, psicólogo y arteterapeuta. Revisa su agenda y reserva una hora para tu familia."
+      },
+      {
+       "clave": "arte_psicologia_boton",
+       "etiqueta": "Botón",
+       "tipo": "linea",
+       "defecto": "Agendar una hora"
       }
      ]
     },
@@ -939,6 +975,210 @@ window.SITIO_CAMPOS = {
       },
       {
        "clave": "arte_conversemos_boton",
+       "etiqueta": "Botón",
+       "tipo": "linea",
+       "defecto": "Escríbenos por WhatsApp"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "psicologia",
+   "nombre": "Psicología",
+   "ruta": "/psicologia",
+   "seo": {
+    "titulo": {
+     "clave": "seo_psicologia_titulo",
+     "defecto": "Consulta individual de psicología con Vicente Bernal · SpectrumPro"
+    },
+    "descripcion": {
+     "clave": "seo_psicologia_descripcion",
+     "defecto": "Agenda en línea una hora de consulta individual de psicología con Vicente Bernal, psicólogo y arteterapeuta de SpectrumPro, en Providencia."
+    }
+   },
+   "secciones": [
+    {
+     "clave": "psicologia_cabeza",
+     "nombre": "Encabezado",
+     "campos": [
+      {
+       "clave": "psicologia_cabeza_boton",
+       "etiqueta": "Texto del enlace",
+       "tipo": "linea",
+       "defecto": "Arte y Apoyo"
+      },
+      {
+       "clave": "psicologia_cabeza_titulo",
+       "etiqueta": "Título de la página",
+       "tipo": "linea",
+       "defecto": "Consulta individual: Psicología"
+      },
+      {
+       "clave": "psicologia_cabeza_texto",
+       "etiqueta": "Texto",
+       "tipo": "linea",
+       "defecto": "Un espacio uno a uno con Vicente Bernal, psicólogo y arteterapeuta, para acompañar a cada joven y a su familia."
+      },
+      {
+       "clave": "psicologia_cabeza_boton2",
+       "etiqueta": "Botón",
+       "tipo": "linea",
+       "defecto": "Agendar una hora"
+      },
+      {
+       "clave": "psicologia_cabeza_imagen",
+       "etiqueta": "Imagen",
+       "tipo": "imagen",
+       "defecto": "/sitio/img/eq-vicente-bernal.webp",
+       "alt": "Vicente Bernal"
+      }
+     ]
+    },
+    {
+     "clave": "psicologia_profesional",
+     "nombre": "Quién te atiende",
+     "campos": [
+      {
+       "clave": "psicologia_profesional_antetitulo",
+       "etiqueta": "Antetítulo",
+       "tipo": "linea",
+       "defecto": "Quién te atiende"
+      },
+      {
+       "clave": "psicologia_profesional_titulo",
+       "etiqueta": "Título",
+       "tipo": "linea",
+       "defecto": "Vicente Bernal"
+      },
+      {
+       "clave": "psicologia_profesional_texto",
+       "etiqueta": "Texto 1",
+       "tipo": "linea",
+       "defecto": "Psicólogo y arteterapeuta · Encargado del Área de Artes y Apoyo"
+      },
+      {
+       "clave": "psicologia_profesional_texto2",
+       "etiqueta": "Texto 2",
+       "tipo": "linea",
+       "defecto": "Vicente es psicólogo y arteterapeuta, especializado en el trabajo grupal y en procesos creativos como herramientas de expresión y acompañamiento. En SpectrumPro está a cargo del Laboratorio Creativo y de Arte Terapia."
+      },
+      {
+       "clave": "psicologia_profesional_texto3",
+       "etiqueta": "Texto 3",
+       "tipo": "linea",
+       "defecto": "En la consulta individual acompaña a jóvenes neurodivergentes y a sus familias en un espacio seguro y respetuoso, a su propio ritmo."
+      },
+      {
+       "clave": "psicologia_profesional_texto4",
+       "etiqueta": "Texto breve 1",
+       "tipo": "linea",
+       "defecto": "Duración"
+      },
+      {
+       "clave": "psicologia_profesional_texto5",
+       "etiqueta": "Texto breve 2",
+       "tipo": "linea",
+       "defecto": "60 minutos"
+      },
+      {
+       "clave": "psicologia_profesional_texto6",
+       "etiqueta": "Texto breve 3",
+       "tipo": "linea",
+       "defecto": "Lugar"
+      },
+      {
+       "clave": "psicologia_profesional_texto7",
+       "etiqueta": "Texto breve 4",
+       "tipo": "linea",
+       "defecto": "Doctor Roberto del Río 1137, Providencia"
+      },
+      {
+       "clave": "psicologia_profesional_texto8",
+       "etiqueta": "Texto breve 5",
+       "tipo": "linea",
+       "defecto": "Horarios"
+      },
+      {
+       "clave": "psicologia_profesional_texto9",
+       "etiqueta": "Texto breve 6",
+       "tipo": "linea",
+       "defecto": "Lunes de 9:30 a 10:30 · Martes a jueves de 10:00 a 13:00"
+      }
+     ]
+    },
+    {
+     "clave": "psicologia_agenda",
+     "nombre": "Agenda",
+     "campos": [
+      {
+       "clave": "psicologia_agenda_antetitulo",
+       "etiqueta": "Antetítulo",
+       "tipo": "linea",
+       "defecto": "Agenda"
+      },
+      {
+       "clave": "psicologia_agenda_titulo",
+       "etiqueta": "Título",
+       "tipo": "linea",
+       "defecto": "Reserva tu hora"
+      },
+      {
+       "clave": "psicologia_agenda_texto",
+       "etiqueta": "Texto",
+       "tipo": "linea",
+       "defecto": "Elige un día y una hora libres y completa tus datos. Te llegará la confirmación por correo."
+      },
+      {
+       "clave": "psicologia_agenda_texto4",
+       "etiqueta": "Texto breve 1",
+       "tipo": "linea",
+       "defecto": "(opcional)"
+      },
+      {
+       "clave": "psicologia_agenda_texto5",
+       "etiqueta": "Texto breve 2",
+       "tipo": "linea",
+       "defecto": "(opcional)"
+      },
+      {
+       "clave": "psicologia_agenda_texto6",
+       "etiqueta": "Texto breve 3",
+       "tipo": "linea",
+       "defecto": "(opcional)"
+      },
+      {
+       "clave": "psicologia_agenda_texto7",
+       "etiqueta": "Texto breve 4",
+       "tipo": "linea",
+       "defecto": "Acepto que SpectrumPro use estos datos solo para coordinar la consulta."
+      }
+     ]
+    },
+    {
+     "clave": "psicologia_conversemos",
+     "nombre": "¿Dudas?",
+     "campos": [
+      {
+       "clave": "psicologia_conversemos_antetitulo",
+       "etiqueta": "Antetítulo",
+       "tipo": "linea",
+       "defecto": "¿Dudas?"
+      },
+      {
+       "clave": "psicologia_conversemos_titulo",
+       "etiqueta": "Título",
+       "tipo": "linea",
+       "defecto": "Conversemos antes"
+      },
+      {
+       "clave": "psicologia_conversemos_texto",
+       "etiqueta": "Texto",
+       "tipo": "linea",
+       "defecto": "Si no encuentras una hora que te acomode o quieres saber más, escríbenos."
+      },
+      {
+       "clave": "psicologia_conversemos_boton",
        "etiqueta": "Botón",
        "tipo": "linea",
        "defecto": "Escríbenos por WhatsApp"
@@ -1897,8 +2137,11 @@ window.SITIO_CAMPOS = {
   "/sitio/img/eq-bruno-diaz.webp",
   "/sitio/img/eq-carlos-gonzalez.webp",
   "/sitio/img/eq-diego-pedraza.webp",
+  "/sitio/img/eq-fernando-garay.webp",
+  "/sitio/img/eq-francisco-balbi.webp",
   "/sitio/img/eq-gabriela-banderas.webp",
   "/sitio/img/eq-gonzalo-pavez.webp",
+  "/sitio/img/eq-josue-lacomas.webp",
   "/sitio/img/eq-laura-quintana.webp",
   "/sitio/img/eq-paco-pasquette.webp",
   "/sitio/img/eq-paula-jimenez.webp",
@@ -1906,6 +2149,7 @@ window.SITIO_CAMPOS = {
   "/sitio/img/eq-roberto-gonzalez.webp",
   "/sitio/img/eq-rosario-pavez.webp",
   "/sitio/img/eq-sebastian-ramirez.webp",
+  "/sitio/img/eq-simon-hernandez.webp",
   "/sitio/img/eq-vicente-bernal.webp",
   "/sitio/img/fo-clientes.webp",
   "/sitio/img/fo-portada.webp",

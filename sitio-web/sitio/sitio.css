@@ -616,3 +616,52 @@ a.contacto-item:hover { translate: 0 -5px; rotate: -.5deg; box-shadow: 0 20px 40
   .p-404 .cabeza .numero img { width: clamp(72px, 20vw, 110px); }
   .p-404 .cabeza .caja > div { padding-top: 0; }
 }
+
+/* Consulta individual: Psicología (psicologia.html) y su llamado en Arte y Apoyo */
+.psicologia-caja h2 { max-width: none; }
+.cabeza .ave.retrato { object-fit: cover; padding: 0; }
+.cabeza .eyebrow .volver { color: inherit; text-decoration: none; }
+.cabeza .eyebrow .volver::before { content: "← "; }
+.cabeza .eyebrow .volver:hover { text-decoration: underline; }
+.cargo-psi { margin-top: 14px; font-weight: 700; color: var(--suave); }
+.datos-psi { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 10px; }
+.datos-psi li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 14px 18px; border-radius: 16px; background: var(--p5); color: var(--sobre); }
+.datos-psi b { font-weight: 700; }
+.agenda-psi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: clamp(24px, 4vw, 48px); align-items: start; }
+.calendario-psi, .form-psi { background: var(--blanco); border-radius: var(--radio); padding: clamp(20px, 3vw, 32px); box-shadow: 0 1px 0 var(--linea); }
+.form-psi { color: var(--tinta); }
+.form-psi label small { color: var(--suave); }
+.form-psi input:not([type="checkbox"]), .form-psi textarea { font: 500 17px/1.3 var(--texto); padding: 13px 14px; border-radius: 12px; border: 2px solid var(--linea); background: var(--papel); color: var(--tinta); width: 100%; }
+.form-psi textarea { resize: vertical; }
+.form-psi input:focus, .form-psi textarea:focus { outline: none; border-color: var(--c5); box-shadow: 0 0 0 3px rgb(99 92 199 / .25); }
+.form-psi .check { color: var(--suave); }
+.fila-psi { display: grid; grid-template-columns: 1fr 110px; gap: 12px; }
+.eleccion-psi { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--papel-2); font-weight: 600; color: var(--suave); }
+.eleccion-psi.lista { background: var(--p3); color: #0b4d31; }
+.mes-psi { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.mes-psi h3 { font-size: 22px; }
+.nav-mes { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--linea); background: transparent; color: var(--tinta); font: 700 18px/1 var(--texto); cursor: pointer; }
+.nav-mes:hover:not([disabled]) { border-color: var(--c5); color: var(--c5); }
+.nav-mes[disabled] { opacity: .35; cursor: default; }
+.dias-psi { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; }
+.dias-psi .cab-dia { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); padding-bottom: 4px; }
+.dia-psi { aspect-ratio: 1; display: grid; place-items: center; border-radius: 12px; font: 600 16px/1 var(--texto); color: var(--suave); opacity: .55; border: 2px solid transparent; background: none; }
+.dia-psi.lleno { text-decoration: line-through; }
+.dia-psi.libre { opacity: 1; cursor: pointer; background: var(--p5); color: var(--sobre); font-weight: 700; }
+.dia-psi.libre:hover { border-color: var(--c5); }
+.dia-psi.elegido { background: var(--c5); color: #fff; }
+.dia-psi:focus-visible, .hora-psi:focus-visible, .nav-mes:focus-visible { outline: 3px solid var(--c5); outline-offset: 2px; }
+.cargando-psi { grid-column: 1 / -1; padding: 24px 0; color: var(--suave); }
+.cargando-psi.error { color: #c0172b; font-weight: 600; }
+.horas-psi { margin-top: 20px; border-top: 2px solid var(--linea); padding-top: 18px; }
+.horas-psi h4 { font-size: 17px; margin: 0 0 12px; }
+.lista-horas { display: flex; flex-wrap: wrap; gap: 8px; }
+.hora-psi { font: 700 15px/1 var(--texto); padding: 12px 16px; border-radius: 999px; border: 2px solid var(--c5); background: transparent; color: var(--tinta); cursor: pointer; }
+.hora-psi:hover { background: var(--p5); color: var(--sobre); }
+.hora-psi.elegida { background: var(--c5); color: #fff; }
+.hora-psi.ocupada { border-color: var(--linea); color: var(--suave); cursor: default; font-weight: 500; }
+.nota-psi { margin: 0; color: var(--suave); }
+@media (max-width: 860px) {
+  .agenda-psi { grid-template-columns: 1fr; }
+  .datos-psi li { grid-template-columns: 1fr; gap: 2px; }
+}

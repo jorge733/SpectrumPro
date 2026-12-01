@@ -74,6 +74,7 @@ Si `config.js` no tiene datos de Supabase, la plataforma entra en **modo demostr
    | `20261128000000_sitio_web_completo.sql` | Listas «Cinta de la portada» y «Clientes» con su contenido actual |
    | `20261129000000_comunidad.sql` | Comunidad: listas «Recursos» y «Podcasts» del sitio, suscriptores, boletines y bucket público `documentos` (ver «Comunidad») |
    | `20261130000000_comunidad_comentarios.sql` | Reacciones y comentarios (con moderación) en los boletines de la página Comunidad |
+   | `20261201130000_psicologia_agenda.sql` | Agenda de la Consulta individual de Psicología (horarios, días bloqueados y citas). Ver «Consulta individual: Psicología» |
 
 3. En el mismo editor, ejecuta `supabase/seed.sql` para cargar los talleres iniciales. Los horarios son de ejemplo; después se ajustan desde la plataforma.
 4. Ejecuta también, en orden, las demás migraciones de `supabase/migrations/`. La de `…_programa_taller.sql` crea el espacio de archivos privado `programas` (Storage) donde se guarda el PDF con el programa de cada taller: todo el equipo activo lo puede abrir y solo dirección lo sube o lo quita. Acepta solo PDF de hasta 10 MB.
@@ -220,6 +221,22 @@ node herramientas/campos-sitio.mjs
 ```
 
 Marca lo nuevo con su clave sin tocar lo ya marcado y regenera `sitio-web/sitio/campos.js`, el catálogo que usa la plataforma (etiquetas, secciones, texto original y galería de imágenes). Sube ambos cambios. El diseño y la estructura de las páginas siguen en cada `.html`.
+
+## Consulta individual: Psicología
+
+- **Página** https://spectrumpro.cl/psicologia (`sitio-web/psicologia.html` y `sitio-web/sitio/psicologia.js`): presentación de Vicente Bernal y agenda para que las familias reserven una hora de 60 minutos. Se llega desde **Arte y Apoyo** (botón «Consulta individual: Psicología» del índice y la sección «Psicología» bajo Arte Terapia). Los textos se editan en **Sitio web → Psicología**.
+- **Reserva**: la familia elige día y hora libres (hasta 6 semanas adelante y con 24 horas de anticipación) y completa sus datos. La función `agendar-psicologia` guarda la cita (no deja reservar dos veces la misma hora) y manda un aviso a **vbernals@uft.edu** y **rosario@spectrumpro.cl** (responder ese correo le escribe a la familia) y la confirmación a la familia; ambos traen la cita en `.ics` para el calendario.
+- **Horarios** (tabla `psicologia_horarios`, 1 = lunes … 7 = domingo): lunes 9:30 y de martes a jueves 10:00, 11:00 y 12:00. Para cambiarlos, en **Table Editor** agrega, edita o desactiva (`activo`) filas. Para un día sin atención (vacaciones, feriado) agrega la fecha en `psicologia_bloqueos`. Las reservas quedan en `psicologia_citas`; para liberar una hora cancelada cambia su `estado` a `cancelada`.
+
+### Activarla
+
+1. En **SQL Editor** ejecuta `supabase/migrations/20261201130000_psicologia_agenda.sql` (usa también la tabla `comunidad_intentos` de la Comunidad para frenar abusos).
+2. Publica la función, sin verificación de JWT porque la usa el público:
+   ```bash
+   supabase functions deploy agendar-psicologia --no-verify-jwt
+   ```
+   Desde el panel: **Edge Functions → Deploy a new function → Via Editor**, nombre `agendar-psicologia`, pega `supabase/functions/agendar-psicologia/index.ts` y desactiva la verificación de JWT.
+3. Usa el secreto `RESEND_API_KEY` (o `COMUNIDAD_RESEND_API_KEY`) de la Comunidad. Opcionales: `PSICOLOGIA_AVISOS` (a quién avisar, separados por comas; por defecto `vbernals@uft.edu,rosario@spectrumpro.cl`) y `PSICOLOGIA_REMITENTE` (por defecto `SpectrumPro <agenda@spectrumpro.cl>`).
 
 ## Comunidad
 
