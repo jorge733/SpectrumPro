@@ -530,14 +530,36 @@ window.SITIO_RESPALDO = {
   },
   {
    "tipo": "apoyo",
-   "titulo": "Laboratorio Creativo",
+   "titulo": "Laboratorio Creativo (Plástico)",
    "subtitulo": "Arte Terapia",
    "texto": "La puerta de entrada al área de Arte y Apoyo: un espacio semanal personalizado de exploración y creación para descubrir los intereses y talentos de cada participante, en un entorno respetuoso.",
-   "lista": "",
+   "lista": "11:00 a 12:45 hrs",
    "nota": "",
    "imagen": "",
    "enlace": "",
    "orden": 1
+  },
+  {
+   "tipo": "apoyo",
+   "titulo": "Laboratorio Creativo (Vocal)",
+   "subtitulo": "Arte Terapia",
+   "texto": "Un espacio semanal de exploración y creación a través de la voz, para descubrir los intereses y talentos de cada participante en un entorno respetuoso.",
+   "lista": "Martes, 11:00 a 12:45 hrs",
+   "nota": "",
+   "imagen": "",
+   "enlace": "",
+   "orden": 2
+  },
+  {
+   "tipo": "apoyo",
+   "titulo": "Jumanji",
+   "subtitulo": "Arte Terapia",
+   "texto": "",
+   "lista": "Miércoles, 11:00 a 12:45 hrs",
+   "nota": "Paula Jiménez y Vicente Bernal",
+   "imagen": "",
+   "enlace": "",
+   "orden": 3
   },
   {
    "tipo": "apoyo",

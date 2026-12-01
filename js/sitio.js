@@ -66,7 +66,7 @@ const TIPOS = {
   actividad: { nombre: 'Actividades', nuevo: 'Nueva actividad', pagina: 'Formación', ruta: '/formacion#actividades', campos: {
     titulo: ['Actividad complementaria *', 0] } },
   apoyo: { nombre: 'Arte y Apoyo', nuevo: 'Nuevo taller de apoyo', pagina: 'Arte y Apoyo', ruta: '/arte-y-apoyo', campos: {
-    subtitulo: ['Sección', ['Arte Terapia', 'Terapia Ocupacional']], titulo: ['Nombre *', 0], nota: ['Encargada o encargado', 0], texto: ['Descripción', 4] } },
+    subtitulo: ['Sección', ['Arte Terapia', 'Terapia Ocupacional']], titulo: ['Nombre *', 0], nota: ['Encargada o encargado', 0], lista: ['Días y horario (ej.: Martes, 11:00 a 12:45 hrs)', 0], texto: ['Descripción', 4] } },
   servicio: { nombre: 'Servicios', nuevo: 'Nuevo servicio', pagina: 'Productora', ruta: '/productora#servicios', campos: {
     titulo: ['Servicio *', 0], texto: ['Descripción', 3] } },
   produccion: { nombre: 'Producciones', nuevo: 'Nueva producción', pagina: 'Inicio y Productora', ruta: '/productora#producciones', foto: 'Miniatura (si no hay, se usa la de YouTube)', campos: {
