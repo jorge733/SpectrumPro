@@ -256,8 +256,8 @@ window.SITIO_RESPALDO = {
   {
    "tipo": "equipo",
    "titulo": "Francisco Balbi",
-   "subtitulo": "",
-   "texto": "",
+   "subtitulo": "Cocinero",
+   "texto": "Prepara las colaciones y comidas de talleres, rodajes y actividades, cuidando la higiene, la presentación y el trabajo en equipo en la cocina. Capacitado por SpectrumPro.",
    "lista": "En formación",
    "nota": "",
    "imagen": "/sitio/img/eq-francisco-balbi.webp",
@@ -289,8 +289,8 @@ window.SITIO_RESPALDO = {
   {
    "tipo": "equipo",
    "titulo": "Fernando Garay",
-   "subtitulo": "",
-   "texto": "",
+   "subtitulo": "Animador Digital",
+   "texto": "Da vida a personajes e ideas con animación digital: dibuja, anima cuadro a cuadro y suma movimiento a las piezas audiovisuales. Capacitado por SpectrumPro.",
    "lista": "En formación",
    "nota": "",
    "imagen": "/sitio/img/eq-fernando-garay.webp",
