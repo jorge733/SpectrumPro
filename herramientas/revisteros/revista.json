@@ -1,0 +1,3054 @@
+{
+ "tomo": 4,
+ "anio": 2026,
+ "editorial": {
+  "titulo": "Muchas miradas, distintas voces y un mismo entusiasmo por el mundo audiovisual",
+  "parrafos": [
+   "Queremos invitarles a recorrer una vez más las páginas de nuestra querida Revisteros, que hoy llega a su cuarto tomo, con nuevas historias, ideas y curiosidades por descubrir. El cine, las series, los videojuegos, la animación y otras expresiones audiovisuales nos siguen inspirando a aprender, opinar, compartir y disfrutar.",
+   "En esta edición continuamos con nuestra sección Juegos y Trivias, que tanto ha gustado, y estrenamos \"A Fondo\", un espacio para detenernos y explorar con mayor profundidad aquellos temas que nos apasionan.",
+   "Revisteros sigue siendo un hermoso proyecto colectivo, hecho con mucho cariño, donde cada joven aporta algo especial y nuestras diferencias enriquecen cada edición. ¡Les invitamos a disfrutar y compartir este nuevo recorrido por el fascinante mundo audiovisual!"
+  ],
+  "firma": "La Gabi"
+ },
+ "secciones": [
+  {
+   "id": "actividades",
+   "titulo": "Nuestras actividades",
+   "texto": "Lo que hicimos y vivimos como equipo, fuera de la sala."
+  },
+  {
+   "id": "personajes",
+   "titulo": "Grandes personajes",
+   "texto": "Quienes dejaron huella en la pantalla y en varias generaciones."
+  },
+  {
+   "id": "videojuegos",
+   "titulo": "Acerca de videojuegos",
+   "texto": "Mundos para jugar, entender y discutir."
+  },
+  {
+   "id": "animacion",
+   "titulo": "Estudios de animación",
+   "texto": "Las casas detrás de las películas animadas que nos marcaron."
+  },
+  {
+   "id": "reportajes",
+   "titulo": "Reportajes",
+   "texto": "Investigamos cómo funciona el mundo audiovisual, del sonido a la inteligencia artificial."
+  },
+  {
+   "id": "peliculas",
+   "titulo": "Películas y directores",
+   "texto": "Críticas y perfiles para tu próxima función."
+  }
+ ],
+ "a_fondo": {
+  "titulo": "A Fondo",
+  "texto": "Historias que merecen más tiempo. Reportajes y lecturas para profundizar en temas que nos apasionan."
+ },
+ "juegos": [
+  {
+   "titulo": "Trivia",
+   "texto": "¿Cuánto sabes de cine, series y videojuegos?",
+   "url": "https://app-sorteos.com/play/t49OtIBc"
+  },
+  {
+   "titulo": "Sopa de letras",
+   "texto": "Encuentra las palabras escondidas.",
+   "url": "https://puzzel.org/es/wordseeker/play?p=-P64sxesi58wSKWKmh8D"
+  },
+  {
+   "titulo": "Memorice",
+   "texto": "Da vuelta las cartas y encuentra todas las parejas.",
+   "url": "https://puzzel.org/es/memory/play?p=-P654jzJmEZbTZ7dOMlu"
+  }
+ ],
+ "autores": {
+  "joaquin-merino": {
+   "nombre": "Joaquín Merino",
+   "imagen": "/revisteros/img/autor-joaquin-merino.webp",
+   "w": 420,
+   "h": 368
+  },
+  "santiago-mora": {
+   "nombre": "Santiago Mora",
+   "imagen": "/revisteros/img/autor-santiago-mora.webp",
+   "w": 420,
+   "h": 555
+  },
+  "bruno-cominetti": {
+   "nombre": "Bruno Cominetti",
+   "imagen": "/revisteros/img/autor-bruno-cominetti.webp",
+   "w": 420,
+   "h": 629
+  },
+  "francisco-canales": {
+   "nombre": "Francisco Canales",
+   "imagen": "/revisteros/img/autor-francisco-canales.webp",
+   "w": 420,
+   "h": 405
+  },
+  "simon-hernandez": {
+   "nombre": "Simón Hernández",
+   "imagen": "/revisteros/img/autor-simon-hernandez.webp",
+   "w": 420,
+   "h": 446
+  },
+  "mateo-tempini": {
+   "nombre": "Mateo Tempini",
+   "imagen": "/revisteros/img/autor-mateo-tempini.webp",
+   "w": 420,
+   "h": 405
+  }
+ },
+ "articulos": [
+  {
+   "slug": "infinity-run",
+   "seccion": "actividades",
+   "titulo": "Infinity Run",
+   "autor": "joaquin-merino",
+   "origen": "https://sites.google.com/view/infinityrun",
+   "bloques": [
+    {
+     "t": "p",
+     "x": "El pasado domingo 23 de agosto, fuimos invitados a ser parte de Infinity Run, una corrida inclusiva que reunió a participantes de diferentes edades y capacidades en el Mall Paseo Quilín, donde el deporte fue el protagonista."
+    },
+    {
+     "t": "p",
+     "x": "Durante el evento, instalamos nuestro propio stand, donde compartimos con los asistentes y llevamos algunos de nuestros títeres, que fueron parte de esta entretenida jornada. Los personajes llamaron la atención de grandes y chicos, convirtiéndose en uno de los atractivos de nuestro espacio.Pero nuestra participación no terminó en el stand, sino que también estuvimos recorriendo y grabando distintos momentos de la corrida, registrando la energía y el entusiasmo de quienes se sumaron a esta experiencia. Infinity Run fue mucho más que una corrida: fue una instancia para encontrarse, compartir y demostrar que el deporte puede ser un espacio abierto para todos. Desde nuestro equipo, agradecemos la invitación a ser parte de esta experiencia y esperamos volver a encontrarnos en una próxima edición de Infinity Run."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/infinity-run-02.webp",
+     "w": 720,
+     "h": 720
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/infinity-run-03.webp",
+     "w": 720,
+     "h": 720
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/infinity-run-04.webp",
+     "w": 720,
+     "h": 720
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/infinity-run-05.webp",
+     "w": 720,
+     "h": 720
+    }
+   ]
+  },
+  {
+   "slug": "museo-del-sonido",
+   "seccion": "actividades",
+   "titulo": "Museo del Sonido",
+   "autor": "santiago-mora",
+   "origen": "https://sites.google.com/view/museo-del-sonido",
+   "bloques": [
+    {
+     "t": "img",
+     "src": "/revisteros/img/museo-del-sonido-02.webp",
+     "w": 288,
+     "h": 512
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/museo-del-sonido-03.webp",
+     "w": 288,
+     "h": 512
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/museo-del-sonido-04.webp",
+     "w": 288,
+     "h": 512
+    },
+    {
+     "t": "p",
+     "x": "El Museo del Sonido en Chile es uno de los más importantes de nuestro país. Esto se debe a la gran cantidad de cosas que tiene sobre la cultura popular, desde gramófonos hasta la historia de cómo se originó el sonido en Chile y la música, etc. Para mí, una de las cosas que más me gustó fue tocar el piano frente a muchas personas, ya que me sentí vivo. También supe harto de la historia del museo, de sus orígenes y de cómo ha cambiado la tecnología desde los años 1920 hasta los 2020. Claramente, muchas cosas han cambiado y, por eso, para nosotros, el grupo del Formapro, es bueno ampliar nuestros referentes y conocer nuevas experiencias. Fue bastante entretenida la ida al museo, ya que descubrimos muchas cosas. También fue entretenido aprender sobre los discos de vinilo, porque descubrimos que actualmente muchos compositores de cine, artistas y hasta cantantes graban sus canciones y las convierten en vinilos, lo cual les da un aspecto sumamente retro, vintage y hasta setentero. Lo mejor fue cuando descubrimos diferentes formas de hacer música, ya que una profesora nos enseñó a utilizar instrumentos simples y hasta entretenidos de hacer. Por eso, esa es una de las cosas que más me gustó del Museo del Sonido."
+    },
+    {
+     "t": "p",
+     "x": "Para mí, estar en el Museo del Sonido se sintió como una experiencia distinta y hasta relajante en ciertos aspectos, ya que nos ayudó a aliviar el estrés y a encontrar un equilibrio para nosotros, los jóvenes neurodivergentes. También descubrimos varias curiosidades sobre la evolución del sonido, tanto en el medio audiovisual como en el ámbito casero, por ejemplo, la radio. Por eso, la visita al Museo del Sonido con Spectrum fue un gran acierto, ya que aprendimos bastantes cosas y conocimos anécdotas que no sabíamos."
+    },
+    {
+     "t": "p",
+     "x": "Si tuviera que decir algo que me gustó especialmente de la visita, fue la gran cantidad de personas que tocaban el piano en la entrada del museo. Fue bonito ver al Balbi tocar el piano y, sobre todo, ver a todos durante el ensayo tocando los instrumentos. Realmente fue muy entretenido. Me gustaría comentar algo sobre el vibráfono, sé que es un aparato antiguo, pero me encanta su historia. Verán, surgió como un pequeño aparato electrónico y luego se convirtió en un instrumento utilizado para el cine y la radio, para después ser usado por Thomas Alva Edison. Para mí, ese fue un dato curioso e interesante de conocer en la exposición, ya que fue entretenido aprender sobre uno de los mayores inventores de todos los tiempos y su historia."
+    },
+    {
+     "t": "p",
+     "x": "Sin más que decir, esa ha sido toda mi crítica al Museo del Sonido. ¡Espero que les haya gustado!"
+    }
+   ]
+  },
+  {
+   "slug": "chespirito",
+   "seccion": "personajes",
+   "titulo": "El legado de Chespirito: vida y obra de Roberto Gómez Bolaños",
+   "autor": "bruno-cominetti",
+   "origen": "https://sites.google.com/view/chespiritoch",
+   "bloques": [
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-02.webp",
+     "w": 300,
+     "h": 385
+    },
+    {
+     "t": "p",
+     "x": "Roberto Mario Gómez Bolaños (1929–2014), universalmente conocido como Chespirito, consolidó su lugar en la historia como una de las figuras más influyentes del entretenimiento televisivo en América Latina durante el siglo XX. Aunque en su juventud mostró una fuerte inclinación por los deportes, como el fútbol y el boxeo, y posteriormente cursó estudios de ingeniería mecánica en la Universidad Nacional Autónoma de México, su verdadero destino se encontraba en las industrias creativas."
+    },
+    {
+     "t": "p",
+     "x": "En la década de 1950 comenzó su trayectoria como redactor publicitario, un trampolín que pronto lo llevó a destacar por su ingenio y agudeza en la escritura de guiones para radio, cine y televisión. Fue precisamente durante esta etapa formativa, mientras escribía libretos para el famoso dúo cómico Viruta y Capulina, cuando un compañero de trabajo le otorgó el apelativo de «Chespirito», un diminutivo hispanizado de William Shakespeare que hacía alusión tanto a su talento literario como a su baja estatura."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-03.webp",
+     "w": 1100,
+     "h": 701
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-04.webp",
+     "w": 1100,
+     "h": 618
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-05.webp",
+     "w": 1100,
+     "h": 618
+    },
+    {
+     "t": "p",
+     "x": "El despegue definitivo de su carrera frente a las cámaras ocurrió entre finales de la década de 1960 y principios de 1970. Tras participar en proyectos como El ciudadano Gómez y en sketches humorísticos de Sábados de la fortuna, donde cobró vida el segmento satírico Los supergenios de la mesa cuadrada, Gómez Bolaños expandió su universo creativo con el nacimiento de sus personajes más icónicos: el Chapulín Colorado, en 1970, y el Chavo del Ocho, en 1971."
+    },
+    {
+     "t": "p",
+     "x": "Con la conformación de un elenco histórico integrado por figuras como Ramón Valdés, Carlos Villagrán, Florinda Meza, Rubén Aguirre, Édgar Vivar, María Antonieta de las Nieves y Angelines Fernández, y tras la posterior transmisión de sus programas a través de Televisa, el espectáculo se convirtió en un fenómeno cultural de gran alcance. Sus personajes comenzaron a trascender las fronteras de México y llegaron a distintos países de América Latina, convirtiéndose en símbolos de la cultura popular hispanohablante."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-06.webp",
+     "w": 600,
+     "h": 600,
+     "pie": "Ramón Valdés"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-07.webp",
+     "w": 360,
+     "h": 360,
+     "pie": "Carlos Villagrán"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-08.webp",
+     "w": 234,
+     "h": 234,
+     "pie": "Florinda Meza"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-09.webp",
+     "w": 365,
+     "h": 365,
+     "pie": "Rubén Aguirre"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-10.webp",
+     "w": 460,
+     "h": 460,
+     "pie": "María Antonieta de las Nieves"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-11.webp",
+     "w": 466,
+     "h": 466,
+     "pie": "Édgar Vivar"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-12.webp",
+     "w": 1100,
+     "h": 1100,
+     "pie": "Angelines Fernández"
+    },
+    {
+     "t": "p",
+     "x": "Más allá de la vecindad televisiva, Gómez Bolaños demostró una notable versatilidad artística al incursionar en otros ámbitos como el cine, el teatro y la literatura. En la industria cinematográfica escribió, dirigió y protagonizó películas como El Chanfle (1979) y su secuela, además de otras comedias como Don Ratón y Don Ratero y Charrito."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-13.webp",
+     "w": 457,
+     "h": 457
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-14.webp",
+     "w": 768,
+     "h": 768
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-15.webp",
+     "w": 360,
+     "h": 360
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-16.webp",
+     "w": 336,
+     "h": 336
+    },
+    {
+     "t": "h2",
+     "x": "El Chavo del 8"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-17.webp",
+     "w": 800,
+     "h": 800
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-18.webp",
+     "w": 360,
+     "h": 360
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-19.webp",
+     "w": 1100,
+     "h": 1100
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-20.webp",
+     "w": 475,
+     "h": 475
+    },
+    {
+     "t": "p",
+     "x": "El Chavo del 8 es una serie de comedia situacional mexicana creada y protagonizada por Roberto Gómez Bolaños, conocido artísticamente como Chespirito. La producción estuvo a cargo de Televisión Independiente de México, empresa que posteriormente pasó a formar Televisa. Antes de convertirse en una serie independiente, El Chavo del 8 había nacido como un sketch dentro del programa Chespirito. El personaje apareció por primera vez en 1971 y rápidamente comenzó a ganarse el cariño del público gracias a sus ocurrencias, su particular forma de hablar y las situaciones que vivía junto a una peculiar vecindad."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-21.webp",
+     "w": 713,
+     "h": 401
+    },
+    {
+     "t": "p",
+     "x": "En 1973, el programa comenzó a emitirse como una serie independiente, estrenándose oficialmente el 26 de febrero de ese año. A partir de entonces, las aventuras del Chavo, Quico, la Chilindrina, Don Ramón, Doña Florinda, el profesor Jirafales, el señor Barriga y los demás personajes se transformaría en uno de los mayores fenómenos de la comedia latinoamericana."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-22.webp",
+     "w": 737,
+     "h": 414
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/chespirito-23.webp",
+     "w": 1100,
+     "h": 618
+    },
+    {
+     "t": "p",
+     "x": "Más de cinco décadas después de su estreno, aquella pequeña vecindad sigue formando parte de la memoria de varias generaciones. Yo creo que El Chavo del 8 sigue siendo recordado por su humor y sus personajes característicos. Actualmente, puedes encontrar los clásicos capítulos del Chavo en grandes plataformas de streaming como Netflix, Prime, entre otras."
+    },
+    {
+     "t": "p",
+     "x": "En el ámbito teatral, también desarrolló una importante trayectoria. Tras el éxito de la comedia musical infantil Títere, en 1985, presentó posteriormente Once y doce (1992), obra que alcanzó una extensa permanencia en cartelera y se convirtió en uno de los grandes éxitos teatrales de su carrera."
+    },
+    {
+     "t": "p",
+     "x": "Hacia el final de su trayectoria, Gómez Bolaños también volcó su creatividad en la literatura mediante la publicación de El diario del Chavo del 8 (1995) y de su obra autobiográfica Sin querer queriendo: memorias (2006). Los últimos años del comediante estuvieron marcados por un progresivo deterioro de su salud, que lo llevó a retirarse de la vida pública y profesional. Roberto Gómez Bolaños falleció el 28 de noviembre de 2014 en Cancún, a los 85 años de edad. Tras recibir homenajes en México, fue sepultado en el Panteón Francés de la Ciudad de México. Su muerte no significó el final de su obra. Por el contrario, sus personajes continuaron formando parte de la infancia y la memoria de distintas generaciones. Décadas después de sus primeras apariciones, el Chavo del Ocho y el Chapulín Colorado siguen siendo reconocibles para millones de personas y forman parte de la historia de la televisión latinoamericana. Más que un comediante, Roberto Gómez Bolaños construyó un universo de personajes, frases y situaciones que lograron conectar con públicos de distintas edades y países. Su legado permanece como uno de los ejemplos más importantes de la televisión."
+    },
+    {
+     "t": "p",
+     "x": "Para mi Chespirito trascendió generaciones porque había creado personajes y situaciones que eran entendidos y disfrutados por personas de diferentes edades y contextos. Además tenía mucho sentido del humor. Recuerdo que había un capítulo de El Chavo del 8 en el que los personajes se electrocutaban, eso me hacía reír. También había frases chistosas como Descanse en pez, ofensas chistosas como Maestro Longaniza, una expresión de pánico como La garrotera, informaciones como La venganza nunca es buena, mata el alma y la envenena, etc. Yo amaba la sencillez de las historias, me recordaban a las diabluras que cometía cuando era niño, como romper vasos, dibujar en las paredes, destruir platos, pelear con mis hermanas, entre otras diabluras, ya que en el programa El Chavo del 8 podíamos ver este tipo de cosas o a los personajes que lo vivían, como, por ejemplo, las peleas entre el Chavo y Quico, los pleitos entre Don Ramón y Doña Florinda, las discusiones entre Quico y la Chilindrina, los gritos de la Popis a Quico, entre otros problemas. También vi un capítulo de El Chavo: La serie animada en el que el Chavo y los otros iban a un zoológico donde se toparon con un tigre blanco."
+    },
+    {
+     "t": "p",
+     "x": "Y ese fue mi reportaje sobre el legado de Chespirito. Soy Bruno Cominetti García."
+    }
+   ]
+  },
+  {
+   "slug": "guardian-tales",
+   "seccion": "videojuegos",
+   "titulo": "Guardian Tales",
+   "autor": "francisco-canales",
+   "origen": "https://sites.google.com/view/guardians-tales",
+   "bloques": [
+    {
+     "t": "img",
+     "src": "/revisteros/img/guardian-tales-02.webp",
+     "w": 736,
+     "h": 736
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/guardian-tales-03.webp",
+     "w": 1100,
+     "h": 1100
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/guardian-tales-04.webp",
+     "w": 413,
+     "h": 413
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/guardian-tales-05.webp",
+     "w": 359,
+     "h": 359
+    },
+    {
+     "t": "p",
+     "x": "Los videojuegos son actualmente el hobby de entretenimiento más grande del mundo, superando al cine, los cómics y las series, entre otros. Sin embargo, hoy en día están pasando por un rumbo muy complicado: cada vez los juegos y las consolas están más caros, de ahí que muchos se vayan por el camino “más económico”, los juegos móviles o juegos para el celular, los cuales son más sencillos que los convencionales pero, sobre todo, más accesibles, pues la mayoría son gratis. Entre esos juegos hay un “género” que ha sobresalido: los juegos gacha. Y hoy hablaré de uno de ellos, uno llamado Guardian Tales; sin más que decir, comencemos."
+    },
+    {
+     "t": "p",
+     "x": "Primero que nada, ¿qué es Guardian Tales? Guardian Tales es un juego RPG y de puzles basado en los juegos retro de La Leyenda de Zelda, con un estilo pixelar que se mezcla con el 3D. En este juego seguimos al caballero o caballera (dependiendo de a quién elegiste), que junto a la princesa del reino de Kanterbury deben reunir a los 12 campeones elegidos para salvar al mundo de la amenaza de los invasores, una raza alienígena que invade Tetis (que es el mundo donde se desarrolla la historia)."
+    },
+    {
+     "t": "p",
+     "x": "Hasta ahora no hay nada del otro mundo, es la típica historia del viaje del héroe con la diferencia de que aquí hay monas chinas. Sin embargo, eso sería muy superficial; lo que hace tan especial a este juego es que es consciente de que es un juego. En tu aventura visitarás varias regiones para reunir a un campeón, y cada región hace o es una referencia a una franquicia o género audiovisual. Por ejemplo, el primer mundo, que ocurre en un bosque, hace referencia a todos los videojuegos que comienzan su aventura en bosques (como La Leyenda de Zelda); el segundo mundo ocurre en una escuela mágica que es referencia a Harry Potter; el tercero ocurre en un desierto a lo Mad Max, la referencia se explica sola."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/guardian-tales-06.webp",
+     "w": 736,
+     "h": 920
+    },
+    {
+     "t": "p",
+     "x": "Y así con todos, pero incluso en las propias regiones hay referencias a otras franquicias, sí, el juego tiene referencias dentro de las referencias. ¿Y esto no se hace molesto?, te preguntarás. No, porque el juego te las presenta con un humor muy absurdo, pero agradable. En cierta forma, Guardian Tales es un homenaje a la cultura friki."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/guardian-tales-07.webp",
+     "w": 619,
+     "h": 414
+    },
+    {
+     "t": "p",
+     "x": "Hablando de los niveles, estos invitan a la exploración y a recolectar coleccionables alrededor del nivel. Es como un collectathon, pero más chiquito. Además, al hablar con los NPC, se desbloquean niveles extra que alargan la vida del juego y son muy entretenidos. Dejando de lado los niveles, hablemos de los personajes, los cuales desprenden carisma y tienen personalidades muy marcadas; pero lo mejor es la historia que esta tiene. Pese a su estética agradable y colorida, el juego guarda una historia mucho más seria y oscura. Me gustaría decir más, pero creo que es mejor que lo descubran por sí mismos."
+    },
+    {
+     "t": "p",
+     "x": "Otra cosa: el juego se divide en 3 temporadas y en cada temporada vemos cómo se vuelve más serio, pero sin dejar su lado más cómico. El juego tiene un muy buen equilibrio entre la seriedad y el humor. La 1 tiene 11 regiones y la 2 tiene 7. La 3 aún está en desarrollo y cuenta actualmente con 4 regiones. Y en todas o casi todas las regiones agregan una mecánica propia que las hace sentir únicas, como el gancho en el mundo 2 o la nieve en el mundo 8. Pero también hay historias extras que amplían el mundo de Guardian Tales."
+    },
+    {
+     "t": "p",
+     "x": "Hablando ya del combate, es muy simple: tienes un botón para correr y agarrar objetos (sirve más que nada para los puzles), uno para el ataque básico, otro para la habilidad del arma que tiene tiempo de espera para usarse y a veces una habilidad extra propia del personaje. Estos están divididos en 4 clases, que serían: Guerreros que pelean cuerpo a cuerpo, los Artilleros que pelean a distancia, los Tanques que absorben el daño de los enemigos y los Apoyos que curan y suben las estadísticas de los personajes."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/guardian-tales-08.webp",
+     "w": 512,
+     "h": 439
+    },
+    {
+     "t": "p",
+     "x": "Pero lo interesante no son tanto los personajes, sino los equipos que puedes hacer. Verás, en cada nivel contarás no solo con tu personaje jugable, sino también con otros 3 personajes controlados por el juego que pelean de forma automática, y si logras atacar lo suficiente con la habilidad del arma, se desbloquea una serie de ataques en cadena. Eso sería el combate de Guardian Tales; no es lo más complejo, pero tampoco es tan simple. Sé que me faltaron más mecánicas, como el daño elemental y las “ultis”, pero con esto ya se hacen una idea de cómo es."
+    },
+    {
+     "t": "p",
+     "x": "Del mismo modo, el sistema de farmeo es muy útil y flexible: te dan un montón de energía y puedes usarla todo lo que quieras. Parece poco, pero no muchos gachas son tan generosos con su sistema de farmeo."
+    },
+    {
+     "t": "p",
+     "x": "Ok. Hasta aquí todo parece perfecto, un juego del que todos pueden disfrutar, de no ser por un pequeño problema que lo limita y que ha empezado a afectar el rumbo del juego, y es el género al que pertenece: no el RPG, sino el otro, el género gacha. Para entender lo que se viene tenemos que responder la siguiente pregunta: ¿qué es un juego gacha? Estos juegos surgieron en Japón, en donde para conseguir personajes y armas tienes que tirar en un banner con un personaje o arma promocional que suele ser más fuerte que los personajes comunes. Para tirar en el banner tienes una moneda especial que consigues en el juego o puedes canjear por dinero real. ¿Has visto esas maquinitas donde si metes una moneda te dan un juguete aleatorio? Pues es lo mismo. De ahí que la enorme mayoría de juegos gacha sean gratis: para que los usuarios puedan gastar su dinero en la moneda especial. Por lo que más que un género, es un sistema de negocios. Y dependiendo del juego, te pueden dar una buena cantidad de recompensas o una miseria."
+    },
+    {
+     "t": "p",
+     "x": "En el caso de Guardian Tales, este es bastante generoso con sus recompensas, demasiado diría yo, hasta el punto de que te dan recompensas por cosas tan insignificantes como conseguir un arma nueva o conectarte a cierta hora. Además, la probabilidad de que te salga un personaje del banner es bastante alta y tiene un banner de selección donde puedes escoger los personajes que tú quieras. Pero eso también es un problema, no tanto para los jugadores, sino para los desarrolladores, que obtienen pocas ganancias del juego. Para no morir de hambre se crean personajes pensados para un modo de juego específico además de la campaña. Que hablando de ellos, emm, algunos están bien, otros podrían mejorar y de otros mejor ni hablar. En estos modos hay personajes que sobresalen entre otros; a esto se le conoce como Meta."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/guardian-tales-09.webp",
+     "w": 471,
+     "h": 413
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/guardian-tales-10.webp",
+     "w": 335,
+     "h": 335
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/guardian-tales-11.webp",
+     "w": 359,
+     "h": 359
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/guardian-tales-12.webp",
+     "w": 369,
+     "h": 369
+    },
+    {
+     "t": "p",
+     "x": "Sin embargo, esto también trae otro problema, y es que como sacan nuevos personajes constantemente, los viejos personajes empiezan a ser opacados. Esto le ocurre a todos los gachas, y como no todos tienen el tiempo o los recursos para tantos personajes, algunos utilizan la tarjeta de crédito para no quedarse atrás. Pero debido a lo generoso y al farmeo tan útil, no hay muchas razones para gastar dinero real; la diferencia entre un jugador que gasta plata y uno que no es muy poca: te tardarás más en sacar lo que quieres si no gastas plata, pero eventualmente conseguirás lo que quieras."
+    },
+    {
+     "t": "p",
+     "x": "Esto generó poco a poco que las actualizaciones tuvieran menos contenido. Recientemente se anunció que Kong Studios, los responsables de crear el juego, se separarán de Kakao Games, los responsables de la administración y de promocionar el juego. Para poder seguir con el videojuego, Kong Studios pide a sus usuarios una copia de sus cuentas del juego y el 19 de agosto darán las instrucciones de cómo hacerlo; de no tener la copia, se borrará todo el progreso. Sí, la situación de Guardian Tales es complicada, cuanto menos."
+    },
+    {
+     "t": "p",
+     "x": "Y heme aquí, la verdad es complicado predecir el futuro de Guardian Tales y no sé si pueda recomendarlo en su situación actual. Pero sé una cosa: Guardian es un juego asombroso que, por desgracia, tuvo que lidiar con un sistema de negocios muy predatorio. Esperemos que después de la separación Kong Studios sepa cómo trabajar con el juego y pueda darle el final que se merece a la historia. Pero solo el tiempo lo dirá."
+    },
+    {
+     "t": "p",
+     "x": "Sin más que decir me despido; adiós, guardianes, y cuiden a sus princesas."
+    }
+   ]
+  },
+  {
+   "slug": "warhammer-40k",
+   "seccion": "videojuegos",
+   "titulo": "Warhammer 40K",
+   "autor": "simon-hernandez",
+   "origen": "https://sites.google.com/view/warhammer1234",
+   "bloques": [
+    {
+     "t": "p",
+     "x": "Un juego de rol es un juego de mesa que se juega con cuatro o más personas. En este, cada persona interpreta un personaje, dibujándolo en una ficha que está en una hoja. Este juego de mesa tiene muchos tipos de personajes, como orcos y elfos, entre otras clases."
+    },
+    {
+     "t": "p",
+     "x": "Lo importante para explicar Warhammer 40K es cómo surge alrededor de los juegos de rol."
+    },
+    {
+     "t": "p",
+     "x": "La franquicia nació en un sótano, por un grupo de nerds fanáticos de los juegos de rol, la ciencia ficción, entre otros. En ese momento, las miniaturas antiguas eran mucho más sencillas y menos detalladas."
+    },
+    {
+     "t": "p",
+     "x": "Desde el inicio fue creado como un juego de estrategia, similar a Age of Empires por su apartado medieval (véase Age of Sigmar), donde uno juega con miniaturas que serían modelos 3D que uno puede pintar para darle su propio estilo. Esto, desde el inicio, le dio ese toque de “personalízalo tú mismo”."
+    },
+    {
+     "t": "p",
+     "x": "Lo otro es el concepto de lore, que es la historia detrás de este mundo fantástico. Inició de forma precaria, con modelos poco evolucionados comparados con las miniaturas actuales, que tienen muchos más detalles. Además, si te gustaban los caballeros medievales, eran muy interesantes por sus personajes."
+    },
+    {
+     "t": "p",
+     "x": "Luego vino, en 1983, la publicación de Warhammer Fantasy Battle. En 1987 se publicó Warhammer 40K: Rogue Trader, que era más satírico, narrativo, de acción y de humor negro."
+    },
+    {
+     "t": "p",
+     "x": "El Emperador fue una referencia y sátira al autoritarismo y al militarismo extremo, siendo un mal ejemplo a seguir. Bryan Ansell apoyó el crecimiento de Games Workshop, además del proyecto. Jervis Johnson ayudó a expandir el juego y sus reglas, mientras que Andy Chambers ayudó con las ediciones que vendrían luego en Warhammer 40K."
+    },
+    {
+     "t": "p",
+     "x": "Ahora, nuestro representante oficial de Warhammer 40K es Games Workshop, en Reino Unido, quien ha tenido muchos colaboradores con la compañía."
+    },
+    {
+     "t": "p",
+     "x": "Luego de dar contexto, vamos con lo que nos convoca: ¿De qué trata Warhammer 40K?"
+    },
+    {
+     "t": "p",
+     "x": "En el oscuro futuro, donde la humanidad está en una era de caos y guerra, y con un Emperador cadáver, hay que sobrevivir a los horrores de la galaxia."
+    },
+    {
+     "t": "p",
+     "x": "¿Recuerdan el punto de los juegos de rol? Es aquí donde se conecta todo. Cada raza es un arquetipo de ello."
+    },
+    {
+     "t": "p",
+     "x": "Por ejemplo, los Tiránidos, que son como cucarachas espaciales, serían tu arquetipo de jefe de rol que hallarías en una partida. Después están los Marines Espaciales, supersoldados tipo Capitán América que pelean contra todo lo que no sea humano. Serían como tu personaje de rol en la partida."
+    },
+    {
+     "t": "p",
+     "x": "Además, están los humanos, que en este mundo son militares u ocupan otras posiciones en los distintos mundos. Estos serían lo más cercano a tu personaje en un juego de rol."
+    },
+    {
+     "t": "p",
+     "x": "Pero si nos vamos a lo más cercano a un personaje de rol, tenemos de ejemplo a los Eldars, una civilización muy similar a los elfos, pero del espacio."
+    },
+    {
+     "t": "p",
+     "x": "También están los Orcos, una raza muy similar a los orcos de El Señor de los Anillos, aunque llevados al particular universo de Warhammer 40K."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-02.webp",
+     "w": 189,
+     "h": 189,
+     "pie": "Rogue Trader (1987)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-03.webp",
+     "w": 387,
+     "h": 387,
+     "pie": "Boltgun (2023)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-04.webp",
+     "w": 220,
+     "h": 220,
+     "pie": "Dawn of War (2004)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-05.webp",
+     "w": 385,
+     "h": 385,
+     "pie": "Tacticus (2022)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-06.webp",
+     "w": 412,
+     "h": 412,
+     "pie": "Inquisitor (2009)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-07.webp",
+     "w": 338,
+     "h": 338,
+     "pie": "Mechanicus (2018)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-08.webp",
+     "w": 576,
+     "h": 576,
+     "pie": "Combat Cards (2019)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-09.webp",
+     "w": 300,
+     "h": 300,
+     "pie": "Dawn of War II (2009)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-10.webp",
+     "w": 375,
+     "h": 375,
+     "pie": "Dawn of War III (2017)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-11.webp",
+     "w": 447,
+     "h": 447,
+     "pie": "Kill Team app (2024)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-12.webp",
+     "w": 338,
+     "h": 338,
+     "pie": "Dawn of War IV (2026)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-13.webp",
+     "w": 194,
+     "h": 194,
+     "pie": "Space Marine (2011)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-14.webp",
+     "w": 200,
+     "h": 200,
+     "pie": "Perfect Son (2025)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-15.webp",
+     "w": 397,
+     "h": 397,
+     "pie": "Prophecy of the Waaagh! (2021)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-16.webp",
+     "w": 397,
+     "h": 397,
+     "pie": "Celestine: The Prophecy (2003)"
+    },
+    {
+     "t": "yt",
+     "id": "1bZW7ANLaA0",
+     "titulo": "Warhammer: The Horus Heresy – The New Edition Cinematic Trailer"
+    },
+    {
+     "t": "yt",
+     "id": "IbGy7bnnopQ",
+     "titulo": "Trasfondo Warhammer 40k - El regreso del primarca."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-17.webp",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "t": "p",
+     "x": "Horus Lupercal es el gran villano principal de Warhammer 40K, enemigo del Emperador, a quien le dio pelea hasta el final de su vida, en el milenio 30. Fue corrompido por los Dioses Ruinosos. El Emperador quedó herido y se conectó al Trono Dorado, donde permanece hasta el día de hoy."
+    },
+    {
+     "t": "p",
+     "x": "El Emperador de la Humanidad es el pilar central de Warhammer 30K y Warhammer 40K. No tiene que envidiarle a ningún personaje de anime o de series de la misma franquicia. Esto se puede ver en su estado actual en el nuevo tráiler de La Herejía de Horus, un acontecimiento trascendental para el nacimiento de las legiones traidoras actuales."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-18.webp",
+     "w": 561,
+     "h": 315
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-19.webp",
+     "w": 559,
+     "h": 314
+    },
+    {
+     "t": "p",
+     "x": "Los T'au son una facción muy joven que se ha expandido hace poco en la galaxia. Están dirigidos por los Etéreos, líderes de cada casta: fuego, agua, tierra y demás. Cuentan con altas tecnologías y mechas inspirados en Japón y en los Gundam."
+    },
+    {
+     "t": "p",
+     "x": "Los T'au viven en una especie de semidictadura y bajo un sistema de control mental. Creen en el Bien Mayor, donde todo debe servir a la causa T'au."
+    },
+    {
+     "t": "p",
+     "x": "Los Eldars son antiguos elfos que, hace millones de años, gobernaron la galaxia con todos los recursos a su disposición. Pero la lujuria y la búsqueda de tentaciones prohibidas crearon a Slaanesh, condenando sus almas a la extinción."
+    },
+    {
+     "t": "p",
+     "x": "Ahora, los Eldars se dividieron en facciones, todo por su poderosa conexión con la Disformidad y con los Antiguos. De esta raza salieron grandes estrategas y navegantes de la Disformidad, gracias a su vínculo con ella, como, por ejemplo, el príncipe Yriel y su flota espacial."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-20.webp",
+     "w": 574,
+     "h": 322
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-21.webp",
+     "w": 632,
+     "h": 355
+    },
+    {
+     "t": "p",
+     "x": "Los Necrones son una antigua, pero enferma, raza alienígena que solo sentía odio por su existencia. En ese momento, algo se les fue revelado: el poder absoluto y la inmortalidad del cuerpo. Al vender sus almas, se condenaron de por vida, caminando como cascarones vacíos."
+    },
+    {
+     "t": "p",
+     "x": "Todo esto fue posible gracias a la transformación de sus cuerpos de carne a metal vivo. Al momento de volverse inmortales, se dieron cuenta de que habían sido traicionados, por lo que esclavizaron a sus dioses. Ahora, estos son sus armas más fuertes."
+    },
+    {
+     "t": "p",
+     "x": "Los Drukhari son antiguos Eldar caídos por la llegada de Slaanesh, que condenó sus almas. Ahora son piratas crueles del espacio que constantemente buscan experimentar dolor con múltiples razas, con el fin de prevenir ser reclamados por la Sedienta."
+    },
+    {
+     "t": "p",
+     "x": "Se destacan en ataques y abordajes relámpago. En el juego de rol serían los personajes intocables por su agilidad sobrehumana. Su campeona es Lelith Hesperax."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-22.webp",
+     "w": 1100,
+     "h": 618
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-23.webp",
+     "w": 500,
+     "h": 281
+    },
+    {
+     "t": "p",
+     "x": "Los Orkos, una raza creada para la guerra y con una resistencia absurda. Los Ancestrales los usaron como arietes de batalla en la Guerra del Cielo. Luego, involucionaron para convertirse en los Orkos actuales, que se reproducen por esporas aéreas."
+    },
+    {
+     "t": "p",
+     "x": "Cada mundo queda con esporas en su superficie, por lo que, al volverse infecciosa la contaminación, se debe mandar un Exterminatus a ese planeta."
+    },
+    {
+     "t": "p",
+     "x": "Los Orkos creen en sus dioses, Gorko y Morko, sus dioses de la guerra, crueles y violentos. Su mayor campeón es Ghazghkull Mag Uruk Thraka, un catalizador de la Waaagh! Orka que teñirá la galaxia de verde."
+    },
+    {
+     "t": "p",
+     "x": "El Imperio es la facción más conocida de toda la franquicia, el mayor representante de los ideales del autoritarismo y la religión extrema, al defender a su dios cadáver a toda costa, con fuego y plasma."
+    },
+    {
+     "t": "p",
+     "x": "El Imperio ha creado grandes campeones que han enfrentado al Caos y a los Xenos. Algunos ejemplos son el legendario Sigismund, el fundador de los Templarios Negros, o el legendario Kaldor Draigo, que selló el alma del demonio del Caos Mortarion con inscripciones malditas. Además, está el conocido Titus, protagonista de Space Marine 2."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-24.webp",
+     "w": 500,
+     "h": 281
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-25.webp",
+     "w": 596,
+     "h": 335
+    },
+    {
+     "t": "p",
+     "x": "Los Tiránidos son una de las más peligrosas plagas del universo de Warhammer 40K: siempre hambrientos, siempre agresivos y letales. Muchos grupos de Marines Espaciales deben unificarse para vencer al enjambre del Gran Devorador y sus Genestealers."
+    },
+    {
+     "t": "p",
+     "x": "Principalmente como cucarachas espaciales, se esparcen por el universo y devoran todo lo que hallan a su paso. Los enjambres más conocidos son el Kraken, el Leviathan y el Behemoth, relacionados con el Gran Devorador."
+    },
+    {
+     "t": "p",
+     "x": "Los Votann son una facción que vivió en otra era. Fueron colonos de la Era Dorada que exploraron el espacio. En su mayoría, eran mineros de asteroides y minerales, pero, en medio de una tormenta, quedaron aislados en un sitio. No pudieron volver y construyeron sus casas en cavernas."
+    },
+    {
+     "t": "p",
+     "x": "Los Votann usan IAs que los asisten con conocimientos del pasado, pero, con el tiempo, las inteligencias artificiales fallan y se degradan en el milenio 40. Son una facción neutral por su bajo número en la galaxia. Usan armaduras de energía y armas de plasma de alta potencia."
+    },
+    {
+     "t": "p",
+     "x": "Sus principales tecnologías son las máquinas de clonación. Su principal enemigo es el Mechanicus."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-26.webp",
+     "w": 453,
+     "h": 254
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-27.webp",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "t": "p",
+     "x": "El Mechanicus es principalmente el principal proveedor de tecnología del Imperio de la Humanidad. Cuenta con fábricas y sectores de adoración, además de entrenar a los apotecarios con tecnología y conocimientos de medicina para sanar a sus hermanos en batalla."
+    },
+    {
+     "t": "p",
+     "x": "El principal objetivo del Mechanicus es investigar tecnología y descubrir reliquias perdidas de la Edad Dorada. Cada hallazgo representa un conocimiento recuperado. Cada cierto tiempo, los exploradores del Mechanicus realizan expediciones para hallar más tecnologías olvidadas."
+    },
+    {
+     "t": "p",
+     "x": "La Inquisición es la encargada de interrogar a todo aquel que represente un riesgo para el Imperio, desde psíquicos descontrolados hasta planetas corrompidos por los dioses del Caos, que pueden lavarles la mente a los civiles inocentes para hacer que no paguen un diezmo imperial."
+    },
+    {
+     "t": "p",
+     "x": "A quienes cometen estas faltas se les castiga de una forma correspondiente a la gravedad de su delito."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-28.webp",
+     "w": 1024,
+     "h": 575
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-29.webp",
+     "w": 255,
+     "h": 143
+    },
+    {
+     "t": "p",
+     "x": "El Officio Assassinorum es una organización creada por Malcador el Sigilita para eliminar a quienes se opongan a los ideales del Emperador. Cada asesino está hecho para cumplir una labor específica. El Vindicare, con su visión perfecta y tecnología especializada, está dispuesto a matar a los enemigos del Dios Emperador. El asesino Eversor es el luchador definitivo, con una resistencia inhumana y un aguante al dolor excesivo, etc. ...Cada asesino es una eficiente máquina de matar para cada situación."
+    },
+    {
+     "t": "yt",
+     "id": "SMZyqbCj81k",
+     "titulo": "Celestine: The Living Saint | Warhammer 40,000"
+    },
+    {
+     "t": "p",
+     "x": "Los Santos son humanos ascendidos por el Emperador. Un ejemplo es Santa Celestine, una mártir que murió en guerra, pero que, con ayuda del Emperador, volvió de la muerte y las cenizas. Otro de sus santos y campeones del Emperador es Sigismund, un poderoso campeón que en batalla luchó contra Abaddon el Saqueador, muriendo en combate y a causa de su avanzada edad. Otra leyenda que refleja a los santos y demonios del Emperador son los Condenados, seres sobre naturales que salen del Inmaterium, seres furiosos que desatan llamas psíquicas altamente poderosas."
+    },
+    {
+     "t": "p",
+     "x": "Además, están los Sanguinor, ángeles perfectos que llegan en ejércitos para combatir a los enemigos del Emperador sin piedad ni misericordia. Es un milagro muy poco visto por la legión de los Ángeles Sangrientos. El Rey Oscuro es otra entidad sobrenatural de Warhammer 40K. Su origen es conocido por ser la otra cara del Emperador de la Humanidad, un poderoso ser oscuro que acabará con todo el universo de Warhammer 40K. Pero, gracias al poder de la voluntad de Ollanius Persson (véase El Fin y la Muerte), esto pudo ser evitado. Otro tipo de seres sobrenaturales son las acompañantes de Santa Celestine, guerreras que acompañan a la santa en su regreso a la batalla."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-30.webp",
+     "w": 1100,
+     "h": 618
+    },
+    {
+     "t": "p",
+     "x": "Las Adeptas Sororitas son una facción fanática y religiosa del Emperador de la Humanidad. Sus misiones suelen incluir el exterminio de alienígenas, ayudar a la Eclesiarquía y combatir mundos corrompidos."
+    },
+    {
+     "t": "p",
+     "x": "Su mayor santa es Celestine, la mártir que murió en la guerra y resucitó en una luz dorada por la gracia del Emperador, quien la elevó al estatus de santa."
+    },
+    {
+     "t": "p",
+     "x": "Los Caballeros Grises son probablemente una de las facciones que adoran al Emperador como dios. Sus misiones son, en general, purgar demonios del Inmaterium. Su principal campeón es Kaldor Draigo, un poderoso Marine Espacial que, gracias a la magia psíquica, logró sellar al ángel caído Mortarion, dejando una inscripción en su alma podrida."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-31.webp",
+     "w": 733,
+     "h": 412
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-32.webp",
+     "w": 1100,
+     "h": 618
+    },
+    {
+     "t": "p",
+     "x": "Los Custodios son una de las facciones más viejas de Warhammer 40K. El primero de los 10.000 es Constantin Valdor, ex Supremo Comandante de los Custodios, que nació en una era de caos. Valdor es el máximo héroe. En la Herejía de Horus, se enfrentó a la guerra en Terra."
+    },
+    {
+     "t": "p",
+     "x": "La Guardia Imperial es la carne de cañón de los ejércitos. Compone gran parte de los ejércitos de Warhammer 40K y participa en guerras conocidas por la guerra de guerrillas, la guerra de trincheras, las guerras de resistencia y las guerras con maquinaria pesada. Entre sus nombres conocidos están Ciaphas Cain, Ollanius Persson y Sly Marbo. La Guardia Imperial tiene varias inspiraciones, desde Rambo hasta la guerra de los hombres muertos, etc."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-33.webp",
+     "w": 632,
+     "h": 355
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-34.webp",
+     "w": 550,
+     "h": 309
+    },
+    {
+     "t": "p",
+     "x": "La Legión Negra es una de las facciones traidoras más numerosas de la galaxia. Tiene entre sus filas a los Mil Hijos, los Devoradores de Mundos, los Hijos del Emperador, entre otros. Su líder, Abaddon el Saqueador, realizó las Cruzadas Negras para conquistar la galaxia y destruir los pilones que retenían las aberraciones del Inmaterium."
+    },
+    {
+     "t": "p",
+     "x": "Los Devoradores de Mundos. Esta facción es la representación de los ideales de Khorne. Su campeón es Khârn el Traidor, un poderoso guerrero dotado de poderes brutales y una resistencia inhumana, capaz de matar Marines Espaciales con una fuerza devastadora."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-35.webp",
+     "w": 1080,
+     "h": 607
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-36.webp",
+     "w": 493,
+     "h": 277
+    },
+    {
+     "t": "p",
+     "x": "Los Mil Hijos. Esta facción es la representación de Tzeentch y de sus ideales de la sabiduría, la curiosidad y la mentira. Su campeón es Ahriman, un poderoso hechicero que posee poderes sobrenaturales relacionados con la Disformidad y la desintegración del alma y el espíritu con su Doom Bolt potenciado, siendo el tercer psíquico más fuerte que existe."
+    },
+    {
+     "t": "p",
+     "x": "Los Hijos del Emperador. Esta facción es la representación de los ideales de Slaanesh. Su campeón es Lucius el Eterno, un poderoso duelista bendecido por su diosa oscura, que lo ayuda a resucitar."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-37.webp",
+     "w": 587,
+     "h": 330
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-38.webp",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "t": "p",
+     "x": "La Guardia de la Muerte. Esta facción es la representación de los ideales de Nurgle, representados por la resistencia a la muerte y la enfermedad. Sus Marines tienen la habilidad de resistir balas y cuchillos con sus cuerpos zombis."
+    },
+    {
+     "t": "p",
+     "x": "Su campeón es Typhus, el Profeta y Emisario de la Plaga."
+    },
+    {
+     "t": "p",
+     "x": "Los corsarios rojos , esta facción es del caos indivisible siendo piratas espaciales y saqueadores de recursos espaciales , negociando con razas xenos y humanas , su líder: \"Huron Blackheart\"ex soldado de marines espaciales que se revelo de los diezmos imperiales , en su nave . recorre la galaxia con brutalidad y mortalidad ."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-39.webp",
+     "w": 1100,
+     "h": 618
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-40.webp",
+     "w": 235,
+     "h": 132
+    },
+    {
+     "t": "p",
+     "x": "Los cultistas del caos. son unidades de la guardia imperial corrompidas por las huestes del caos , desde Nurgle hasta Slaneesh , los cultistas tienes los dones de sus dioses oscuros , desde regeneración acelerada . hasta el poder psíquico y conocimientos mas allá del conocimiento humano."
+    },
+    {
+     "t": "h2",
+     "x": "Star Child (manifestación del Emperador de la Humanidad)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-41.webp",
+     "w": 447,
+     "h": 251
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-42.webp",
+     "w": 1100,
+     "h": 1100,
+     "pie": "Santa Celestine (mártir resucitada tras morir en la guerra)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-43.webp",
+     "w": 684,
+     "h": 684,
+     "pie": "El Sanguinor (manifestación de Sanguinius)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/warhammer-40k-44.webp",
+     "w": 303,
+     "h": 303,
+     "pie": "Los Condenados (espíritu de la Disformidad)"
+    }
+   ]
+  },
+  {
+   "slug": "pixar",
+   "seccion": "animacion",
+   "titulo": "Pixar, el estudio que cambió la animación",
+   "autor": "mateo-tempini",
+   "origen": "https://sites.google.com/view/pixardsny",
+   "bloques": [
+    {
+     "t": "img",
+     "src": "/revisteros/img/pixar-02.webp",
+     "w": 746,
+     "h": 350
+    },
+    {
+     "t": "p",
+     "x": "Pixar es un estudio de animación que fue fundado en 1986. Es considerado uno de los estudios más importantes de la historia del cine porque cambió la manera de hacer películas animadas y demostró que la animación por computadora podía crear historias con tanta o más alma que la animación tradicional."
+    },
+    {
+     "t": "p",
+     "x": "Antes de que Pixar fuera lo que es hoy en día, era una división de informática llamada Graphics Group, que era una subdivisión de Lucasfilm. Por lo tanto, Pixar no comenzó como un estudio de cine. Ed Catmull quería investigar la animación 3D y tenía el sueño de crear la primera película animada completamente por computadora. Junto con John Lasseter, trabajó en uno de los primeros cortos de animación 3D, Las aventuras de André y Wally B."
+    },
+    {
+     "t": "p",
+     "x": "En 1986, Steve Jobs, quien había fundado Apple en 1976, compró Graphics Group y la convirtió en una empresa independiente llamada Pixar. Al principio, la compañía vendía computadores que se utilizaban principalmente en áreas como la medicina y el diseño. Sin embargo, las ventas no funcionaron como esperaban y comenzaron a realizar cortos animados. Estos cortos causaron sensación y demostraron las posibilidades que tenía la nueva tecnología."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/pixar-03.webp",
+     "w": 1100,
+     "h": 1100
+    },
+    {
+     "t": "p",
+     "x": "Uno de los cortos más importantes de esta etapa fue Luxo Jr., protagonizado por una lámpara. Este personaje terminó convirtiéndose en uno de los símbolos más reconocibles de Pixar y actualmente aparece al comienzo de sus películas. Las nuevas tecnologías utilizadas por Pixar fueron muy importantes para el cine, porque después se crearon muchos estudios de animación que comenzaron a utilizar la animación por computadora para realizar películas y series."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/pixar-04.webp",
+     "w": 554,
+     "h": 507
+    },
+    {
+     "t": "p",
+     "x": "El gran momento de Pixar llegó en 1995 con Toy Story, la primera película realizada completamente con animación por computadora. La película tuvo un gran impacto en la industria porque fue un gran paso hacia las películas animadas en 3D. El público la recibió como un éxito rotundo e histórico. Toy Story recaudó más de 373 millones de dólares teniendo en cuenta un presupuesto de aproximadamente 30 millones, convirtiéndose en un gran éxito de taquilla."
+    },
+    {
+     "t": "p",
+     "x": "Después de Toy Story, Pixar comenzó una filmografía llena de películas que se convirtieron en éxitos, como Bichos, Monsters, Inc., Buscando a Nemo, Los Increíbles, Cars, Ratatouille, WALL·E y Up. Con estas películas, Pixar no solamente demostró que la animación por computadora podría funcionar, sino que también podía contar historias capaces de emocionar tanto a niños como a adultos."
+    },
+    {
+     "t": "p",
+     "x": "Las historias que cuenta Pixar son buenas para el público porque emocionan y conectan con las experiencias de las personas. Muchas veces uno puede sentirse identificado con los personajes y con las historias que se cuentan en cada película. Pixar toca temas como la familia, por ejemplo en Los Increíbles y Buscando a Nemo; temas de amistad, como en Monsters, Inc., Toy Story y sus secuelas, y también en las tres películas de Cars. Además, habla del crecimiento y la pérdida en películas como Up, Intensamente, Coco, Soul y Red."
+    },
+    {
+     "t": "p",
+     "x": "Una de las características de Pixar es que sus películas pueden ser entendidas de diferentes maneras dependiendo de la edad de quien las vea. Los niños pueden disfrutar de los personajes y de las aventuras, mientras que los adultos pueden encontrar temas relacionados con la familia, la pérdida, los cambios de la vida, la amistad y las emociones."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/pixar-05.webp",
+     "w": 672,
+     "h": 378
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/pixar-06.webp",
+     "w": 1100,
+     "h": 618
+    },
+    {
+     "t": "p",
+     "x": "En 1991, Pixar firmó un importante acuerdo con Disney para producir largometrajes animados por computadora. Después de algunos conflictos entre Steve Jobs y Disney, en 2006 The Walt Disney Company compró Pixar por 7.400 millones de dólares."
+    },
+    {
+     "t": "p",
+     "x": "Esta unión permitió que Pixar siguiera desarrollando sus películas y que sus personajes y mundos llegaran a un público todavía más grande. Pixar continuó estrenando películas que tuvieron mucho éxito. En 2017 lanzó Coco, que fue un gran éxito de taquilla y recaudó más de 800 millones de dólares. Después también llegaron nuevas películas y secuelas, algunas de las cuales superaron los mil millones de dólares en taquilla."
+    },
+    {
+     "t": "p",
+     "x": "Además de las películas, Pixar comenzó a realizar series y contenidos para streaming, como La vida de Dug, Monsters at Work, Cars: Aventuras en el camino, Producciones de Ensueño y Ganes o Pierdas para Disney+."
+    },
+    {
+     "t": "h2",
+     "x": "La influencia de Pixar en la industria"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/pixar-07.webp",
+     "w": 738,
+     "h": 414
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/pixar-08.webp",
+     "w": 766,
+     "h": 430
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/pixar-09.webp",
+     "w": 1100,
+     "h": 613
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/pixar-10.webp",
+     "w": 723,
+     "h": 406
+    },
+    {
+     "t": "p",
+     "x": "Pixar demostró que las computadoras podían crear historias con tanta o más alma que el dibujo tradicional. Su éxito hizo que otros estudios comenzaran a utilizar técnicas de animación por computadora, como DreamWorks Animation, Blue Sky Studios, Sony Pictures Animation, Walt Disney Animation Studios e Illumination Entertainment."
+    },
+    {
+     "t": "p",
+     "x": "Pero la influencia de Pixar no solamente está en la tecnología. También cambió la manera de contar historias. Sus películas muchas veces eliminan la figura del villano tradicional, humanizan conceptos abstractos y construyen historias alrededor de conflictos emocionales que pueden conectar con adultos y niños por igual. Por eso, Pixar estableció un estándar técnico y narrativo por el que se mide gran parte del cine de animación moderno."
+    },
+    {
+     "t": "h2",
+     "x": "Los secretos y curiosidades de Pixar"
+    },
+    {
+     "t": "p",
+     "x": "Una de las cosas que más llaman la atención de Pixar son los elementos que se repiten entre sus películas. Los llamados easter eggs son referencias escondidas que conectan diferentes películas, como la reutilización de diseños, personajes, objetos o elementos que aparecen en distintas historias."
+    },
+    {
+     "t": "p",
+     "x": "También está la teoría que conecta muchas de las películas de Pixar. Los animadores esconden pistas y referencias ocultas en diferentes películas, lo que ha hecho que los espectadores creen teorías sobre cómo podrían estar conectados todos estos mundos."
+    },
+    {
+     "t": "p",
+     "x": "Otro elemento muy conocido es el Pizza Planet Truck, un camión que aparece en muchas películas de Pixar como una especie de referencia escondida para los fanáticos."
+    },
+    {
+     "t": "h2",
+     "x": "El legado de Pixar"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/pixar-11.webp",
+     "w": 1100,
+     "h": 686
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/pixar-12.webp",
+     "w": 663,
+     "h": 414
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/pixar-13.webp",
+     "w": 679,
+     "h": 424
+    },
+    {
+     "t": "p",
+     "x": "Para mí, Pixar sigue siendo uno de los estudios más importantes porque ha hecho películas que han conectado conmigo y que siguen vigentes después de muchos años. También ha creado cortos y series para streaming, demostrando que puede seguir contando historias en diferentes formatos. Uno de los personajes con los que más me identifico es Mei Lee de Red, porque a veces siento que no puedo controlar mis emociones y estoy aprendiendo que estoy creciendo y que también tengo amigos que me acompañan en ese proceso."
+    },
+    {
+     "t": "p",
+     "x": "Para mí, el mayor aporte de Pixar al cine ha sido crear películas que no solamente entretienen, sino que también enseñan cosas importantes. Me gustan las cinco películas de Toy Story, Bichos, Monsters, Inc., Monsters University, Buscando a Nemo, Buscando a Dory, las dos películas de Los Increíbles, las tres películas de Cars, Ratatouille, WALL·E, Up, Valiente, las dos películas de Intensamente, Un Gran Dinosaurio, Coco, Unidos, Soul, Luca, Red, Lightyear, Elementos, Elio y Hoppers."
+    },
+    {
+     "t": "p",
+     "x": "Me gustan todas porque tienen buenos personajes, referencias y mensajes. Muchas enseñan cosas importantes, como entenderse unos a otros, el valor de la amistad, el trabajo en equipo, la pérdida de los seres queridos, perseguir los sueños, la humildad y que es importante sentir y entender las emociones que nos pasan."
+    },
+    {
+     "t": "p",
+     "x": "Pixar no solamente cambió la animación por la tecnología que utilizó, sino también por la forma de contar historias. Sus películas lograron demostrar que una historia animada puede hacer reír, emocionar y también hacer pensar sobre cosas que vivimos en nuestra propia vida. Por eso, para mí, Pixar sigue siendo uno de los estudios más importantes de la historia del cine."
+    }
+   ]
+  },
+  {
+   "slug": "dreamworks",
+   "seccion": "animacion",
+   "titulo": "DreamWorks: el estudio de animación que desafió a Disney y Pixar",
+   "autor": "mateo-tempini",
+   "origen": "https://sites.google.com/view/workdreams",
+   "bloques": [
+    {
+     "t": "p",
+     "x": "DreamWorks es uno de los estudios de animación más importantes, al igual que Disney y Pixar. Me gusta porque hace películas con personajes interesantes, diferentes estilos de animación e historias que puedo entender bien. Además, muchas de sus películas hablan de cumplir los sueños, superar dificultades y aceptarse a uno mismo. Aunque también ha producido películas que no han tenido mucho éxito, hay varias que me han gustado. Considero que el estudio ha logrado hacer grandes secuelas, como Kung Fu Panda 2, Cómo entrenar a tu dragón 2 y El Gato con Botas: El último deseo."
+    },
+    {
+     "t": "p",
+     "x": "Actualmente, DreamWorks sigue siendo importante por sus éxitos de taquilla y de crítica, aunque también ha tenido fracasos. Su historia demuestra que no todas las películas tienen que funcionar de la misma manera para que un estudio pueda construir una identidad propia."
+    },
+    {
+     "t": "h2",
+     "x": "La fundación de DreamWorks"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/dreamworks-02.webp",
+     "w": 504,
+     "h": 342
+    },
+    {
+     "t": "p",
+     "x": "DreamWorks fue fundado el 12 de octubre de 1994 en California, Estados Unidos, por Jeffrey Katzenberg, Steven Spielberg y David Geffen. Katzenberg había trabajado en Disney y decidió crear un nuevo estudio después de una disputa con Michael Eisner, quien era el director ejecutivo de esa compañía. La idea de fundar DreamWorks era crear un estudio independiente en el que sus responsables pudieran desarrollar sus proyectos y mantener un mayor control creativo y comercial. Con el tiempo, la empresa se convirtió en uno de los grandes competidores de Disney en la industria del entretenimiento."
+    },
+    {
+     "t": "h2",
+     "x": "La rivalidad entre Antz y Bichos"
+    },
+    {
+     "t": "p",
+     "x": "Una de las primeras grandes producciones animadas de DreamWorks fue Antz (Hormiguitaz), estrenada en octubre de 1998. Esta película se convirtió en parte de una conocida rivalidad con Pixar, que estrenó Bichos: Una aventura en miniatura en noviembre del mismo año."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/dreamworks-03.webp",
+     "w": 647,
+     "h": 462
+    },
+    {
+     "t": "p",
+     "x": "Todo comenzó en un contexto de competencia entre los estudios y de tensiones entre Jeffrey Katzenberg y los ejecutivos de Disney. Antes de dejar Disney, Katzenberg había conocido parte del trabajo que Pixar desarrollaba como colaboradora de la compañía. Según se ha contado sobre esta rivalidad, la idea de una película animada sobre insectos terminó convirtiéndose en un tema de competencia entre ambos estudios. Antz se estrenó antes que Bichos, pero la película de Pixar consiguió una mayor recaudación en taquilla. A pesar de ello, Antz demostró que DreamWorks podía competir en el mercado de la animación y presentar historias con un humor más irónico, dirigido tanto a niños como a adultos. Esta competencia fue importante para el desarrollo de DreamWorks, porque ayudó a consolidar su presencia en la industria y a demostrar que existían distintas maneras de hacer películas animadas."
+    },
+    {
+     "t": "h2",
+     "x": "Shrek: la película que marcó una diferencia"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/dreamworks-04.webp",
+     "w": 438,
+     "h": 375
+    },
+    {
+     "t": "p",
+     "x": "Después de Antz, DreamWorks continuó desarrollando su identidad como estudio de animación. Uno de sus mayores éxitos llegó en 2001 con Shrek, una película que cambió la manera de presentar a los protagonistas de los cuentos de hadas. La historia tiene como personaje principal a un ogro que prefiere vivir solo y alejado de los demás. Sin embargo, su aventura lo lleva a conocer a otros personajes y a descubrir que las apariencias no siempre muestran cómo es alguien realmente.Shrek se hizo conocida por su humor, sus referencias a los cuentos tradicionales y sus personajes imperfectos. A diferencia de los héroes idealizados de muchas historias clásicas, Shrek tiene defectos, inseguridades y una personalidad que lo hace diferente."
+    },
+    {
+     "t": "p",
+     "x": "La película ganó el primer Premio Óscar a la Mejor Película de Animación, en 2002, y se convirtió en uno de los grandes éxitos de DreamWorks. Además, dio origen a una franquicia que continuó con nuevas películas y otros proyectos. Personalmente, me gusta Shrek porque tiene escenas graciosas, como la de la galleta que pregunta: «¿Tú conoces a Pin Pon?». Me parece interesante que ese chiste se haya adaptado de manera diferente en distintos doblajes, porque demuestra cómo una misma escena puede cambiar según el idioma y la cultura del público."
+    },
+    {
+     "t": "h2",
+     "x": "Los personajes y el estilo de DreamWorks"
+    },
+    {
+     "t": "p",
+     "x": "Los personajes más conocidos de DreamWorks incluyen a Shrek, Fiona y Burro; Po, el panda de Kung Fu Panda; Chimuelo, el dragón de Cómo entrenar a tu dragón; y Álex, el león de Madagascar. Estos personajes son importantes porque muchos de ellos no son héroes perfectos. Algunos se sienten diferentes, tienen dificultades para relacionarse con los demás o deben aprender a confiar en sus propias capacidades. A través de sus historias, las películas tratan temas como la amistad, la identidad, la superación personal y la aceptación de uno mismo. Otra característica de DreamWorks es su estilo de humor, que suele incluir sarcasmo, referencias a la cultura popular y situaciones inesperadas. También utiliza protagonistas que se alejan de los modelos tradicionales de los cuentos de hadas. El estudio ha trabajado con reconocidos actores de Hollywood para dar voz a sus personajes, como Mike Myers, Cameron Diaz y Eddie Murphy en Shrek, y Jack Black en Kung Fu Panda. Además, DreamWorks ha experimentado con diferentes estilos visuales y técnicas de animación. Sus películas no tienen todas la misma apariencia: cada producción puede desarrollar una identidad visual que se adapte a su historia, sus personajes y su ambiente."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/dreamworks-05.webp",
+     "w": 577,
+     "h": 577
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/dreamworks-06.webp",
+     "w": 1100,
+     "h": 1100
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/dreamworks-07.webp",
+     "w": 564,
+     "h": 564
+    },
+    {
+     "t": "h2",
+     "x": "La importancia de DreamWorks en la animación"
+    },
+    {
+     "t": "p",
+     "x": "Considero que DreamWorks es importante porque ha demostrado que un estudio de animación puede crear historias originales y competir con empresas tan conocidas como Disney y Pixar. También ha conseguido desarrollar personajes que el público recuerda y que continúan presentes en nuevas películas y producciones. Aunque algunas de sus películas no han tenido el éxito esperado, otras se han convertido en grandes referentes de la animación. Para mí, uno de sus puntos fuertes es que ha logrado realizar secuelas que mantienen el interés de las historias originales e incluso las mejoran, como Kung Fu Panda 2, Cómo entrenar a tu dragón 2 y El Gato con Botas: El último deseo. En conclusión, DreamWorks es un estudio que ha construido una identidad propia gracias a sus personajes, su humor y la variedad de sus historias. Su trayectoria demuestra que la animación no tiene una sola forma de contar historias y que los protagonistas imperfectos también pueden convertirse en grandes héroes."
+    },
+    {
+     "t": "h2",
+     "x": "Línea de tiempo: películas y opiniones personales"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/dreamworks-08.webp",
+     "w": 360,
+     "h": 306
+    },
+    {
+     "t": "h3",
+     "x": "Antz (Hormiguitaz)"
+    },
+    {
+     "t": "dato",
+     "x": "Fecha de estreno: 2 de octubre de 1998"
+    },
+    {
+     "t": "p",
+     "x": "Me gustó la película por los personajes y la historia. En cuanto a la animación, se ve buena, pero en pocas ocasiones se ve rara, debido a que la película parecía una copia de Bichos, de Pixar."
+    },
+    {
+     "t": "dato",
+     "x": "Calificación: 8,0/10"
+    },
+    {
+     "t": "h3",
+     "x": "El príncipe de Egipto"
+    },
+    {
+     "t": "dato",
+     "x": "Fecha de estreno: 18 de diciembre de 1998"
+    },
+    {
+     "t": "p",
+     "x": "Me gustó porque tiene buena animación y los personajes son muy buenos. También es buena porque entiendo esa película a partir del libro del Éxodo de la Biblia."
+    },
+    {
+     "t": "dato",
+     "x": "Calificación: 10/10"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/dreamworks-09.webp",
+     "w": 906,
+     "h": 700
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/dreamworks-10.webp",
+     "w": 440,
+     "h": 346
+    },
+    {
+     "t": "h3",
+     "x": "El camino hacia El Dorado"
+    },
+    {
+     "t": "dato",
+     "x": "Fecha de estreno: 31 de marzo de 2000"
+    },
+    {
+     "t": "p",
+     "x": "La historia es buena, pero en cuanto a los personajes, son decentes y solo algunos son buenos"
+    },
+    {
+     "t": "dato",
+     "x": "Calificación: 8/10"
+    },
+    {
+     "t": "h3",
+     "x": "Pollitos en fuga"
+    },
+    {
+     "t": "dato",
+     "x": "Fecha de estreno: 23 de junio de 2000"
+    },
+    {
+     "t": "p",
+     "x": "La historia fue muy buena y los personajes son excelentes. Además, estaban hechos de plastilina, con el mismo estilo de Wallace y Gromit, que es de Aardman. Fue un buen inicio para la filmografía de Aardman y lo curioso fue que, gracias a esa película, se creó la categoría de Mejor Película Animada en los Óscar, en 2001, un año después de su estreno."
+    },
+    {
+     "t": "dato",
+     "x": "Calificación: 10/10"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/dreamworks-11.webp",
+     "w": 482,
+     "h": 480
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/dreamworks-12.webp",
+     "w": 407,
+     "h": 375
+    },
+    {
+     "t": "h3",
+     "x": "Shrek"
+    },
+    {
+     "t": "dato",
+     "x": "Fecha de estreno: 18 de mayo de 2001"
+    },
+    {
+     "t": "p",
+     "x": "Me gustó mucho porque entiendo lo buena y graciosa que es la película. Fue lo mejor que cambió el cine animado y se convirtió en un ícono famoso de la animación. Fue la primera película en ganar el Premio Óscar a la Mejor Película de Animación, superando a Monsters, Inc., de Pixar."
+    },
+    {
+     "t": "dato",
+     "x": "Calificación: 10/10"
+    },
+    {
+     "t": "h3",
+     "x": "Spirit: el corcel indomable"
+    },
+    {
+     "t": "dato",
+     "x": "Fecha de estreno: 24 de mayo de 2002"
+    },
+    {
+     "t": "p",
+     "x": "Es una buena película del 2002, pero a la vez fue infravalorada. De hecho, recuerdo que ahora tengo un DVD de esa película. No recaudó mucho porque, en ese entonces, el público se había acostumbrado a ver películas en 3D, como Shrek y Monsters, Inc.. Además, estuvo en competencia con Spider-Man y Star Wars: Episodio II: El ataque de los clones."
+    },
+    {
+     "t": "dato",
+     "x": "Calificación: 7,8/10"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/dreamworks-13.webp",
+     "w": 580,
+     "h": 576
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/dreamworks-14.webp",
+     "w": 459,
+     "h": 443
+    },
+    {
+     "t": "h3",
+     "x": "Simbad: la leyenda de los siete mares"
+    },
+    {
+     "t": "dato",
+     "x": "Fecha de estreno: 2 de julio de 2003"
+    },
+    {
+     "t": "p",
+     "x": "Me pareció buena, pero no se convirtió en mi favorita, debido a que en ese entonces fue la última película animada en 2D de DreamWorks. Tuvo un presupuesto de 60 millones de dólares y solo recaudó un poco más de 80 millones. Su bajo rendimiento económico fue un problema para DreamWorks, por lo que el estudio decidió dejar de hacer películas animadas en 2D y enfocarse en las de animación 3D."
+    },
+    {
+     "t": "dato",
+     "x": "Calificación: 7,3/10"
+    },
+    {
+     "t": "h3",
+     "x": "Shrek 2"
+    },
+    {
+     "t": "dato",
+     "x": "Fecha de estreno: 19 de mayo de 2004"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/dreamworks-15.webp",
+     "w": 597,
+     "h": 285
+    }
+   ]
+  },
+  {
+   "slug": "el-sonido-en-el-cine",
+   "seccion": "reportajes",
+   "titulo": "La historia del sonido en el cine",
+   "autor": "santiago-mora",
+   "origen": "https://sites.google.com/view/elsonidodelcine",
+   "bloques": [
+    {
+     "t": "img",
+     "src": "/revisteros/img/el-sonido-en-el-cine-02.webp",
+     "w": 509,
+     "h": 286
+    },
+    {
+     "t": "p",
+     "x": "El sonido en el cine comienza a desarrollarse durante los años 1920, aunque las películas comenzaron mucho antes, con directores como George Méliès. El sonido fue esencial para el cine durante muchas décadas, pero no siempre fue así. Para entender cómo llegamos al cine que conocemos actualmente, primero tenemos que conocer el cine mudo."
+    },
+    {
+     "t": "h2",
+     "x": "El cine mudo"
+    },
+    {
+     "t": "p",
+     "x": "Para mí, las películas mudas son interesantes de ver porque la forma de transmitir emociones era diferente a la que conocemos ahora, ya que se transmitía principalmente a través de los gestos, las expresiones y las emociones de los actores."
+    },
+    {
+     "t": "p",
+     "x": "Otra cosa interesante es que, en esta época, se utilizaban intertítulos para mostrar diálogos, explicar situaciones y mostrar las acciones que quería realizar cada personaje."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/el-sonido-en-el-cine-03.webp",
+     "w": 244,
+     "h": 259
+    },
+    {
+     "t": "p",
+     "x": "Existen muchas películas importantes de esta época, como El gabinete del doctor Caligari y Metrópolis. Para mí, la película que más demuestra la forma de ser del cine mudo es Nosferatu (1922), donde se muestra al temido conde Orlok. Sus gestos y movimientos son una de las principales formas de comunicar lo que ocurre, sin un solo diálogo, sin una sola palabra. También podemos encontrar películas de George Méliès, que tenían como característica un diseño de producción muy llamativo, con escenarios y elementos visuales que buscaban sorprender al público. Por eso, para mí, estas son algunas de las películas que recomiendo ver para conocer el cine mudo. Y es que el cine mudo, al igual que el cine en general, es una gran fuente de información, ya que no solo es una alternativa al cine típico comercial, sino que también es una alternativa para salir de la rutina."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/el-sonido-en-el-cine-04.webp",
+     "w": 441,
+     "h": 441
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/el-sonido-en-el-cine-05.webp",
+     "w": 300,
+     "h": 300
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/el-sonido-en-el-cine-06.webp",
+     "w": 464,
+     "h": 464
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/el-sonido-en-el-cine-07.webp",
+     "w": 388,
+     "h": 388
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/el-sonido-en-el-cine-08.webp",
+     "w": 268,
+     "h": 308
+    },
+    {
+     "t": "h2",
+     "x": "La llegada del sonido"
+    },
+    {
+     "t": "p",
+     "x": "Con el paso del tiempo, el cine comenzó a incorporar nuevas tecnologías y llegó el cine sonoro. Una de las películas más importantes de este período fue El cantante de jazz, estrenada en 1927 y protagonizada por Al Jolson."
+    },
+    {
+     "t": "p",
+     "x": "Antes y durante este proceso también aparecieron diferentes sistemas para incorporar el sonido a las películas. Uno de ellos fue Vitaphone, utilizado en producciones de Warner Bros. y en películas como Don Juan (1926) y El cantante de jazz (1927). La llegada del sonido cambió la manera de hacer películas. Los personajes podían hablar y las películas podían incorporar música y efectos sonoros sincronizados con las imágenes."
+    },
+    {
+     "t": "h2",
+     "x": "La música en el cine"
+    },
+    {
+     "t": "p",
+     "x": "La música cumplía una función muy importante en las películas mudas. Servía para entretener a la gente, emocionarla o hasta hacerla reír, además de acompañar las imágenes y ayudar a transmitir diferentes emociones."
+    },
+    {
+     "t": "p",
+     "x": "Con la llegada del cine sonoro, la música continuó teniendo un papel fundamental. La musicalización ayudó al éxito de muchas producciones y cortometrajes, incluyendo los primeros cortos de Looney Tunes."
+    },
+    {
+     "t": "p",
+     "x": "Existen muchas películas con música memorable, como E.T., Los Goonies, Gremlins y El gran dictador, además de las películas de Buster Keaton."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/el-sonido-en-el-cine-09.webp",
+     "w": 391,
+     "h": 436
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/el-sonido-en-el-cine-10.webp",
+     "w": 885,
+     "h": 1080
+    },
+    {
+     "t": "h2",
+     "x": "La animación y el sonido"
+    },
+    {
+     "t": "p",
+     "x": "Otro ejemplo importante de la evolución del cine y el sonido fue la animación. Uno de los cortometrajes importantes de Warner Bros. fue Sinkin' in the Bathtub, de 1930, donde apareció por primera vez Bosko."
+    },
+    {
+     "t": "p",
+     "x": "También fueron importantes los trabajos de Walt Disney, quien durante esos años realizó diferentes cortometrajes y desarrolló nuevas formas de combinar animación, música y sonido. Warner Bros. también desarrolló importantes personajes de animación, como el Pato Lucas, que apareció en 1937, y Bugs Bunny, que posteriormente se convertiría en uno de los personajes más conocidos del estudio. Todo esto demuestra cómo la animación también fue aprovechando las nuevas posibilidades que entregaba el sonido."
+    },
+    {
+     "t": "h2",
+     "x": "El sonido en el cine actual"
+    },
+    {
+     "t": "p",
+     "x": "Actualmente, el sonido es una parte fundamental de una película. Los diálogos, la música, los efectos y los sonidos ambientales trabajan juntos para construir una historia. El sonido envolvente y las nuevas tecnologías permiten que el espectador pueda sentirse dentro de una película. Una música puede generar emoción, un sonido puede provocar tensión y un silencio también puede ser importante para una escena. Por eso, para terminar de hablar del sonido en el cine, hay que recordar que sus inicios datan de hace más de 100 años y que desde entonces ha evolucionado constantemente. Para mí, hablar sobre la historia del sonido en el cine es una gran opción, ya que amplió mis referentes y me permitió salir de mi zona de confort. El cine mudo, que comenzó con grandes figuras como Charlie Chaplin, fue muy importante y terminó influenciando a muchos artistas y directores posteriores. La historia del cine demuestra que cada nueva tecnología también puede abrir nuevas formas de contar historias."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/el-sonido-en-el-cine-11.webp",
+     "w": 287,
+     "h": 388
+    },
+    {
+     "t": "h2",
+     "x": "Mis películas favoritas de cine mudo y sonoras"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/el-sonido-en-el-cine-12.webp",
+     "w": 453,
+     "h": 441,
+     "pie": "Nosferatu (1922)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/el-sonido-en-el-cine-13.webp",
+     "w": 1100,
+     "h": 1063,
+     "pie": "Sinkin' in the Bathtub (1930)"
+    }
+   ]
+  },
+  {
+   "slug": "series-animadas",
+   "seccion": "reportajes",
+   "titulo": "Series animadas que marcaron generaciones",
+   "autor": "joaquin-merino",
+   "origen": "https://sites.google.com/view/animadasseries",
+   "bloques": [
+    {
+     "t": "p",
+     "x": "Hubo una época en la que ver una serie animada significaba esperar frente al televisor el horario de nuestro programa favorito. No había catálogos interminables de las plataformas de streaming ni las posibilidades de ver un capítulo en cualquier momento. Había que esperar, y quizás por eso cada episodio se sentía todavía más especial. Las series animadas han marcado distintas generaciones y, más allá del entretenimiento, muchas se han convertido en parte de nuestra cultura y nuestros recuerdos. Personajes, canciones, frases y mundos imaginarios que siguen presentes incluso muchos años después de haber visto sus primeros capítulos. Durante los años 90 y principios de los 2000, la televisión fue uno de los principales espacios de encuentro entre niños y adolescentes. Después del colegio, las tardes podían estar acompañadas por series como Rugrats, Hey Arnold!, Pokémon, Las Chicas Superpoderosas o El laboratorio de Dexter. Cada producción tenía su propio estilo y personajes, pero todas compartían algo: conseguían crear un vínculo con su audiencia. Cada serie tenía un universo diferente. Algunas apostaban por la comedia, otras por la acción y otras por historias llenas de imaginación, pero no se trataba solamente de sentarse frente a una pantalla. Los personajes podían transformarse en compañeros de infancia. Sus aventuras se comentaban en el colegio, sus imágenes aparecían en juguetes, mochilas, cuadernos y videojuegos, y muchas veces las historias terminaban formando parte de la vida cotidiana."
+    },
+    {
+     "t": "p",
+     "x": "Cuando se habla de series que han atravesado generaciones, es imposible no mencionar a Los Simpson. La familia de Springfield se convirtió en uno de los grandes fenómenos de la televisión. A diferencia de muchas producciones dirigidas exclusivamente al público infantil, la serie logró conquistar a espectadores de diferentes edades gracias a su humor y sus historias basadas en la vida cotidiana. Homero, Marge, Bart, Lisa y Maggie dejaron de ser simples personajes animados para convertirse en figuras reconocidas incluso por personas que no necesariamente seguían la serie."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/series-animadas-02.webp",
+     "w": 619,
+     "h": 414
+    },
+    {
+     "t": "p",
+     "x": "Pero Los Simpson no estuvieron solos. Pokémon también logró convertirse en un fenómeno internacional, llevando a millones de niños a conocer a Pikachu y a acompañar las aventuras de Ash. Por otra parte, Rugrats presentó el mundo desde la perspectiva de un grupo de bebés, mientras que Las Chicas Superpoderosas demostraron que tres pequeñas heroínas podían convertirse en protagonistas inolvidables."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/series-animadas-03.webp",
+     "w": 516,
+     "h": 324
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/series-animadas-04.webp",
+     "w": 699,
+     "h": 438
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/series-animadas-05.webp",
+     "w": 659,
+     "h": 414
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/series-animadas-06.webp",
+     "w": 533,
+     "h": 335
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/series-animadas-07.webp",
+     "w": 713,
+     "h": 429
+    },
+    {
+     "t": "p",
+     "x": "Con el cambio de siglo llegó una nueva ola de series que rápidamente se convirtió en parte de la infancia de otra generación. Entre ellas destacó Bob Esponja, una producción que llevó las aventuras de sus personajes bajo el mar y que consiguió construir su propia identidad gracias a su humor, sus situaciones absurdas y personajes como Patricio, Calamardo, Don Cangrejo y Arenita. La serie logró algo especial: podía ser disfrutada por niños, pero muchas de sus situaciones y bromas también podían resultar entretenidas para espectadores mayores."
+    },
+    {
+     "t": "p",
+     "x": "Junto a ella aparecieron otros clásicos como Ed, Edd y Eddy, Johnny Bravo, Las sombrías aventuras de Billy y Mandy y muchas otras producciones que se convirtieron en parte de la cultura popular."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/series-animadas-08.webp",
+     "w": 597,
+     "h": 335
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/series-animadas-09.webp",
+     "w": 597,
+     "h": 335
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/series-animadas-10.webp",
+     "w": 597,
+     "h": 335
+    },
+    {
+     "t": "p",
+     "x": "La animación continuó evolucionando y nuevas producciones comenzaron a presentar historias cada vez más elaboradas. Un Show Más, Hora de Aventura, Gravity Falls y Steven Universe demostraron que una serie animada podía combinar comedia, aventura, misterio y emociones más profundas. Estas producciones encontraron una audiencia que ya no veía la animación solamente como un entretenimiento infantil. Sus personajes podían cambiar, enfrentarse a nuevos desafíos y desarrollar historias que invitaban al público a seguirlos durante años."
+    },
+    {
+     "t": "p",
+     "x": "La animación comenzó así a demostrar que no existe una edad determinada para disfrutar de una buena historia."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/series-animadas-11.webp",
+     "w": 736,
+     "h": 581
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/series-animadas-12.webp",
+     "w": 586,
+     "h": 414
+    },
+    {
+     "t": "p",
+     "x": "No todas las series consiguen permanecer en la memoria colectiva. Algunas desaparecen después de un tiempo, mientras otras continúan siendo recordadas mucho después de su estreno. Uno de los factores puede estar en sus personajes. Un protagonista carismático, un villano memorable o un grupo de amigos con personalidades muy diferentes pueden hacer que una historia sea fácil de recordar."
+    },
+    {
+     "t": "p",
+     "x": "También está la música. Muchas series tienen canciones de apertura que, incluso después de muchos años, todavía pueden ser reconocidas apenas comienzan a sonar."
+    },
+    {
+     "t": "p",
+     "x": "A esto se le suma la nostalgia. Volver a ver una serie de nuestra infancia no significa solamente recordar sus capítulos. Muchas veces significa recordar la época en que la vimos: las tardes después del colegio, los fines de semana, los amigos y la familia. Por eso, una serie puede convertirse en mucho más que un programa de televisión. La forma de consumir las series cambió radicalmente. Ya no es necesario esperar un horario determinado para ver un capítulo. Hoy es posible encontrar producciones de distintas épocas en plataformas digitales y descubrir series que quizás nunca habíamos visto cuando fueron estrenadas. Esto permitió que antiguas producciones llegaran a nuevas generaciones. Una serie creada hace décadas puede ser descubierta hoy por niños y adolescentes que la conocen por primera vez. Al mismo tiempo, quienes crecieron con ella pueden volver a verla y reencontrarse con personajes que formaron parte de sus recuerdos. La tecnología cambió la manera de ver televisión, pero no consiguió borrar el vínculo emocional que puede generar una buena historia. Quizás uno de los aspectos más interesantes de las series animadas es que pueden pasar de una generación a otra. Los personajes que acompañaron a una persona durante su infancia pueden ser presentados posteriormente a hermanos menores, hijos, sobrinos o amigos. Así, una serie deja de pertenecer exclusivamente a la época en que fue creada y pasa a formar parte de una memoria colectiva. Los nombres cambian, las plataformas evolucionan y aparecen nuevos estilos de animación, pero la capacidad de una serie para hacernos reír, sorprendernos y emocionarnos permanece. Las series animadas que marcaron generaciones no solamente dejaron personajes famosos o momentos divertidos. También dejaron recuerdos. Para muchos, representan la época en que la televisión era parte fundamental de la rutina y en que una tarde podía convertirse en una aventura simplemente al encender la pantalla. Tal vez esa es la razón por la que, incluso años después, basta con escuchar una canción, reconocer un personaje o recordar una escena para volver unos segundos a aquella época.Porque las series animadas pueden cambiar con el tiempo, pero algunas consiguen permanecer. No fueron solamente dibujos que vimos de niños. Fueron parte de nuestra infancia y, por eso, siguen viviendo en nuestra memoria."
+    }
+   ]
+  },
+  {
+   "slug": "ciencia-ficcion",
+   "seccion": "reportajes",
+   "titulo": "Ciencia ficción: el futuro que imaginamos",
+   "autor": "simon-hernandez",
+   "origen": "https://sites.google.com/view/ficcionciencia",
+   "bloques": [
+    {
+     "t": "enlace",
+     "url": "https://drive.google.com/file/d/1zx-C0LJT_8gwycN26cCKHx828CIsd0b5/view",
+     "titulo": "Ver la entrevista en video"
+    },
+    {
+     "t": "p",
+     "x": "La ciencia ficción, género tan querido por todos, ha estado presente en la historia del cine desde hace muchos años. Desde autos voladores, armaduras tecnológicas como las de RoboCop y Terminator, y las mucamas robot de Los Supersónicos —clásico de culto que nuestra generación vio tiempo después—, hasta la cantidad de referencias y memes que han generado películas como Volver al Futuro, con sus teorías alocadas sobre cómo sería nuestra vida mucho tiempo después."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-02.webp",
+     "w": 735,
+     "h": 413
+    },
+    {
+     "t": "p",
+     "x": "Terminator nos planteó por primera vez un dilema sobre qué podría pasar cuando la IA se rebela, porque el ser humano le da demasiado poder para expresarse. En esta película, Arnold Schwarzenegger es el poderoso Terminator del año 2029, que desea destruir nuestra especie. Además, tiene escenas emblemáticas y de culto, como: «Hasta la vista, baby»."
+    },
+    {
+     "t": "p",
+     "x": "¿Cómo no incluir Volver al Futuro, una película de culto para nuestra generación, que buscaba predecir nuestro futuro con viajes en el tiempo, tablas voladoras y el uso de energías de la naturaleza como combustible?"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-03.webp",
+     "w": 736,
+     "h": 413
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-04.webp",
+     "w": 735,
+     "h": 413
+    },
+    {
+     "t": "p",
+     "x": "Esta película de culto es muy conocida por el terror visceral que causa y por mostrar la ambición humana y el deseo de poseer. Pero lo que rompe ese ciclo es Punk Head, un alien terrorífico que sale del portal al terminar de armar el cubo del dolor, un poderoso artefacto capaz de conceder deseos a quien lo arme."
+    },
+    {
+     "t": "p",
+     "x": "RoboCop nos dio uno de los mejores héroes de la ficción de los años 80, con efectos recreados en aquella época y con los recursos que había disponibles. El protagonista es un policía cyborg que debe combatir el crimen y el mal, mostrando su invulnerabilidad a las balas y los cuchillos gracias a su poderosa armadura robótica."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-05.webp",
+     "w": 736,
+     "h": 413
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-06.webp",
+     "w": 1100,
+     "h": 618
+    },
+    {
+     "t": "p",
+     "x": "2001: Odisea en el espacio nos trajo el concepto de las naves espaciales y los viajes a otros planetas. Si te gustan los juegos de rol, esta película es uno de los grandes referentes. Otro aspecto destacado de Odisea en el espacio son las máquinas del futuro, sus sonidos y el clásico chiste de los mil botones en la consola."
+    },
+    {
+     "t": "p",
+     "x": "Mother es una película que nos muestra un futuro donde la humanidad no nace mediante crías vivas, sino a través de máquinas incubadoras que dan vida a la especie humana. Está inspirada en las fantasías de la bioingeniería, donde los genes se moldean en computadoras para eliminar las enfermedades y alcanzar la pureza. Además, cuestiona si un robot puede ser madre."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-07.webp",
+     "w": 450,
+     "h": 253
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-08.webp",
+     "w": 627,
+     "h": 352
+    },
+    {
+     "t": "p",
+     "x": "El protagonista es un policía interpretado por Will Smith, quien debe investigar un caso relacionado con un robot que se rebeló y obtuvo conciencia, además de liberarse de su código. Esta película propone un universo muy vinculado a la tecnología, pero también muestra los riesgos que trae su mal uso y la posible rebelión de las IA."
+    },
+    {
+     "t": "p",
+     "x": "Ghost in the Shell nos propone un mundo muy vinculado a la tecnología, al punto de que los humanos ya trabajan junto a androides sin saber que lo son. La protagonista es una androide que trabaja para el gobierno, eliminando a otros androides que causan caos en la ciudad."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-09.webp",
+     "w": 1100,
+     "h": 618
+    },
+    {
+     "t": "h2",
+     "x": "La ciencia ficción, nuestras expectativas y el futuro de la humanidad"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-10.webp",
+     "w": 660,
+     "h": 660
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-11.webp",
+     "w": 736,
+     "h": 736
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-12.webp",
+     "w": 735,
+     "h": 735
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-13.webp",
+     "w": 736,
+     "h": 736
+    },
+    {
+     "t": "p",
+     "x": "A lo largo del tiempo, la ciencia ficción nos ha presentado dos caras del progreso tecnológico: una positiva, llena de esperanza, descubrimientos y posibilidades, y otra negativa, marcada por el miedo, la desigualdad y las consecuencias de nuestros propios avances. Desde las tecnologías láser hasta la inteligencia artificial, muchas de las ideas que antes parecían fantasías hoy se están convirtiendo en realidad."
+    },
+    {
+     "t": "p",
+     "x": "Considero que las personas que vieron estas películas cuando eran jóvenes probablemente imaginaron un futuro lleno de esperanza, donde la humanidad viviría una nueva era de cambios y avances revolucionarios. Quizás pensaban en ciudades futuristas, máquinas llenas de botones, estructuras de aluminio, trajes espaciales y, sobre todo, la posibilidad de viajar al espacio. Para algunos, estas historias serían simplemente entretenimiento, pero para otros representarían una ventana hacia un futuro que parecía estar cada vez más cerca."
+    },
+    {
+     "t": "p",
+     "x": "Hoy podemos reconocer que algunas de aquellas expectativas se cumplieron parcialmente. Tenemos inteligencia artificial, robots, avances médicos, exoesqueletos y tecnologías que permiten explorar el espacio. También existen investigaciones sobre nanobots y nuevas formas de tratar enfermedades complejas, como el cáncer. Sin embargo, siento que la realidad está lejos de alcanzar aquella utopía tecnológica que imaginaban nuestros padres y abuelos. Muchas de estas tecnologías siguen siendo costosas, limitadas o inaccesibles para una gran parte de la población."
+    },
+    {
+     "t": "p",
+     "x": "Un aspecto que considero especialmente importante es que la ciencia ficción no solamente imaginó los beneficios de estos avances, sino también sus posibles consecuencias. La inteligencia artificial, por ejemplo, puede ayudarnos a mejorar la ortografía, desarrollar ideas y facilitar el trabajo de escritores y guionistas. Sin embargo, también ha generado preocupación por la sustitución laboral, la generación masiva de contenido de baja calidad y el impacto que puede tener sobre los artistas y su reputación. Incluso ha provocado nuevas discusiones sobre la honestidad académica y el uso de estas herramientas en las universidades. A esto se suma el contenido repetitivo y los llamados brainrots, que reflejan una cara menos positiva de la tecnología y del consumo digital."
+    },
+    {
+     "t": "p",
+     "x": "También podemos encontrar estas contradicciones en obras como Fallout, que presenta un mundo que alguna vez estuvo lleno de promesas tecnológicas, pero que terminó convertido en un páramo desértico y urbano. Para mí, representa muy bien cómo el progreso puede convivir con la pobreza, la desigualdad y la destrucción. Por otro lado, Dune muestra una humanidad que terminó pagando las consecuencias de su propia ambición y dependencia tecnológica, mientras que Depredador presenta el miedo a encontrarnos con civilizaciones alienígenas cuya tecnología y capacidad de combate superan ampliamente las nuestras."
+    },
+    {
+     "t": "p",
+     "x": "Aunque estas obras tienen enfoques diferentes, considero que todas terminan planteando una preocupación similar: ¿qué posibilidades tenemos los seres humanos frente a un mundo o una civilización mucho más avanzada que nosotros? La ciencia ficción ha explorado ese temor a través del cine, la literatura, el arte, la moda y el imaginario colectivo, especialmente durante las décadas de 1980 y 1990, cuando muchas tecnologías parecían casi divinas e inimaginables."
+    },
+    {
+     "t": "p",
+     "x": "Personalmente, pienso que la humanidad ha conseguido acercarse a una pequeña parte de aquel futuro que imaginábamos, pero todavía existe una enorme distancia entre lo que podemos inventar y lo que realmente podemos ofrecer a toda la sociedad. Podemos soñar con automóviles voladores, robots sirvientes, viajes espaciales y medicinas capaces de curar enfermedades que antes eran mortales, pero seguimos enfrentándonos a problemas como la escasez de recursos, el desempleo y el acceso desigual a la tecnología."
+    },
+    {
+     "t": "p",
+     "x": "Mi reflexión final es que hemos imaginado una utopía tecnológica en la que la humanidad podría evolucionar hasta superar muchas de sus limitaciones. Sin embargo, cuando comenzamos a acercarnos a ese futuro, nos encontramos con una pared invisible: nuestros propios recursos, nuestra economía, nuestras ambiciones y nuestra incapacidad para distribuir los beneficios del progreso de manera justa."
+    },
+    {
+     "t": "p",
+     "x": "Creo que el mayor error sería pensar que una tecnología más avanzada necesariamente significa una humanidad mejor. Podemos llegar a desarrollar herramientas capaces de sanar tejidos, prolongar la vida o explorar otros planetas, pero eso no significa que dejemos de ser mortales, de sufrir o de cometer errores. Incluso los avances más extraordinarios podrían acelerar nuestra propia destrucción si no sabemos utilizarlos responsablemente."
+    },
+    {
+     "t": "p",
+     "x": "Por eso, considero que la ciencia ficción ha dejado una pregunta que sigue siendo tan interesante como inquietante: ¿cómo nos veremos dentro de mil años? Quizás tengamos muchas de las tecnologías que antes parecían imposibles, pero la verdadera incógnita no será cuánto habrá avanzado nuestra tecnología, sino si nosotros, como humanidad, habremos aprendido a estar a la altura de ella."
+    },
+    {
+     "t": "yt",
+     "id": "IqvRDhW-XVA",
+     "titulo": "Robocop (1987) | Official Trailer | MGM Studios"
+    },
+    {
+     "t": "yt",
+     "id": "i7fWfzaCaDA",
+     "titulo": "Terminator 2 Official Trailer 1991"
+    },
+    {
+     "t": "yt",
+     "id": "T5irwIozazw",
+     "titulo": "BLADE (1998) Classic 35mm Trailer [4K ULTRA HD] Wesley Snipes"
+    },
+    {
+     "t": "yt",
+     "id": "vF1fPjLZNrU",
+     "titulo": "Los Supersónicos (Español Latino)"
+    },
+    {
+     "t": "yt",
+     "id": "rubRpPgbY_w",
+     "titulo": "Akira 1988 Opening Bike scene"
+    },
+    {
+     "t": "yt",
+     "id": "8RF09G8Ymqg",
+     "titulo": "Ghost in the Shell (1995 Movie) Official IMAX Trailer - Mamoru Oshii, Masamune Shirow"
+    },
+    {
+     "t": "yt",
+     "id": "k0i2QnbIzA0",
+     "titulo": "Volver al Futuro (1985) Película Completa en Español | Película De Acción | Datos y Explicación"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-14.webp",
+     "w": 300,
+     "h": 404,
+     "pie": "Blade"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-15.webp",
+     "w": 1000,
+     "h": 1346,
+     "pie": "Terminator"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-16.webp",
+     "w": 1012,
+     "h": 1349,
+     "pie": "RoboCop"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-17.webp",
+     "w": 1100,
+     "h": 1467,
+     "pie": "Volver al futuro"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-18.webp",
+     "w": 341,
+     "h": 512,
+     "pie": "Ghost in the Shell"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-19.webp",
+     "w": 961,
+     "h": 1456,
+     "pie": "Akira"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-20.webp",
+     "w": 449,
+     "h": 674,
+     "pie": "I Am Mother"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-21.webp",
+     "w": 341,
+     "h": 512,
+     "pie": "Los Supersónicos"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-22.webp",
+     "w": 426,
+     "h": 597,
+     "pie": "Black Mirror"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-23.webp",
+     "w": 999,
+     "h": 1400,
+     "pie": "No tengo boca y debo gritar"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-24.webp",
+     "w": 1100,
+     "h": 1526,
+     "pie": "Dead Space"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-25.webp",
+     "w": 241,
+     "h": 334,
+     "pie": "Scorn"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-26.webp",
+     "w": 425,
+     "h": 600,
+     "pie": "Evangelion"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-27.webp",
+     "w": 1000,
+     "h": 1430,
+     "pie": "Mazinger Z"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-28.webp",
+     "w": 446,
+     "h": 640,
+     "pie": "Robotech"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-29.webp",
+     "w": 730,
+     "h": 1041,
+     "pie": "Mobile Suit Gundam"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-30.webp",
+     "w": 259,
+     "h": 384,
+     "pie": "Pacific Rim"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-31.webp",
+     "w": 621,
+     "h": 920,
+     "pie": "Fallout: New Vegas"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-32.webp",
+     "w": 992,
+     "h": 1473,
+     "pie": "Masked Rider"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-33.webp",
+     "w": 238,
+     "h": 353,
+     "pie": "BioShock"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-34.webp",
+     "w": 703,
+     "h": 1104,
+     "pie": "Astro Boy"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-35.webp",
+     "w": 349,
+     "h": 547,
+     "pie": "Dune"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-36.webp",
+     "w": 1100,
+     "h": 1732,
+     "pie": "Alita: Battle Angel"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/ciencia-ficcion-37.webp",
+     "w": 667,
+     "h": 1055,
+     "pie": "Yo, robot"
+    }
+   ]
+  },
+  {
+   "slug": "como-surgen-las-peliculas",
+   "seccion": "reportajes",
+   "titulo": "¿Cómo surgen las películas?",
+   "autor": "santiago-mora",
+   "origen": "https://sites.google.com/view/como-surgen-las-pelculas",
+   "bloques": [
+    {
+     "t": "img",
+     "src": "/revisteros/img/como-surgen-las-peliculas-02.webp",
+     "w": 1100,
+     "h": 1100
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/como-surgen-las-peliculas-03.webp",
+     "w": 1100,
+     "h": 1100
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/como-surgen-las-peliculas-04.webp",
+     "w": 740,
+     "h": 740
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/como-surgen-las-peliculas-05.webp",
+     "w": 463,
+     "h": 463
+    },
+    {
+     "t": "p",
+     "x": "Una película parte de una idea. Luego, esa idea es aprobada y se escribe el guión, donde se desarrolla la historia y se crean los personajes. Después comienza el casting y se eligen los actores que participarán en la película. En el caso de una película con actores reales, también se eligen las locaciones, el director de fotografía y los demás integrantes del equipo. Los actores ensayan sus escenas y, finalmente, comienza el rodaje. Cuando la película termina de grabarse, empieza la etapa de postproducción. En esta parte se trabaja en la edición, se elige al compositor y se incorporan la música, los efectos visuales y otros elementos necesarios para terminar la película. Finalmente, se estrena en los cines o en plataformas de streaming, dependiendo del estudio y de la distribución que se quiera dar al proyecto."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/como-surgen-las-peliculas-06.webp",
+     "w": 1006,
+     "h": 675
+    },
+    {
+     "t": "p",
+     "x": "Hacer una película requiere mucho trabajo y la participación de muchas personas. Hay quienes piensan que hacer una película es fácil, pero se equivocan. Se necesita literalmente una aldea para realizarla. Detrás de una producción trabajan directores, productores, actores, directores de fotografía, editores, compositores, diseñadores de sonido y especialistas en efectos visuales, entre muchos otros profesionales. Cada uno cumple una función importante para que la película finalmente pueda llegar a la pantalla."
+    },
+    {
+     "t": "p",
+     "x": "Hay muchas películas que se realizan con presupuestos más pequeños. A estas producciones se las conoce como cine independiente. Generalmente, cuentan con menos recursos económicos que las grandes producciones de Hollywood y pueden tener mayor libertad para desarrollar sus propias ideas. Sin embargo, el cine independiente también puede tener una fuerte visión de autor, al igual que películas de grandes directores como Paul Thomas Anderson o Alejandro González Iñárritu. Por otro lado, existen las grandes superproducciones, que pueden llegar a tener presupuestos de entre 100 y 200 millones de dólares, o incluso más. Estas películas destinan grandes cantidades de dinero a la producción, los efectos especiales y el marketing, buscando llegar a un público masivo. En cuanto a los presupuestos, algunas películas han logrado realizarse con cantidades relativamente pequeñas de dinero, como El proyecto de la bruja de Blair y Actividad paranormal. En cambio, otras producciones han necesitado inversiones enormes. Por ejemplo, Star Wars: Episodio VII tuvo un presupuesto muy elevado, mientras que Titanic costó alrededor de 200 millones de dólares, una cifra altísima para su época. También podemos mencionar Digger, la película de Alejandro González Iñárritu, cuyo presupuesto se estima entre 125 y 180 millones de dólares."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/como-surgen-las-peliculas-07.webp",
+     "w": 300,
+     "h": 319
+    },
+    {
+     "t": "h3",
+     "x": "Digger: una idea que nació hace varios años"
+    },
+    {
+     "t": "p",
+     "x": "Un ejemplo interesante es Digger, la película sobre un magnate petrolero interpretado por Tom Cruise."
+    },
+    {
+     "t": "p",
+     "x": "La idea surgió en 2015, por parte de su director, Alejandro González Iñárritu, mientras terminaba su película El renacido, protagonizada por Leonardo DiCaprio. En ese momento se le ocurrió la idea de una comedia protagonizada por Tom Cruise, que todavía no tenía título."
+    },
+    {
+     "t": "p",
+     "x": "Pasaron los años e Iñárritu siguió trabajando en el ámbito audiovisual con películas como Bardo, falsa crónica de unas cuantas verdades, protagonizada por el actor hispano-mexicano Daniel Giménez Cacho. Hasta que Tom Cruise recibió una llamada de Iñárritu para hablarle de su proyecto personal: Digger."
+    },
+    {
+     "t": "h3",
+     "x": "Wes Anderson y su forma de hacer cine"
+    },
+    {
+     "t": "p",
+     "x": "Si hablamos de directores que trabajan con presupuestos más moderados, podemos mencionar a Wes Anderson, quien suele realizar películas con presupuestos de entre 30 y 40 millones de dólares."
+    },
+    {
+     "t": "p",
+     "x": "Por ejemplo, en Asteroid City, Wes Anderson decidió hacer una película diferente y con una propuesta muy personal. Para esta ocasión, Anderson tuvo que filmar durante la pandemia de COVID-19, en 2021, con actores recurrentes de su filmografía, como Bill Murray, Tilda Swinton, Jason Schwartzman y Scarlett Johansson."
+    },
+    {
+     "t": "p",
+     "x": "En La crónica francesa, Anderson filmó la película en 2019. Bill Murray, por ejemplo, grabó sus escenas en solamente dos días."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/como-surgen-las-peliculas-08.webp",
+     "w": 386,
+     "h": 393
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/como-surgen-las-peliculas-09.webp",
+     "w": 396,
+     "h": 400
+    },
+    {
+     "t": "h3",
+     "x": "Boyhood: una película que tardó 12 años en realizarse"
+    },
+    {
+     "t": "p",
+     "x": "También hay películas que tienen procesos de realización muy diferentes. Un ejemplo es Boyhood, que tardó 12 años en grabarse y mostró a su protagonista desde la infancia hasta la adultez."
+    },
+    {
+     "t": "p",
+     "x": "La película se rodó entre 2002 y 2013. Lo particular es que fue filmada mientras los niños actores crecían, lo cual representó todo un desafío para su director, Richard Linklater. Durante esos años también pudo ver crecer a su propia hija, quien participa en la película."
+    },
+    {
+     "t": "p",
+     "x": "A Linklater se le ocurrió Boyhood como un proyecto muy personal. Incluso pensó en otros títulos antes de decidirse por el definitivo, como Younghood."
+    },
+    {
+     "t": "p",
+     "x": "Por eso esta película tardó tanto tiempo en rodarse: su director estuvo acompañando durante todos esos años el crecimiento de sus protagonistas, especialmente el de Mason, desde la niñez hasta convertirse en adulto."
+    },
+    {
+     "t": "p",
+     "x": "Para mí, la película es tan buena porque refleja cómo uno va madurando a lo largo de la vida. Por eso fue un éxito de crítica y demuestra que Linklater es un gran cineasta, tanto en el medio audiovisual como en el cinematográfico."
+    },
+    {
+     "t": "p",
+     "x": "Creo que cuando se arriesga con ideas innovadoras logra hacer grandes películas. En el caso de Boyhood, no solo estamos frente a una gran película, sino también ante una muestra de que todavía existen cineastas que siguen apostando por ideas diferentes en un mundo donde abundan los remakes, es decir, los refritos. Además, comparar una película independiente como Boyhood requiere analizar distintos aspectos, no solamente la historia y el guión, sino también el presupuesto y la manera en que se realizó. En este caso, se nota que es una producción más independiente y con menos presupuesto que las grandes producciones de Hollywood. Volviendo a su realización, Boyhood es todo un viaje desde la niñez hasta la adultez y un excelente ejemplo de una producción que demoró años en hacerse y concretarse."
+    },
+    {
+     "t": "h3",
+     "x": "Bardo: una producción durante la pandemia"
+    },
+    {
+     "t": "p",
+     "x": "Otro ejemplo es Bardo, falsa crónica de unas cuantas verdades, película de Alejandro González Iñárritu, filmada en marzo de 2021 en los Estudios Churubusco, durante la pandemia. La película fue realizada bajo los protocolos sanitarios del coronavirus, con mascarillas y alcohol gel. En la postproducción, Iñárritu también trabajó en distintos aspectos de la película, como la música, para la cual contó con el compositor Bryce Dessner, quien creó parte de los temas que se escuchan a lo largo del filme."
+    },
+    {
+     "t": "p",
+     "x": "La película tuvo distintas versiones: una de 165 minutos y otra de 159 minutos, que fue la versión oficial difundida por Netflix. La versión original duraba casi 170 minutos, es decir, cerca de tres horas."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/como-surgen-las-peliculas-10.webp",
+     "w": 699,
+     "h": 735
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/como-surgen-las-peliculas-11.webp",
+     "w": 495,
+     "h": 327
+    },
+    {
+     "t": "h3",
+     "x": "31 Minutos: efectos especiales y marionetas"
+    },
+    {
+     "t": "p",
+     "x": "Otro ejemplo es 31 Minutos: la película, cuyo rodaje en Chile comenzó durante el verano de 2007.Sus efectos especiales fueron realizados con distintas técnicas, incluyendo efectos visuales digitales, como el chroma key, además de efectos prácticos y marionetas. Esta producción demuestra que una película puede combinar distintas técnicas para construir su mundo visual y dar vida a sus personajes."
+    },
+    {
+     "t": "h2",
+     "x": "Los efectos especiales: ¿cómo se crean las escenas imposibles?"
+    },
+    {
+     "t": "p",
+     "x": "Los efectos especiales son una parte muy importante del cine y han evolucionado con el paso del tiempo, incorporando nuevas técnicas y tecnologías. Un ejemplo interesante es Gravedad, una película que utilizó una gran cantidad de efectos visuales digitales y pantallas verdes para recrear el espacio. Gran parte de sus escenas se realizaron en estudios de grabación, utilizando tecnología que permitió construir imágenes que habrían sido muy difíciles de conseguir mediante una filmación tradicional."
+    },
+    {
+     "t": "p",
+     "x": "Esto demuestra cómo los efectos especiales permiten crear mundos, situaciones y escenas que serían prácticamente imposibles de realizar en la realidad. También existen otras técnicas, como los efectos prácticos, las maquetas, el chroma key y los dobles de acción, que siguen siendo importantes en las producciones cinematográficas."
+    },
+    {
+     "t": "h2",
+     "x": "Wildwood: la ambición de la animación stop motion"
+    },
+    {
+     "t": "p",
+     "x": "Otro ejemplo es Wildwood, una de las producciones más ambiciosas del estudio Laika, responsable de películas como Coraline y El cadáver de la novia. Esta película representa un proyecto muy ambicioso para el estudio, ya que varios de sus personajes fueron construidos utilizando materiales como la cerámica. Su producción comenzó en 2021, en Portland, Oregón, donde se encuentra el estudio Laika. El director de fotografía fue Caleb Deschanel, quien trabajó en las imágenes que posteriormente fueron combinadas con elementos digitales, como el fuego y el agua. La realización de este tipo de películas requiere mucha paciencia y minuciosidad, ya que los personajes deben ser fotografiados cuadro por cuadro. En la animación stop motion se pueden necesitar 24 fotografías para conseguir un segundo de movimiento. Sin lugar a dudas, se trata de un proyecto muy ambicioso para Laika, que requirió varios años de desarrollo y producción."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/como-surgen-las-peliculas-12.webp",
+     "w": 723,
+     "h": 1024
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/como-surgen-las-peliculas-13.webp",
+     "w": 723,
+     "h": 1024
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/como-surgen-las-peliculas-14.webp",
+     "w": 683,
+     "h": 967
+    },
+    {
+     "t": "h2",
+     "x": "Flow: otra manera de hacer animación"
+    },
+    {
+     "t": "p",
+     "x": "En cuanto a películas con una técnica de animación diferente, podemos hablar de Flow, que tardó varios años en desarrollarse y realizarse. La película fue creada por su propio director, quien también estuvo a cargo de la música, el guion, la dirección y la edición. Para su montaje se utilizó el software Avid Media Composer. Es un ejemplo interesante porque demuestra que una película puede realizarse con un equipo más reducido y utilizando herramientas digitales diferentes a las de las grandes producciones de animación."
+    },
+    {
+     "t": "h2",
+     "x": "Birdman: el desafío del plano secuencia"
+    },
+    {
+     "t": "p",
+     "x": "Otro ejemplo es Birdman, cuyo rodaje comenzó en 2013. En esta película, Iñárritu se desafió a utilizar una técnica visual que hiciera parecer que toda la historia estaba filmada en un único plano secuencia."
+    },
+    {
+     "t": "p",
+     "x": "Aunque la película tiene cortes ocultos y distintas tomas unidas mediante el montaje, el resultado final da la sensación de que la cámara nunca deja de grabar. La música fue obra del multipremiado baterista y músico Antonio Sánchez, quien incorporó una composición basada principalmente en la batería, que se convirtió en una parte muy importante de la identidad de la película. La fotografía estuvo a cargo de Emmanuel Lubezki, colaborador frecuente de Iñárritu, quien creó una estética y una identidad visual propias para la película. En cuanto al montaje, participaron Stephen Mirrione y otros integrantes del equipo de edición."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/como-surgen-las-peliculas-15.webp",
+     "w": 600,
+     "h": 821
+    },
+    {
+     "t": "h2",
+     "x": "El renacido: una de las producciones más difíciles de Iñárritu"
+    },
+    {
+     "t": "p",
+     "x": "Otro ejemplo es la realización de El renacido, cuyo rodaje comenzó en 2015. Su filmación tuvo muchas complicaciones debido a las condiciones climáticas y a las dificultades de trabajar en exteriores. La fotografía estuvo nuevamente a cargo de Emmanuel Lubezki, con quien Iñárritu realizó múltiples tomas de algunas escenas, utilizando luz natural y buscando una imagen muy particular. En cuanto a la música, esta fue compuesta por Ryuichi Sakamoto y Alva Noto, entre otros colaboradores. La película también contó con importantes efectos visuales, como los utilizados para representar al oso que ataca a Hugh Glass y los paisajes nevados. Los efectos especiales digitales fueron proporcionados por empresas como Industrial Light & Magic. Sin lugar a dudas, El renacido fue una de las películas más complicadas de realizar en la carrera de Iñárritu. Su producción requirió el trabajo de cientos de personas, dobles de acción y un enorme esfuerzo por parte de todo el equipo. También significó un gran desafío para Leonardo DiCaprio, quien interpretó a Hugh Glass y finalmente obtuvo su primer premio Oscar como mejor actor por este papel. La película fue un importante paso en la carrera de Iñárritu, un director que ya había realizado obras como Amores perros, protagonizada por Gael García Bernal; Babel; Biutiful, de 2010, protagonizada por Javier Bardem; y Birdman, protagonizada por Michael Keaton."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/como-surgen-las-peliculas-16.webp",
+     "w": 485,
+     "h": 485
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/como-surgen-las-peliculas-17.webp",
+     "w": 334,
+     "h": 334
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/como-surgen-las-peliculas-18.webp",
+     "w": 441,
+     "h": 441
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/como-surgen-las-peliculas-19.webp",
+     "w": 490,
+     "h": 490
+    },
+    {
+     "t": "h2",
+     "x": "Cuando un rodaje se convierte en un problema"
+    },
+    {
+     "t": "p",
+     "x": "No todas las películas tienen rodajes fáciles. En algunas ocasiones, las producciones enfrentan problemas climáticos, dificultades con los actores, accidentes y situaciones que pueden retrasar mucho el trabajo. Un ejemplo sería Apocalypse Now, cuya filmación en Filipinas fue muy complicada. Un tifón destruyó parte de los decorados, el protagonista Martin Sheen sufrió un infarto y Marlon Brando llegó al set con un notable sobrepeso y sin haberse aprendido el guión. Todo esto provocó grandes dificultades durante la producción."
+    },
+    {
+     "t": "p",
+     "x": "Otro ejemplo es El resplandor, donde Stanley Kubrick llevó al límite psicológico a la actriz Shelley Duvall, obligándola a repetir numerosas veces algunas escenas. Una de las más conocidas es la escena del bate de béisbol, que requirió una gran cantidad de tomas. Estos ejemplos muestran que hacer una película no siempre es un proceso sencillo y que detrás de algunas producciones existen historias muy difíciles para quienes participaron en ellas. Este fue mi reportaje para revisteros, como muchos saben, hacer una película es difícil y muchas veces no todo puede salir bien pero siempre el camino es un arte para aprender y para saber que puedes aprender de tus errores y aunque te equivoques siempre puedes saber que sin importar la persona que seas siempre aprender a ser cine y no importa si es que eres un cineasta principiante o de primer nivel por eso les pregunto a ustedes que rodaje conocen que haya salido mal? su respuesta la puedan dejar acá"
+    }
+   ]
+  },
+  {
+   "slug": "la-ia-y-sus-influencias",
+   "seccion": "reportajes",
+   "titulo": "La IA generativa: ¿un peligro para la sociedad?",
+   "autor": "santiago-mora",
+   "origen": "https://sites.google.com/view/laiaysusinflencias",
+   "bloques": [
+    {
+     "t": "img",
+     "src": "/revisteros/img/la-ia-y-sus-influencias-02.webp",
+     "w": 736,
+     "h": 736
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/la-ia-y-sus-influencias-03.webp",
+     "w": 490,
+     "h": 490
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/la-ia-y-sus-influencias-04.webp",
+     "w": 700,
+     "h": 700
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/la-ia-y-sus-influencias-05.webp",
+     "w": 736,
+     "h": 736
+    },
+    {
+     "t": "p",
+     "x": "La IA generativa es un peligro para la sociedad, como dicen muchos, pero para otros puede ser útil en algunas ocasiones. Una inteligencia artificial (IA) puede salirse de control, por más simple que parezca, ya sea al pedirle algo mediante un prompt o al solicitarle algún favor, incluso de tipo cinematográfico. La IA ha sido tema de conversación desde hace varios años. Pero la pregunta aquí es: ¿podemos evitar caer en la tentación de la IA o simplemente es una moda pasajera? En 2021, durante la pandemia, comenzó a surgir un nuevo fenómeno viral. Un video realizado con archivos de Paul McCartney y el cantante estadounidense Beck, quienes aparecían cantando Find My Way, sorprendió a muchas personas por lo rejuvenecido que se veía el exintegrante de los Beatles. Desde entonces, los videos realizados con IA comenzaron a ganar popularidad y esta tecnología empezó a utilizarse en diferentes ámbitos."
+    },
+    {
+     "t": "p",
+     "x": "La IA generativa también comenzó a utilizarse para resolver problemas matemáticos mediante prompts y para responder preguntas. Por ejemplo, si antes querías saber algo sobre una película, tenías que buscarlo en Google. Ahora, ChatGPT o Gemini pueden ayudarte a encontrar información de manera más fácil, aunque hay personas que prefieren seguir utilizando Google."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/la-ia-y-sus-influencias-06.webp",
+     "w": 1100,
+     "h": 506
+    },
+    {
+     "t": "p",
+     "x": "Sin embargo, la IA también ha traído problemas, ya que puede reemplazar algunos trabajos humanos. Antes, múltiples compañías trabajaban en la realización de una sola película, especialmente en los efectos especiales, pero ahora la inteligencia artificial permite generar imágenes y escenas mediante prompts. Esto puede afectar a las personas que trabajan en áreas como los efectos visuales, la animación y otras disciplinas creativas."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/la-ia-y-sus-influencias-07.webp",
+     "w": 736,
+     "h": 396
+    },
+    {
+     "t": "p",
+     "x": "El cine también ha mostrado diferentes maneras de imaginar la inteligencia artificial. Stanley Kubrick, con 2001: Una odisea del espacio, de 1968, y Steven Spielberg, con Inteligencia artificial, del año 2001, exploraron este tema desde distintas perspectivas. Un ejemplo es HAL 9000, de 2001: Una odisea del espacio, una computadora que es representada como una máquina peligrosa dentro de una nave espacial."
+    },
+    {
+     "t": "p",
+     "x": "Para mí, la IA generativa puede tener un buen uso si se utiliza de manera correcta y adecuada en diferentes proyectos, especialmente para fines informativos, tareas escolares, correcciones matemáticas o para corregir errores en imágenes, ya sea para publicidad u otros trabajos. Sin embargo, no creo que deba utilizarse para reemplazar la creatividad en proyectos cinematográficos, animaciones o producciones artísticas."
+    },
+    {
+     "t": "p",
+     "x": "También me preocupa el uso de la IA en la animación. Películas como Hexed, de Disney, han sido tema de conversación por los cambios que se han comentado sobre su producción, su historia y su dirección. Además, se ha criticado a Disney por sus diseños y por la posible utilización de IA en sus animaciones, como Frozen y Zootopia. Para mí, la IA puede afectar la creatividad de los escritores y artistas a la hora de crear historias originales."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/la-ia-y-sus-influencias-08.webp",
+     "w": 736,
+     "h": 413
+    },
+    {
+     "t": "p",
+     "x": "Otro ejemplo es Pixar con WALL-E, del año 2008, dirigida por Andrew Stanton. En esta película se muestra un futuro distópico donde las personas viven dependiendo de la tecnología, lo que también nos invita a pensar en las consecuencias de nuestros avances tecnológicos y en la realidad que podría ocurrir en el futuro. Volviendo a la IA, ¿es buena idea usarla? No exactamente, pero es una herramienta que puede ayudar en muchas cosas, aunque hay que tener cuidado con lo que se le pide y con lo que puede generar."
+    },
+    {
+     "t": "p",
+     "x": "La música también está siendo afectada por la inteligencia artificial. Ahora es posible crear una canción mediante un prompt, sin necesidad de trabajar con músicos o una orquesta como se hacía tradicionalmente. Esto puede facilitar algunas cosas, pero también genera dudas sobre el trabajo de quienes se dedican a la música."
+    },
+    {
+     "t": "p",
+     "x": "En conclusión, la IA es una herramienta algo dudosa, pero curiosa, que nunca dejará de sorprendernos. Aunque a veces puede ser útil, también puede convertirse en un problema si se utiliza de manera incorrecta. Nos guste o no, tendremos que aprender a convivir con las nuevas tecnologías. Para mí, la IA generativa puede ser una herramienta útil para responder preguntas difíciles, corregir párrafos, resolver problemas matemáticos o mejorar imágenes, pero no para reemplazar el trabajo creativo en el cine, la animación, los efectos especiales o la música. Creo que quienes quieran aprender animación deberían seguir el camino de aprender a utilizar un software de animación y desarrollar sus propias habilidades, en lugar de depender de la IA para crear sus trabajos. No todo lo que hace la inteligencia artificial es malo, pero tampoco todo puede ser visto de manera positiva."
+    },
+    {
+     "t": "p",
+     "x": "Soy Santiago Mora y este ha sido mi reportaje sobre la inteligencia artificial. Espero que lo hayan disfrutado y que tengan en cuenta que la IA no es mala en sí misma, sino una herramienta que puede utilizarse de manera correcta y adecuada, siempre teniendo cuidado con lo que hacemos y con lo que le pedimos."
+    }
+   ]
+  },
+  {
+   "slug": "la-invitacion",
+   "seccion": "peliculas",
+   "titulo": "La invitación, de Olivia Wilde",
+   "autor": "santiago-mora",
+   "origen": "https://sites.google.com/view/lainvitacin",
+   "bloques": [
+    {
+     "t": "p",
+     "x": "La invitación es una película que funciona tanto como remake de un filme español de 2020 como comedia estadounidense de 2026. Escrita, dirigida y protagonizada por Olivia Wilde, cuenta con Seth Rogen como coprotagonista, además de Penélope Cruz y Edward Norton como los vecinos y actores secundarios. Fue estrenada en los cines estadounidenses el 26 de junio de 2026, un mes antes de su estreno en salas chilenas el 2 de julio."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/la-invitacion-02.webp",
+     "w": 770,
+     "h": 770
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/la-invitacion-03.webp",
+     "w": 415,
+     "h": 415
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/la-invitacion-04.webp",
+     "w": 407,
+     "h": 407
+    },
+    {
+     "t": "p",
+     "x": "Lo que hace que La invitación sobresalga entre las demás películas y refritos del verano hollywoodense es, primero que nada, su guion. Contó con el trabajo de la actriz y comediante de Parks and Recreation (Rashida Jones) —quien no solo ha actuado en películas como Toy Story 4 y Espías a escondidas, entre otras comedias gringas del montón, sino que tiene un gran talento y dote actoral para la comedia— junto al escritor y guionista estadounidense Will McCormack. Ellos fueron parte clave en esta película."
+    },
+    {
+     "t": "p",
+     "x": "Ambientada en Estados Unidos, la historia sigue a Ángela y Joe, una expareja que vive en un departamento en San Francisco. Mientras la vida de Ángela es de color de rosas, la de Joe es un poco más tranquila pero a la vez agitada. Ambos tienen diferencias personales y reciben la invitación de Piña y Hawk (interpretados por Penélope Cruz y Edward Norton)."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/la-invitacion-05.webp",
+     "w": 452,
+     "h": 391
+    },
+    {
+     "t": "p",
+     "x": "La película es una comedia y, a la vez, una alegoría sobre cómo quieres vivir tu vida y si eres realmente feliz haciendo lo que haces. Eso es lo que sentimos al ver a Joe, el personaje de Seth Rogen, quien hace el papel de un típico esposo desempleado que odia su vida y tiene que estudiar y soportar a sus alumnos de la universidad. Ese es el sentimiento al ver la vida de Joe, un personaje que claramente no tiene un rumbo claro y no quiere ver a su esposa Ángela (Olivia Wilde)."
+    },
+    {
+     "t": "p",
+     "x": "La música, compuesta por Devon Hayes, le aplica un plus extra a esa relación quebrada de una pareja cuyo matrimonio terminó hace rato. La banda sonora no solo hace énfasis en la relación de Joe y Ángela, sino que les da un desarrollo rápido pero efectivo para lograr su reconciliación al final del filme tocando el piano, lo cual conecta profundamente con la tristeza y la ira que sienten al fingir que todo está bien."
+    },
+    {
+     "t": "p",
+     "x": "Además, la película tiene un mejor ritmo que el filme anterior de Wilde, No te preocupes cariño, estrenado hace ya 4 años en 2022 (¡cómo pasa el tiempo!). En fin, la verdadera enseñanza de La invitación, yo creo, es que no tenemos que cargarnos de exigencias y debemos ser más maduros con nosotros mismos; estamos bajo nuestras propias metas y lo que queremos cumplir. En cuanto a lo que quiere enseñar Olivia Wilde, es la viva muestra de cómo a veces nuestros vecinos pueden ser nuestros peores miedos, o cómo nosotros mismos nos podemos convertir en lo que no queremos ser."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/la-invitacion-06.webp",
+     "w": 365,
+     "h": 477
+    },
+    {
+     "t": "p",
+     "x": "En conclusión, La invitación no solo muestra la relación de una expareja, sino lo sobresaliente que puede ser Olivia Wilde. Cuatro años atrás te saca una película horrible, nada buena, y cuatro años después te sorprende con una obra maestra que no solo homenajea de forma hermosa a Diane Keaton, sino que le rinde un tributo fiel y emotivo. Porque La invitación no es solo una carta de amor a Diane Keaton, sino un homenaje hermoso que vale mucho la pena ver. Se las recomiendo si están hartos del cine de superhéroes actual y quieren refrescarse; créanme, es muy entretenida de principio a fin. Ya es su decisión si van a ver La invitación, porque tanto las actuaciones de Olivia Wilde, Seth Rogen y Edward Norton son increíbles en cuanto al desarrollo de los personajes. Cada vez se siente más vivo el estímulo y la carga emocional del personaje de Joe. En cuanto a la comedia, la película te hará reír y llorar al mismo tiempo debido a la gran dirección de Wilde, que transmite un mensaje sobre la vida y la emoción psicológica que sufren los personajes."
+    },
+    {
+     "t": "p",
+     "x": "Sin lugar a dudas, es una de las mejores películas no solo de 2026, sino de la década de los 2020. Créanme, si quieren ver una película emotiva con un ritmo liviano y un mensaje hermoso de principio a fin, esta película lo tiene todo: drama, comedia y muchos mensajes simbólicos, como el personaje de Edward Norton y su monólogo al final del filme sobre el origen de su nombre. Para mí, esta película es una carta de amor al cine y un gran homenaje a la ya mencionada Diane Keaton, quien falleció en octubre de 2025, 9 meses antes del estreno."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/la-invitacion-07.webp",
+     "w": 489,
+     "h": 479
+    },
+    {
+     "t": "p",
+     "x": "La verdad, yo no tenía tantas expectativas; pensaba que iba a ser otra película del montón o de una calidad monótona como No te preocupes cariño. Me pareció una gran sorpresa porque no esperaba reírme tanto. La comedia era un género inexplorado por la directora desde La noche de las nerds (2019), su debut en Hollywood donde tenía menos experiencia y un presupuesto bajo. Financieramente, la recaudación de esta nueva entrega fue alta, superando por poquito a Lady Bird de Greta Gerwig. Y en el apartado musical (a diferencia de No te preocupes cariño, cuya música la hizo el dos veces ganador del Óscar, John Powell), la partitura de Devon Hayes fusiona el ritmo del violín con lo que sienten los personajes. Por ejemplo, la música de Joe es interpretada por un violín en constante avance, mostrando no solo su inocencia, sino la idea de sentirse solo y no tener a alguien que lo entienda como Ángela. La música es una metáfora para entender a estos personajes resignados de su vida cotidiana."
+    },
+    {
+     "t": "p",
+     "x": "Para mí, ver esta película fue como recordar el matrimonio de mis papás, ya que ellos a veces también peleaban y tenían sus problemas conmigo y mi hermano. Eso es lo que puedo deducir y reseñar de este análisis de La invitación (2026), dirigida por Olivia Wilde. Estoy seguro de que ganará alguna nominación en los próximos Óscar porque tiene un guión perfectamente equilibrado y un elenco increíble."
+    },
+    {
+     "t": "p",
+     "x": "Espero que les haya gustado este reporte para Revisteros. Soy Santiago Mora y este ha sido mi informe de este mes de agosto de 2026. Porque elegiste hablar de este tema la invitación para mi fue una forma de y una muestra de que olivia wilde todavía puede ser una gran cineasta sí puede que tenga algún defecto pero siguiera siendo una gran directora."
+    }
+   ]
+  },
+  {
+   "slug": "christopher-nolan",
+   "seccion": "peliculas",
+   "titulo": "Christopher Nolan",
+   "autor": "santiago-mora",
+   "origen": "https://sites.google.com/view/cristopher-nolan",
+   "bloques": [
+    {
+     "t": "img",
+     "src": "/revisteros/img/christopher-nolan-02.webp",
+     "w": 480,
+     "h": 543
+    },
+    {
+     "t": "p",
+     "x": "Christopher Nolan es un director, guionista y escritor británico-estadounidense, conocido por películas como Memento, Batman inicia, Batman: El caballero oscuro, Interstellar, La Odisea y Oppenheimer. Ha trabajado con Bill Irwin en el papel de criaturas o monstruos, con Matt Damon, Tom Holland, Zendaya, Robert Pattinson, Anne Hathaway, entre otros, además de Michael Caine en sus primeras películas. En el apartado musical suele colaborar con Ludwig Göransson y con Hans Zimmer, este último en la composición de filmes como Interstellar."
+    },
+    {
+     "t": "p",
+     "x": "Christopher Nolan es considerado uno de los mejores de su generación en cuanto a la forma de hacer cine, ya que no solo hace películas para entretener a la gente, sino por puro amor al arte en general. Nolan suele rodar muchas de sus obras en formato IMAX. Un ejemplo es La Odisea, filmada en su totalidad con cámaras IMAX para capturar la esencia que el director quería representar en pantalla, como la escena del Cíclope o la del viaje de Odiseo. Además, normalmente graba las escenas en sets reales o directamente con los actores, buscando una forma orgánica de improvisar los diálogos."
+    },
+    {
+     "t": "p",
+     "x": "Por eso La Odisea es un caso especial. No solo hizo enfurecer a cierta gente al saberse que Helena de Troya sería interpretada por una actriz negra —lo cual me parece enojarse por puras tonterías, ya que no creo que sea un problema que el personaje sea interpretado por una mujer de diferente color de piel, además de que aparece muy pocos minutos en pantalla, haciendo que la polémica tenga aún menos sentido—, sino que la película es especial porque tiene un elenco increíble. No solo te entretiene, sino que te muestra la verdadera odisea de Homero y la de su director para llevar la historia a la pantalla grande."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/christopher-nolan-03.webp",
+     "w": 678,
+     "h": 452
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/christopher-nolan-04.webp",
+     "w": 678,
+     "h": 452
+    },
+    {
+     "t": "p",
+     "x": "En cuanto a Interstellar, la película habla de la paradoja temporal que vive un astronauta interpretado por Matthew McConaughey. Lo que nos quiere mostrar es el paso del tiempo: cómo para los astronautas son un par de minutos y para los demás son un par de años o días. La dilatación del tiempo está increíblemente bien explorada. La música de Hans Zimmer encaja perfectamente, ya que no solo aborda el miedo del protagonista de perder a su hija tras estas dilataciones temporales, sino que toca la ansiedad y el miedo a cambiar por tu propio bien."
+    },
+    {
+     "t": "p",
+     "x": "En conclusión, Nolan tiene muchos paralelismos en su filmografía, desde la problemática relación entre padre e hija en Interstellar, hasta el miedo de perder a tu tripulación en su película más reciente, La Odisea. Eso es todo lo que se puede decir de Christopher Nolan: un visionario que, con 13 películas estrenadas, sigue haciendo cine y maravillándonos con sus historias (Interstellar, La Odisea, Oppenheimer, entre otras)."
+    },
+    {
+     "t": "p",
+     "x": "Otro típico colaborador de Nolan es Christian Bale, quien interpreta a Batman / Bruce Wayne en la trilogía del superhéroe. Él interpreta a un personaje que busca venganza tras la muerte de sus padres; Bruce Wayne es descrito como un personaje sanguinario dispuesto a hacer justicia y encarar la verdad cueste lo que cueste. La gran interpretación de Bale muestra la verdadera naturaleza del personaje y cómo la violencia afecta a sus enemigos, como el Joker. Para mí, Christian Bale es uno de los mejores y más versátiles actores de la generación milenial. Su interpretación no solo es digna de Batman, sino que le rinde un homenaje impecable al personaje de DC Comics; por eso, para mí, es la mejor adaptación de un personaje de esta editorial y lo hace un superhéroe diferente al resto, con un pasado oscuro que lo acecha."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/christopher-nolan-05.webp",
+     "w": 1002,
+     "h": 813
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/christopher-nolan-06.webp",
+     "w": 359,
+     "h": 359
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/christopher-nolan-07.webp",
+     "w": 414,
+     "h": 414
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/christopher-nolan-08.webp",
+     "w": 429,
+     "h": 429
+    },
+    {
+     "t": "p",
+     "x": "Otros colaboradores habituales son Matt Damon, quien suele interpretar a personajes antagónicos o principales; Anne Hathaway, quien suele hacer los papeles femeninos; y Bill Irwin, encargado de hacer criaturas y robots. Este último actor es un conocido payaso y especialista en trajes que ha participado en varias películas usando disfraces o botargas. También está Tom Holland, quien debutó con Nolan en La Odisea interpretando al hijo de Odiseo. Para mí, su interpretación es más o menos buena, ya que fácilmente podrías cambiarlo por otro actor y la película no cambiaría en nada. Su actuación es tan monótona y sin alma que el papel pudo haberse aprovechado de mejor manera; para mí es el punto más débil del filme. Sin embargo, La Odisea en sí es muy entretenida, explorando un lado más oscuro y político del relato homérico."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/christopher-nolan-09.webp",
+     "w": 486,
+     "h": 451
+    },
+    {
+     "t": "p",
+     "x": "En conclusión, Christopher Nolan es uno de los mejores directores de su generación. No solo aprovecha las cámaras IMAX para crear historias y ser un visionario, sino que hace relatos que conectan con la audiencia y muestran una faceta más madura de su parte y de su equipo creativo. Ya no es solo una historia personal, sino un viaje de autodescubrimiento. Esto no solo demuestra lo mucho que puede hacer con formatos y sonido envolvente, sino que lo consolida como un referente tanto argumental como cinéfilamente. Los guiones de Nolan siempre tienen algo en común: un personaje en un viaje, en una odisea, en una historia que te engancha, te mantiene atento y te ayuda a reflexionar con muchos mensajes psicológicos. Siempre pone como punto clave a personajes como Odiseo, quien se arrepiente de no haber salvado a su gente o de no haber vuelto a tiempo ante una amenaza mayor."
+    },
+    {
+     "t": "p",
+     "x": "Por eso, la escena del Cíclope me asustó, pero logró algo que el cine no lograba en mí hace mucho tiempo: generar tensión y miedo, pero también tristeza por la pobre criatura (el Cíclope Polifemo). Él no quería sufrir, solo quería compañía y ser parte de algo más grande, aunque su forma de ser fuera buscar un soldado para comer. Aunque para algunos suene repulsivo o gore, la verdad es que así era la época de los griegos. Nolan logra una escena increíble con un suspenso que te deja al borde del asiento. La música de Ludwig Göransson te pone los pelos de punta y ayuda mucho a transmitir lo que el director busca en ese momento en la cueva, con los griegos rodeados por un gigante que los supera en fuerza. Sumado a la espectacular actuación de Bill Irwin, la escena es un deleite visual que demuestra el compromiso de Nolan al rodar en una cueva real."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/christopher-nolan-10.webp",
+     "w": 416,
+     "h": 366
+    },
+    {
+     "t": "p",
+     "x": "Otra escena que debo admitir que me dejó impactado es en la que la bruja Circe convierte con hechicería y engaño a la tripulación de Odiseo en cerdos. Fue bastante brígido verla, ya que muestra el punto débil de sus guerreros: la comida y las tentaciones. Para mí, esta escena es tan perfecta que expone la verdadera forma de ser de Odiseo y su miedo a perder a sus hombres. Muestra su lucha interior por salir de un lugar al que no pertenece y regresar a su hogar."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/christopher-nolan-11.webp",
+     "w": 738,
+     "h": 414
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/christopher-nolan-12.webp",
+     "w": 399,
+     "h": 224
+    },
+    {
+     "t": "p",
+     "x": "En conclusión, La Odisea es un viaje personal sobre Nolan, un trayecto de autodescubrimiento para encontrar una faceta más íntima y multifacética del director. Por eso, para mí, Christopher Nolan seguirá siendo uno de los mejores directores del cine independiente. Soy Santiago Mora y este ha sido mi reportaje en Revisteros."
+    },
+    {
+     "t": "p",
+     "x": "Por último, les recomiendo que vayan a ver La Odisea; créanme que no se arrepentirán, vale mucho la pena. Tiene una historia entretenida, una calidad de producción increíble y una fotografía espectacular. Aunque para algunos sea poco histórica, es una película genial que fusiona lo mejor de la mitología griega con el sello de Nolan. Tardó años en rodarse y merece ser vista en IMAX o 4DX, tal como la concibió su director, con la increíble banda sonora de Ludwig Göransson que genera tensión y muestra un lado más minimalista. Se las recomiendo para que disfruten y aprendan de la cultura que empapa al espectador, sumado a las actuaciones de Matt Damon, Anne Hathaway, Tom Holland y Robert Pattinson. Le doy un 10 de 10: una película épica para apagar el cerebro y disfrutar de una gran tarde de cine."
+    }
+   ]
+  },
+  {
+   "slug": "digger",
+   "seccion": "peliculas",
+   "titulo": "Digger: una de las mejores películas de lo que va de 2026",
+   "autor": "santiago-mora",
+   "origen": "https://sites.google.com/view/diggger",
+   "bloques": [
+    {
+     "t": "img",
+     "src": "/revisteros/img/digger-02.webp",
+     "w": 1100,
+     "h": 1630
+    },
+    {
+     "t": "p",
+     "x": "Digger es la más reciente película de Alejandro González Iñárritu, pero ¿quién es Alejandro González Iñárritu? Este director de 60 años ha dirigido nueve películas hasta la fecha, desde Amores perros, Babel y Birdman hasta El renacido. Además, ha obtenido cinco premios Óscar, y sus películas normalmente tocan temas sensibles y filosóficos."
+    },
+    {
+     "t": "p",
+     "x": "Las críticas han sido mixtas con respecto a la película. Mientras algunos elogian la banda sonora incidental de Cosmo Sheldrake y la fotografía de Emmanuel «Chivo» Lubezki, otros critican el guión, mientras que también hay quienes elogian las actuaciones de Tom Cruise, John Goodman y Sandra Hüller."
+    },
+    {
+     "t": "p",
+     "x": "En general, la película tiene al público actual muy dividido entre quienes la aman y quienes le tiran basura al trabajo de Iñárritu. A mí me gustó la película debido a su sinopsis. En ella, Digger Rockwell, un magnate millonario del petróleo, debe embarcarse en una misión para deshacer el caos que provocó."
+    },
+    {
+     "t": "p",
+     "x": "Para empezar, como cada película de Iñárritu, esta tiene simbolismos, y esto se nota desde el primer plano cerrado en el que conocemos a Digger Rockwell, un magnate codicioso que, en realidad, es un actor llamado Curtis Markson. Este trabaja en una obra de teatro llamada Fossil Fools y lucha por encontrar a su hija, quien desapareció durante un vuelo a Jamaica. Mientras tanto, vemos a Curtis, alias Digger Rockwell, provocar un desastre medioambiental en la obra para convertirse en el salvador de la humanidad."
+    },
+    {
+     "t": "p",
+     "x": "Aquí notamos un patrón: Curtis no quiere terminar la obra, solo quiere estar con su hija, pese a las altas exigencias de Hannah, la directora de la obra, interpretada por la actriz británica Sophie Wilde."
+    },
+    {
+     "t": "p",
+     "x": "Aquí también hay varios elementos que recuerdan a Birdman, protagonizada por Michael Keaton, desde la obra de teatro hasta la puesta en escena. Incluso hay una escena que a más de un cinéfilo le recordará a Magnolia, por el escenario caótico y disparatado donde transcurre la acción. En ella, se ven múltiples personas en un juicio que juzgan abiertamente a Digger Rockwell, lo cual podría ser una referencia a la escena más conocida de la ya mencionada Magnolia."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/digger-03.webp",
+     "w": 414,
+     "h": 414
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/digger-04.webp",
+     "w": 414,
+     "h": 414
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/digger-05.webp",
+     "w": 359,
+     "h": 359
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/digger-06.webp",
+     "w": 359,
+     "h": 359
+    },
+    {
+     "t": "p",
+     "x": "En cuanto al personaje de Kenny Rockwell, interpretado por Jesse Plemons, él es el sobrino y creador de la obra Fossil Fools. También juega un rol muy importante dentro de la historia de Digger, alias Curtis Markson, porque lo ayuda a localizar a su hija, Hope. Para mí, Digger es una película bastante buena porque se siente como una idea original en un mundo lleno de refritos, remakes e ideas desechadas a la basura. Se siente bien ver algo bueno, algo refrescante, de Alejandro González Iñárritu, porque realmente vale la pena. Es una película entretenida que te muestra un lado más político e idealista de Iñárritu, tanto en sus personajes como en su historia."
+    },
+    {
+     "t": "p",
+     "x": "Esto es algo que muchas películas de hoy en día parecen olvidar, pues pecan de falta de originalidad y terminan siendo puros remakes o secuelas. Además, sientes lo que va sintiendo el personaje a medida que avanza la historia. Por eso, yo opino que Digger no merece el hate ni tampoco la desaprobación de la crítica. Merece ser una película más respetada y tratada con más cariño. Para mí, Digger es una de las mejores películas de lo que va de este 2026, y no solo por el guión, sino también por su mensaje. La frase «Perfora o muere» es un ejemplo de lo que significa ser Digger Rockwell y de lo que tuvo que sufrir Tom Cruise para estar en ese papel. Por eso, yo recomiendo que vayan a verla y que vayan con su propia opinión, para que salgan de la sala con sus propias conclusiones. Para mí, Iñárritu es un director excelente, que sabe que su público ama sus películas y que tiene mucho talento. A esta película le doy un 10/10. Es una película que sí puede ser caótica y desenfrenada, pero que seguramente más de un cinéfilo, como yo, disfrutará."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/digger-07.webp",
+     "w": 452,
+     "h": 454
+    },
+    {
+     "t": "p",
+     "x": "Soy Santiago Mora y esta ha sido mi crítica de Digger. Ahora les recomiendo que vayan a verla en los siguientes cines:"
+    },
+    {
+     "t": "lista",
+     "items": [
+      "Cinépolis La Reina: Cinépolis Chile",
+      "Cine El Biógrafo: elbiografo.cl/cine"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "¡Vayan a ver Digger y formen su propia opinión!"
+    }
+   ]
+  },
+  {
+   "slug": "caballo-salvaje-nueve",
+   "seccion": "peliculas",
+   "titulo": "Caballo salvaje nueve (Wild Horse Nine)",
+   "autor": "santiago-mora",
+   "origen": "https://sites.google.com/view/caballo-salvaje-nueve",
+   "bloques": [
+    {
+     "t": "img",
+     "src": "/revisteros/img/caballo-salvaje-nueve-02.webp",
+     "w": 390,
+     "h": 390
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/caballo-salvaje-nueve-03.webp",
+     "w": 429,
+     "h": 429
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/caballo-salvaje-nueve-04.webp",
+     "w": 501,
+     "h": 501
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/caballo-salvaje-nueve-05.webp",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "t": "p",
+     "x": "Wild Horse Nine es una película de Martin McDonagh cuyo desarrollo comenzó en el año 2025 y que actualmente se encuentra en cines. La producción contó inicialmente con actores como Mark Ruffalo, Sam Rockwell y John Malkovich. Posteriormente, Ruffalo dejó el elenco y fue reemplazado por Steve Buscemi. La filmación comenzó en el aeropuerto Arturo Merino Benítez, en Santiago de Chile, y también se realizaron grabaciones en un club de rayuela de la ciudad. Además, parte de la película fue filmada en Rapa Nui. Su rodaje terminó el 28 de abril de 2025 y posteriormente comenzó la etapa de postproducción. La historia trata sobre unos agentes de la CIA que viajan a la Isla de Pascua. En primer lugar, considero que la película está realmente bien hecha. Tiene un guión que te deja pegado a la pantalla y la música de Carter Burwell genera mucha tensión, además de mostrar un lado más oscuro de los personajes. Un ejemplo es el personaje del agente secreto interpretado por John Malkovich, que sufre de cáncer y realmente quiere morir. El repertorio musical de la película también incluye la música de Violeta Parra, una gran referente musical chilena, con su icónica canción Gracias a la vida."
+    },
+    {
+     "t": "p",
+     "x": "La película juega mucho con la pérdida de un ser querido, tanto metafóricamente como audiovisualmente. También aborda lo que ocurrió en Chile durante septiembre de 1973, en el contexto del golpe de Estado. La actuación de Mariana Di Girolamo es increíble y la dirección de arte es, sin lugar a dudas, un gran acierto en esta película. También las motivaciones de los personajes son un punto clave. Por ejemplo, MJ es considerado uno de los villanos de la película y está detrás del secuestro de la mujer de Lee Chesterfield. Esta es una de las motivaciones de villano mejor desarrolladas que he visto hasta ahora en una película de Martin McDonagh. Esto hace que MJ sea un villano tan memorable. Por eso, esta película me parece, hasta ahora, lo más destacable de noviembre de este año 2026. Destaco su profundo mensaje sobre la pérdida de un ser querido, como ocurre en el caso de Chris, el personaje de John Malkovich, que tiene cáncer y quiere morir. El cáncer es una enfermedad bastante complicada para el ser humano, ya que puede afectar gravemente su salud e incluso acabar con su vida."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/caballo-salvaje-nueve-06.webp",
+     "w": 1100,
+     "h": 618
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/caballo-salvaje-nueve-07.webp",
+     "w": 987,
+     "h": 554
+    }
+   ]
+  },
+  {
+   "slug": "historia-de-los-videojuegos",
+   "seccion": "a-fondo",
+   "titulo": "La historia de los videojuegos: desde Atari hasta la guerra de los 16 bits",
+   "autor": "francisco-canales",
+   "origen": "https://sites.google.com/view/videojuegoshistoria1",
+   "bloques": [
+    {
+     "t": "p",
+     "x": "De todos los medios de entretenimiento que han existido, ninguno se ha hecho más grande hasta ahora que los videojuegos. ¿Pero cómo comenzó este hobby? ¿Y cuántos géneros existen? Pues hoy lo descubriremos."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/historia-de-los-videojuegos-02.webp",
+     "w": 648,
+     "h": 810
+    },
+    {
+     "t": "h2",
+     "x": "Acto 1. La era de Atari"
+    },
+    {
+     "t": "p",
+     "x": "Todo comenzó en 1972 con unos programadores del Valle de Sillicon que abandonaron sus trabajos de ingenieros para seguir sus sueños de crear videojuegos. Para esto, fundaron su propia empresa. Su creador sería Nolan Bushnell, quien, con solo 28 años y unos 600.000 dólares, fundó la empresa conocida como Atari. Con solo tres personas crearon el que es considerado por muchos el primer videojuego: Pong, un juego sencillo donde dos rectángulos de color blanco se pasaban la «pelota» hacia la cancha rival y, al golpear la pared, esta rebotaba hacia el otro lado. Aunque técnicamente no fue el primer videojuego, sí fue el primero en tener relevancia y uno de los primeros en llegar al público, ya que por ese entonces los videojuegos solo eran herramientas para probar los procesadores de las computadoras."
+    },
+    {
+     "t": "p",
+     "x": "Para ver si su pequeño producto vendía bien, lo probaron en un bar. Lo pusieron en una especie de máquina tragamonedas. El resultado fue que los clientes hacían filas para poder jugar, hasta el punto de que la máquina se rompió por todas las monedas que entraban. ¡Estaba llena! Con este éxito, el presidente de Atari, Nolan Bushnell, alquiló el edificio más barato: una pista de patinaje en desuso. Allí montaría su fábrica de videojuegos. Con 100 máquinas al día, que se distribuyeron por todo el país, en poco tiempo consiguieron reunir 1.000.000 de dólares. Pero esto solo era el comienzo."
+    },
+    {
+     "t": "p",
+     "x": "Los trabajadores de Atari querían que Pong pudiera jugarse en las casas de los clientes y Nolan dijo que adelante. Con los recursos que obtuvieron, crearon un dispositivo que se conectaba a los televisores y que permitía jugar Pong en ellos. Así nació la primera consola del mundo, la Atari Pong de 1975. Y, como era de esperar, fue un éxito total. Atari continuó creando nuevos videojuegos y contratando a más gente, principalmente programadores destacados. Nolan incentivaba a sus empleados a que fueran creativos y a que, si creían que podían hacer realidad una idea, la llevaran a cabo. Esto causó una oleada de juegos. Atari estaba en su punto máximo; nadie podía hacerle frente, o eso creían."
+    },
+    {
+     "t": "p",
+     "x": "Pero por estas fechas, una empresa llamada Magnavox denunció a Atari. ¿La razón? Aparentemente, su primer juego, Pong, era una copia de uno de sus juegos. Y sí, dije juegos: en 1968, un hombre llamado Ralph Baer había creado una serie de juegos y una consola para una feria, con el apoyo de Magnavox. Uno de ellos, el Odyssey, era muy similar a Pong. Y vaya, ¡qué casualidad!, uno de los desarrolladores que hizo Pong estaba en la lista de invitados de la feria. Por lo que Magnavox demandó a Atari por plagio. Después de cuatro años de pleito, Atari reconoció las patentes de Ralph y le pagó a Magnavox una cantidad razonable de dinero. Pero incluso con ese inconveniente, Atari seguía siendo el rey de los juegos en casa, por lo que la siguiente amenaza tenía que venir del extranjero."
+    },
+    {
+     "t": "p",
+     "x": "En Japón se lanzó un juego que la estaba rompiendo en las máquinas: un juego donde tenías que pelear contra naves alienígenas con un tanque. Space Invaders, lanzado en 1978, había nacido. La respuesta de Atari fue crear sus propios juegos espaciales y de disparos. Esto dio lugar a otros éxitos como Asteroids y Battlezone, lo cual llamó la atención de muchos jóvenes y adultos que, en sus ratos libres, iban a los arcades para divertirse. Esto, a su vez, causó un revuelo entre los padres y la prensa, que tildaban a estos lugares de ser un nido de mala gente. Para resolver esto, Atari creó una nueva consola capaz de almacenar múltiples juegos gracias a unos cartuchos y que, en lugar de una mesa donde estaban los controles, tenía unos pequeños controles llamados joysticks. Así nació la VCS (Video Computer System), la segunda consola de videojuegos, que se vendía como pan caliente en invierno. Incluso lograron hacerse con los derechos de Space Invaders para su consola. Con todo esto, Atari se volvió la empresa que más rápido había crecido en la historia de los Estados Unidos, pero todo lo que sube tiene que bajar."
+    },
+    {
+     "t": "h2",
+     "x": "Acto 2. El fin de Atari"
+    },
+    {
+     "t": "p",
+     "x": "El éxito de Atari atrajo a varios inversionistas, entre ellos Warner Bros., que adquirió Atari por 32.518.360 dólares. Sin embargo, esto desembocó en el fin de la empresa. Los de Warner no entendían la filosofía de Atari y no les gustaba su rumbo empresarial."
+    },
+    {
+     "t": "p",
+     "x": "Tras una serie de decisiones tomadas por Warner que dañaron la cultura empresarial de Atari, Nolan Bushnell dejó la empresa. El genio que fundó un imperio ahora estaba fuera de la industria. Pero los problemas recién comenzaban. Bajo la nueva dirección, muchos de sus desarrolladores más valorados empezaron a ser subestimados."
+    },
+    {
+     "t": "p",
+     "x": "Uno de ellos, David Crane, y otros tres desarrolladores importantes dejaron la empresa y fundaron la suya propia: Activision. Ellos crearon uno de los mayores éxitos de ese entonces, Pitfall, el cual se vendió como pan caliente y reanimó el espíritu de los videojuegos que se creía perdido. Sin embargo, eso también dio paso a uno de los mayores fracasos de los videojuegos, uno que casi mata a la industria. Atari, tratando de replicar el éxito de Pitfall, se hizo con los derechos de E.T. para crearle un juego para las Navidades. Así nació el juego de E.T., considerado por muchos el peor videojuego de la historia. Millones de copias vendidas fueron tiradas a la basura. Incluso las que no fueron vendidas las enterraron en el desierto de Chihuahua. Fue tanta la decepción que puso en duda el futuro de los videojuegos y le costó a Warner unas pérdidas de 290.342 dólares. En 1984, Warner Bros. desmanteló Atari, poniendo fin a los videojuegos en Norteamérica, pero no en el resto del mundo."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/historia-de-los-videojuegos-03.webp",
+     "w": 654,
+     "h": 819
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/historia-de-los-videojuegos-04.webp",
+     "w": 600,
+     "h": 461
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/historia-de-los-videojuegos-05.webp",
+     "w": 453,
+     "h": 643
+    },
+    {
+     "t": "h2",
+     "x": "Acto 3. La era de las computadoras"
+    },
+    {
+     "t": "p",
+     "x": "A principios de los 80, unos gemelos británicos que aún iban a la escuela estaban por revolucionar la industria de los videojuegos.Los hermanos Philip y Andrew Oliver eran unos chicos con pocos amigos a los que les encantaban las matemáticas y la computación. Estos no tenían una consola debido a que sus padres las consideraban poco educativas, pero lo que sí tenían eran computadoras que usaban para hacer sus deberes. Ellos se dieron cuenta de que podían crear sus propios juegos en su computador. Y mira qué casualidad, acababa de estrenarse una serie de ordenadores baratos para que cualquiera los pudiera usar. Empezaron su desarrollo sin que nadie los ayudara y, con el tiempo, entendieron cómo hacerlo realidad. Ellos vieron que el principal problema de las maquinitas era que, para seguir jugando, tenían que introducir una moneda en la máquina, pero con sus juegos solo era necesario presionar un botón y volver a empezar. De este modo, podían jugar las horas que quisieran."
+    },
+    {
+     "t": "p",
+     "x": "Para 1982, con solo 13 años, presentaron su primer videojuego a una revista especializada. El juego se llamaba Run Runner. A los chicos les pagaron 64,30 libras esterlinas, que serían unos 85,86 dólares estadounidenses. Nada mal para unos chicos de escuela."
+    },
+    {
+     "t": "p",
+     "x": "Luego les ofrecieron salir en la tele y aceptaron. En ese programa tenían que hacer un dibujo para un videojuego, pero ellos fueron más lejos e hicieron un videojuego en sí. Tras eso, les llegaron un montón de ofertas para adquirir sus juegos. Así, el hobby de los gemelos se convirtió en una pequeña compañía en la que, después de ir a la escuela, trabajaban en sus juegos. Pero el dinero que ganaban era muy poco, pese a que la revista distribuía sus juegos por todo el país. Cuando cumplieron 18 años, sus padres les insistieron en que consiguieran un trabajo de verdad y fueran a la universidad. Sin embargo, uno de sus profesores logró persuadir a los padres para que les dieran un año y permitieran que su pasión se convirtiera en un negocio. Todo cambió cuando conocieron a los hermanos Richard y Davy Darling. Ellos comenzaron a hacer juegos desde los 11 o 12 años y estaban muy inconformes con cómo los desarrolladores ganaban tan poco y las empresas se llenaban los bolsillos. Por lo que se juntaron los cuatro y fundaron su propia empresa llamada Codemasters, con la cual empezaron a vender sus propios juegos. Los ponían en un casete y los distribuían por correo. Gracias a esto, vendieron miles de copias y tuvieron éxitos como Super Robin Hood, que vendió 150.000 copias. Pero su mayor éxito fue Dizzy, que fue uno de los juegos más vendidos de la compañía. Vendió miles de copias, tanto que los hermanos Darling compraron un Ferrari cada uno. Les llegaron varios trabajos hechos por fans y esto sentó las bases de la compañía y de los videojuegos para computadoras. Pero la verdadera revolución aún estaba por llegar, y no a manos de los británicos, sino por una N de color rojo."
+    },
+    {
+     "t": "h2",
+     "x": "Acto 4. Un nuevo rey"
+    },
+    {
+     "t": "p",
+     "x": "En Japón, el éxito de los videojuegos se volvió un fenómeno cultural. Una empresa llamada Nintendo, que durante cien años se había dedicado a la creación de hanafudas (naipes japoneses), decidió entrar en el mundo de los videojuegos al ver su éxito. Y entre todos los desarrolladores había uno que destacaba entre todos."
+    },
+    {
+     "t": "p",
+     "x": "Shigeru Miyamoto fue, sin duda, uno de los mejores desarrolladores y una de las mejores cosas que le podían pasar a Nintendo. ¿Pero quién es este hombre? Miyamoto creció en Sonobe, una pequeña ciudad de la provincia cerca de Kioto, en una familia tradicional japonesa. Lo que realmente destaca de él es su gran imaginación. Miyamoto mencionó que parte de su infancia fue la inspiración para los juegos que ha creado."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/historia-de-los-videojuegos-06.webp",
+     "w": 441,
+     "h": 535
+    },
+    {
+     "t": "p",
+     "x": "En 1980 se unió a Nintendo a los 20 años, en la ciudad de Kioto. Anteriormente, a Shigeru no le interesaba la programación, pero su padre le insistió para que consiguiera trabajo. El segundo golpe de suerte vendría de Estados Unidos, con una gran demanda de videojuegos. Nintendo, que tenía una pequeña base en Seattle, quería un trozo de ese pastel, ya que por esta época Atari seguía siendo el rey. Así que trajeron a Norteamérica un juego que había sido muy exitoso en Japón, llamado Radar Scope, para obtener ganancias."
+    },
+    {
+     "t": "p",
+     "x": "Pero lo que funcionó en un lugar probablemente no funcione en otro, ya que el juego fue un fracaso. Desesperados, llamaron al desarrollador más novato, Miyamoto, para que hiciera un juego que reemplazara a Radar Scope. Él se dio a la tarea de observar a los jugadores norteamericanos y se preguntó: ¿por qué un juego no podía contar historias? Así comenzó a crear los primeros bocetos de su juego, donde un gorila gigante secuestra a una chica y un hombre de gorra roja la tiene que rescatar. Así nació Donkey Kong. Pero, para no arriesgarse de nuevo, probaron el juego en un bar, tal como hizo Atari una década atrás. El juego resultó ser una máquina de dinero constante, por lo que rápidamente lo distribuyeron. El éxito fue tremendo: se convirtió en un juego de culto, vendió más de 100 millones de dólares solo en el primer año y Donkey Kong (el gorila) se convirtió en una mascota reconocida que tuvo su propia serie de juegos, pero eso es otra historia. Pero la cosa solo acaba de comenzar. En 1983, Nintendo sacó una consola doméstica pensada para los estadounidenses: la Nintendo Entertainment System, o NES, para abreviar. Tras el colapso de Atari, muchos creían que la idea de una nueva consola era muy arriesgada, pero Nintendo contaba con un arma secreta. Miyamoto reutilizó al hombre de gorra roja, le puso otro nombre, le dio un acento italiano y le hizo un juego propio. Así nació Mario, del juego Super Mario Bros. Miyamoto creó un mundo aparte del de Donkey Kong para que Mario lo explorara. También hizo un ejército de monstruos para que Mario se enfrentara a ellos, donde una vez más tenía que rescatar a una mujer, esta vez una princesa."
+    },
+    {
+     "t": "p",
+     "x": "El éxito de Mario no tuvo comparación. Se convirtió en una mascota reconocida a la altura del propio Mickey Mouse. El juego vendió alrededor de 17,44 millones de copias. Incluso hoy en día sigue vendiendo. Pero Mario no fue el único en despegar, pues Miyamoto sacaría a la luz su obra maestra por ese tiempo y el primero de una serie de juegos que serían reconocidos como los mejores de la historia: La leyenda de Zelda. Este juego presentaba un mundo mágico que los jugadores podían explorar casi con total libertad. Como era de esperar, fue un exitazo y sentó las bases de todo un género. Para finales de los 80, Nintendo había vendido 30 millones de consolas, pero no solo eso. También estaban creando una consola capaz de llevarse a cualquier lugar: la Game Boy. Solo necesitaban un juego que les diera promoción. Por suerte, en Rusia había un juego que la estaba rompiendo y pronto lo haría en todo el mundo."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/historia-de-los-videojuegos-07.webp",
+     "w": 283,
+     "h": 286
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/historia-de-los-videojuegos-08.webp",
+     "w": 342,
+     "h": 320
+    },
+    {
+     "t": "h2",
+     "x": "Acto 5. El juego que dominó al mundo"
+    },
+    {
+     "t": "p",
+     "x": "A finales de los 80, en Rusia, un programador que vivía en Moscú llamado Alexey Pajitnov estaba trabajando en un nuevo programa que reconociera las voces y, para probarlo, creó un juego donde tenías que colocar unas piezas conformadas por cuatro cuadrados indefinidamente. Lo llamó Tetris, en referencia a la palabra griega tetra, que significa cuatro. A medida que pasa el tiempo, la velocidad con la que caen las piezas va aumentando, hasta el punto de que es imposible no equivocarse. Lo que inspiró la creación de Tetris fue un juego de mesa ruso llamado Pentaminos. Cuando se lanzó en Rusia, se convirtió en un éxito rotundo. Pero para que Tetris fuera el titán que es ahora necesitaba un socio de negocios. Ahí es donde entra Henk Rogers, un diseñador holandés que estaba de viaje importando juegos desde Japón y que, en una feria de bienes de consumo, vio el juego que lo volvería rico. Henk quería Tetris para que fuera el juego estrella de la Game Boy. Sin embargo, no sería fácil conseguirlo, pues otro hombre de negocios llamado Robert Stein, un importador de software, quería el juego para su negocio. Hasta que Henk Rogers y Alexey Pajitnov se conocieron por casualidad y, después de varias peleas legales, finalmente obtuvo el juego para la Game Boy. Eso convirtió a la consola en una de las más vendidas de la historia, logrando vender más de 32 millones de consolas en todo el mundo. Alex y Henk se volvieron ricos y convirtieron a Nintendo en la empresa más grande del mundo, por lo menos por un tiempo. Nintendo parecía invencible, pero pronto aprendería que en esta industria no hay que confiarse, pues otro imperio lo haría temblar."
+    },
+    {
+     "t": "h2",
+     "x": "Acto 6. La guerra de los 16 bits"
+    },
+    {
+     "t": "p",
+     "x": "Nintendo estaba en su mejor momento. Para este tiempo, tenían varias sagas de juegos y a varias compañías haciendo juegos para ellos. Parecía intocable, o eso creían, pues una compañía que por años estuvo a la sombra de Nintendo estaba por quitarles el trono."
+    },
+    {
+     "t": "p",
+     "x": "Esa compañía se llama Sega. ¿Pero quién es Sega? Para entender lo que está por venir tenemos que volver al pasado. Originalmente, Sega eran dos compañías llamadas Rosen Enterprises, encargada de distribuir máquinas recreativas, y Service Games, que hacía máquinas tragamonedas. Se fusionaron para formar Sega, que pronto se dedicaría a los videojuegos. Al principio les fue bien, pero tras el fracaso de E.T., provocado por Atari (del que ya hablamos), la industria en Estados Unidos se vio enormemente afectada. Para no morir, Sega se mudó a Japón, donde los videojuegos estaban en tendencia."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/historia-de-los-videojuegos-09.webp",
+     "w": 736,
+     "h": 547
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/historia-de-los-videojuegos-10.webp",
+     "w": 721,
+     "h": 536
+    },
+    {
+     "t": "p",
+     "x": "Al principio solo hacían arcades, pero los directivos tenían planes de hacer una consola: la SC-3000. Sin embargo, no lograría despegar tanto como querían. Las razones fueron dos. La primera fue la llegada de la NES a Japón, que, como sabrán, fue un exitazo. Y la segunda fue la falta de juegos. Nintendo tenía un contrato de exclusividad con las compañías que trabajaban con ellos, lo que les prohibía incluir sus juegos en consolas que no fueran de Nintendo. Igual, la consola vendió relativamente bien e intentaron nuevamente con su nueva consola, la Master System, pero siempre quedaba en segundo lugar. Los de Sega intentaron una vez más con su tercera consola: la Mega Drive. Esta consola tenía varias cosas interesantes. La primera era que era mucho más potente que las consolas de Nintendo, al punto de que pusieron en letras de oro «16 Bit» para que quedara claro que era más potente que Nintendo. La segunda fue un sistema de sonido muy avanzado e incluso tenía un puerto para conectar los audífonos. Y, por último, el control de mando tenía un diseño más ergonómico, con tres botones principales, un pad direccional muchísimo mejor que el anterior y un botón de pausa en el mando. La Mega Drive se lanzó en Japón el 29 de octubre de 1988 y, aunque al principio les fue muy bien, a medida que pasa el tiempo las ventas empezaron a bajar. Las razones fueron tres."
+    },
+    {
+     "t": "p",
+     "x": "La primera fue que varios de sus primeros juegos eran adaptaciones o refritos de sus juegos de arcade. O sea, ¿para qué te comprarías una consola si por unas cuantas monedas puedes jugar a varios de sus juegos en un arcade?La segunda fue que una compañía llamada NEC había sacado su propia consola, la PC Engine, que le dio mucha competencia a Sega. Pero la principal razón fue la salida de Super Mario Bros. 3 y, obviamente, la gente prefería la nueva entrega del fontanero antes que una consola de una compañía de videojuegos que, pese a tener títulos muy avanzados y entretenidos, no tenía la mitad de relevancia que Mario. Este fracaso hizo que Sega se diera cuenta de algo: si querían competir contra Nintendo necesitaban su propia mascota. Así comenzó el desarrollo de la mascota de Sega y, paralelamente, se estaba trabajando en el lanzamiento de Mega Drive en Estados Unidos. Intentaron hablar con Atari para que los ayudara con la distribución, pero no pudieron debido al estado tan lamentable de Atari. Pero no todo estaba perdido, pues uno de los ejecutivos de Atari, llamado Michael Katz, recibió una oferta para unirse a Sega y él aceptó. Pero le pusieron una condición: tenía que vender más de un millón de Mega Drive en Estados Unidos; de no cumplir, sería despedido. Michael se puso las pilas y comenzó una campaña de marketing bastante agresiva contra Nintendo, diciendo cosas como: «Sega hace lo que Nintendo no puede hacer». Otro cambio fue el nombre de la consola en Estados Unidos, llamándola Sega Genesis y lanzándola a mediados de agosto de 1989. También cambiaron los 16 Bit dorados por la frase High Definition Graphics, o en español, «Gráficos de alta definición». Michael siguió trabajando y contactando a ciertas estrellas famosas, entre ellas el mismísimo Michael Jackson, quien colaboró con Sega para hacer un juego basado en él, llamado Michael Jackson's Moonwalker. Esta no sería la única vez que el Rey del Pop ayudaría a Sega con un juego. Pero, pese a sus esfuerzos, no lograron vender el millón de Mega Drive, por lo que el presidente de Sega despidió a Michael Katz. Pero lo que nadie esperaba era que Nakayama (el presidente de Sega) no quería contratar a Michael; él solo estaba haciendo tiempo para contratar a Tom Kalinske, un hombre de negocios que trabajó 15 años para Mattel."
+    },
+    {
+     "t": "p",
+     "x": "Al principio, a Tom no le interesaba trabajar con Sega, pese a que le ofrecieron un puesto muy importante, pero después de ver todo lo que habían hecho con la Mega Drive quedó impresionado y cambió de parecer. Con Tom al mando, las publicidades en contra de Nintendo se pusieron más agresivas. También vio que la mejor forma de atraer al público era ofrecer experiencias que no estaban en los arcades ni en Nintendo, por lo que mandó hacer varios juegos exclusivos para la consola. Además, redujo el costo original de la consola para que fuera más accesible. Pero lo que realmente salvó a esta consola fue una leyenda azul. ¿Te acuerdas de la mascota que creaban en paralelo con la Mega Drive? Pues el dibujante llamado Naoto Oshima hizo un conejo parlante y se lo mostró al presidente, quien terminó encantado con la idea y mandó a Naoto a trabajar con un programador llamado Yuji Naka para hacer un juego de ese personaje. Pero se dieron cuenta de algo: programar al conejo era muy difícil y sintieron que el núcleo no era muy divertido. Por lo que reinventaron al personaje para adaptarlo a algo más fácil y divertido. Al final, se decidieron por un erizo porque se podía defender con sus espinas. Después viajó a Nueva York, donde presentó la idea a jóvenes y les gustó mucho la idea de un erizo azul con mucha energía. Naoto agregó más cosas, como unos zapatos rojos similares a los que usaba Michael Jackson y un científico con forma de huevo, inspirado en el presidente Theodore Roosevelt, que sería el antagonista del juego. Así nació Sonic el Erizo y su archienemigo, el Dr. Ivo Robotnik, también llamado Dr. Eggman. Y el 23 de junio de 1991 se lanzó Sonic the Hedgehog en Estados Unidos, nombrado así por su velocidad. La recepción fue fantástica para Sega, con un gameplay más frenético y veloz y una historia un poco más compleja que la de Mario. Fue muy alabado por la crítica y vendió aproximadamente 15 millones de copias en total. Con esta arma en su poder, Tom siguió adelante con su publicidad. Contactó con marcas de autoservicio para que distribuyeran sus juegos. Entre ellas estaba Blockbuster, que tenía problemas legales con Nintendo. Ellos apoyaron a Blockbuster para dar la idea de ser una compañía amigable y que no demanda. Tom sabía que la mejor promoción era el boca a boca de los consumidores, que hablarían bien de la compañía e incitarían a otros a probar sus juegos. Cuando la gran N trajo la Super Nintendo americana, ya era muy tarde: Sega se había ganado al público angloparlante. Pero esto solo era el comienzo de algo más grande."
+    },
+    {
+     "t": "p",
+     "x": "A Sega le fue fantástico en Estados Unidos. Pero si piensas que Nintendo se quedaría con los brazos cruzados, estás muy equivocado. Si bien a la Mega Drive le fue muy bien en Estados Unidos, en Japón sería todo lo contrario, pues sería aplastada por la nueva consola de Nintendo, la Super Famicom, que fue un exitazo en ese país. Sin embargo, en el resto del mundo la Mega Drive siguió dominando a Nintendo, puesto que llegó primero que la Super Famicom. Esto llevó a ambas compañías a una lucha entre ellas, donde una intentaba superar a la otra. Sega empezaba a opacar a Nintendo en el mercado mundial. Por lo que Nintendo tomó una decisión que cambiaría el rumbo de los videojuegos para siempre: tomar un juego de arcade y ponerlo en su consola. Y ese juego sería Street Fighter II. Desarrollado por Capcom, Street Fighter II fue un juego de peleas que es considerado el mejor videojuego de los arcades. Cuando salió, todos querían jugarlo. Y Nintendo quería ese juego para la Super Nintendo (que era el nombre de la Super Famicom en el resto del mundo), pero Capcom lo quería distribuir al resto de las consolas, por lo que Nintendo negoció con Capcom para sacarlo primero para la Super Nintendo y después para el resto de las consolas."
+    },
+    {
+     "t": "p",
+     "x": "Y, como era de esperar, fue un éxito. Los jugadores podían jugar el mejor juego de arcade en la comodidad de sus casas. Tiempo después salió una versión para la Mega Drive, pero no vendió tan bien como lo hizo la de Nintendo. La cosa pintaba mal para Sega, pero, como si un milagro se tratara, otro juego de arcade, también de peleas, le daría la vuelta al asunto. Con Mortal Kombat."
+    },
+    {
+     "t": "p",
+     "x": "Mortal Kombat, o MK para los panas, es un juego de arcade desarrollado por Midway como respuesta a Street Fighter II, que pasó muy desapercibido en Japón, pero en Estados Unidos llamó mucho la atención, principalmente por el modelado de sus personajes, que usaban imágenes de actores reales para dar la impresión de ser más realistas. Y lo segundo fue el nivel de violencia: en el juego podías cortar la cabeza, quemar vivo o empalar a tus oponentes al final del combate. Al estar en los arcades no había muchos problemas, pero cuando llegó a las consolas la noticia se extendió como la pólvora. El juego fue muy criticado por sus niveles de violencia, ya que las consolas eran vistas como juegos para niños y no querían esa clase de juegos para sus hijos. La cosa escaló tanto que funcionarios del gobierno lo criticaron, pero, irónicamente, consiguieron el efecto contrario. Gracias a la polémica, muchas personas se enteraron de la existencia de Mortal Kombat y lo probaron por curiosidad (al final, todos somos un poco morbosos)."
+    },
+    {
+     "t": "p",
+     "x": "Todo esto era un dilema para Nintendo, ya que el juego iba en contra de su filosofía family friendly, pero no para Sega. Al final, Nintendo sacó una versión del juego censurada para su consola, cosa que fue un gran error, ya que en la versión de Sega se podía quitar la censura con un simple código y vendió más que la de Nintendo. Todo este asunto dio lugar a la clasificación por edades, que permite categorizar los juegos según las edades de los usuarios. De este modo, Mortal Kombat siguió con lo suyo. Nintendo estaba un poco preocupado, pues su competencia, Sega, estaba dando más pelea de lo esperado y su trato con Mortal Kombat les salió caro. Pero fue ahí donde vieron un juego tan revolucionario que sabían que cambiaría la industria.El juego estaba siendo desarrollado por Rareware, o Rare para los fans, un estudio británico con años de experiencia que estaba desarrollando un juego que usaba gráficos prerrenderizados o, en español, gráficos generados en potentes ordenadores usando modelos 3D. Hoy en día eso suena muy común, pero en los 90 era algo que no muchos se atrevían a hacer. Pero Rare apostó por esta estética y tenía años de experiencia. Estaban creando un juego de plataformas bastante fluido y divertido. Y Nintendo lo sabía. Por eso, cuando vieron el juego, se acercaron al estudio para financiarlo e incluso les darían una de sus mascotas más reconocibles: Donkey Kong."
+    },
+    {
+     "t": "p",
+     "x": "Rare ya había trabajado con la gran N, pero siempre como estudio independiente. Ahora se asociaría directamente con Nintendo. Al final, aceptaron el trato y ambas compañías trabajarían para hacer el juego. Nintendo se encargaría de distribuirlo. En 1994, Donkey Kong Country salió al mercado y se volvió el tercer juego más vendido de Nintendo, superando a grandes como Zelda. Presentó un mundo colorido, un gameplay frenético, pero a su vez pausado, y una banda sonora que hasta el día de hoy sigue siendo recordada.Lo más destacable fue que, pese a ser un juego en 2D, los escenarios eran en 3D. Esto fue una revolución y motivó a varios juegos a estar o verse en 3D. Sega intentó hacerle competencia con su cuarta entrega de Sonic, pero no dio resultado. Al final, el último round se lo llevó Nintendo.Como ya vimos, el mundo de los videojuegos tuvo varios momentos que lo marcaron, algunos buenos y otros donde casi se extinguió. Momentos en los que una compañía resurge para combatir a la otra, donde los programadores llevaron al límite las capacidades de sus consolas y donde nacieron varios iconos que hoy en día siguen siendo referentes. Hasta aquí la parte uno de este documental, donde vimos nacer el hobby que nos ha acompañado durante tantos años. Nos vemos en la parte dos, donde veremos a más reinos y franquicias aliarse o desaparecer."
+    },
+    {
+     "t": "p",
+     "x": "¡Adiós!"
+    }
+   ]
+  }
+ ]
+}

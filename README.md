@@ -193,6 +193,16 @@ Son archivos estáticos y se publican en Vercel. El dominio oficial es **https:/
 - Tras publicar en spectrumpro.cl: en [Google Search Console](https://search.google.com/search-console) agrega la propiedad de dominio `spectrumpro.cl` (se verifica con un registro `TXT` en el DNS), envía `https://spectrumpro.cl/sitemap.xml` y pide indexar la portada.
 - En [Google Business Profile](https://business.google.com) crea o reclama la ficha de SpectrumPro con la misma dirección, teléfono y sitio web: es lo que hace aparecer el negocio en Maps y en el recuadro de la derecha.
 
+### Revisteros (spectrumpro.cl/revisteros)
+
+Revisteros es la revista audiovisual juvenil de SpectrumPro. El Tomo 4 se trajo completo desde Google Sites: la portada de la revista está en https://spectrumpro.cl/revisteros, y cada uno de sus 17 artículos tiene su propia página en `/revisteros/<artículo>`, con su texto, sus imágenes, sus videos y su autor. Usa la cabecera, el pie, los colores y la tipografía del resto del sitio.
+
+- **Contenido**: `herramientas/revisteros/revista.json` guarda el editorial, las secciones, los autores, los juegos y cada artículo como una lista de bloques (párrafo, subtítulo, imagen con pie, video de YouTube, dato).
+- **Imágenes**: están en `sitio-web/revisteros/img/`, en formato WebP. Las de autor son el pájaro de SpectrumPro con un cartel que lleva el nombre de cada persona.
+- **Estilos y visor**: `sitio-web/revisteros/revisteros.css` tiene los estilos propios de la revista y `revisteros.js` es el visor que amplía las imágenes.
+- **Para cambiar un texto o agregar un artículo**: edita el JSON y ejecuta `node herramientas/revisteros.mjs`. Ese comando regenera la portada, todos los artículos y sus entradas en `sitemap.xml`, y copia la cabecera y el pie de `sitio-web/psicologia.html`, así que conviene ejecutarlo de nuevo después de cambiar el menú o el pie del sitio.
+- **Qué no cambia el comando**: las páginas de la revista no se editan desde la plataforma (sección «Sitio web»), y los juegos siguen alojados en sus propios sitios (app-sorteos.com y puzzel.org).
+
 ### Editar el sitio desde la plataforma
 
 Todo el sitio se edita en https://gestionspectrumpro.cl, sección **Sitio web** (dirección y rol Equipo):
