@@ -282,7 +282,7 @@ window.SITIO_RESPALDO = {
    "texto": "",
    "lista": "En formación",
    "nota": "",
-   "imagen": "",
+   "imagen": "/sitio/img/eq-simon-hernandez.webp",
    "enlace": "",
    "orden": 18
   },
