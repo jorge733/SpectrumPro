@@ -185,6 +185,7 @@ Son archivos estáticos y se publican en Vercel. El dominio oficial es **https:/
 
 ### Google (SEO)
 
+- `sitio-web/404.html` es la página de «no encontrada»: Vercel la muestra sola (con código 404) ante cualquier dirección que no exista. Lleva la cabecera y el pie del sitio, accesos a las secciones y no se indexa en Google.
 - `sitio-web/sitemap.xml` y `sitio-web/robots.txt` le indican a Google qué páginas indexar. Si se agrega una página, súmala al sitemap.
 - Cada página tiene un título con palabras de búsqueda, descripción, Open Graph y datos estructurados (`application/ld+json`): la organización con dirección, teléfono, correo, horario y redes en Inicio y Contacto, y migas de pan en el resto.
 - La plataforma (gestionspectrumpro.cl) lleva `noindex` para que no compita con el sitio en las búsquedas de «SpectrumPro».

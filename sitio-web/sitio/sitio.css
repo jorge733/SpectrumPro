@@ -575,3 +575,23 @@ a.contacto-item:hover { translate: 0 -5px; rotate: -.5deg; box-shadow: 0 20px 40
 /* Vista previa desde la plataforma: marca el texto que se está editando. */
 .resaltado-previa { animation: resaltar-previa 1.6s var(--ease); border-radius: 6px; }
 @keyframes resaltar-previa { 0%, 60% { outline: 3px solid var(--c6); outline-offset: 4px; } 100% { outline: 3px solid transparent; outline-offset: 8px; } }
+
+/* Página 404 */
+.p-404 { --k: var(--p2); --kk: var(--c1); }
+.p-404 .cabeza .eyebrow { color: var(--sobre); }
+.p-404 .cabeza .btn.oscuro { background: var(--sobre); color: #fff; }
+.p-404 .cabeza .btn.borde { color: var(--sobre); }
+.p-404 .ruta { margin-top: 18px; font-size: 15px; color: rgb(23 21 31 / .7); overflow-wrap: anywhere; }
+.p-404 .ruta code { font: 600 14px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: rgb(255 255 255 / .6); padding: 2px 8px; border-radius: 6px; }
+.p-404 .numero { display: flex; align-items: center; gap: clamp(4px, 1vw, 12px); background: none; border: 0; box-shadow: none; padding: 0; width: auto; aspect-ratio: auto; transform: none; font: 400 clamp(84px, 13vw, 190px)/1 var(--display); color: var(--sobre); }
+.p-404 .numero img { width: clamp(84px, 12vw, 170px); height: auto; aspect-ratio: 1; background: #fff; border-radius: 50%; padding: clamp(10px, 1.4vw, 18px); border: 3px solid var(--sobre); box-shadow: 6px 6px 0 var(--sobre); transform: rotate(-8deg); }
+.atajos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.atajos a { display: grid; gap: 6px; color: var(--tinta); padding: 22px 24px; border-radius: var(--radio); border: 2px solid var(--linea); background: var(--blanco); text-decoration: none; transition: transform .25s var(--ease), border-color .2s; }
+.atajos a:hover { transform: translateY(-3px); border-color: var(--tinta); }
+.atajos strong { font-size: 19px; }
+.atajos span { color: var(--suave); font-size: 15px; }
+@media (max-width: 960px) {
+  .p-404 .cabeza .numero { position: static; width: auto; order: -1; font-size: clamp(72px, 22vw, 120px); box-shadow: none; }
+  .p-404 .cabeza .numero img { width: clamp(72px, 20vw, 110px); }
+  .p-404 .cabeza .caja > div { padding-top: 0; }
+}
