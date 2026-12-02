@@ -744,7 +744,7 @@
     };
   }
 
-  // Aparatos de ejemplo: los mismos que carga supabase/migrations/20261202000000_inventario.sql,
+  // Aparatos de ejemplo, solo para el modo demostración (el inventario real parte vacío),
   // con algunos usos y reservas alrededor de hoy.
   const EQUIPOS_INICIALES = [
     ['cam-cine', 'Cámara de cine principal', 'camaras', '2 baterías, cargador y tarjeta de memoria'],

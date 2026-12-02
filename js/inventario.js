@@ -497,6 +497,59 @@ function abrirDevolver(ids) {
 }
 
 /* =====================================================================
+   Tipo automático: al escribir el nombre (y la marca) se elige solo el tipo.
+   Manda la palabra que aparece primero («Batería de cámara» → Accesorios,
+   «Monitor para cámara» → Monitoreo). Las marcas solo deciden si no hay
+   ninguna palabra genérica («Sony FX3» → Cámaras, «Canon 50 mm» → Lentes).
+   ===================================================================== */
+const PALABRAS_TIPO = {
+  audio: ['microfono', 'mic', 'lavalier', 'corbatero', 'solapa', 'shotgun', 'boom', 'pertiga', 'cana', 'grabadora', 'audifono', 'auricular', 'headphone', 'mixer', 'mezcladora', 'consola', 'interfaz de audio', 'parlante', 'altavoz', 'antiviento', 'peluche', 'zoom h\\d'],
+  lentes: ['lente', 'objetivo', 'teleobjetivo', 'gran angular', 'ojo de pez', 'lens', '\\d+(?:-\\d+)?\\s?mm\\b'],
+  accesorios: ['bateria', 'cargador', 'tarjeta', 'memoria', 'cable', 'claqueta', 'filtro', 'adaptador', 'estuche', 'bolso', 'maleta', 'mochila', 'kit de limpieza', 'pinza', 'cinta', 'gaffer', 'alargador', 'extension', 'zapatilla electrica', 'power bank', 'pila'],
+  iluminacion: ['luz', 'luces', 'led', 'foco', 'softbox', 'reflector', 'rebotador', 'difusor', 'panel', 'flash', 'ring light', 'aro de luz', 'tubo', 'fresnel', 'pie de luz', 'banderola', 'gelatina'],
+  soportes: ['tripode', 'tripie', 'monopie', 'gimbal', 'estabilizador', 'slider', 'steadicam', 'rig', 'jib', 'grua', 'dolly', 'cabezal', 'brazo articulado', 'ventosa', 'soporte'],
+  monitoreo: ['monitor', 'proyector', 'teleprompter', 'pantalla', 'croma', 'chroma', 'televisor', 'tele', 'tv', 'telon', 'transmisor de video', 'capturadora', 'switcher'],
+  computacion: ['notebook', 'laptop', 'computador', 'pc', 'imac', 'macbook', 'mac mini', 'ipad', 'tablet', 'disco', 'ssd', 'hdd', 'pendrive', 'mouse', 'teclado', 'router'],
+  camaras: ['camara', 'filmadora', 'videocamara', 'camcorder', 'dron', 'drone', 'webcam', 'mirrorless', 'reflex', 'dslr', 'gopro', 'cam'],
+};
+const MARCAS_TIPO = {
+  camaras: ['sony', 'canon', 'nikon', 'panasonic', 'lumix', 'fujifilm', 'fuji', 'blackmagic', 'bmpcc', 'red', 'arri', 'dji', 'insta360', 'osmo'],
+  audio: ['rode', 'sennheiser', 'shure', 'tascam', 'deity', 'saramonic', 'hollyland', 'boya', 'audio-technica'],
+  iluminacion: ['aputure', 'godox', 'nanlite', 'amaran', 'neewer', 'falcon eyes'],
+  soportes: ['manfrotto', 'benro', 'sachtler', 'zhiyun', 'ronin'],
+  monitoreo: ['atomos', 'feelworld', 'smallhd', 'epson', 'benq'],
+  computacion: ['apple', 'lenovo', 'dell', 'asus', 'samsung t7', 'sandisk extreme portable', 'lacie'],
+};
+const regla = lista => new RegExp(`(?:^|[^a-z0-9])(${lista.join('|')})(?:es|s)?(?=$|[^a-z0-9])`);
+const REGLAS_TIPO = Object.entries(PALABRAS_TIPO).map(([k, xs]) => [k, regla(xs)]);
+const REGLAS_MARCA = Object.entries(MARCAS_TIPO).map(([k, xs]) => [k, regla(xs)]);
+function tipoSugerido(nombre, marca = '') {
+  const elegir = (texto, reglas) => {
+    let mejor = null;
+    for (const [k, re] of reglas) {
+      const m = re.exec(texto);
+      if (m && (!mejor || m.index < mejor.i)) mejor = { k, i: m.index };
+    }
+    return mejor?.k || '';
+  };
+  const n = sinTildes(nombre), todo = `${n} ${sinTildes(marca)}`;
+  return elegir(n, REGLAS_TIPO) || elegir(todo, REGLAS_TIPO) || elegir(todo, REGLAS_MARCA);
+}
+window.SPTipoSugerido = tipoSugerido;   // para probarlo desde la consola
+
+let tipoManual = false, tipoInicial = 'camaras';
+function aplicarTipo() {
+  const nota = $('#eq-tipo-auto');
+  if (tipoManual) { nota.textContent = ''; return; }
+  const k = tipoSugerido($('#eq-nombre').value, $('#eq-marca').value);
+  $('#eq-categoria').value = k || tipoInicial;
+  nota.textContent = k ? '· elegido según el nombre' : $('#eq-nombre').value.trim() ? '· no lo reconocí: elígelo tú' : '· se elige solo según el nombre';
+}
+$('#eq-nombre').addEventListener('input', aplicarTipo);
+$('#eq-marca').addEventListener('input', aplicarTipo);
+$('#eq-categoria').addEventListener('change', () => { tipoManual = true; aplicarTipo(); });
+
+/* =====================================================================
    Agregar y editar aparatos (Dirección y rol Equipo)
    ===================================================================== */
 let editandoEquipo = null, fotoEquipo = null, quitarFoto = false;
@@ -521,6 +574,10 @@ function abrirFormEquipo(id = null) {
   $('#eq-incluye').value = e?.incluye || '';
   $('#eq-notas').value = e?.notas || '';
   $('#eq-eliminar').hidden = !e;
+  // En un aparato nuevo el tipo se elige solo; en uno existente se respeta el que tiene.
+  tipoManual = !!e;
+  tipoInicial = $('#eq-categoria').value;
+  aplicarTipo();
   verFotoEquipo(e?.imagen || '');
   $('#dlg-equipo').close();
   $('#dlg-equipo-form').showModal();
