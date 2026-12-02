@@ -744,74 +744,76 @@
     };
   }
 
-  // Aparatos de ejemplo: los mismos que carga supabase/migrations/20261202000000_inventario.sql,
+  // Aparatos de ejemplo: los mismos que carga supabase/migrations/20261202010000_inventario_aparatos.sql,
   // con algunos usos y reservas alrededor de hoy.
   const EQUIPOS_INICIALES = [
-    ['cam-cine', 'Cámara de cine principal', 'camaras', '2 baterías, cargador y tarjeta de memoria'],
-    ['cam-mirror', 'Cámara mirrorless secundaria', 'camaras', 'Batería, cargador y tarjeta de memoria'],
-    ['cam-accion', 'Cámara de acción', 'camaras', 'Carcasa sumergible, soportes y 2 baterías'],
-    ['dron', 'Dron con cámara', 'camaras', 'Control remoto, 3 baterías y hélices de repuesto'],
-    ['l-2470', 'Lente zoom 24-70 mm', 'lentes', 'Tapas y parasol'],
-    ['l-1635', 'Lente gran angular 16-35 mm', 'lentes', 'Tapas y parasol'],
-    ['l-50', 'Lente fijo 50 mm', 'lentes', 'Tapas'],
-    ['l-70200', 'Lente teleobjetivo 70-200 mm', 'lentes', 'Tapas, parasol y collar de trípode'],
-    ['shotgun', 'Micrófono shotgun', 'audio', 'Antiviento, cable XLR y suspensión'],
-    ['lav', 'Kit de micrófonos inalámbricos (lavalier)', 'audio', '2 transmisores, receptor y cables'],
-    ['grab', 'Grabadora de audio de campo', 'audio', 'Pilas y tarjeta de memoria'],
-    ['boom', 'Pértiga (boom)', 'audio', ''],
-    ['audif', 'Audífonos de monitoreo', 'audio', ''],
-    ['led1', 'Panel LED bicolor 1', 'iluminacion', 'Fuente, batería y soporte'],
-    ['led2', 'Panel LED bicolor 2', 'iluminacion', 'Fuente, batería y soporte'],
-    ['cob', 'Foco LED COB con softbox', 'iluminacion', 'Softbox, grilla y pie de luz'],
-    ['kit3', 'Kit de luces de tres puntos', 'iluminacion', '3 luces, 3 pies y bolso'],
-    ['refl', 'Reflector 5 en 1', 'iluminacion', 'Funda'],
-    ['tri-video', 'Trípode de video con cabezal fluido', 'soportes', 'Zapata y bolso'],
-    ['tri-foto', 'Trípode fotográfico', 'soportes', ''],
-    ['gimbal', 'Gimbal estabilizador', 'soportes', 'Cargador y placa de montaje'],
-    ['slider', 'Slider de cámara', 'soportes', 'Bolso'],
-    ['monitor', 'Monitor de campo 7"', 'monitoreo', 'Batería, cable HDMI y parasol'],
-    ['prompter', 'Teleprompter', 'monitoreo', 'Soporte para tablet o celular'],
-    ['proyector', 'Proyector', 'monitoreo', 'Cable HDMI y control remoto'],
-    ['croma', 'Pantalla verde (croma) con soportes', 'monitoreo', '2 soportes, barra y pinzas'],
-    ['notebook', 'Notebook de edición', 'computacion', 'Cargador y mouse'],
-    ['ssd', 'Disco SSD externo 1 TB', 'computacion', 'Cable USB-C'],
-    ['tarjetas', 'Kit de tarjetas de memoria', 'accesorios', 'Estuche y lector de tarjetas'],
-    ['baterias', 'Kit de baterías y cargadores', 'accesorios', ''],
-    ['claqueta', 'Claqueta', 'accesorios', 'Plumón'],
+    ['direccional', 'Micrófono direccional', 'audio', 'Rode NTG3B', ''],
+    ['estereo', 'Micrófono de cámara estéreo', 'audio', 'Rode SVM (Stereo VideoMic)', ''],
+    ['dinamico1', 'Micrófono dinámico 1', 'audio', 'Zoom ZDM-1', ''],
+    ['dinamico2', 'Micrófono dinámico 2', 'audio', 'Zoom ZDM-1', ''],
+    ['dinamico3', 'Micrófono dinámico 3', 'audio', 'Zoom ZDM-1', ''],
+    ['podtrak', 'Grabadora de podcast', 'audio', 'Zoom PodTrak P4', ''],
+    ['compacta', 'Cámara compacta', 'camaras', 'Leica D-Lux 8', ''],
+    ['gf1', 'Cámara mirrorless Lumix GF1', 'camaras', 'Panasonic Lumix DMC-GF1', ''],
+    ['gx8', 'Cámara mirrorless Lumix GX8', 'camaras', 'Panasonic Lumix DMC-GX8', ''],
+    ['a6000', 'Cámara mirrorless Sony α6000', 'camaras', 'Sony Alpha 6000 (ILCE-6000)', ''],
+    ['xa65', 'Videocámara', 'camaras', 'Canon XA65 4K', ''],
+    ['l-20', 'Lente fijo 20 mm', 'lentes', 'Panasonic Lumix G 20 mm f/1.7 ASPH', 'Filtro UV Tiffen 46 mm'],
+    ['l-45', 'Lente macro 45 mm', 'lentes', 'Panasonic Leica DG Macro-Elmarit 45 mm f/2.8', ''],
+    ['l-2035', 'Lente gran angular 20-35 mm', 'lentes', 'Tokina AT-X Pro 20-35 mm', 'Filtro UV Marumi MC-UV 77 mm'],
+    ['led1', 'Luz LED 1', 'iluminacion', 'PL-36', ''],
+    ['led2', 'Luz LED 2', 'iluminacion', 'PL-36', ''],
+    ['led3', 'Luz LED 3', 'iluminacion', 'PL-36', ''],
+    ['led4', 'Luz LED 4', 'iluminacion', 'PL-36', ''],
+    ['tripode', 'Trípode fotográfico', 'soportes', 'Manfrotto 190', ''],
+    ['atem', 'Mezclador de video en vivo', 'monitoreo', 'Blackmagic Design ATEM Mini Pro', ''],
+    ['proyector', 'Proyector', 'monitoreo', 'Acer X1120H DLP (FSV1101)', ''],
+    ['notebook1', 'Notebook 1', 'computacion', 'Dell Latitude 7490', ''],
+    ['notebook2', 'Notebook 2', 'computacion', 'Dell Latitude 7490', ''],
+    ['chromebook1', 'Chromebook 1', 'computacion', 'Lenovo 100e Chromebook 2nd Gen AST (82CD)', ''],
+    ['chromebook2', 'Chromebook 2', 'computacion', 'Lenovo 100e Chromebook 2nd Gen AST (82CD)', ''],
+    ['chromebook3', 'Chromebook 3', 'computacion', 'Lenovo 100e Chromebook 2nd Gen AST (82CD)', ''],
+    ['chromebook4', 'Chromebook 4', 'computacion', 'Lenovo 100e Chromebook 2nd Gen AST (82CD)', ''],
+    ['macmini1', 'Mac mini 1', 'computacion', 'Apple Mac mini M1 (2020)', ''],
+    ['macmini2', 'Mac mini 2', 'computacion', 'Apple Mac mini M1 (2020)', ''],
+    ['macmini3', 'Mac mini 3', 'computacion', 'Apple Mac mini M1 (2020)', ''],
+    ['macmini4', 'Mac mini 4', 'computacion', 'Apple Mac mini M1 (2020)', ''],
+    ['pc1', 'Computador de escritorio 1', 'computacion', 'Gabinete Windows', ''],
+    ['pc2', 'Computador de escritorio 2', 'computacion', 'Gabinete Windows', ''],
+    ['pc3', 'Computador de escritorio 3', 'computacion', 'Gabinete Windows', ''],
+    ['pc4', 'Computador de escritorio 4', 'computacion', 'Gabinete Windows', ''],
+    ['pc5', 'Computador de escritorio 5', 'computacion', 'Gabinete Windows', ''],
+    ['pc6', 'Computador de escritorio 6', 'computacion', 'Gabinete Windows', ''],
   ];
-  // Marca y modelo: los mismos de supabase/migrations/20261202010000_inventario_marcas.sql.
-  const MARCAS_INICIALES = {
-    shotgun: 'Rode NTG3B',
-  };
   function crearInventarioDemo(perfiles) {
     const ahora = new Date(), t = hoy();
     const a = (dias, h, m = 0) => { const d = sumarDias(t, dias); d.setHours(h, m, 0, 0); return d.toISOString(); };
     const enHoras = h => new Date(Math.ceil((ahora.getTime() + h * 36e5) / 18e5) * 18e5).toISOString();
     const nombre = id => perfiles.find(p => p.id === id)?.nombre || '';
-    const equipos = EQUIPOS_INICIALES.map(([id, n, categoria, incluye]) => ({
-      id: 'eq-' + id, nombre: n, categoria, marca: MARCAS_INICIALES[id] || '', serie: '', incluye, notas: '', imagen: '', estado: 'operativo',
+    const equipos = EQUIPOS_INICIALES.map(([id, n, categoria, marca, incluye]) => ({
+      id: 'eq-' + id, nombre: n, categoria, marca, serie: '', incluye, notas: '', imagen: '', estado: 'operativo',
       creado: ahora.toISOString(), actualizado: ahora.toISOString(),
     }));
-    const gimbal = equipos.find(e => e.id === 'eq-gimbal');
-    Object.assign(gimbal, { estado: 'reparacion', notas: 'El motor del eje vertical hace ruido. Está en el servicio técnico.' });
+    const luz = equipos.find(e => e.id === 'eq-led4');
+    Object.assign(luz, { estado: 'reparacion', notas: 'No enciende: hay que revisar la fuente de poder.' });
     const r = (equipo, perfil, inicio, fin, motivo, lugar = '', devuelto = null, nota = '') => ({
       id: nuevoId(), equipo_id: 'eq-' + equipo, perfil_id: perfil, nombre: nombre(perfil), inicio, fin, motivo, lugar,
       devuelto_en: devuelto, nota_devolucion: nota, falla: false, creado: ahora.toISOString(),
     });
     const haceHoras = h => new Date(ahora.getTime() - h * 36e5).toISOString();
     const reservas = [
-      r('cam-cine', 'u-equipo', haceHoras(2), enHoras(4), 'Rodaje de la cápsula de Revisteros', 'Exterior: Parque Bustamante'),
-      r('shotgun', 'u-equipo', haceHoras(2), enHoras(4), 'Rodaje de la cápsula de Revisteros', 'Exterior: Parque Bustamante'),
-      r('boom', 'u-equipo', haceHoras(2), enHoras(4), 'Rodaje de la cápsula de Revisteros', 'Exterior: Parque Bustamante'),
-      r('tri-video', 'u-talle', a(-1, 15), a(-1, 18), 'Taller de Animación Digital: stop motion', 'Sala 2'),
-      r('l-50', 'u-admin', haceHoras(1), enHoras(2), 'Fotos del equipo para el sitio web', 'Sede'),
+      r('xa65', 'u-equipo', haceHoras(2), enHoras(4), 'Rodaje de la cápsula de Revisteros', 'Exterior: Parque Bustamante'),
+      r('direccional', 'u-equipo', haceHoras(2), enHoras(4), 'Rodaje de la cápsula de Revisteros', 'Exterior: Parque Bustamante'),
+      r('tripode', 'u-equipo', haceHoras(2), enHoras(4), 'Rodaje de la cápsula de Revisteros', 'Exterior: Parque Bustamante'),
+      r('gx8', 'u-talle', a(-1, 15), a(-1, 18), 'Taller de Animación Digital: stop motion', 'Sala 2'),
+      r('compacta', 'u-admin', haceHoras(1), enHoras(2), 'Fotos del equipo para el sitio web', 'Sede'),
       r('led1', 'u-talle', a(1, 15), a(1, 18), 'Taller de Videojuegos: grabación de tráiler', 'Sala 3'),
       r('led2', 'u-talle', a(1, 15), a(1, 18), 'Taller de Videojuegos: grabación de tráiler', 'Sala 3'),
       r('proyector', 'u-admin', a(3, 18), a(3, 21), 'Función del Cine Club', 'Auditorio'),
-      r('cam-mirror', 'u-equipo', a(5, 9), a(6, 19), 'Rodaje de la Muestra Audiovisual', 'Exterior: Valparaíso'),
-      r('cam-mirror', 'u-talle', a(-6, 10), a(-6, 13), 'Taller de Teatro: registro del ensayo', 'Sala 1', a(-6, 12, 40), 'La batería quedó al 20%.'),
-      r('dron', 'u-equipo', a(-4, 9), a(-4, 14), 'Tomas aéreas para el video institucional', 'Exterior: Cajón del Maipo', a(-4, 13, 30), ''),
-      r('notebook', 'u-admin', a(-3, 9), a(-2, 18), 'Edición del video institucional', 'Sede', a(-2, 17), ''),
+      r('a6000', 'u-equipo', a(5, 9), a(6, 19), 'Rodaje de la Muestra Audiovisual', 'Exterior: Valparaíso'),
+      r('a6000', 'u-talle', a(-6, 10), a(-6, 13), 'Taller de Teatro: registro del ensayo', 'Sala 1', a(-6, 12, 40), 'La batería quedó al 20%.'),
+      r('atem', 'u-equipo', a(-4, 9), a(-4, 14), 'Transmisión en vivo del conversatorio', 'Auditorio', a(-4, 13, 30), ''),
+      r('notebook1', 'u-admin', a(-3, 9), a(-2, 18), 'Edición del video institucional', 'Sede', a(-2, 17), ''),
     ];
     return { equipos, reservas };
   }
