@@ -20,7 +20,7 @@ Sigue la estructura de la Plataforma II° Medio del Colegio Michelangelo: pantal
 | **Comunidad** | Dirección y rol Equipo. Boletines por correo para quienes se suscriben en https://spectrumpro.cl/comunidad: escribirlos con vista previa, enviarse una prueba y mandarlos a todas las personas suscritas; lista de suscriptores con baja y CSV. Ver «Comunidad» más abajo |
 | **Administración** | Invitar cuentas y asignar roles, auditoría de cambios y exportación a CSV |
 
-El menú tiene dos submenús: **Gestión** (**Panel**, **Asistencia**, **Cumpleaños**, **Fichas**, **Talleres semestrales**, **Talleres de verano** y **Talleres online**) y **Edición** (**Posts**, **Tienda**, **Sitio web** y **Comunidad**); **Administración** queda aparte. Los submenús se despliegan en el menú lateral; con el menú plegado o en el celular se abren como una ventanita. Cada persona ve solo las secciones que su rol permite, y si no puede abrir ninguna de un submenú, ese submenú no aparece.
+El menú tiene dos submenús: **Gestión** (**Asistencia**, **Cumpleaños**, **Fichas**, **Talleres semestrales**, **Talleres de verano** y **Talleres online**) y **Edición** (**Posts**, **Tienda**, **Sitio web** y **Comunidad**); **Panel** (arriba) y **Administración** (abajo) quedan aparte. Los submenús se despliegan en el menú lateral; con el menú plegado o en el celular se abren como una ventanita. Cada persona ve solo las secciones que su rol permite, y si no puede abrir ninguna de un submenú, ese submenú no aparece.
 
 ### Roles
 

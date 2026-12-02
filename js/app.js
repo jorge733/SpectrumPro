@@ -456,7 +456,7 @@ function aplicarPlegado(valor) {
 $('#plegar').addEventListener('click', () => { cerrarGrupos(); aplicarPlegado(!document.body.classList.contains('menu-plegado')); });
 
 /* ---------- submenús del menú lateral ----------
-   Gestión: Panel, Asistencia, Cumpleaños, Fichas y los tres tipos de talleres.
+   Gestión: Asistencia, Cumpleaños, Fichas y los tres tipos de talleres.
    Edición: Posts, Tienda, Sitio web y Comunidad.
    En el menú abierto se despliegan hacia abajo y recuerdan si quedaron abiertos.
    Con el menú plegado y en la barra inferior del celular se abren como una ventanita flotante. */
