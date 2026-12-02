@@ -100,7 +100,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .nav a:hover { background: var(--surface-2); color: var(--ink); }
 .nav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
 .nav a .corto { display: none; }
-/* Submenú (Edición) */
+/* Submenús (Edición y Gestión) */
 .nav-grupo { display: flex; flex-direction: column; gap: 2px; position: relative; }
 .nav-grupo-btn {
   display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; width: 100%;
@@ -549,7 +549,7 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .86rem; }
   .nav a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
   .nav a .largo { display: none; }
   .nav a .corto { display: inline; }
-  /* Celular: «Edición» es un botón más de la barra y su submenú se abre hacia arriba. */
+  /* Celular: «Edición» y «Gestión» son botones de la barra y su submenú se abre hacia arriba. */
   .nav-grupo { flex: 1; min-width: 0; position: static; }
   .nav-grupo-btn { flex-direction: column; gap: 2px; padding: 6px 2px; font-size: .66rem; text-align: center; justify-content: center; }
   .nav-grupo-btn > span { flex: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
