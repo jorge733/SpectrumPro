@@ -146,6 +146,7 @@
           <a href="#talleres" data-vista="talleres" title="Talleres semestrales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V4z"/></svg><span class="largo">Talleres semestrales</span><span class="corto">Semestre</span></a>
           <a href="#verano" data-vista="verano" title="Talleres de verano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2m18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2M11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0m0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0M6 4.6a1 1 0 0 0-1.4 1.4l1 1A1 1 0 0 0 7 5.6zm12.4 12.4a1 1 0 0 0-1.4 1.4l1 1a1 1 0 0 0 1.4-1.4zM19.4 6A1 1 0 0 0 18 4.6l-1 1A1 1 0 0 0 18.4 7zM7 18.4A1 1 0 0 0 5.6 17l-1 1A1 1 0 0 0 6 19.4z"/></svg><span class="largo">Talleres de verano</span><span class="corto">Verano</span></a>
           <a href="#online" data-vista="online" title="Talleres online"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2H0v2h24v-2zM4 6h16v10H4zm6 2v6l5-3z"/></svg><span class="largo">Talleres online</span><span class="corto">Online</span></a>
+          <a href="#inventario" data-vista="inventario" title="Inventario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg><span>Inventario</span></a>
         </div>
       </div>
       <div class="nav-grupo" id="grupo-edicion" data-grupo="edicion">
@@ -411,6 +412,79 @@
 
 <dialog id="dlg-boletin" class="dialogo dialogo-ancho dialogo-boletin" aria-labelledby="boletin-titulo"></dialog>
 
+<dialog id="dlg-equipo" class="dialogo dialogo-ancho dialogo-marco" aria-labelledby="equipo-titulo"></dialog>
+
+<dialog id="dlg-reserva" class="dialogo" aria-labelledby="reserva-titulo"></dialog>
+
+<dialog id="dlg-equipo-form" class="dialogo" aria-labelledby="equipo-form-titulo">
+  <form id="form-equipo" novalidate>
+    <header class="dlg-cab">
+      <h2 id="equipo-form-titulo">Nuevo aparato</h2>
+      <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+    </header>
+    <div class="dlg-cuerpo">
+      <div class="foto-producto">
+        <div class="foto-marco"><img id="eq-foto-vista" alt="" hidden><span id="eq-foto-vacia">Sin foto</span></div>
+        <div class="foto-acciones">
+          <label class="btn btn-sec btn-peq">Elegir foto<input id="eq-foto" type="file" accept="image/jpeg,image/png,image/webp" class="solo-lector"></label>
+          <button type="button" class="enlace-texto" id="eq-foto-quitar" hidden>Quitar foto</button>
+          <p class="nota-suave">Opcional. Ayuda a reconocer el aparato. Se reduce sola antes de subirla.</p>
+        </div>
+      </div>
+      <div class="campos">
+        <label class="ancho">Nombre *<input id="eq-nombre" required maxlength="80" autocomplete="off" placeholder="Ej: Cámara de cine principal"></label>
+        <label>Tipo
+          <select id="eq-categoria">
+            <option value="camaras">Cámaras</option>
+            <option value="lentes">Lentes</option>
+            <option value="audio">Audio</option>
+            <option value="iluminacion">Iluminación</option>
+            <option value="soportes">Trípodes y estabilizadores</option>
+            <option value="monitoreo">Monitoreo y proyección</option>
+            <option value="computacion">Computación</option>
+            <option value="accesorios">Accesorios</option>
+          </select>
+        </label>
+        <label>Estado
+          <select id="eq-estado">
+            <option value="operativo">Operativo</option>
+            <option value="reparacion">En reparación (no se puede reservar)</option>
+          </select>
+        </label>
+        <label>Marca y modelo<input id="eq-marca" maxlength="80" autocomplete="off" placeholder="Ej: Sony FX3"></label>
+        <label>N° de serie o código<input id="eq-serie" maxlength="60" autocomplete="off" placeholder="Ej: SP-CAM-01"></label>
+        <label class="ancho">Incluye<input id="eq-incluye" maxlength="300" autocomplete="off" placeholder="Ej: 2 baterías, cargador y tarjeta de 128 GB"></label>
+        <label class="ancho">Notas <small class="muted">· cuidados, dónde se guarda o qué le pasa si está en reparación</small><textarea id="eq-notas" rows="2" maxlength="500"></textarea></label>
+      </div>
+      <p id="equipo-error" class="aviso-error" role="alert" hidden></p>
+    </div>
+    <footer class="dlg-pie">
+      <button type="button" class="btn btn-sec" id="eq-eliminar" hidden>Quitar del inventario</button>
+      <button type="button" class="btn btn-sec" data-cerrar>Cancelar</button>
+      <button type="submit" class="btn">Guardar aparato</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="dlg-devolver" class="dialogo dialogo-peq" aria-labelledby="devolver-titulo">
+  <form id="form-devolver" novalidate>
+    <header class="dlg-cab">
+      <h2 id="devolver-titulo">¿Lo devolviste?</h2>
+      <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+    </header>
+    <div class="dlg-cuerpo">
+      <ul id="devolver-que"></ul>
+      <label class="inv-campo">¿Cómo quedó? <small class="muted">· opcional</small><textarea id="dv-nota" rows="2" maxlength="500" placeholder="Ej: La batería quedó al 20%, la tarjeta está vacía…"></textarea></label>
+      <label class="check-suelto"><input type="checkbox" id="dv-falla"> Tiene una falla o le falta algo</label>
+      <p id="devolver-error" class="aviso-error" role="alert" hidden></p>
+    </div>
+    <footer class="dlg-pie">
+      <button type="button" class="btn btn-sec" data-cerrar>Cancelar</button>
+      <button type="submit" class="btn">Devuelto</button>
+    </footer>
+  </form>
+</dialog>
+
 <dialog id="dlg-mi-cumple" class="dialogo dialogo-peq" aria-labelledby="mi-cumple-titulo">
   <form id="form-mi-cumple" novalidate>
     <header class="dlg-cab">
@@ -449,5 +523,6 @@
 <script src="js/sitio.js"></script>
 <script src="supabase/functions/_compartido/correo-boletin.js"></script>
 <script src="js/comunidad.js"></script>
+<script src="js/inventario.js"></script>
 </body>
 </html>
