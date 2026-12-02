@@ -779,13 +779,17 @@
     ['baterias', 'Kit de baterías y cargadores', 'accesorios', ''],
     ['claqueta', 'Claqueta', 'accesorios', 'Plumón'],
   ];
+  // Marca y modelo: los mismos de supabase/migrations/20261202010000_inventario_marcas.sql.
+  const MARCAS_INICIALES = {
+    shotgun: 'Rode NTG3B',
+  };
   function crearInventarioDemo(perfiles) {
     const ahora = new Date(), t = hoy();
     const a = (dias, h, m = 0) => { const d = sumarDias(t, dias); d.setHours(h, m, 0, 0); return d.toISOString(); };
     const enHoras = h => new Date(Math.ceil((ahora.getTime() + h * 36e5) / 18e5) * 18e5).toISOString();
     const nombre = id => perfiles.find(p => p.id === id)?.nombre || '';
     const equipos = EQUIPOS_INICIALES.map(([id, n, categoria, incluye]) => ({
-      id: 'eq-' + id, nombre: n, categoria, marca: '', serie: '', incluye, notas: '', imagen: '', estado: 'operativo',
+      id: 'eq-' + id, nombre: n, categoria, marca: MARCAS_INICIALES[id] || '', serie: '', incluye, notas: '', imagen: '', estado: 'operativo',
       creado: ahora.toISOString(), actualizado: ahora.toISOString(),
     }));
     const gimbal = equipos.find(e => e.id === 'eq-gimbal');

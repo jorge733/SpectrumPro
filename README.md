@@ -76,7 +76,8 @@ Si `config.js` no tiene datos de Supabase, la plataforma entra en **modo demostr
    | `20261129000000_comunidad.sql` | Comunidad: listas «Recursos» y «Podcasts» del sitio, suscriptores, boletines y bucket público `documentos` (ver «Comunidad») |
    | `20261130000000_comunidad_comentarios.sql` | Reacciones y comentarios (con moderación) en los boletines de la página Comunidad |
    | `20261201130000_psicologia_agenda.sql` | Agenda de la Consulta individual de Psicología (horarios, días bloqueados y citas). Ver «Consulta individual: Psicología» |
-| `20261202000000_inventario.sql` | Inventario: aparatos, reservas sin choques, bucket público `inventario` para las fotos y los aparatos iniciales. Ver «Inventario» |
+   | `20261202000000_inventario.sql` | Inventario: aparatos, reservas sin choques, bucket público `inventario` para las fotos y los aparatos iniciales. Ver «Inventario» |
+   | `20261202010000_inventario_marcas.sql` | Marca y modelo de los aparatos del inventario (solo completa los que no la tienen) |
 
 3. En el mismo editor, ejecuta `supabase/seed.sql` para cargar los talleres iniciales. Los horarios son de ejemplo; después se ajustan desde la plataforma.
 4. Ejecuta también, en orden, las demás migraciones de `supabase/migrations/`. La de `…_programa_taller.sql` crea el espacio de archivos privado `programas` (Storage) donde se guarda el PDF con el programa de cada taller: todo el equipo activo lo puede abrir y solo dirección lo sube o lo quita. Acepta solo PDF de hasta 10 MB.
@@ -179,7 +180,7 @@ Son archivos estáticos y se publican en Vercel. El dominio oficial es **https:/
 
 Sección **Gestión → Inventario**, para saber qué aparato está libre, quién lo tiene y para cuándo está reservado.
 
-1. Ejecuta `supabase/migrations/20261202000000_inventario.sql` en el **SQL Editor**. Activa `btree_gist` (viene con Supabase), crea las tablas `inventario_equipos` e `inventario_reservas`, el bucket público `inventario` para las fotos (JPG, PNG o WebP de hasta 3 MB) y carga 31 aparatos típicos de una productora audiovisual: cámaras, lentes, audio, iluminación, trípodes y estabilizadores, monitoreo y proyección, computación y accesorios. Los aparatos se cargan solo si el inventario está vacío; después se ajustan desde la plataforma (marca y modelo, número de serie, qué incluye, foto) y se quitan los que no existan.
+1. Ejecuta `supabase/migrations/20261202000000_inventario.sql` en el **SQL Editor**. Activa `btree_gist` (viene con Supabase), crea las tablas `inventario_equipos` e `inventario_reservas`, el bucket público `inventario` para las fotos (JPG, PNG o WebP de hasta 3 MB) y carga 31 aparatos típicos de una productora audiovisual: cámaras, lentes, audio, iluminación, trípodes y estabilizadores, monitoreo y proyección, computación y accesorios. Los aparatos se cargan solo si el inventario está vacío; después se ajustan desde la plataforma (marca y modelo, número de serie, qué incluye, foto) y se quitan los que no existan. Ejecuta después `supabase/migrations/20261202010000_inventario_marcas.sql`, que completa la marca y modelo de los aparatos de la productora sin pisar lo que ya se haya editado.
 2. Cómo se usa:
    - **Lo ocupo ahora**: el aparato queda a tu nombre hasta la hora que indiques. **Reservar**: lo apartas desde y hasta una fecha y hora; puedes elegir varios aparatos a la vez (por ejemplo, cámara, trípode y micrófono para un rodaje).
    - **Lo devolví**: lo deja disponible al tiro, aunque fuera antes de la hora reservada. Se puede dejar una nota («la batería quedó al 20%») y marcar **Tiene una falla o le falta algo**: el aviso aparece en la tarjeta del aparato hasta su próximo uso.
