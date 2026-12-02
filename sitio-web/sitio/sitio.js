@@ -5,6 +5,10 @@
    navegador (o el respaldo de contenido.js) y luego la reemplaza con lo que responde Supabase. */
 (() => {
   const CLAVE = 'spectrumpro:sitio:v1';
+  // Modo calma: se aplica antes de pintar para que las animaciones no alcancen a partir.
+  const CLAVE_CALMA = 'spectrumpro:calma';
+  const calmaGuardada = (() => { try { return localStorage.getItem(CLAVE_CALMA) === '1'; } catch { return false; } })();
+  document.documentElement.classList.toggle('calma', calmaGuardada);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const parrafos = s => String(s || '').split(/\n+/).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
   const COLORES = ['var(--c5)', 'var(--c4)', 'var(--c3)', 'var(--c2)', 'var(--c1)', 'var(--c6)'];
@@ -349,6 +353,39 @@
     menu.addEventListener('click', e => { if (e.target.closest('a')) cerrar(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
   }
+  /* ---------- Modo calma ---------- */
+  // Botón en la cabecera: quita animaciones e inclinaciones, endereza la cinta y agranda un poco la letra.
+  // Queda guardado en este navegador para las próximas visitas.
+  const barra = document.querySelector('.cabecera .barra');
+  if (barra) {
+    const ICONO_CALMA = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8.3 5.8-14 15-14 0 9.2-5.7 15-14 15"/><path d="M5 19l7.5-7.5"/></svg>';
+    const calma = document.createElement('button');
+    calma.type = 'button';
+    calma.className = 'boton-calma';
+    calma.innerHTML = `${ICONO_CALMA}<span>Modo calma</span>`;
+    calma.title = 'Sin animaciones y con letra más grande';
+    const avisoCalma = document.createElement('p');
+    avisoCalma.className = 'aviso-calma';
+    avisoCalma.setAttribute('role', 'status');
+    let temporizador = 0;
+    const marcar = on => {
+      calma.setAttribute('aria-pressed', String(on));
+      calma.setAttribute('aria-label', 'Modo calma: sin animaciones y con letra más grande');
+    };
+    marcar(calmaGuardada);
+    calma.addEventListener('click', () => {
+      const on = document.documentElement.classList.toggle('calma');
+      marcar(on);
+      try { on ? localStorage.setItem(CLAVE_CALMA, '1') : localStorage.removeItem(CLAVE_CALMA); } catch { /* sin almacenamiento: dura hasta cerrar la página */ }
+      avisoCalma.textContent = on ? 'Modo calma activado: sin animaciones y con letra más grande.' : 'Modo calma desactivado.';
+      avisoCalma.classList.add('visible');
+      clearTimeout(temporizador);
+      temporizador = setTimeout(() => avisoCalma.classList.remove('visible'), 3200);
+    });
+    barra.append(calma);
+    document.body.append(avisoCalma);
+  }
+
   // Enlace de la sección actual.
   const ruta = location.pathname.replace(/(index)?\.html$/, '').replace(/(.)\/$/, '$1');
   document.querySelectorAll('#menu a').forEach(a => { if (a.getAttribute('href') === ruta) a.setAttribute('aria-current', 'page'); });
