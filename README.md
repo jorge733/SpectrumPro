@@ -75,6 +75,7 @@ Si `config.js` no tiene datos de Supabase, la plataforma entra en **modo demostr
    | `20261129000000_comunidad.sql` | Comunidad: listas «Recursos» y «Podcasts» del sitio, suscriptores, boletines y bucket público `documentos` (ver «Comunidad») |
    | `20261130000000_comunidad_comentarios.sql` | Reacciones y comentarios (con moderación) en los boletines de la página Comunidad |
    | `20261201130000_psicologia_agenda.sql` | Agenda de la Consulta individual de Psicología (horarios, días bloqueados y citas). Ver «Consulta individual: Psicología» |
+   | `20261202000000_mentorias_agenda.sql` | Agenda de las Mentorías individuales (horarios, días bloqueados y citas). Ver «Mentorías: agenda» |
 
 3. En el mismo editor, ejecuta `supabase/seed.sql` para cargar los talleres iniciales. Los horarios son de ejemplo; después se ajustan desde la plataforma.
 4. Ejecuta también, en orden, las demás migraciones de `supabase/migrations/`. La de `…_programa_taller.sql` crea el espacio de archivos privado `programas` (Storage) donde se guarda el PDF con el programa de cada taller: todo el equipo activo lo puede abrir y solo dirección lo sube o lo quita. Acepta solo PDF de hasta 10 MB.
@@ -247,6 +248,22 @@ Marca lo nuevo con su clave sin tocar lo ya marcado y regenera `sitio-web/sitio/
    ```
    Desde el panel: **Edge Functions → Deploy a new function → Via Editor**, nombre `agendar-psicologia`, pega `supabase/functions/agendar-psicologia/index.ts` y desactiva la verificación de JWT.
 3. Usa el secreto `RESEND_API_KEY` (o `COMUNIDAD_RESEND_API_KEY`) de la Comunidad. Opcionales: `PSICOLOGIA_AVISOS` (a quién avisar, separados por comas; por defecto `vbernals@uft.edu,rosario@spectrumpro.cl`) y `PSICOLOGIA_REMITENTE` (por defecto `SpectrumPro <agenda@spectrumpro.cl>`).
+
+## Mentorías: agenda
+
+- **Página** https://spectrumpro.cl/mentorias (`sitio-web/mentorias.html`; usa el mismo `sitio-web/sitio/psicologia.js` con `data-funcion="agendar-mentorias"`). Se llega desde **Formación → Mentorías** (botón «Agendar una mentoría»). Se puede abrir con una mentoría ya elegida: `/mentorias?mentoria=dibujo`, `videojuegos` o `edicion`. Los textos se editan en **Sitio web → Mentorías**.
+- **Reserva**: la familia elige la mentoría (Dibujo Digital o Análogo · Naru; Videojuegos y Animación 3D · Bruno Díaz; Edición de Videos e IA · Gonzalo Pavez), el día, la hora y la modalidad (presencial u online), y completa sus datos. La función `agendar-mentorias` guarda la cita y manda el aviso **solo a rosario@spectrumpro.cl** (responder ese correo le escribe a la familia) y la confirmación a la familia, ambos con la cita en `.ics`. Mentorías distintas pueden reservarse a la misma hora; la misma mentoría no.
+- **Horarios** (tabla `mentorias_horarios`, 1 = lunes … 7 = domingo). Con `mentoria` vacía la hora vale para todas las mentorías; con `dibujo`, `videojuegos` o `edicion`, solo para esa. El horario inicial es **provisorio**: lunes a viernes 15:00, 16:00 y 17:00 para todas. Días sin atención en `mentorias_bloqueos`; reservas en `mentorias_citas` (para liberar una hora, `estado` = `cancelada`).
+
+### Activarla
+
+1. En **SQL Editor** ejecuta `supabase/migrations/20261202000000_mentorias_agenda.sql`.
+2. Publica la función, sin verificación de JWT:
+   ```bash
+   supabase functions deploy agendar-mentorias --no-verify-jwt
+   ```
+   Desde el panel: **Edge Functions → Deploy a new function → Via Editor**, nombre `agendar-mentorias`, pega `supabase/functions/agendar-mentorias/index.ts` y desactiva la verificación de JWT.
+3. Usa el mismo secreto `RESEND_API_KEY`. Opcionales: `MENTORIAS_AVISOS` (por defecto `rosario@spectrumpro.cl`) y `MENTORIAS_REMITENTE`.
 
 ## Comunidad
 

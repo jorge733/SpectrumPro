@@ -659,6 +659,12 @@ window.SITIO_CAMPOS = {
        "etiqueta": "Texto",
        "tipo": "linea",
        "defecto": "Una de las principales puertas de entrada a SpectrumPro: guía personalizada según los intereses de cada participante."
+      },
+      {
+       "clave": "formacion_mentorias_boton",
+       "etiqueta": "Botón",
+       "tipo": "linea",
+       "defecto": "Agendar una mentoría"
       }
      ]
     },
@@ -802,6 +808,138 @@ window.SITIO_CAMPOS = {
       {
        "clave": "formacion_inscripciones_boton2",
        "etiqueta": "Botón 2",
+       "tipo": "linea",
+       "defecto": "Escríbenos por WhatsApp"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mentorias",
+   "nombre": "Mentorías",
+   "ruta": "/mentorias",
+   "seo": {
+    "titulo": {
+     "clave": "seo_mentorias_titulo",
+     "defecto": "Mentorías individuales: agenda una hora · SpectrumPro"
+    },
+    "descripcion": {
+     "clave": "seo_mentorias_descripcion",
+     "defecto": "Agenda en línea una hora de mentoría individual en SpectrumPro: dibujo digital o análogo, videojuegos y animación 3D, o edición de video e IA, en Providencia."
+    }
+   },
+   "secciones": [
+    {
+     "clave": "mentorias_cabeza",
+     "nombre": "Encabezado",
+     "campos": [
+      {
+       "clave": "mentorias_cabeza_boton",
+       "etiqueta": "Texto del enlace",
+       "tipo": "linea",
+       "defecto": "Formación"
+      },
+      {
+       "clave": "mentorias_cabeza_titulo",
+       "etiqueta": "Título de la página",
+       "tipo": "linea",
+       "defecto": "Mentorías individuales"
+      },
+      {
+       "clave": "mentorias_cabeza_texto",
+       "etiqueta": "Texto",
+       "tipo": "linea",
+       "defecto": "Acompañamiento uno a uno según los intereses de cada participante. Es una de las principales puertas de entrada a SpectrumPro."
+      },
+      {
+       "clave": "mentorias_cabeza_boton2",
+       "etiqueta": "Botón",
+       "tipo": "linea",
+       "defecto": "Agendar una hora"
+      },
+      {
+       "clave": "mentorias_cabeza_imagen",
+       "etiqueta": "Imagen",
+       "tipo": "imagen",
+       "defecto": "/sitio/img/ta-escena.webp",
+       "alt": ""
+      }
+     ]
+    },
+    {
+     "clave": "mentorias_agenda",
+     "nombre": "Agenda",
+     "campos": [
+      {
+       "clave": "mentorias_agenda_antetitulo",
+       "etiqueta": "Antetítulo",
+       "tipo": "linea",
+       "defecto": "Agenda"
+      },
+      {
+       "clave": "mentorias_agenda_titulo",
+       "etiqueta": "Título",
+       "tipo": "linea",
+       "defecto": "Reserva tu hora"
+      },
+      {
+       "clave": "mentorias_agenda_texto",
+       "etiqueta": "Texto",
+       "tipo": "linea",
+       "defecto": "Elige la mentoría, un día y una hora libres y completa tus datos. Te llegará la confirmación por correo."
+      },
+      {
+       "clave": "mentorias_agenda_texto4",
+       "etiqueta": "Texto breve 1",
+       "tipo": "linea",
+       "defecto": "(opcional)"
+      },
+      {
+       "clave": "mentorias_agenda_texto5",
+       "etiqueta": "Texto breve 2",
+       "tipo": "linea",
+       "defecto": "(opcional)"
+      },
+      {
+       "clave": "mentorias_agenda_texto6",
+       "etiqueta": "Texto breve 3",
+       "tipo": "linea",
+       "defecto": "(opcional)"
+      },
+      {
+       "clave": "mentorias_agenda_texto7",
+       "etiqueta": "Texto breve 4",
+       "tipo": "linea",
+       "defecto": "Acepto que SpectrumPro use estos datos solo para coordinar la mentoría."
+      }
+     ]
+    },
+    {
+     "clave": "mentorias_conversemos",
+     "nombre": "¿Dudas?",
+     "campos": [
+      {
+       "clave": "mentorias_conversemos_antetitulo",
+       "etiqueta": "Antetítulo",
+       "tipo": "linea",
+       "defecto": "¿Dudas?"
+      },
+      {
+       "clave": "mentorias_conversemos_titulo",
+       "etiqueta": "Título",
+       "tipo": "linea",
+       "defecto": "Conversemos antes"
+      },
+      {
+       "clave": "mentorias_conversemos_texto",
+       "etiqueta": "Texto",
+       "tipo": "linea",
+       "defecto": "Si no encuentras una hora que te acomode o quieres saber cuál mentoría le sirve más a tu joven, escríbenos."
+      },
+      {
+       "clave": "mentorias_conversemos_boton",
+       "etiqueta": "Botón",
        "tipo": "linea",
        "defecto": "Escríbenos por WhatsApp"
       }

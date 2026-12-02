@@ -15,6 +15,7 @@ const PAGINAS = [
   { id: 'inicio', nombre: 'Inicio', ruta: '/', archivo: 'index.html' },
   { id: 'nosotros', nombre: 'Nosotros', ruta: '/nosotros', archivo: 'nosotros.html' },
   { id: 'formacion', nombre: 'Formación', ruta: '/formacion', archivo: 'formacion.html' },
+  { id: 'mentorias', nombre: 'Mentorías', ruta: '/mentorias', archivo: 'mentorias.html' },
   { id: 'arte', nombre: 'Arte y Apoyo', ruta: '/arte-y-apoyo', archivo: 'arte-y-apoyo.html' },
   { id: 'psicologia', nombre: 'Psicología', ruta: '/psicologia', archivo: 'psicologia.html' },
   { id: 'productora', nombre: 'Productora', ruta: '/productora', archivo: 'productora.html' },

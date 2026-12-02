@@ -1,13 +1,15 @@
 'use strict';
-/* Página «Consulta individual: Psicología» (spectrumpro.cl/psicologia).
-   Muestra la agenda de Vicente Bernal (función «agendar-psicologia» de Supabase): un calendario por mes
-   con los días que tienen horas, las horas de cada día y el formulario para reservar. Al reservar, la
-   función guarda la cita y avisa por correo a Vicente, a Rosario y a la familia.
+/* Agenda en línea de las páginas «Consulta individual: Psicología» (spectrumpro.cl/psicologia, función
+   «agendar-psicologia») y «Mentorías» (spectrumpro.cl/mentorias, función «agendar-mentorias»; la función
+   se elige con data-funcion en [data-agenda]). Un calendario por mes con los días que tienen horas, las
+   horas de cada día y el formulario para reservar. Al reservar, la función guarda la cita y avisa por
+   correo al equipo y a la familia.
+   Si el formulario tiene un campo «mentoria», la agenda muestra las horas de la mentoría elegida
+   (se puede preseleccionar con ?mentoria=dibujo|videojuegos|edicion).
    Se carga después de sitio.js. */
 (() => {
   const cfg = window.SPECTRUMPRO_CONFIG || {};
   const base = String(cfg.supabaseUrl || '').replace(/\/$/, '');
-  const FUNCION = base + '/functions/v1/agendar-psicologia';
   const enVistaPrevia = new URLSearchParams(location.search).has('vista-previa');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const esCorreo = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
@@ -20,6 +22,7 @@
 
   const raiz = document.querySelector('[data-agenda]');
   if (!raiz) return;
+  const FUNCION = base + '/functions/v1/' + (raiz.dataset.funcion || 'agendar-psicologia');
   const $dias = raiz.querySelector('[data-dias]');
   const $horas = raiz.querySelector('[data-horas]');
   const $mes = raiz.querySelector('[data-titulo-mes]');
@@ -29,6 +32,12 @@
   const msj = form.querySelector('.mensaje');
   const btn = form.querySelector('button[type="submit"]');
   const decir = (txt, error = false) => { msj.textContent = txt; msj.classList.toggle('error', error); msj.hidden = !txt; };
+  const $mentoria = form.elements.mentoria || null;
+  if ($mentoria) {
+    const pedida = new URLSearchParams(location.search).get('mentoria');
+    if (pedida && [...$mentoria.options].some(o => o.value === pedida)) $mentoria.value = pedida;
+  }
+  const extra = () => ($mentoria ? { mentoria: $mentoria.value } : {});
 
   let porDia = new Map();      // 'AAAA-MM-DD' → [{ hora, fin, libre }]
   let meses = [];              // ['AAAA-MM', …] con horas
@@ -53,9 +62,13 @@
     } finally { clearTimeout(t); }
   }
 
+  let turno = 0;   // si se cambia de mentoría mientras carga, solo cuenta la última respuesta
   async function cargar() {
+    const n = ++turno;
     try {
-      const { horas } = await llamar({ accion: 'disponibles' });
+      $nav.forEach(b => { b.disabled = false; });
+      const { horas } = await llamar({ accion: 'disponibles', ...extra() });
+      if (n !== turno) return;
       porDia = new Map();
       for (const h of horas || []) { if (!porDia.has(h.fecha)) porDia.set(h.fecha, []); porDia.get(h.fecha).push(h); }
       const hoy = iso(new Date()).slice(0, 7);
@@ -68,6 +81,7 @@
       }
       pintarMes(); pintarHoras(); pintarEleccion();
     } catch (e) {
+      if (n !== turno) return;
       $dias.innerHTML = `<p class="cargando-psi error">${esc(e.message)}</p>`;
       $mes.textContent = 'Agenda';
       $nav.forEach(b => { b.disabled = true; });
@@ -148,11 +162,13 @@
     btn.disabled = true; const txt = btn.textContent; btn.textContent = 'Reservando…'; decir('');
     try {
       const r = await llamar({
-        accion: 'agendar', fecha: diaElegido, hora: horaElegida, email,
+        accion: 'agendar', ...extra(), modalidad: f.modalidad?.value || 'presencial', fecha: diaElegido, hora: horaElegida, email,
         apoderado: f.apoderado.value.trim(), telefono: f.telefono.value.trim(),
         participante: f.participante.value.trim(), edad: f.edad.value.trim(), motivo: f.motivo.value.trim(), web: f.web.value,
       });
+      const elegida = $mentoria?.value;
       form.reset();
+      if ($mentoria) $mentoria.value = elegida;
       diaElegido = ''; horaElegida = '';
       decir(`¡Listo! Tu hora quedó reservada para el ${r.cuando || ''}. Te enviamos la confirmación a ${email} (si no llega en unos minutos, revisa spam o promociones).` +
         (r.avisado === false ? ' Por favor escríbenos también por WhatsApp para confirmarla.' : ''));
@@ -161,6 +177,12 @@
       decir(e.message, true);
       if (e.ocupada || e.estado === 409) { horaElegida = ''; await cargar(); }
     } finally { btn.disabled = false; btn.textContent = txt; }
+  });
+
+  if ($mentoria) $mentoria.addEventListener('change', () => {
+    diaElegido = ''; horaElegida = ''; decir('');
+    $dias.innerHTML = '<p class="cargando-psi">Cargando la agenda…</p>'; $horas.innerHTML = '';
+    pintarEleccion(); cargar();
   });
 
   cargar();
