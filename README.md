@@ -23,6 +23,8 @@ Sigue la estructura de la Plataforma II° Medio del Colegio Michelangelo: pantal
 
 El menú tiene dos submenús: **Gestión** (**Asistencia**, **Cumpleaños**, **Fichas**, **Talleres semestrales**, **Talleres de verano**, **Talleres online** e **Inventario**) y **Edición** (**Posts**, **Tienda**, **Sitio web** y **Comunidad**); **Panel** (arriba) y **Administración** (abajo) quedan aparte. Los submenús se despliegan en el menú lateral; con el menú plegado o en el celular se abren como una ventanita. Cada persona ve solo las secciones que su rol permite, y si no puede abrir ninguna de un submenú, ese submenú no aparece.
 
+Al pie del menú lateral, el botón **Página principal** abre https://spectrumpro.cl en una pestaña nueva (en el celular es el ícono del globo junto al avatar, y en la pantalla de inicio de sesión está el botón «Ir a spectrumpro.cl»). La interfaz usa la misma gráfica del sitio público: fondo papel, títulos en Archivo Black, texto en Inter y botones en forma de píldora, con modo oscuro.
+
 ### Roles
 
 | Rol | Qué ve y qué puede hacer |
