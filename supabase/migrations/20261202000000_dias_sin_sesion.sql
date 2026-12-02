@@ -44,9 +44,30 @@ drop policy if exists dias_sin_sesion_borrar on public.dias_sin_sesion;
 create policy dias_sin_sesion_borrar on public.dias_sin_sesion for delete to authenticated
   using (public.puede_marcar_sin_sesion(taller_id));
 
+-- Auditoría propia: public.auditar() arma el registro con taller_id y un feriado no tiene taller
+-- (quedaría null y la tabla auditoria no lo acepta).
+create or replace function public.auditar_dias_sin_sesion()
+returns trigger language plpgsql security definer set search_path = ''
+as $$
+declare
+  v_fila public.dias_sin_sesion := coalesce(new, old);
+  v_taller text := (select nombre from public.talleres where id = v_fila.taller_id);
+begin
+  insert into public.auditoria (actor, actor_nombre, accion, tabla, registro, detalle)
+  values (
+    auth.uid(),
+    coalesce((select nullif(nombre, '') from public.perfiles where id = auth.uid()),
+             (select email from public.perfiles where id = auth.uid()), 'sistema'),
+    lower(tg_op), tg_table_name,
+    v_fila.fecha::text || coalesce(' / ' || v_fila.taller_id::text, ''),
+    jsonb_build_object('fecha', v_fila.fecha, 'estado', v_fila.motivo)
+      || case when v_taller is not null then jsonb_build_object('taller', v_taller) else '{}'::jsonb end);
+  return coalesce(new, old);
+end $$;
+
 drop trigger if exists auditar_dias_sin_sesion on public.dias_sin_sesion;
 create trigger auditar_dias_sin_sesion after insert or update or delete on public.dias_sin_sesion
-  for each row execute function public.auditar();
+  for each row execute function public.auditar_dias_sin_sesion();
 
 -- Feriados de Chile que quedan de 2026 y los de 2027 (con los traslados a lunes de la ley 19.668).
 -- Revísalos en la plataforma: una ley nueva puede agregar o mover alguno.
