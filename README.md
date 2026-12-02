@@ -9,7 +9,7 @@ Sigue la estructura de la Plataforma II° Medio del Colegio Michelangelo: pantal
 | Sección | Contenido |
 | --- | --- |
 | **Panel** | Sesiones del día, próximos cumpleaños, asistencia semanal y jóvenes con menos de 75% de asistencia |
-| **Asistencia** | Pasar lista por sesión de taller (Presente, Retraso, Ausente, Justificada) y resumen mensual por taller |
+| **Asistencia** | Pasar lista por sesión de taller (Presente, Retraso, Ausente, Justificada) y resumen mensual por taller. Botón **Feriados y cancelaciones** para marcar días sin talleres y cancelar sesiones (ver «Feriados y sesiones canceladas») |
 | **Cumpleaños** | Aviso por correo cada mañana con los cumpleaños de hoy y de dentro de 3 días (ver «Recordatorio de cumpleaños»). Separados en **Jóvenes** y **Profesores**: cumpleaños de hoy, de los próximos 30 días y calendario de 12 meses. Cada profesor añade su propia fecha (en la pestaña Profesores o pulsando su nombre en el menú); dirección también puede ponerla al editar una cuenta |
 | **Fichas** | Datos personales, programa, talleres, beca, familia, apoyos, datos privados de salud e historial de asistencia |
 | **Talleres semestrales** | Talleres del semestre agrupados por área (FormaPro arriba, luego Centro de Formación, Mentorías, SpectrumOnline, Terapia Ocupacional y al final Arte y Apoyo). Cada taller tiene horario, quién está a cargo y su correo, inscritos, y una ficha con pestañas **Información**, **Programa** (texto y PDF opcional) y **Afiches** (material promocional). Botón **Horario para imprimir**: grilla semanal que se arma sola y se imprime o guarda en PDF (o se descarga para Excel). Dirección crea y edita talleres, sube programa y afiches, y cambia el orden con flechas ↑ ↓ dentro de cada área |
@@ -75,6 +75,7 @@ Si `config.js` no tiene datos de Supabase, la plataforma entra en **modo demostr
    | `20261129000000_comunidad.sql` | Comunidad: listas «Recursos» y «Podcasts» del sitio, suscriptores, boletines y bucket público `documentos` (ver «Comunidad») |
    | `20261130000000_comunidad_comentarios.sql` | Reacciones y comentarios (con moderación) en los boletines de la página Comunidad |
    | `20261201130000_psicologia_agenda.sql` | Agenda de la Consulta individual de Psicología (horarios, días bloqueados y citas). Ver «Consulta individual: Psicología» |
+   | `20261202000000_dias_sin_sesion.sql` | Feriados y sesiones canceladas, con los feriados de Chile hasta fines de 2027. Ver «Feriados y sesiones canceladas» |
 
 3. En el mismo editor, ejecuta `supabase/seed.sql` para cargar los talleres iniciales. Los horarios son de ejemplo; después se ajustan desde la plataforma.
 4. Ejecuta también, en orden, las demás migraciones de `supabase/migrations/`. La de `…_programa_taller.sql` crea el espacio de archivos privado `programas` (Storage) donde se guarda el PDF con el programa de cada taller: todo el equipo activo lo puede abrir y solo dirección lo sube o lo quita. Acepta solo PDF de hasta 10 MB.
@@ -379,9 +380,19 @@ El porcentaje de asistencia cuenta Presente y Retraso como asistencia. Las ausen
 ## Pendiente
 
 - Notificaciones push (ausencias seguidas). Los cumpleaños ya avisan por correo.
-- Calendario de feriados y sesiones canceladas.
 - Adjuntar documentos a la ficha (Supabase Storage).
 - Vista para familias.
+
+## Feriados y sesiones canceladas
+
+En **Asistencia → Feriados y cancelaciones** se marcan los días en que no hay sesión:
+
+- **Todos los talleres** (feriado, vacaciones o cierre): solo dirección. Ya vienen cargados los feriados de Chile que quedan de 2026 y los de 2027; conviene revisarlos por si una ley agrega o mueve alguno.
+- **Un taller** (salida, licencia, etc.): dirección, terapeutas y quienes están a cargo de ese taller. También se puede hacer desde **Pasar lista** con **Cancelar esta sesión**, y deshacer con **Reactivar sesión**.
+
+Esos días la sesión no aparece en el Panel ni para pasar lista, y el **Resumen mensual** no la cuenta (lo indica abajo del mes). El Panel muestra además los próximos días sin sesión. Si un día cancelado ya tenía asistencia registrada, esa asistencia se conserva y sigue contando.
+
+Para activarlo, en **SQL Editor** ejecuta `supabase/migrations/20261202000000_dias_sin_sesion.sql`. Mientras no se ejecute, la plataforma funciona igual que antes.
 
 ## Estudio de posts
 

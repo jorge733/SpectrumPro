@@ -424,6 +424,29 @@
   </form>
 </dialog>
 
+<dialog id="dlg-sin-sesion" class="dialogo" aria-labelledby="ss-titulo">
+  <form id="form-sin-sesion" novalidate>
+    <header class="dlg-cab">
+      <h2 id="ss-titulo">Feriados y sesiones canceladas</h2>
+      <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+    </header>
+    <div class="dlg-cuerpo">
+      <p class="nota-suave">Esos días no aparece la sesión para pasar lista y no se cuentan en el resumen mensual. Ya están cargados los feriados de Chile hasta fines de 2027.</p>
+      <div class="campos">
+        <label>Fecha *<input id="ss-fecha" name="fecha" type="date" required></label>
+        <label>Qué se suspende *<select id="ss-taller" name="taller"></select></label>
+        <label class="ancho">Motivo *<input id="ss-motivo" name="motivo" maxlength="80" required autocomplete="off" placeholder="Ej.: Feriado, salida pedagógica, profesor con licencia"></label>
+      </div>
+      <p id="ss-error" class="aviso-error" role="alert" hidden></p>
+      <div><button type="submit" class="btn">Agregar</button></div>
+      <div id="ss-lista"></div>
+    </div>
+    <footer class="dlg-pie">
+      <button type="button" class="btn btn-sec" data-cerrar>Cerrar</button>
+    </footer>
+  </form>
+</dialog>
+
 <dialog id="dlg-confirmar" class="dialogo dialogo-peq" aria-labelledby="conf-titulo">
   <div class="dlg-cuerpo"><h2 id="conf-titulo"></h2><p id="conf-texto"></p></div>
   <footer class="dlg-pie">

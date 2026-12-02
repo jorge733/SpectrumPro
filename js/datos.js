@@ -89,6 +89,16 @@
   const ERROR_SITIO = 'Falta activar el sitio web en Supabase: ejecuta supabase/migrations/20261127020000_sitio_web.sql en el SQL Editor.';
 
   /* ---------- comunidad ---------- */
+  const ERROR_SIN_SESION = 'Falta activar los feriados en Supabase: ejecuta supabase/migrations/20261202000000_dias_sin_sesion.sql en el SQL Editor.';
+  // Feriados de Chile que quedan de 2026 y los de 2027 (los mismos que carga la migración).
+  const FERIADOS_CHILE = [
+    ['2026-12-08', 'Inmaculada Concepción'], ['2026-12-25', 'Navidad'], ['2027-01-01', 'Año Nuevo'],
+    ['2027-03-26', 'Viernes Santo'], ['2027-03-27', 'Sábado Santo'], ['2027-05-01', 'Día del Trabajo'],
+    ['2027-05-21', 'Día de las Glorias Navales'], ['2027-06-21', 'Día de los Pueblos Indígenas'], ['2027-06-28', 'San Pedro y San Pablo'],
+    ['2027-07-16', 'Virgen del Carmen'], ['2027-08-15', 'Asunción de la Virgen'], ['2027-09-18', 'Independencia Nacional'],
+    ['2027-09-19', 'Glorias del Ejército'], ['2027-10-11', 'Encuentro de Dos Mundos'], ['2027-10-31', 'Día de las Iglesias Evangélicas'],
+    ['2027-11-01', 'Todos los Santos'], ['2027-12-08', 'Inmaculada Concepción'], ['2027-12-25', 'Navidad'],
+  ];
   const ERROR_COMUNIDAD = 'Falta activar la Comunidad en Supabase: ejecuta supabase/migrations/20261129000000_comunidad.sql en el SQL Editor.';
   const boletinAFila = b => ({
     titulo: String(b.titulo || '').trim(), resumen: String(b.resumen || ''), texto: String(b.texto || ''), imagen: String(b.imagen || ''),
@@ -108,6 +118,8 @@
     if (/row-level security|permission denied|violates row-level/i.test(m)) return new Error('No tienes permiso para hacer este cambio.');
     if (/Failed to fetch|NetworkError|network/i.test(m)) return new Error('No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.');
     if (/Password should be|weak password/i.test(m)) return new Error('La contraseña es muy débil. Usa al menos 10 caracteres.');
+    if (/dias_sin_sesion_unico/i.test(m)) return new Error('Ese día ya está marcado sin sesión.');
+    if (/dias_sin_sesion/i.test(m) && /schema cache|does not exist|not found/i.test(m)) return new Error(ERROR_SIN_SESION);
     if (/talleres_nombre_unico/i.test(m)) return new Error('Ya existe un taller con ese nombre.');
     if (/maximum allowed size|Payload too large|exceeded the maximum/i.test(m)) return new Error('El PDF es demasiado grande (máximo 10 MB).');
     if (/mime type|invalid_mime/i.test(m)) return new Error('El programa debe ser un archivo PDF.');
@@ -302,6 +314,17 @@
         if (!estado) ok(await sb.from('asistencia').delete().eq('fecha', fecha).eq('taller_id', tallerId).in('alumno_id', alumnos));
         else ok(await sb.from('asistencia').upsert(alumnos.map(a => ({ fecha, taller_id: tallerId, alumno_id: a, estado })), { onConflict: 'taller_id,fecha,alumno_id' }));
       },
+      // Feriados (sin taller) y sesiones canceladas. Si falta la migración, la plataforma sigue igual.
+      async diasSinSesion(desde) {
+        const { data, error } = await sb.from('dias_sin_sesion').select('id, fecha, taller_id, motivo').gte('fecha', desde).order('fecha');
+        if (error) return [];
+        return data.map(f => ({ id: f.id, fecha: f.fecha, tallerId: f.taller_id, motivo: f.motivo }));
+      },
+      async guardarDiaSinSesion(d) {
+        const f = ok(await sb.from('dias_sin_sesion').insert({ fecha: d.fecha, taller_id: d.tallerId || null, motivo: d.motivo }).select('id, fecha, taller_id, motivo').single());
+        return { id: f.id, fecha: f.fecha, tallerId: f.taller_id, motivo: f.motivo };
+      },
+      async eliminarDiaSinSesion(id) { ok(await sb.from('dias_sin_sesion').delete().eq('id', id)); },
       async cumpleanos() {
         return ok(await sb.rpc('cumpleanos')).map(f => ({ id: f.id, nombre: f.nombre, apodo: f.apodo, apellidos: f.apellidos, fechaNac: f.fecha_nac }));
       },
@@ -645,7 +668,8 @@
       }
     }
     const auditoria = [{ id: 1, creado: new Date().toISOString(), actor_nombre: 'sistema', accion: 'insert', tabla: 'talleres', registro: '', detalle: { nota: 'Datos de ejemplo cargados' } }];
-    return { perfiles, talleres, alumnos, privado, asistencia, auditoria, tienda: crearTiendaDemo() };
+    const sinSesion = FERIADOS_CHILE.map(([fecha, motivo]) => ({ id: nuevoId(), fecha, tallerId: null, motivo }));
+    return { perfiles, talleres, alumnos, privado, asistencia, auditoria, sinSesion, tienda: crearTiendaDemo() };
   }
 
   function crearTiendaDemo() {
@@ -687,6 +711,7 @@
     try { db = JSON.parse(leer(CLAVE_DEMO)); } catch { db = null; }
     if (!db?.alumnos) db = crearDemo();
     db.tienda ??= crearTiendaDemo();
+    db.sinSesion ??= FERIADOS_CHILE.map(([fecha, motivo]) => ({ id: nuevoId(), fecha, tallerId: null, motivo }));
     const guardar = () => escribir(CLAVE_DEMO, JSON.stringify(db));
     guardar();
     const yo = () => db.perfiles.find(p => p.id === leer(CLAVE_SESION));
@@ -774,6 +799,7 @@
         if (!esAdmin()) prohibido();
         const t = db.talleres.find(x => x.id === id);
         db.talleres = db.talleres.filter(x => x.id !== id);
+        db.sinSesion = db.sinSesion.filter(x => x.tallerId !== id);
         db.alumnos.forEach(a => { a.talleres = a.talleres.filter(x => x !== id); });
         db.asistencia = db.asistencia.filter(r => r.tallerId !== id);
         escribir(CLAVE_PROGRAMA(id), null);
@@ -843,6 +869,23 @@
         db.asistencia = db.asistencia.filter(r => !(r.fecha === fecha && r.tallerId === tallerId && alumnos.includes(r.alumnoId)));
         if (estado) for (const a of alumnos) db.asistencia.push({ fecha, tallerId, alumnoId: a, estado });
         auditar(estado ? 'upsert' : 'delete', 'asistencia', { fecha, estado: estado || '—', registros: alumnos.length });
+        guardar();
+      },
+      async diasSinSesion(desde) { await espera(60); return copia(db.sinSesion.filter(x => x.fecha >= desde)); },
+      async guardarDiaSinSesion(d) {
+        if (d.tallerId ? !(veTodo() || misTalleres().includes(d.tallerId)) : !esAdmin()) prohibido();
+        if (db.sinSesion.some(x => x.fecha === d.fecha && (x.tallerId || null) === (d.tallerId || null))) throw new Error('Ese día ya está marcado sin sesión.');
+        const fila = { id: nuevoId(), fecha: d.fecha, tallerId: d.tallerId || null, motivo: d.motivo };
+        db.sinSesion.push(fila);
+        auditar('insert', 'dias_sin_sesion', { fecha: d.fecha, estado: d.motivo });
+        guardar();
+        return copia(fila);
+      },
+      async eliminarDiaSinSesion(id) {
+        const x = db.sinSesion.find(y => y.id === id); if (!x) return;
+        if (x.tallerId ? !(veTodo() || misTalleres().includes(x.tallerId)) : !esAdmin()) prohibido();
+        db.sinSesion = db.sinSesion.filter(y => y.id !== id);
+        auditar('delete', 'dias_sin_sesion', { fecha: x.fecha, estado: x.motivo });
         guardar();
       },
       async cumpleanos() {

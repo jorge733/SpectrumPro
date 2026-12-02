@@ -954,3 +954,8 @@ body.con-previa .principal { padding-right: calc(min(560px, 44vw) + 24px); }
 .comentario-mod .resp-form { display: grid; gap: 8px; }
 .comentario-mod .resp-form label { display: grid; gap: 4px; font-size: .8rem; color: var(--muted); }
 .acciones-com { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ---------- feriados y sesiones canceladas ---------- */
+.sesion-cancelada .txt b { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+.aviso-sin-sesion { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+#ss-lista .lista li .chip { flex: none; }

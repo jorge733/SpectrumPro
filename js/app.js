@@ -77,6 +77,7 @@ const S = {
   cumple: [],         // jóvenes vigentes
   cumpleEquipo: [],   // profesores y resto del equipo con fecha de nacimiento
   asistencia: {},     // { 'AAAA-MM-DD': { tallerId: { alumnoId: 'P'|'R'|'A'|'J' } } }
+  sinSesion: [],      // feriados (tallerId null) y sesiones canceladas: [{ id, fecha, tallerId, motivo }]
   usuarios: [],
   auditoria: null,
   tienda: null,       // { productos, ajustes } · se carga al abrir la sección Tienda
@@ -110,6 +111,29 @@ const ordenarAlumnos = arr => [...arr].sort((a, b) => nombreCompleto(a).localeCo
 const vigentes = () => S.alumnos.filter(a => a.estado === 'activo' || a.estado === 'pausa');
 // Talleres que esta persona trabaja (todos para dirección y terapeutas).
 const misTalleres = () => S.talleres.filter(t => t.activo && puede.pasarLista(t.id));
+
+/* ---------- feriados y sesiones canceladas ---------- */
+const feriadoDel = f => S.sinSesion.find(x => x.fecha === f && !x.tallerId) || null;
+const cancelacion = (tid, f) => S.sinSesion.find(x => x.fecha === f && x.tallerId === tid) || null;
+// Por qué no hay sesión de ese taller ese día (feriado o cancelación), o null.
+const sinSesion = (t, d) => { const f = typeof d === 'string' ? d : iso(d); return feriadoDel(f) || cancelacion(t.id, f); };
+const haySesion = (t, d) => tocaEl(t, d) && !sinSesion(t, d);
+// Un día sin talleres lo marca dirección; una sesión, quien puede pasar lista en ese taller.
+const puedeMarcarSinSesion = tid => tid ? puede.pasarLista(tid) : puede.admin();
+const motivoTxt = x => x.tallerId ? `Sesión cancelada: ${x.motivo}` : `Feriado: ${x.motivo}`;
+// Días sin sesión que le importan a esta persona: feriados y cancelaciones de sus talleres.
+const misDiasSinSesion = (desde, hasta) => {
+  const mios = new Set((puede.esEquipo() ? S.talleres.filter(t => t.activo) : misTalleres()).map(t => t.id));
+  return S.sinSesion.filter(x => x.fecha >= desde && (!hasta || x.fecha <= hasta) && (!x.tallerId || mios.has(x.tallerId)))
+    .sort((a, b) => a.fecha.localeCompare(b.fecha) || (a.tallerId ? 1 : 0) - (b.tallerId ? 1 : 0));
+};
+const fechaSinSesion = f => { const d = deISO(f); return `${DIAS_CORTOS[d.getDay()].toLowerCase()} ${d.getDate()} de ${MESES[d.getMonth()]}${d.getFullYear() !== hoy().getFullYear() ? ' de ' + d.getFullYear() : ''}`; };
+const listaSinSesion = (arr, vacio, borrar = false) => arr.length ? `<ul class="lista">${arr.map(x => `
+  <li>
+    <div class="txt"><b>${esc(fechaSinSesion(x.fecha))}</b><small>${esc(x.motivo)}</small></div>
+    ${x.tallerId ? `<span class="chip chip-warn">${esc(taller(x.tallerId)?.nombre || 'Taller')}</span>` : '<span class="chip chip-info">Todos los talleres</span>'}
+    ${borrar && puedeMarcarSinSesion(x.tallerId) ? `<button type="button" class="btn btn-sec btn-peq" data-quitar-sin-sesion="${x.id}" aria-label="Quitar ${esc(fechaSinSesion(x.fecha))}">Quitar</button>` : ''}
+  </li>`).join('')}</ul>` : `<p class="vacio">${vacio}</p>`;
 
 function indexarAsistencia(registros) {
   const idx = {};
@@ -343,14 +367,15 @@ async function cargarTodo(texto = 'Cargando talleres, fichas y asistencia…') {
   try {
     datos = await Promise.all([
       D.talleres(), D.alumnos(), D.asistencia(desde), D.cumpleanos(), D.cumpleanosEquipo().catch(() => []), puede.admin() ? D.usuarios() : Promise.resolve([]),
+      D.diasSinSesion(desde).catch(() => []),
     ]);
   } catch (e) {
     // Si ya se veía la plataforma (p. ej. al restablecer la demo), se vuelve a ella.
     if (!$('#app').hidden) pantallaCarga(false);
     throw e;
   }
-  const [talleres, alumnos, asistencia, cumple, cumpleEquipo, usuarios] = datos;
-  Object.assign(S, { talleres, alumnos, cumple, cumpleEquipo, usuarios, asistencia: indexarAsistencia(asistencia), auditoria: null, tienda: null, sitio: null, comunidad: null });
+  const [talleres, alumnos, asistencia, cumple, cumpleEquipo, usuarios, sinSesionDias] = datos;
+  Object.assign(S, { talleres, alumnos, cumple, cumpleEquipo, usuarios, sinSesion: sinSesionDias, asistencia: indexarAsistencia(asistencia), auditoria: null, tienda: null, sitio: null, comunidad: null });
   mostrarApp();
 }
 
@@ -512,7 +537,10 @@ function vistaPanel(el) {
   if (puede.esEquipo()) return vistaPanelEquipo(el);
   const t = hoy(), f = iso(t);
   const vig = vigentes();
-  const sesionesHoy = misTalleres().filter(x => tocaEl(x, t));
+  const sesionesHoy = misTalleres().filter(x => haySesion(x, t));
+  const canceladasHoy = misTalleres().filter(x => tocaEl(x, t) && sinSesion(x, t));
+  const feriadoHoy = feriadoDel(f);
+  const proxSinSesion = misDiasSinSesion(iso(sumarDias(t, 1)), iso(sumarDias(t, 30)));
   const r30 = resumen(registros({ desde: hace30() }));
   const proximos = lista => lista.map(a => ({ a, ...proximoCumple(a.fechaNac, t) })).filter(x => x.dias <= 30).sort((x, y) => x.dias - y.dias);
   const proxJovenes = proximos(S.cumple), proxEquipo = proximos(S.cumpleEquipo);
@@ -564,7 +592,13 @@ function vistaPanel(el) {
               <div class="barra" role="img" aria-label="${reg} de ${ins} con asistencia registrada"><span style="width:${pct}%"></span></div></div>
             <div class="sesion-acc">${botonUnirse(s)}${reg >= ins && ins ? '<span class="chip chip-ok">Lista pasada</span>' : `<button type="button" class="btn btn-sec btn-peq" data-ir-taller="${s.id}">Pasar lista</button>`}</div>
           </div>`;
-        }).join('') : '<p class="vacio">Hoy no tienes talleres programados.</p>'}
+        }).join('') : feriadoHoy || canceladasHoy.length ? '' : '<p class="vacio">Hoy no tienes talleres programados.</p>'}
+        ${feriadoHoy ? `<p class="aviso-info">Hoy es feriado (${esc(feriadoHoy.motivo)}): no hay talleres.</p>` : canceladasHoy.map(s => `<div class="sesion sesion-cancelada">
+            ${punto(s)}
+            <div class="txt"><b>${esc(s.nombre)}</b><small>${esc(horario(s))} · ${esc(cancelacion(s.id, f).motivo)}</small></div>
+            <div class="sesion-acc"><span class="chip chip-warn">Cancelada</span></div>
+          </div>`).join('')}
+        ${proxSinSesion.length ? `<h3 class="subtitulo-lista">Próximos días sin sesión</h3>${listaSinSesion(proxSinSesion.slice(0, 4), '')}` : ''}
       </section>
 
       <section class="tarjeta">
@@ -598,7 +632,8 @@ function vistaPanel(el) {
 // Panel del rol «equipo»: sin datos del alumnado ni asistencia.
 function vistaPanelEquipo(el) {
   const t = hoy();
-  const hoyTalleres = S.talleres.filter(x => x.activo && tocaEl(x, t))
+  const feriadoHoy = feriadoDel(iso(t));
+  const hoyTalleres = S.talleres.filter(x => x.activo && haySesion(x, t))
     .sort((a, b) => (a.horaInicio || '99').localeCompare(b.horaInicio || '99'));
   const prox = lista => lista.map(a => ({ a, ...proximoCumple(a.fechaNac, t) })).filter(x => x.dias <= 30).sort((x, y) => x.dias - y.dias);
   const lista = (arr, vacio) => arr.length ? `<ul class="lista">${arr.slice(0, 6).map(x => `
@@ -621,7 +656,7 @@ function vistaPanelEquipo(el) {
     <div class="rejilla">
       <section class="tarjeta">
         <h2>Talleres de hoy <small>${DIAS[t.getDay()]}</small></h2>
-        ${hoyTalleres.length ? hoyTalleres.map(s => `<div class="sesion">${punto(s)}<div class="txt"><b>${esc(s.nombre)}${chipOnline(s)}</b><small>${esc(horario(s))}${s.encargado ? ' · ' + esc(s.encargado) : ''}</small></div>${botonUnirse(s)}</div>`).join('') : '<p class="vacio">Hoy no hay talleres programados.</p>'}
+        ${hoyTalleres.length ? hoyTalleres.map(s => `<div class="sesion">${punto(s)}<div class="txt"><b>${esc(s.nombre)}${chipOnline(s)}</b><small>${esc(horario(s))}${s.encargado ? ' · ' + esc(s.encargado) : ''}</small></div>${botonUnirse(s)}</div>`).join('') : feriadoHoy ? `<p class="aviso-info">Hoy es feriado (${esc(feriadoHoy.motivo)}): no hay talleres.</p>` : '<p class="vacio">Hoy no hay talleres programados.</p>'}
       </section>
       <section class="tarjeta">
         <h2>Próximos cumpleaños <small>30 días</small></h2>
@@ -636,16 +671,19 @@ function vistaPanelEquipo(el) {
 function vistaAsistencia(el) {
   const propios = misTalleres();
   const d = deISO(ui.fecha);
-  const delDia = propios.filter(x => tocaEl(x, d));
-  if (!ui.taller || !propios.some(t => t.id === ui.taller)) ui.taller = (delDia[0] || propios[0])?.id || null;
+  const delDia = propios.filter(x => haySesion(x, d));
+  if (!ui.taller || !propios.some(t => t.id === ui.taller)) ui.taller = (delDia[0] || propios.find(x => tocaEl(x, d)) || propios[0])?.id || null;
   if (!ui.tallerMes || !propios.some(t => t.id === ui.tallerMes)) ui.tallerMes = ui.taller;
 
   el.innerHTML = `
     <header class="cabecera">
       <div><p class="eyebrow">Registro por sesión de taller</p><h1>Asistencia</h1></div>
-      <div class="pestanas" role="group" aria-label="Modo">
-        <button type="button" data-modo="lista" aria-pressed="${ui.modoAsis === 'lista'}">Pasar lista</button>
-        <button type="button" data-modo="mes" aria-pressed="${ui.modoAsis === 'mes'}">Resumen mensual</button>
+      <div class="controles">
+        <button type="button" class="btn btn-sec" data-accion="sin-sesion">Feriados y cancelaciones</button>
+        <div class="pestanas" role="group" aria-label="Modo">
+          <button type="button" data-modo="lista" aria-pressed="${ui.modoAsis === 'lista'}">Pasar lista</button>
+          <button type="button" data-modo="mes" aria-pressed="${ui.modoAsis === 'mes'}">Resumen mensual</button>
+        </div>
       </div>
     </header>
     <div id="asis-cuerpo" class="pila"></div>`;
@@ -661,12 +699,16 @@ function inscritosActivos(tid) {
 function pasarLista(el) {
   const propios = misTalleres();
   const d = deISO(ui.fecha);
-  const delDia = propios.filter(x => tocaEl(x, d));
-  const otros = propios.filter(x => !tocaEl(x, d));
+  // Las sesiones canceladas siguen en los botones del día (marcadas «sin sesión») para poder reactivarlas.
+  const delDia = feriadoDel(ui.fecha) ? [] : propios.filter(x => tocaEl(x, d));
+  const otros = propios.filter(x => !delDia.includes(x));
   const tal = taller(ui.taller);
   const inscritos = tal ? inscritosActivos(tal.id) : [];
   const reg = (tal && S.asistencia[ui.fecha]?.[tal.id]) || {};
   const futuro = ui.fecha > iso(hoy());
+  const feriado = feriadoDel(ui.fecha);
+  const sin = tal ? sinSesion(tal, ui.fecha) : null;
+  const bloqueado = futuro || !!sin;
 
   el.innerHTML = `
     <section class="tarjeta pila">
@@ -678,7 +720,8 @@ function pasarLista(el) {
       </div>
       <div>
         <p class="eyebrow" style="margin-bottom:8px">Talleres del ${esc(fechaLarga(d))}</p>
-        <div class="tallerdia">${delDia.length ? delDia.map(x => `<button type="button" data-taller="${x.id}" aria-pressed="${x.id === ui.taller}">${punto(x)}${esc(x.nombre)} <small>${esc(horario(x))}</small></button>`).join('') : '<p class="vacio" style="padding:0">No hay talleres programados este día. Puedes elegir otro taller arriba.</p>'}</div>
+        ${feriado ? `<p class="aviso-info" style="margin-bottom:8px">Feriado: ${esc(feriado.motivo)}. Este día no hay talleres.</p>` : ''}
+        <div class="tallerdia">${delDia.length ? delDia.map(x => `<button type="button" data-taller="${x.id}" aria-pressed="${x.id === ui.taller}">${punto(x)}${esc(x.nombre)} <small>${esc(horario(x))}${sinSesion(x, d) ? ' · sin sesión' : ''}</small></button>`).join('') : feriado ? '' : '<p class="vacio" style="padding:0">No hay talleres programados este día. Puedes elegir otro taller arriba.</p>'}</div>
       </div>
     </section>
 
@@ -686,8 +729,12 @@ function pasarLista(el) {
       <h2><span>${esc(tal.nombre)}</span><small>${esc(tal.encargado)}</small></h2>
       <div class="controles" style="justify-content:space-between;margin-bottom:8px">
         <div class="leyenda" id="asis-resumen"></div>
-        <button type="button" class="btn btn-sec btn-peq" id="todos-presentes" ${futuro || !inscritos.length ? 'disabled' : ''}>Marcar pendientes como presentes</button>
+        <div class="controles">
+          ${!sin && tocaEl(tal, d) && puedeMarcarSinSesion(tal.id) ? '<button type="button" class="btn btn-sec btn-peq" data-accion="cancelar-sesion">Cancelar esta sesión</button>' : ''}
+          <button type="button" class="btn btn-sec btn-peq" id="todos-presentes" ${bloqueado || !inscritos.length ? 'disabled' : ''}>Marcar pendientes como presentes</button>
+        </div>
       </div>
+      ${sin ? `<div class="aviso-info aviso-sin-sesion"><span>${esc(motivoTxt(sin))}. No se pasa lista este día.</span>${puedeMarcarSinSesion(sin.tallerId) ? `<button type="button" class="btn btn-sec btn-peq" data-quitar-sin-sesion="${sin.id}">${sin.tallerId ? 'Reactivar sesión' : 'Quitar feriado'}</button>` : ''}</div>` : ''}
       ${futuro ? '<p class="nota-campo">Esta fecha es futura. Solo puedes registrar asistencia de hoy o días anteriores.</p>' : ''}
       ${inscritos.length >= 6 ? buscador('lista', 'Buscar joven en la lista', { clase: 'buscador-lista' }) : ''}
       ${inscritos.length ? `<div data-filtrable="lista"><ul class="lista pase">${inscritos.map(a => `
@@ -695,7 +742,7 @@ function pasarLista(el) {
           ${avatar(a)}
           <div class="txt"><b class="fila-click" data-ficha="${a.id}">${esc(nombreVisible(a))}</b><small>${esc(programasDe(a).join(', '))}${a.pronombres ? ' · ' + esc(a.pronombres) : ''}${a.alergias ? ' · <span class="txt-alerta">Alergia: ' + esc(a.alergias) + '</span>' : ''}</small></div>
           <div class="seg" role="group" aria-label="Asistencia de ${esc(nombreVisible(a))}" data-alumno="${a.id}">
-            ${Object.entries(ESTADOS).map(([k, v]) => `<button type="button" data-e="${k}" aria-pressed="${reg[a.id] === k}" title="${v.label}" ${futuro ? 'disabled' : ''}><span class="lbl-corto">${k}</span><span class="lbl-largo">${v.label}</span></button>`).join('')}
+            ${Object.entries(ESTADOS).map(([k, v]) => `<button type="button" data-e="${k}" aria-pressed="${reg[a.id] === k}" title="${v.label}" ${bloqueado ? 'disabled' : ''}><span class="lbl-corto">${k}</span><span class="lbl-largo">${v.label}</span></button>`).join('')}
           </div>
         </li>`).join('')}</ul>${sinResultados('Nadie de la lista coincide con la búsqueda.')}</div>` : '<p class="vacio">No hay jóvenes activos inscritos en este taller.</p>'}
     </section>` : ''}`;
@@ -743,11 +790,13 @@ function resumenMensual(el) {
   const [y, m] = ui.mes.split('-').map(Number);
   const tal = taller(ui.tallerMes);
   const limite = iso(hoy());
-  const fechas = [];
+  const fechas = [], sinSesionMes = [];
   if (tal) for (let d = new Date(y, m - 1, 1); d.getMonth() === m - 1; d = sumarDias(d, 1)) {
     const f = iso(d);
     if (f > limite) break;
-    if (tocaEl(tal, d) || S.asistencia[f]?.[tal.id]) fechas.push(d);
+    const conRegistros = !!S.asistencia[f]?.[tal.id];
+    if (tocaEl(tal, d) && sinSesion(tal, d) && !conRegistros) sinSesionMes.push({ f, x: sinSesion(tal, d) });
+    else if (tocaEl(tal, d) || conRegistros) fechas.push(d);
   }
   const ins = tal ? ordenarAlumnos(S.alumnos.filter(a => a.talleres.includes(tal.id) && (a.estado === 'activo' || fechas.some(d => S.asistencia[iso(d)]?.[tal.id]?.[a.id])))) : [];
   el.innerHTML = `
@@ -760,6 +809,7 @@ function resumenMensual(el) {
         ${fechas.length && ins.length >= 6 ? buscador('mes', 'Buscar joven', { clase: 'buscador-inline' }) : ''}
         <div class="leyenda" style="margin-left:auto">${Object.entries(ESTADOS).map(([k, v]) => `<span class="chip ${v.chip}">${k} · ${v.label}</span>`).join('')}</div>
       </div>
+      ${sinSesionMes.length ? `<p class="nota-suave">No se cuentan: ${sinSesionMes.map(({ f, x }) => `${esc(fechaSinSesion(f))} (${esc(x.motivo)})`).join(' · ')}.</p>` : ''}
       ${!fechas.length ? '<p class="vacio">No hay sesiones en este mes.</p>' : `
       <div class="tabla-scroll">
         <table class="matriz">
@@ -1207,7 +1257,7 @@ document.addEventListener('submit', async ev => {
 });
 
 const ACCIONES = { insert: 'creó', update: 'editó', delete: 'eliminó', upsert: 'registró', login: 'entró' };
-const TABLAS = { alumnos: 'ficha', alumnos_privado: 'datos privados de una ficha', inscripciones: 'inscripción', talleres: 'taller', taller_equipo: 'equipo de un taller', perfiles: 'cuenta', asistencia: 'asistencia', sesion: 'a la plataforma', tienda_productos: 'producto de la tienda', tienda_ajustes: 'contacto de la tienda', sitio_textos: 'texto del sitio web', sitio_elementos: 'elemento del sitio web', boletines: 'boletín de la comunidad' };
+const TABLAS = { alumnos: 'ficha', alumnos_privado: 'datos privados de una ficha', inscripciones: 'inscripción', talleres: 'taller', taller_equipo: 'equipo de un taller', perfiles: 'cuenta', asistencia: 'asistencia', dias_sin_sesion: 'feriado o sesión cancelada', sesion: 'a la plataforma', tienda_productos: 'producto de la tienda', tienda_ajustes: 'contacto de la tienda', sitio_textos: 'texto del sitio web', sitio_elementos: 'elemento del sitio web', boletines: 'boletín de la comunidad' };
 function detalleAuditoria(r) {
   const d = r.detalle || {};
   const partes = [];
@@ -1967,6 +2017,60 @@ $('#u-eliminar').addEventListener('click', async () => {
   } catch { /* ya avisado */ }
 });
 
+/* ---------- feriados y sesiones canceladas ---------- */
+function abrirSinSesion(fecha = '', tallerId = '') {
+  const opciones = [
+    ...(puede.admin() ? [['', 'Todos los talleres (feriado o cierre)']] : []),
+    ...misTalleres().map(t => [t.id, `Solo ${t.nombre}`]),
+  ];
+  $('#form-sin-sesion').reset();
+  $('#ss-error').hidden = true;
+  $('#ss-taller').innerHTML = opciones.map(([v, txt]) => `<option value="${v}" ${v === tallerId ? 'selected' : ''}>${esc(txt)}</option>`).join('');
+  $('#ss-fecha').value = fecha;
+  pintarListaSinSesion();
+  $('#dlg-sin-sesion').showModal();
+  (fecha ? $('#ss-motivo') : $('#ss-fecha')).focus();
+}
+function pintarListaSinSesion() {
+  const caja = $('#ss-lista'); if (!caja) return;
+  const h = iso(hoy());
+  const proximos = misDiasSinSesion(h);
+  const pasados = misDiasSinSesion(iso(sumarDias(hoy(), -60))).filter(x => x.fecha < h).reverse();
+  caja.innerHTML = `<h3 class="subtitulo-lista">Próximos</h3>${listaSinSesion(proximos, 'No hay feriados ni cancelaciones próximas.', true)}
+    ${pasados.length ? `<h3 class="subtitulo-lista">Últimos 60 días</h3>${listaSinSesion(pasados, '', true)}` : ''}`;
+}
+$('#form-sin-sesion').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const err = $('#ss-error');
+  const mostrar = m => { err.textContent = m; err.hidden = false; };
+  const datos = { fecha: $('#ss-fecha').value, tallerId: $('#ss-taller').value || null, motivo: $('#ss-motivo').value.trim() };
+  if (!datos.fecha) return mostrar('Elige la fecha.');
+  if (!datos.motivo) return mostrar('Escribe el motivo.');
+  const tal = datos.tallerId && taller(datos.tallerId);
+  if (tal && !tocaEl(tal, deISO(datos.fecha))) return mostrar(`${tal.nombre} no tiene sesión el ${fechaLarga(deISO(datos.fecha))}.`);
+  const btn = ev.submitter;
+  botonOcupado(btn, true, 'Guardando…');
+  try {
+    const fila = await D.guardarDiaSinSesion(datos);
+    S.sinSesion.push(fila);
+    const conLista = Object.keys(S.asistencia[datos.fecha] || {}).filter(tid => !datos.tallerId || tid === datos.tallerId).length;
+    toast(conLista ? 'Guardado. Ese día ya tenía asistencia registrada: se mantiene y sigue contando.' : (datos.tallerId ? 'Sesión cancelada' : 'Feriado agregado'));
+    $('#ss-motivo').value = '';
+    pintarListaSinSesion();
+    render();
+  } catch (e) { mostrar(e.message); }
+  finally { botonOcupado(btn, false); }
+});
+async function quitarSinSesion(id) {
+  const x = S.sinSesion.find(y => y.id === id); if (!x) return;
+  try {
+    await intentar(() => D.eliminarDiaSinSesion(id), x.tallerId ? 'Sesión reactivada' : 'Feriado quitado');
+    S.sinSesion = S.sinSesion.filter(y => y.id !== id);
+    pintarListaSinSesion();
+    render();
+  } catch { /* ya avisado */ }
+}
+
 /* ---------- mi fecha de nacimiento ---------- */
 function abrirMiCumple() {
   $('#mi-cumple-error').hidden = true;
@@ -2109,6 +2213,7 @@ document.addEventListener('click', async ev => {
     } catch { /* ya avisado */ }
     return;
   }
+  if ((x = el('[data-quitar-sin-sesion]'))) { quitarSinSesion(x.dataset.quitarSinSesion); return; }
   if ((x = el('[data-ficha]'))) { abrirFicha(x.dataset.ficha); return; }
   if ((x = el('[data-ir-taller]'))) {
     ui.fecha = iso(hoy()); ui.taller = x.dataset.irTaller; ui.modoAsis = 'lista';
@@ -2159,6 +2264,8 @@ document.addEventListener('click', async ev => {
       mostrarAcceso('entrar');
     }
     if (acc === 'mi-cumple') abrirMiCumple();
+    if (acc === 'sin-sesion') abrirSinSesion();
+    if (acc === 'cancelar-sesion') abrirSinSesion(ui.fecha, ui.taller);
     if (acc === 'nueva-ficha') abrirFormulario();
     if (acc === 'nuevo-taller') abrirTaller(null, x.dataset.temporada, x.dataset.modalidad);
     if (acc === 'horario') abrirHorario(x.dataset.temporada);
