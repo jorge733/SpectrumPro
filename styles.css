@@ -1114,3 +1114,26 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="r
 .barra-guardar .btn { background: var(--sp-amarillo); color: #17151f; }
 .barra-guardar .btn-sec, .barra-guardar .btn-sec:not(:disabled):hover { background: transparent; color: inherit; border-color: rgb(255 255 255 / .35); }
 @media (max-width: 600px) { .barra-guardar { border-radius: 20px; } }
+
+/* ---------- Citas de Psicología y Mentorías (js/citas.js) ---------- */
+.lista > li.cita { flex-wrap: wrap; }
+.cita-hora { flex: none; width: 52px; display: flex; flex-direction: column; line-height: 1.2; }
+.cita-hora b { font-variant-numeric: tabular-nums; }
+.cita-hora small { color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.cita .txt { cursor: pointer; flex: 1 1 220px; }
+.cita .txt b .muted { font-weight: 400; }
+select.cita-estado { width: auto; flex: none; padding-block: 6px; font-size: .85rem; font-weight: 600; }
+select.cita-estado.estado-reservada { background-color: var(--info-soft); color: var(--info); }
+select.cita-estado.estado-realizada { background-color: var(--ok-soft); color: var(--ok); }
+select.cita-estado.estado-no_asistio { background-color: var(--bad-soft); color: var(--bad); }
+select.cita-estado.estado-cancelada { background-color: var(--surface-2); color: var(--muted); }
+select.cita-estado option { background: var(--surface); color: var(--ink); }
+.cita-horas > li { flex-wrap: wrap; }
+.cita-horas .txt { flex: 1 1 240px; }
+.cita-horas .txt b { white-space: normal; }
+.dialogo .lista select.cita-estado { margin-left: auto; }
+.cita-todas { display: flex; gap: 6px; flex-wrap: wrap; }
+@media (max-width: 560px) {
+  .cita .txt { flex-basis: calc(100% - 64px); }
+  .lista > li.cita select.cita-estado { margin-left: 64px; }
+}

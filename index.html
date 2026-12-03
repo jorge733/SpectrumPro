@@ -149,6 +149,7 @@
           <a href="#verano" data-vista="verano" title="Talleres de verano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2m18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2M11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0m0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0M6 4.6a1 1 0 0 0-1.4 1.4l1 1A1 1 0 0 0 7 5.6zm12.4 12.4a1 1 0 0 0-1.4 1.4l1 1a1 1 0 0 0 1.4-1.4zM19.4 6A1 1 0 0 0 18 4.6l-1 1A1 1 0 0 0 18.4 7zM7 18.4A1 1 0 0 0 5.6 17l-1 1A1 1 0 0 0 6 19.4z"/></svg><span class="largo">Talleres de verano</span><span class="corto">Verano</span></a>
           <a href="#online" data-vista="online" title="Talleres online"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2H0v2h24v-2zM4 6h16v10H4zm6 2v6l5-3z"/></svg><span class="largo">Talleres online</span><span class="corto">Online</span></a>
           <a href="#inventario" data-vista="inventario" title="Inventario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg><span>Inventario</span></a>
+          <a href="#citas" data-vista="citas" data-solo="citas" title="Citas de Psicología y Mentorías"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 16H5V10h14zM9 14H7v-2h2zm4 0h-2v-2h2zm4 0h-2v-2h2zm-8 4H7v-2h2zm4 0h-2v-2h2z"/></svg><span>Citas</span></a>
         </div>
       </div>
       <div class="nav-grupo" id="grupo-edicion" data-grupo="edicion">
@@ -469,6 +470,8 @@
   </form>
 </dialog>
 
+<dialog id="dlg-cita" class="dialogo" aria-labelledby="cita-titulo"></dialog>
+
 <dialog id="dlg-devolver" class="dialogo dialogo-peq" aria-labelledby="devolver-titulo">
   <form id="form-devolver" novalidate>
     <header class="dlg-cab">
@@ -527,5 +530,6 @@
 <script src="supabase/functions/_compartido/correo-boletin.js"></script>
 <script src="js/comunidad.js"></script>
 <script src="js/inventario.js"></script>
+<script src="js/citas.js"></script>
 </body>
 </html>

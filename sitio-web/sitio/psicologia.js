@@ -2,7 +2,8 @@
 /* Agenda en línea de las páginas «Consulta individual: Psicología» (spectrumpro.cl/psicologia, función
    «agendar-psicologia») y «Mentorías» (spectrumpro.cl/mentorias, función «agendar-mentorias»; la función
    se elige con data-funcion en [data-agenda]). Un calendario por mes con los días que tienen horas, las
-   horas de cada día y el formulario para reservar. Al reservar, la función guarda la cita y avisa por
+   horas de cada día y el formulario para reservar. Se pueden tomar varias horas (hasta 6) en una
+   misma reserva, el mismo día o en días distintos. Al reservar, la función guarda la cita y avisa por
    correo al equipo y a la familia.
    Si el formulario tiene un campo «mentoria», la agenda muestra las horas de la mentoría elegida
    (se puede preseleccionar con ?mentoria=dibujo|videojuegos|edicion).
@@ -18,6 +19,7 @@
   const CORTOS = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'];
   const fecha = iso => { const [a, m, d] = iso.split('-').map(Number); return new Date(a, m - 1, d); };
   const fechaTexto = iso => { const d = fecha(iso); return `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`; };
+  const fechaCorta = iso => { const d = fecha(iso); return `${DIAS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MESES[d.getMonth()].slice(0, 3)}`; };
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
   const raiz = document.querySelector('[data-agenda]');
@@ -39,10 +41,16 @@
   }
   const extra = () => ($mentoria ? { mentoria: $mentoria.value } : {});
 
+  const MAX_HORAS = 6;          // horas que se pueden tomar en una misma reserva
   let porDia = new Map();      // 'AAAA-MM-DD' → [{ hora, fin, libre }]
   let meses = [];              // ['AAAA-MM', …] con horas
   let mesActual = 0;
-  let diaElegido = '', horaElegida = '';
+  let diaElegido = '';         // el día que se está mirando
+  const elegidas = new Map();  // 'AAAA-MM-DD HH:MM' → { fecha, hora, fin } · las horas que se van a reservar
+  const clave = (fecha, hora) => `${fecha} ${hora}`;
+  const enOrden = () => [...elegidas.values()].sort((a, b) => clave(a.fecha, a.hora).localeCompare(clave(b.fecha, b.hora)));
+  const limpiarEleccion = () => { diaElegido = ''; elegidas.clear(); };
+  const textoBoton = () => { btn.textContent = elegidas.size > 1 ? `Reservar ${elegidas.size} horas` : 'Reservar hora'; };
 
   async function llamar(cuerpo) {
     if (!base) throw new Error('La agenda aún no está conectada. Escríbenos a contacto@spectrumpro.cl.');
@@ -73,7 +81,9 @@
       for (const h of horas || []) { if (!porDia.has(h.fecha)) porDia.set(h.fecha, []); porDia.get(h.fecha).push(h); }
       const hoy = iso(new Date()).slice(0, 7);
       meses = [...new Set([hoy, ...[...porDia.keys()].map(f => f.slice(0, 7))])].sort();
-      if (diaElegido && !(porDia.get(diaElegido) || []).some(h => h.libre)) { diaElegido = ''; horaElegida = ''; }
+      // Se sueltan las horas elegidas que ya no están libres.
+      for (const [k, x] of elegidas) if (!(porDia.get(x.fecha) || []).some(h => h.hora === x.hora && h.libre)) elegidas.delete(k);
+      if (diaElegido && !(porDia.get(diaElegido) || []).some(h => h.libre)) diaElegido = '';
       if (!diaElegido) {
         // Abre el primer mes que tenga horas libres.
         const primero = [...porDia].find(([, hs]) => hs.some(h => h.libre));
@@ -104,7 +114,8 @@
       const libres = hs.filter(h => h.libre).length;
       if (!libres) { html += `<span class="dia-psi${hs.length ? ' lleno' : ''}" aria-hidden="true">${d}</span>`; continue; }
       const sel = f === diaElegido;
-      html += `<button type="button" class="dia-psi libre${sel ? ' elegido' : ''}" data-fecha="${f}" aria-pressed="${sel}" aria-label="${esc(fechaTexto(f))}, ${libres} ${libres === 1 ? 'hora libre' : 'horas libres'}">${d}</button>`;
+      const tomadas = enOrden().filter(x => x.fecha === f).length;
+      html += `<button type="button" class="dia-psi libre${sel ? ' elegido' : ''}${tomadas ? ' con-horas' : ''}" data-fecha="${f}" aria-pressed="${sel}" aria-label="${esc(fechaTexto(f))}, ${libres} ${libres === 1 ? 'hora libre' : 'horas libres'}${tomadas ? `, ${tomadas} ${tomadas === 1 ? 'elegida' : 'elegidas'}` : ''}">${d}</button>`;
     }
     $dias.innerHTML = html;
     if (![...porDia.values()].some(hs => hs.some(h => h.libre))) {
@@ -114,19 +125,24 @@
 
   function pintarHoras() {
     if (!diaElegido) {
-      if ([...porDia.values()].some(hs => hs.some(h => h.libre))) $horas.innerHTML = '<p class="nota-psi">Elige un día marcado para ver sus horas.</p>';
+      if ([...porDia.values()].some(hs => hs.some(h => h.libre))) $horas.innerHTML = '<p class="nota-psi">Elige un día marcado para ver sus horas. Puedes tomar más de una hora, el mismo día o en días distintos.</p>';
       return;
     }
     const hs = porDia.get(diaElegido) || [];
-    $horas.innerHTML = `<h4>${esc(fechaTexto(diaElegido).replace(/^./, c => c.toUpperCase()))}</h4><div class="lista-horas">${hs.map(h => h.libre
-      ? `<button type="button" class="hora-psi${h.hora === horaElegida ? ' elegida' : ''}" data-hora="${h.hora}" aria-pressed="${h.hora === horaElegida}">${h.hora} – ${h.fin}</button>`
-      : `<span class="hora-psi ocupada" aria-label="${h.hora}, ocupada">${h.hora} · ocupada</span>`).join('')}</div>`;
+    $horas.innerHTML = `<h4>${esc(fechaTexto(diaElegido).replace(/^./, c => c.toUpperCase()))}</h4><div class="lista-horas">${hs.map(h => {
+      if (!h.libre) return `<span class="hora-psi ocupada" aria-label="${h.hora}, ocupada">${h.hora} · ocupada</span>`;
+      const sel = elegidas.has(clave(diaElegido, h.hora));
+      return `<button type="button" class="hora-psi${sel ? ' elegida' : ''}" data-hora="${h.hora}" aria-pressed="${sel}">${sel ? '✓ ' : ''}${h.hora} – ${h.fin}</button>`;
+    }).join('')}</div><p class="nota-psi nota-varias">Toca una hora para elegirla y otra vez para quitarla. Puedes tomar hasta ${MAX_HORAS} horas.</p>`;
   }
 
   function pintarEleccion() {
-    const h = (porDia.get(diaElegido) || []).find(x => x.hora === horaElegida);
-    $eleccion.classList.toggle('lista', !!h);
-    $eleccion.textContent = h ? `Tu hora: ${fechaTexto(diaElegido)}, de ${h.hora} a ${h.fin} hrs.` : 'Primero elige un día y una hora en la agenda.';
+    const lista = enOrden();
+    $eleccion.classList.toggle('lista', lista.length > 0);
+    $eleccion.innerHTML = !lista.length ? 'Primero elige un día y una hora en la agenda.'
+      : `<span>${lista.length === 1 ? 'Tu hora:' : `Tus ${lista.length} horas:`}</span><span class="horas-elegidas">${lista.map(x =>
+        `<span class="hora-elegida">${esc(fechaCorta(x.fecha))} · ${x.hora}–${x.fin}<button type="button" data-quitar="${esc(clave(x.fecha, x.hora))}" aria-label="Quitar ${esc(fechaTexto(x.fecha))} a las ${x.hora}" title="Quitar">×</button></span>`).join('')}</span>`;
+    textoBoton();
   }
 
   $nav.forEach(b => b.addEventListener('click', () => {
@@ -136,17 +152,28 @@
   $dias.addEventListener('click', ev => {
     const b = ev.target.closest('button[data-fecha]');
     if (!b) return;
-    diaElegido = b.dataset.fecha; horaElegida = '';
+    diaElegido = b.dataset.fecha;
     pintarMes(); pintarHoras(); pintarEleccion();
     $horas.querySelector('button')?.focus();
   });
   $horas.addEventListener('click', ev => {
     const b = ev.target.closest('button[data-hora]');
     if (!b) return;
-    horaElegida = b.dataset.hora;
-    pintarHoras(); pintarEleccion(); decir('');
-    if (matchMedia('(max-width: 860px)').matches) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    form.elements.apoderado.focus({ preventScroll: true });
+    const k = clave(diaElegido, b.dataset.hora);
+    if (elegidas.has(k)) elegidas.delete(k);
+    else {
+      if (elegidas.size >= MAX_HORAS) return decir(`Puedes reservar hasta ${MAX_HORAS} horas de una vez. Quita alguna para elegir otra.`, true);
+      const h = (porDia.get(diaElegido) || []).find(x => x.hora === b.dataset.hora);
+      elegidas.set(k, { fecha: diaElegido, hora: h.hora, fin: h.fin });
+    }
+    pintarMes(); pintarHoras(); pintarEleccion(); decir('');
+    $horas.querySelector(`button[data-hora="${b.dataset.hora}"]`)?.focus();
+  });
+  $eleccion.addEventListener('click', ev => {
+    const b = ev.target.closest('button[data-quitar]');
+    if (!b) return;
+    elegidas.delete(b.dataset.quitar);
+    pintarMes(); pintarHoras(); pintarEleccion(); decir('');
   });
 
   form.addEventListener('submit', async ev => {
@@ -154,33 +181,43 @@
     const f = form.elements;
     const email = f.email.value.trim().toLowerCase();
     if (enVistaPrevia) return decir('Vista previa: la agenda no reserva nada.');
-    if (!diaElegido || !horaElegida) { $dias.querySelector('button')?.focus(); return decir('Elige primero un día y una hora en la agenda.', true); }
+    if (!elegidas.size) { $dias.querySelector('button')?.focus(); return decir('Elige primero un día y una hora en la agenda.', true); }
     if (f.apoderado.value.trim().length < 2) { f.apoderado.focus(); return decir('Escribe tu nombre.', true); }
     if (!esCorreo(email)) { f.email.focus(); return decir('Revisa tu correo: parece que le falta algo.', true); }
     if (f.telefono.value.replace(/\D/g, '').length < 8) { f.telefono.focus(); return decir('Escribe un teléfono de contacto.', true); }
     if (!f.acepto.checked) { f.acepto.focus(); return decir('Marca la casilla para aceptar el uso de tus datos.', true); }
-    btn.disabled = true; const txt = btn.textContent; btn.textContent = 'Reservando…'; decir('');
+    btn.disabled = true; btn.textContent = 'Reservando…'; decir('');
     try {
       const r = await llamar({
-        accion: 'agendar', ...extra(), modalidad: f.modalidad?.value || 'presencial', fecha: diaElegido, hora: horaElegida, email,
+        accion: 'agendar', ...extra(), modalidad: f.modalidad?.value || 'presencial',
+        horas: enOrden().map(({ fecha, hora }) => ({ fecha, hora })), email,
         apoderado: f.apoderado.value.trim(), telefono: f.telefono.value.trim(),
         participante: f.participante.value.trim(), edad: f.edad.value.trim(), motivo: f.motivo.value.trim(), web: f.web.value,
       });
+      const n = Number(r.horas) || 1;
+      const cuando = Array.isArray(r.cuando) ? r.cuando : [r.cuando || ''];
       const elegida = $mentoria?.value;
       form.reset();
       if ($mentoria) $mentoria.value = elegida;
-      diaElegido = ''; horaElegida = '';
-      decir(`¡Listo! Tu hora quedó reservada para el ${r.cuando || ''}. Te enviamos la confirmación a ${email} (si no llega en unos minutos, revisa spam o promociones).` +
+      limpiarEleccion();
+      decir(`¡Listo! ${n > 1 ? `Tus ${n} horas quedaron reservadas: ${cuando.join('; ')}` : `Tu hora quedó reservada para el ${cuando[0]}`}. Te enviamos la confirmación a ${email} (si no llega en unos minutos, revisa spam o promociones).` +
         (r.avisado === false ? ' Por favor escríbenos también por WhatsApp para confirmarla.' : ''));
       await cargar();
     } catch (e) {
       decir(e.message, true);
-      if (e.ocupada || e.estado === 409) { horaElegida = ''; await cargar(); }
-    } finally { btn.disabled = false; btn.textContent = txt; }
+      if (e.ocupada || e.estado === 409) {
+        const antes = elegidas.size;
+        await cargar();
+        // La hora ocupada ya se quitó de la elección: se dice así y se puede volver a reservar el resto.
+        if (elegidas.size < antes) decir(e.message.replace(/\s*Quítala y elige otra, por favor\.?$/, '') + (elegidas.size
+          ? ` La quitamos de tu elección: revisa tus ${elegidas.size === 1 ? 'hora' : `${elegidas.size} horas`} y vuelve a reservar.`
+          : ' La quitamos de tu elección: elige otra hora, por favor.'), true);
+      }
+    } finally { btn.disabled = false; textoBoton(); }
   });
 
   if ($mentoria) $mentoria.addEventListener('change', () => {
-    diaElegido = ''; horaElegida = ''; decir('');
+    limpiarEleccion(); decir('');
     $dias.innerHTML = '<p class="cargando-psi">Cargando la agenda…</p>'; $horas.innerHTML = '';
     pintarEleccion(); cargar();
   });

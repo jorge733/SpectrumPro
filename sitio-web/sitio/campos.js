@@ -937,7 +937,7 @@ window.SITIO_CAMPOS = {
        "clave": "mentorias_agenda_texto",
        "etiqueta": "Texto",
        "tipo": "linea",
-       "defecto": "Elige la mentoría, un día y una hora libres y completa tus datos. Te llegará la confirmación por correo."
+       "defecto": "Elige la mentoría y una o más horas libres (el mismo día o en días distintos) y completa tus datos. Te llegará la confirmación por correo."
       },
       {
        "clave": "mentorias_agenda_texto4",
@@ -1315,7 +1315,7 @@ window.SITIO_CAMPOS = {
        "clave": "psicologia_agenda_texto",
        "etiqueta": "Texto",
        "tipo": "linea",
-       "defecto": "Elige un día y una hora libres y completa tus datos. Te llegará la confirmación por correo."
+       "defecto": "Elige una o más horas libres (el mismo día o en días distintos) y completa tus datos. Te llegará la confirmación por correo."
       },
       {
        "clave": "psicologia_agenda_texto4",

@@ -99,6 +99,13 @@
     if (a.size > 25 * 1048576) throw new Error(`«${a.name}» pesa más de 25 MB. Comprímelo o súbelo a Google Drive y pega el enlace.`);
   }
 
+  /* ---------- citas de Psicología y Mentorías (las reserva el público en spectrumpro.cl) ---------- */
+  const ERROR_CITAS = 'Falta activar las citas en Supabase: ejecuta supabase/migrations/20261203000000_citas_panel.sql en el SQL Editor.';
+  const TABLAS_CITAS = { psicologia: 'psicologia_citas', mentorias: 'mentorias_citas' };
+  const ESTADOS_CITA = ['reservada', 'realizada', 'no_asistio', 'cancelada'];
+  // Citas desde hace 180 días en adelante.
+  const desdeCitas = () => iso(sumarDias(hoy(), -180));
+
   /* ---------- inventario ---------- */
   const ERROR_INVENTARIO = 'Falta activar el Inventario en Supabase: ejecuta supabase/migrations/20261202000000_inventario.sql en el SQL Editor.';
   const CAMPOS_EQUIPO = ['nombre', 'categoria', 'marca', 'serie', 'incluye', 'notas', 'imagen', 'estado'];
@@ -124,6 +131,9 @@
     if (/Invalid login credentials/i.test(m)) return new Error('Correo o contraseña incorrectos.');
     if (/Email not confirmed/i.test(m)) return new Error('Primero confirma tu correo con el enlace que te llegó.');
     if (/rate limit|too many/i.test(m)) return new Error('Demasiados intentos. Espera unos minutos y vuelve a intentarlo.');
+    if (/(psicologia|mentorias)_citas/i.test(m) && /schema cache|does not exist|not found|permission denied|column/i.test(m)) return new Error(ERROR_CITAS);
+    if (/(psicologia|mentorias)_citas_hora_unica/i.test(m)) return new Error('Esa hora ya la reservó otra familia: no se puede volver a dejar como reservada. Agenda una hora nueva desde la página.');
+    if (/(psicologia|mentorias)_citas_estado_check/i.test(m)) return new Error(ERROR_CITAS);
     if (/row-level security|permission denied|violates row-level/i.test(m)) return new Error('No tienes permiso para hacer este cambio.');
     if (/Failed to fetch|NetworkError|network/i.test(m)) return new Error('No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.');
     if (/Password should be|weak password/i.test(m)) return new Error('La contraseña es muy débil. Usa al menos 10 caracteres.');
@@ -544,6 +554,18 @@
         ok(await sb.from('inventario_reservas').update({ devuelto_en: new Date().toISOString(), nota_devolucion: String(nota).trim(), falla: !!falla }).eq('id', id));
       },
       async cancelarReserva(id) { ok(await sb.from('inventario_reservas').delete().eq('id', id)); },
+      /* ----- citas ----- */
+      async citas() {
+        const [psi, men] = await Promise.all(Object.values(TABLAS_CITAS).map(tabla =>
+          todo(() => sb.from(tabla).select('*').gte('fecha', desdeCitas()).order('fecha').order('hora').order('id'))));
+        return [...psi.map(c => ({ ...c, tipo: 'psicologia' })), ...men.map(c => ({ ...c, tipo: 'mentorias' }))];
+      },
+      // Quién y cuándo lo cambió lo pone la base de datos.
+      async cambiarEstadoCita(tipo, ids, estado) {
+        if (!TABLAS_CITAS[tipo] || !ESTADOS_CITA.includes(estado)) throw new Error('Estado no válido.');
+        const filas = ok(await sb.from(TABLAS_CITAS[tipo]).update({ estado }).in('id', ids).select('id'));
+        if (filas.length !== ids.length) throw new Error('No tienes permiso para hacer este cambio.');
+      },
       async auditoria(limite = 200) {
         return ok(await sb.from('auditoria').select('*').order('creado', { ascending: false }).limit(limite));
       },
@@ -810,6 +832,44 @@
       r('notebook', 'u-admin', a(-3, 9), a(-2, 18), 'Edición del video institucional', 'Sede', a(-2, 17), ''),
     ];
     return { equipos, reservas };
+  }
+
+  // Citas de ejemplo, solo para el modo demostración.
+  function crearCitasDemo() {
+    const t = hoy(), creado = new Date().toISOString();
+    // Días hábiles: n > 0 cuenta hacia adelante y n < 0 hacia atrás, saltando sábados y domingos.
+    const dia = n => {
+      let d = new Date(t), k = Math.abs(n);
+      while (k > 0 || (n !== 0 && [0, 6].includes(d.getDay()))) { d = sumarDias(d, Math.sign(n)); if (![0, 6].includes(d.getDay())) k--; }
+      return iso(d);
+    };
+    const fam = [
+      ['Carolina Muñoz', 'carolina.munoz@example.com', '+56 9 8765 4321', 'Tomás', '15'],
+      ['Felipe Rojas', 'felipe.rojas@example.com', '+56 9 7654 3210', 'Martina', '17'],
+      ['Paula González', 'paula.gonzalez@example.com', '+56 9 6543 2109', 'Benjamín', '19'],
+      ['Andrés Soto', 'andres.soto@example.com', '+56 9 5432 1098', 'Josefa', '14'],
+    ];
+    const c = (tipo, f, fecha, hora, extra = {}) => {
+      const [apoderado, email, telefono, participante, edad] = fam[f];
+      return { id: nuevoId(), tipo, mentoria: '', fecha, hora: hora + ':00', duracion: 60, apoderado, email, telefono, participante, edad,
+        modalidad: 'presencial', motivo: '', estado: 'reservada', creado, grupo: null, estado_cambiado: null, estado_por: '', ...extra };
+    };
+    const g1 = nuevoId(), g2 = nuevoId();
+    const masTarde = String(Math.min(22, new Date().getHours() + 2)).padStart(2, '0') + ':00';
+    return [
+      c('psicologia', 1, dia(0), masTarde, { motivo: 'Seguimiento después de la primera sesión.' }),
+      c('mentorias', 3, dia(-1), '11:00', { mentoria: 'videojuegos' }),
+      c('psicologia', 0, dia(-7), '10:00', { estado: 'realizada', estado_por: 'Rosario (demo)', estado_cambiado: creado, motivo: 'Ansiedad al empezar el taller.' }),
+      c('psicologia', 1, dia(-2), '11:00', { estado: 'no_asistio', estado_por: 'Rosario (demo)', estado_cambiado: creado }),
+      c('psicologia', 2, dia(2), '10:00', { grupo: g1, motivo: 'Queremos conversar sobre la rutina en casa.' }),
+      c('psicologia', 2, dia(2), '11:00', { grupo: g1, motivo: 'Queremos conversar sobre la rutina en casa.' }),
+      c('psicologia', 3, dia(5), '12:00'),
+      c('mentorias', 0, dia(1), '15:00', { mentoria: 'dibujo', grupo: g2, motivo: 'Le encanta dibujar personajes de anime.' }),
+      c('mentorias', 0, dia(1), '16:00', { mentoria: 'dibujo', grupo: g2, motivo: 'Le encanta dibujar personajes de anime.' }),
+      c('mentorias', 1, dia(3), '11:00', { mentoria: 'videojuegos', modalidad: 'online' }),
+      c('mentorias', 3, dia(6), '09:00', { mentoria: 'edicion' }),
+      c('mentorias', 2, dia(-4), '17:00', { mentoria: 'dibujo', estado: 'cancelada', estado_por: 'Rosario (demo)', estado_cambiado: creado }),
+    ];
   }
 
   function backendDemo() {
@@ -1279,6 +1339,26 @@
         reservaPropia(id);
         db.inventario.reservas = db.inventario.reservas.filter(x => x.id !== id);
         auditar('delete', 'inventario_reservas', {});
+        guardar();
+      },
+      /* Citas: las ven y cambian Dirección y Terapeutas. */
+      async citas() {
+        if (!veTodo()) prohibido();
+        await espera();
+        db.citas ??= crearCitasDemo();
+        guardar();
+        return copia(db.citas.filter(c => c.fecha >= desdeCitas()));
+      },
+      async cambiarEstadoCita(tipo, ids, estado) {
+        if (!veTodo()) prohibido();
+        if (!ESTADOS_CITA.includes(estado)) throw new Error('Estado no válido.');
+        await espera();
+        const lista = db.citas.filter(c => c.tipo === tipo && ids.includes(c.id));
+        if (estado === 'reservada' && lista.some(c => c.estado !== 'reservada' && db.citas.some(o => o.id !== c.id && o.tipo === tipo && o.estado === 'reservada'
+          && o.fecha === c.fecha && o.hora === c.hora && (tipo !== 'mentorias' || o.mentoria === c.mentoria)))) throw traducir(`${tipo}_citas_hora_unica`);
+        const ahora = new Date().toISOString();
+        for (const c of lista) if (c.estado !== estado) Object.assign(c, { estado, estado_cambiado: ahora, estado_por: yo().nombre || yo().email });
+        auditar('update', TABLAS_CITAS[tipo], { campos: ['estado'] });
         guardar();
       },
       async auditoria(limite = 200) { if (!esAdmin()) prohibido(); await espera(); return copia(db.auditoria.slice(0, limite)); },
