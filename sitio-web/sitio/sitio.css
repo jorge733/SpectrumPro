@@ -76,7 +76,7 @@ h3 { line-height: 1.1; letter-spacing: -.015em; }
 .marca svg { width: 40px; height: auto; }
 .marca span { font: 400 18px/1 var(--display); letter-spacing: -.03em; }
 .menu { display: flex; align-items: center; gap: 2px; }
-.menu a { text-decoration: none; font-weight: 700; font-size: 16px; padding: 11px 15px; border-radius: 999px; color: var(--suave); transition: background .2s, color .2s; }
+.menu a { white-space: nowrap; text-decoration: none; font-weight: 700; font-size: 16px; padding: 11px 15px; border-radius: 999px; color: var(--suave); transition: background .2s, color .2s; }
 .menu a:hover { color: var(--tinta); background: var(--papel-2); }
 .menu a[aria-current="page"] { color: var(--tinta); background: var(--papel-2); box-shadow: inset 0 -3px 0 var(--kk); }
 .menu a.colabora { background: var(--tinta); color: var(--papel); margin-left: 8px; padding-inline: 20px; }
@@ -486,7 +486,7 @@ a.contacto-item:hover { translate: 0 -5px; rotate: -.5deg; box-shadow: 0 20px 40
 .aviso-comunidad { max-width: 860px; margin: 0 auto 24px; font-size: 17px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
 .aviso-comunidad .btn { padding: 12px 18px; font-size: 15px; }
 
-@media (max-width: 1180px) {
+@media (max-width: 1300px) {
   .abrir-menu { display: inline-flex; }
   .barra { border-radius: 30px; flex-wrap: wrap; }
   .menu { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 4px; padding: 6px 4px 8px; }
@@ -673,18 +673,18 @@ a.contacto-item:hover { translate: 0 -5px; rotate: -.5deg; box-shadow: 0 20px 40
 .boton-calma[aria-pressed="true"] { background: var(--p3); border-color: var(--c3); color: var(--sobre); }
 .aviso-calma { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); z-index: 90; translate: -50% 12px; max-width: calc(100% - 32px); width: max-content; padding: 12px 18px; border-radius: 16px; background: var(--tinta); color: var(--papel); font-size: 16px; font-weight: 600; text-align: center; box-shadow: 0 12px 30px rgb(var(--sombra) / .25); opacity: 0; pointer-events: none; transition: opacity .25s, translate .25s var(--ease); }
 .aviso-calma.visible { opacity: 1; translate: -50% 0; }
-@media (max-width: 1180px) {
+@media (max-width: 1300px) {
   .barra .marca { order: 0; }
   .boton-calma { order: 1; margin-left: auto; }
   .barra .abrir-menu { order: 2; }
   .barra .menu { order: 3; }
 }
 /* Solo el ícono donde no cabe el texto (escritorio, junto al menú completo, y celular); el nombre queda en aria-label y title. */
-@media (min-width: 1181px), (max-width: 560px) {
+@media (min-width: 1301px), (max-width: 560px) {
   .boton-calma { width: 44px; padding: 0; justify-content: center; }
   .boton-calma span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
-@media (min-width: 1181px) {
+@media (min-width: 1301px) {
   .barra { gap: 10px; }
   .menu a { padding-inline: 11px; }
   .menu a.colabora { margin-left: 4px; padding-inline: 16px; }

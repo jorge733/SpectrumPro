@@ -388,7 +388,7 @@
 
   // Enlace de la sección actual.
   const ruta = location.pathname.replace(/(index)?\.html$/, '').replace(/(.)\/$/, '$1');
-  document.querySelectorAll('#menu a').forEach(a => { if (a.getAttribute('href') === ruta) a.setAttribute('aria-current', 'page'); });
+  document.querySelectorAll('#menu a').forEach(a => { const href = a.getAttribute('href'); if (href === ruta || (href === '/revisteros' && ruta.startsWith('/revisteros/'))) a.setAttribute('aria-current', 'page'); });
 
   /* ---------- Videos de YouTube dentro del sitio ---------- */
   // Cualquier enlace a un video de YouTube se abre en una ventana sobre la página en vez de ir a YouTube.
