@@ -27,7 +27,7 @@ window.SITIO_RESPALDO = {
   "instagram": "spectrumpro.cl",
   "youtube": "https://www.youtube.com/@spectrumpro1710",
   "linkedin": "https://www.linkedin.com/company/spectrum-pro/",
-  "patreon": "https://www.patreon.com/cw/spectrumpro",
+  "patreon": "https://www.patreon.com/c/spectrumpro",
   "comunidad_bienvenida": "Este espacio nace de una convicción: la neurodivergencia no es un déficit que corregir, sino una forma distinta de estar en el mundo que merece ser reconocida y celebrada.\nAquí encontrarás podcasts, webinars, entrevistas y columnas, muchos creados por jóvenes autistas formados en SpectrumPro, junto a voces de especialistas y lo que ocurre en el mundo sobre neurodivergencia. No buscamos respuestas cerradas, sino un diálogo honesto sobre la diferencia, el talento y la inclusión en Chile.",
   "comunidad_invitacion": "Esta es, ante todo, una invitación a construir comunidad. Esperamos que aquí se reúnan psicólogos, psiquiatras, terapeutas ocupacionales, kinesiólogos, fonoaudiólogos, educadores de distintos niveles, especialistas en políticas públicas, familias y, por supuesto, personas neurodivergentes que tienen mucho que decir sobre su propia experiencia.\nCreemos que solo desde ese cruce de miradas —clínicas, educativas, artísticas y vivenciales— es posible avanzar hacia una sociedad que reconozca la neurodivergencia como parte legítima de la diversidad humana.\nEste espacio seguirá creciendo con cada nueva producción y cada nueva voz que se suma desde SpectrumPro y desde afuera. Te invitamos a leer, escuchar, comentar y compartir: la inclusión también se construye conversando.",
   "comunidad_video": "https://www.youtube.com/watch?v=Fx2-VHDLJT0"

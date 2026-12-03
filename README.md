@@ -82,6 +82,7 @@ Si `config.js` no tiene datos de Supabase, la plataforma entra en **modo demostr
    | `20261202010000_mentorias_agenda.sql` | Agenda de las Mentorías individuales (horarios, días bloqueados y citas). Ver «Mentorías: agenda» |
    | `20261203000000_citas_panel.sql` | Reservas de varias horas y sección «Citas» de la plataforma (Dirección y Terapeutas cambian el estado). Ver «Citas» |
    | `20261203010000_sitio_aviso_monty.sql` | Aviso superior del sitio para votar por Monty, finalista de la mascota de Santiago 2027 (reemplaza el aviso que hubiera; se cambia en **Sitio web → Aviso**) |
+   | `20261203020000_patreon_enlace.sql` | El enlace de Patreon pasa a `patreon.com/c/spectrumpro` (solo si no se había editado) |
 
 3. En el mismo editor, ejecuta `supabase/seed.sql` para cargar los talleres iniciales. Los horarios son de ejemplo; después se ajustan desde la plataforma.
 4. Ejecuta también, en orden, las demás migraciones de `supabase/migrations/`. La de `…_programa_taller.sql` crea el espacio de archivos privado `programas` (Storage) donde se guarda el PDF con el programa de cada taller: todo el equipo activo lo puede abrir y solo dirección lo sube o lo quita. Acepta solo PDF de hasta 10 MB.

@@ -1980,7 +1980,7 @@ window.SITIO_CAMPOS = {
     },
     "descripcion": {
      "clave": "seo_colabora_descripcion",
-     "defecto": "Apoya a SpectrumPro con una donación o una suscripción mensual. Tu aporte financia becas y aranceles diferenciados para jóvenes neurodivergentes."
+     "defecto": "Apoya a SpectrumPro con una donación, una suscripción mensual o una membresía en Patreon. Tu aporte financia becas y aranceles diferenciados para jóvenes neurodivergentes."
     }
    },
    "secciones": [
@@ -2080,10 +2080,52 @@ window.SITIO_CAMPOS = {
        "defecto": "Suscribirme con Mercado Pago"
       },
       {
-       "clave": "colabora_una_vez_texto",
-       "etiqueta": "Texto",
+       "clave": "colabora_una_vez_antetitulo3",
+       "etiqueta": "Antetítulo 3",
        "tipo": "linea",
-       "defecto": "El pago se hace en Mercado Pago, en una página segura."
+       "defecto": "Con beneficios"
+      },
+      {
+       "clave": "colabora_una_vez_titulo3",
+       "etiqueta": "Título 3",
+       "tipo": "linea",
+       "defecto": "Membresía en Patreon"
+      },
+      {
+       "clave": "colabora_una_vez_texto2",
+       "etiqueta": "Texto 1",
+       "tipo": "linea",
+       "defecto": "Súmate cada mes y recibe a cambio publicaciones desde el set, estrenos anticipados e invitaciones a nuestras muestras."
+      },
+      {
+       "clave": "colabora_una_vez_elemento",
+       "etiqueta": "Elemento 1",
+       "tipo": "linea",
+       "defecto": "Claqueta · US$5/mes"
+      },
+      {
+       "clave": "colabora_una_vez_elemento2",
+       "etiqueta": "Elemento 2",
+       "tipo": "linea",
+       "defecto": "Detrás de cámara · US$10/mes"
+      },
+      {
+       "clave": "colabora_una_vez_elemento3",
+       "etiqueta": "Elemento 3",
+       "tipo": "linea",
+       "defecto": "En los créditos · US$20/mes"
+      },
+      {
+       "clave": "colabora_una_vez_boton3",
+       "etiqueta": "Botón 3",
+       "tipo": "linea",
+       "defecto": "Sumarme en Patreon"
+      },
+      {
+       "clave": "colabora_una_vez_texto",
+       "etiqueta": "Texto 2",
+       "tipo": "linea",
+       "defecto": "La donación y la suscripción se pagan en Mercado Pago; la membresía, en Patreon. Las dos son páginas seguras."
       }
      ]
     },

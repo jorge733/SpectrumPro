@@ -340,12 +340,13 @@ body.p-comunidad {
 .clientes img { max-width: min(100%, 230px); max-height: clamp(54px, 9vw, 90px); width: auto; height: auto; object-fit: contain; }
 
 /* Colabora */
-.aportes { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.aportes { display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .aporte { border-radius: var(--radio); padding: clamp(30px, 4vw, 48px); display: flex; flex-direction: column; gap: 16px; background: var(--k); color: var(--sobre); border: 3px solid var(--sobre); box-shadow: 8px 8px 0 var(--sobre); }
 .aporte .eyebrow { color: var(--sobre); margin-bottom: 0; }
 .aporte h2 { font-size: clamp(34px, 3.7vw, 51px); }
 .aporte .btn { align-self: flex-start; margin-top: auto; white-space: normal; text-align: center; }
 .aporte p { color: rgb(23 21 31 / .8); }
+.aporte .niveles { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-weight: 600; }
 .seguro { font-size: 15px; color: var(--suave); }
 .pasos { display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); counter-reset: paso; }
 .paso { counter-increment: paso; padding-top: 22px; border-top: 2px solid var(--tinta); }
