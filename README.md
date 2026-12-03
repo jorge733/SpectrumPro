@@ -80,6 +80,7 @@ Si `config.js` no tiene datos de Supabase, la plataforma entra en **modo demostr
    | `20261201130000_psicologia_agenda.sql` | Agenda de la Consulta individual de Psicología (horarios, días bloqueados y citas). Ver «Consulta individual: Psicología» |
    | `20261202000000_inventario.sql` | Inventario: aparatos, reservas sin choques y bucket público `inventario` para las fotos. Parte vacío. Ver «Inventario» |
    | `20261202010000_mentorias_agenda.sql` | Agenda de las Mentorías individuales (horarios, días bloqueados y citas). Ver «Mentorías: agenda» |
+   | `20261203000000_citas_panel.sql` | Reservas de varias horas y sección «Citas» de la plataforma (Dirección y Terapeutas cambian el estado). Ver «Citas» |
 
 3. En el mismo editor, ejecuta `supabase/seed.sql` para cargar los talleres iniciales. Los horarios son de ejemplo; después se ajustan desde la plataforma.
 4. Ejecuta también, en orden, las demás migraciones de `supabase/migrations/`. La de `…_programa_taller.sql` crea el espacio de archivos privado `programas` (Storage) donde se guarda el PDF con el programa de cada taller: todo el equipo activo lo puede abrir y solo dirección lo sube o lo quita. Acepta solo PDF de hasta 10 MB.
@@ -257,7 +258,7 @@ Marca lo nuevo con su clave sin tocar lo ya marcado y regenera `sitio-web/sitio/
 ## Consulta individual: Psicología
 
 - **Página** https://spectrumpro.cl/psicologia (`sitio-web/psicologia.html` y `sitio-web/sitio/psicologia.js`): presentación de Vicente Bernal y agenda para que las familias reserven una hora de 60 minutos. Se llega desde **Arte y Apoyo** (botón «Consulta individual: Psicología» del índice y la sección «Psicología» bajo Arte Terapia). Los textos se editan en **Sitio web → Psicología**.
-- **Reserva**: la familia elige día y hora libres (hasta 6 semanas adelante y con 24 horas de anticipación) y completa sus datos. La función `agendar-psicologia` guarda la cita (no deja reservar dos veces la misma hora) y manda un aviso a **vbernals@uft.edu** y **rosario@spectrumpro.cl** (responder ese correo le escribe a la familia) y la confirmación a la familia; ambos traen la cita en `.ics` para el calendario.
+- **Reserva**: la familia elige una o más horas libres (hasta 6 por reserva, el mismo día o en días distintos; hasta 6 semanas adelante y con 24 horas de anticipación) y completa sus datos. La función `agendar-psicologia` guarda las citas (todas o ninguna; no deja reservar dos veces la misma hora) y manda un aviso a **vbernals@uft.edu** y **rosario@spectrumpro.cl** (responder ese correo le escribe a la familia) y la confirmación a la familia; ambos traen la cita en `.ics` para el calendario.
 - **Horarios** (tabla `psicologia_horarios`, 1 = lunes … 7 = domingo): lunes 9:30 y de martes a jueves 10:00, 11:00 y 12:00. Para cambiarlos, en **Table Editor** agrega, edita o desactiva (`activo`) filas. Para un día sin atención (vacaciones, feriado) agrega la fecha en `psicologia_bloqueos`. Las reservas quedan en `psicologia_citas`; para liberar una hora cancelada cambia su `estado` a `cancelada`.
 
 ### Activarla
@@ -273,7 +274,7 @@ Marca lo nuevo con su clave sin tocar lo ya marcado y regenera `sitio-web/sitio/
 ## Mentorías: agenda
 
 - **Página** https://spectrumpro.cl/mentorias (`sitio-web/mentorias.html`; usa el mismo `sitio-web/sitio/psicologia.js` con `data-funcion="agendar-mentorias"`). Se llega desde **Formación → Mentorías** (botón «Agendar una mentoría»). Se puede abrir con una mentoría ya elegida: `/mentorias?mentoria=dibujo`, `videojuegos` o `edicion`. Los textos se editan en **Sitio web → Mentorías**.
-- **Reserva**: la familia elige la mentoría (Dibujo Digital o Análogo · Naru; Videojuegos y Animación 3D · Bruno Díaz; Edición de Videos e IA · Gonzalo Pavez), el día, la hora y la modalidad (presencial u online), y completa sus datos. La función `agendar-mentorias` guarda la cita y manda el aviso **solo a rosario@spectrumpro.cl** (responder ese correo le escribe a la familia) y la confirmación a la familia, ambos con la cita en `.ics`. Mentorías distintas pueden reservarse a la misma hora; la misma mentoría no.
+- **Reserva**: la familia elige la mentoría (Dibujo Digital o Análogo · Naru; Videojuegos y Animación 3D · Bruno Díaz; Edición de Videos e IA · Gonzalo Pavez), una o más horas (hasta 6 por reserva) y la modalidad (presencial u online), y completa sus datos. La función `agendar-mentorias` guarda la cita y manda el aviso **solo a rosario@spectrumpro.cl** (responder ese correo le escribe a la familia) y la confirmación a la familia, ambos con la cita en `.ics`. Mentorías distintas pueden reservarse a la misma hora; la misma mentoría no.
 - **Horarios** (tabla `mentorias_horarios`, 1 = lunes … 7 = domingo). Con `mentoria` vacía la hora vale para todas las mentorías; con `dibujo`, `videojuegos` o `edicion`, solo para esa. Horario inicial: **Naru (dibujo)** lunes a miércoles de 11:00 a 13:00 y de 15:00 a 19:00; **Bruno (videojuegos)** martes y jueves de 11:00 a 13:00 y de 15:00 a 19:00; **Gonzalo (edición)** miércoles de 9:00 a 13:00 y de 15:00 a 17:00. Días sin atención en `mentorias_bloqueos`; reservas en `mentorias_citas` (para liberar una hora, `estado` = `cancelada`).
 
 ### Activarla
@@ -285,6 +286,22 @@ Marca lo nuevo con su clave sin tocar lo ya marcado y regenera `sitio-web/sitio/
    ```
    Desde el panel: **Edge Functions → Deploy a new function → Via Editor**, nombre `agendar-mentorias`, pega `supabase/functions/agendar-mentorias/index.ts` y desactiva la verificación de JWT.
 3. Usa el mismo secreto `RESEND_API_KEY`. Opcionales: `MENTORIAS_AVISOS` (por defecto `rosario@spectrumpro.cl`) y `MENTORIAS_REMITENTE`.
+
+## Citas (plataforma)
+
+Sección **Gestión → Citas** de la plataforma (`js/citas.js`), para **Dirección y Terapeutas** (nadie más ve estas citas). Junta las reservas de Psicología y de las Mentorías:
+
+- **Próximas**, **Por marcar** (horas que ya pasaron y siguen como «Reservada») e **Historial** (últimos 6 meses). Se filtran por servicio (Psicología, Dibujo · Naru, Videojuegos · Bruno, Edición · Gonzalo) y se buscan por familia, joven, correo o teléfono.
+- Cada hora tiene un selector de estado: **Reservada**, **Realizada**, **No asistió** o **Cancelada**. Cancelar pide confirmación y deja la hora libre otra vez en la agenda del sitio; no le avisa a la familia. Una hora cancelada solo vuelve a «Reservada» si nadie más la tomó.
+- Al tocar una cita se ven los datos de la familia (correo, teléfono con enlace a WhatsApp, motivo) y todas las horas de esa reserva, con botones para marcarlas juntas.
+- El **Panel** muestra la tarjeta «Citas» con las de hoy y las que faltan por marcar, y también se les cambia el estado ahí.
+- Queda guardado quién cambió el estado y cuándo (y va al registro de auditoría).
+
+### Activarla (en este orden)
+
+1. En **SQL Editor** ejecuta `supabase/migrations/20261203000000_citas_panel.sql`.
+2. Vuelve a publicar las funciones `agendar-psicologia` y `agendar-mentorias` con su código nuevo (desde el panel: abre cada función, reemplaza el código y vuelve a desplegar; la verificación de JWT sigue desactivada).
+3. Recién entonces publica el sitio: la agenda nueva manda la lista de horas y una función antigua la rechazaría.
 
 ## Comunidad
 

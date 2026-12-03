@@ -2,8 +2,8 @@
 // La llama la agenda de https://spectrumpro.cl/psicologia (Consulta individual: Psicología con Vicente Bernal).
 // Acciones (POST JSON):
 //   { accion: "disponibles" } → las horas de las próximas semanas, cada una con libre: true/false.
-//   { accion: "agendar", fecha, hora, apoderado, email, telefono, participante, edad, modalidad, motivo, web? }
-//      → reserva la hora si sigue libre, avisa por correo a Vicente y a Rosario y le manda la
+//   { accion: "agendar", horas: [{ fecha, hora }, …] (hasta 6; o fecha y hora sueltas), apoderado, email, telefono, participante, edad, modalidad, motivo, web? }
+//      → reserva las horas si siguen libres (todas o ninguna), avisa por correo a Vicente y a Rosario y le manda la
 //        confirmación a la familia (con la cita para el calendario, .ics).
 //
 // Tablas: psicologia_horarios, psicologia_bloqueos y psicologia_citas
@@ -22,6 +22,7 @@ const AVISOS = (Deno.env.get("PSICOLOGIA_AVISOS") ?? "vbernals@uft.edu,rosario@s
 const SEMANAS = 6;           // cuántas semanas hacia adelante se pueden reservar
 const ANTICIPACION_H = 24;   // horas mínimas de anticipación
 const POR_IP = 4;            // reservas por conexión cada 10 minutos
+const MAX_HORAS = 6;         // horas que se pueden tomar en una misma reserva
 const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 
@@ -134,20 +135,26 @@ async function excede(sb: any, req: Request) {
 /* ---------- Correos ---------- */
 const utcIcs = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 const icsTexto = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
-function ics(c: Cita, id: string) {
-  const ini = utcDe(c.fecha, c.hora), fin = new Date(ini.getTime() + c.duracion * 60e3);
+function ics(c: Cita, horas: Hora[]) {
   const lugar = c.modalidad === "online" ? "Online (el enlace llega antes de la sesión)" : LUGAR;
   const texto = [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SpectrumPro//Agenda Psicologia//ES", "METHOD:PUBLISH", "BEGIN:VEVENT",
-    `UID:${id}@spectrumpro.cl`, `DTSTAMP:${utcIcs(new Date())}`, `DTSTART:${utcIcs(ini)}`, `DTEND:${utcIcs(fin)}`,
-    `SUMMARY:${icsTexto(`Consulta de psicología · ${PROFESIONAL} · ${c.participante || c.apoderado}`)}`,
-    `LOCATION:${icsTexto(lugar)}`,
-    `DESCRIPTION:${icsTexto(`Familia: ${c.apoderado} (${c.email}${c.telefono ? ", " + c.telefono : ""})`)}`,
-    "END:VEVENT", "END:VCALENDAR", "",
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SpectrumPro//Agenda Psicologia//ES", "METHOD:PUBLISH",
+    ...horas.flatMap((h) => {
+      const ini = utcDe(h.fecha, h.hora), fin = new Date(ini.getTime() + h.duracion * 60e3);
+      return [
+        "BEGIN:VEVENT", `UID:${h.id}@spectrumpro.cl`, `DTSTAMP:${utcIcs(new Date())}`, `DTSTART:${utcIcs(ini)}`, `DTEND:${utcIcs(fin)}`,
+        `SUMMARY:${icsTexto(`Consulta de psicología · ${PROFESIONAL} · ${c.participante || c.apoderado}`)}`,
+        `LOCATION:${icsTexto(lugar)}`,
+        `DESCRIPTION:${icsTexto(`Familia: ${c.apoderado} (${c.email}${c.telefono ? ", " + c.telefono : ""})`)}`,
+        "END:VEVENT",
+      ];
+    }),
+    "END:VCALENDAR", "",
   ].join("\r\n");
   return { filename: "consulta-psicologia.ics", content: btoa(unescape(encodeURIComponent(texto))) };
 }
 
+type Hora = { id: string; fecha: string; hora: string; fin: string; duracion: number };
 type Cita = { fecha: string; hora: string; duracion: number; apoderado: string; email: string; telefono: string; participante: string; edad: string; modalidad: string; motivo: string };
 
 function marco(titulo: string, cuerpo: string) {
@@ -176,7 +183,16 @@ Deno.serve(async (req) => {
     if (accion === "disponibles") return json({ ok: true, horas: await agenda(sb) });
 
     if (accion === "agendar") {
-      const fecha = String(cuerpo.fecha ?? ""), hora = String(cuerpo.hora ?? "");
+      // Una o varias horas (todas se reservan juntas, o ninguna).
+      const crudas: unknown[] = Array.isArray(cuerpo.horas) ? cuerpo.horas.slice(0, 50) : [{ fecha: cuerpo.fecha, hora: cuerpo.hora }];
+      const pedidas = [...new Map(crudas.map((x) => {
+        const o = (x ?? {}) as Record<string, unknown>;
+        const v = { fecha: String(o.fecha ?? ""), hora: String(o.hora ?? "") };
+        return [`${v.fecha} ${v.hora}`, v] as const;
+      })).values()].sort((a, b) => `${a.fecha} ${a.hora}`.localeCompare(`${b.fecha} ${b.hora}`));
+      if (!pedidas.length || pedidas.some((x) => !/^\d{4}-\d{2}-\d{2}$/.test(x.fecha) || !/^\d{2}:\d{2}$/.test(x.hora))) return json({ error: "Elige un día y una hora de la agenda." }, 400);
+      if (pedidas.length > MAX_HORAS) return json({ error: `Puedes reservar hasta ${MAX_HORAS} horas de una vez.` }, 400);
+      const { fecha, hora } = pedidas[0];
       const c: Cita = {
         fecha, hora, duracion: 60,
         apoderado: limpiar(cuerpo.apoderado, 80),
@@ -187,29 +203,41 @@ Deno.serve(async (req) => {
         modalidad: cuerpo.modalidad === "online" ? "online" : "presencial",
         motivo: String(cuerpo.motivo ?? "").replace(/\r/g, "").trim().slice(0, 1500),
       };
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || !/^\d{2}:\d{2}$/.test(hora)) return json({ error: "Elige un día y una hora de la agenda." }, 400);
       if (c.apoderado.length < 2) return json({ error: "Escribe tu nombre." }, 400);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.email) || c.email.length > 160) return json({ error: "Revisa tu correo: parece que le falta algo." }, 400);
       if (c.telefono.replace(/\D/g, "").length < 8) return json({ error: "Escribe un teléfono de contacto." }, 400);
       if (String(cuerpo.web ?? "").trim()) return json({ ok: true });   // campo trampa
       if (await excede(sb, req)) return json({ error: "Demasiados intentos. Espera unos minutos y vuelve a intentarlo." }, 429);
 
-      const disponible = (await agenda(sb)).find((x) => x.fecha === fecha && x.hora === hora);
-      if (!disponible) return json({ error: "Esa hora ya no está disponible. Elige otra, por favor." }, 409);
-      if (!disponible.libre) return json({ error: "Alguien acaba de reservar esa hora. Elige otra, por favor.", ocupada: true }, 409);
-      const [hh, mm] = hora.split(":").map(Number), [fh, fm] = disponible.fin.split(":").map(Number);
-      c.duracion = (fh * 60 + fm) - (hh * 60 + mm) || 60;
+      const agendaActual = await agenda(sb);
+      const horas: Hora[] = [];
+      for (const x of pedidas) {
+        const d = agendaActual.find((h) => h.fecha === x.fecha && h.hora === x.hora);
+        const cual = `${fechaTexto(x.fecha)} a las ${x.hora}`;
+        if (!d) return json({ error: `La hora del ${cual} ya no está disponible. Quítala y elige otra, por favor.`, ocupada: true }, 409);
+        if (!d.libre) return json({ error: `Alguien acaba de reservar la hora del ${cual}. Quítala y elige otra, por favor.`, ocupada: true }, 409);
+        const [hh, mm] = x.hora.split(":").map(Number), [fh, fm] = d.fin.split(":").map(Number);
+        horas.push({ id: "", fecha: x.fecha, hora: x.hora, fin: d.fin, duracion: (fh * 60 + fm) - (hh * 60 + mm) || 60 });
+      }
+      c.duracion = horas[0].duracion;
 
-      const { data, error } = await sb.from("psicologia_citas").insert(c).select("id").single();
+      // Un solo insert: si alguna hora se ocupó entretanto, no se guarda ninguna.
+      const grupo = crypto.randomUUID();
+      const { data, error } = await sb.from("psicologia_citas")
+        .insert(horas.map((h) => ({ ...c, fecha: h.fecha, hora: h.hora, duracion: h.duracion, grupo })))
+        .select("id, fecha, hora");
       if (error) {
-        if (/duplicate key/i.test(error.message)) return json({ error: "Alguien acaba de reservar esa hora. Elige otra, por favor.", ocupada: true }, 409);
+        if (/duplicate key/i.test(error.message)) return json({ error: horas.length > 1 ? "Alguien acaba de reservar una de esas horas. Elige otra, por favor." : "Alguien acaba de reservar esa hora. Elige otra, por favor.", ocupada: true }, 409);
         throw error;
       }
-      const cuando = `${fechaTexto(fecha)}, ${hora} a ${disponible.fin} hrs`;
+      for (const h of horas) h.id = (data ?? []).find((x: { id: string; fecha: string; hora: string }) => x.fecha === h.fecha && hhmm(x.hora) === h.hora)?.id ?? `${grupo}-${h.fecha}-${h.hora}`;
+      const n = horas.length;
+      const lista = horas.map((h) => `${fechaTexto(h.fecha)}, ${h.hora} a ${h.fin} hrs`);
+      const cuando = lista.join("\n");
       const modalidad = c.modalidad === "online" ? "Online (videollamada)" : "Presencial";
-      const adjunto = ics(c, data.id);
+      const adjunto = ics(c, horas);
       const detalle: [string, string][] = [
-        ["Fecha", cuando], ["Modalidad", modalidad], ["Apoderado/a", c.apoderado], ["Correo", c.email], ["Teléfono", c.telefono],
+        [n > 1 ? `Horas (${n})` : "Fecha", cuando], ["Modalidad", modalidad], ["Apoderado/a", c.apoderado], ["Correo", c.email], ["Teléfono", c.telefono],
         ["Participante", c.participante], ["Edad", c.edad], ["Motivo de consulta", c.motivo],
       ];
 
@@ -217,21 +245,21 @@ Deno.serve(async (req) => {
       let avisado = true;
       await enviar({
         to: AVISOS, reply_to: c.email,
-        subject: `Nueva hora de psicología: ${fechaTexto(fecha)} ${hora} · ${c.participante || c.apoderado}`,
-        html: marco("Nueva consulta individual de psicología", `<p style="font-size:16px;line-height:1.6">Una familia reservó una hora con ${PROFESIONAL} desde spectrumpro.cl/psicologia.</p>${tabla(detalle)}<p style="font-size:14px;color:#5d5a68;line-height:1.6">Responde este correo para escribirle directamente a la familia. La cita va adjunta para agregarla al calendario.</p>`),
+        subject: `Nueva hora de psicología: ${fechaTexto(fecha)} ${hora}${n > 1 ? ` y ${n - 1} más` : ""} · ${c.participante || c.apoderado}`,
+        html: marco("Nueva consulta individual de psicología", `<p style="font-size:16px;line-height:1.6">Una familia reservó ${n > 1 ? `${n} horas` : "una hora"} con ${PROFESIONAL} desde spectrumpro.cl/psicologia.</p>${tabla(detalle)}<p style="font-size:14px;color:#5d5a68;line-height:1.6">Responde este correo para escribirle directamente a la familia. ${n > 1 ? "Las citas van adjuntas" : "La cita va adjunta"} para agregarla${n > 1 ? "s" : ""} al calendario.</p>`),
         text: `Nueva consulta individual de psicología con ${PROFESIONAL}\n\n${detalle.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n")}`,
         attachments: [adjunto],
       }).catch((e) => { avisado = false; console.error("aviso equipo:", e.message); });
 
       await enviar({
         to: [c.email], reply_to: AVISOS,
-        subject: `Tu hora de psicología con ${PROFESIONAL}: ${fechaTexto(fecha)}, ${hora} hrs`,
-        html: marco(`¡Listo${c.apoderado ? ", " + esc(c.apoderado.split(" ")[0]) : ""}! Tu hora quedó reservada`, `<p style="font-size:16px;line-height:1.6">Reservaste una consulta individual de psicología con <b>${PROFESIONAL}</b>, psicólogo y arteterapeuta de SpectrumPro.</p>${tabla([["Fecha", cuando], ["Modalidad", modalidad], ["Lugar", c.modalidad === "online" ? "Te enviaremos el enlace de la videollamada antes de la sesión." : LUGAR], ["Participante", c.participante]])}<p style="font-size:16px;line-height:1.6">Si necesitas cambiar o cancelar la hora, responde este correo con al menos 24 horas de anticipación. La cita va adjunta para que la agregues a tu calendario.</p>`),
-        text: `Tu hora quedó reservada.\n\nConsulta individual de psicología con ${PROFESIONAL}\nFecha: ${cuando}\nModalidad: ${modalidad}\n\nPara cambiarla o cancelarla, responde este correo con al menos 24 horas de anticipación.`,
+        subject: `Tu hora de psicología con ${PROFESIONAL}: ${fechaTexto(fecha)}, ${hora} hrs${n > 1 ? ` y ${n - 1} más` : ""}`,
+        html: marco(`¡Listo${c.apoderado ? ", " + esc(c.apoderado.split(" ")[0]) : ""}! ${n > 1 ? "Tus horas quedaron reservadas" : "Tu hora quedó reservada"}`, `<p style="font-size:16px;line-height:1.6">Reservaste una consulta individual de psicología con <b>${PROFESIONAL}</b>, psicólogo y arteterapeuta de SpectrumPro.</p>${tabla([[n > 1 ? `Horas (${n})` : "Fecha", cuando], ["Modalidad", modalidad], ["Lugar", c.modalidad === "online" ? "Te enviaremos el enlace de la videollamada antes de la sesión." : LUGAR], ["Participante", c.participante]])}<p style="font-size:16px;line-height:1.6">Si necesitas cambiar o cancelar ${n > 1 ? "alguna hora" : "la hora"}, responde este correo con al menos 24 horas de anticipación. ${n > 1 ? "Las citas van adjuntas para que las agregues" : "La cita va adjunta para que la agregues"} a tu calendario.</p>`),
+        text: `${n > 1 ? "Tus horas quedaron reservadas" : "Tu hora quedó reservada"}.\n\nConsulta individual de psicología con ${PROFESIONAL}\n${n > 1 ? "Horas" : "Fecha"}:\n${cuando}\nModalidad: ${modalidad}\n\nPara cambiarla o cancelarla, responde este correo con al menos 24 horas de anticipación.`,
         attachments: [adjunto],
       }).catch((e) => console.error("confirmación familia:", e.message));
 
-      return json({ ok: true, cuando, avisado });
+      return json({ ok: true, cuando: lista, horas: n, avisado });
     }
 
     return json({ error: "Acción desconocida." }, 400);
