@@ -1,5 +1,5 @@
 // Genera un post vertical (1080x1920) por cada taller de verano de sitio-web/sitio/contenido.js,
-// siguiendo la plantilla de reel: imagen a todo el fondo, barra azul con el título,
+// siguiendo la plantilla de reel: foto real a todo el fondo, barra azul con el título,
 // caja blanca con el texto y logo SpectrumPro abajo a la derecha.
 // Uso: node posts-talleres-verano/generar.js
 const fs = require('fs');
@@ -18,11 +18,11 @@ const talleres = lista.filter(x => x.tipo === 'verano').sort((a, b) => a.orden -
 
 // Colores de la web (se evita el azul del título como fondo).
 const FONDOS = ['#f8384b', '#635cc7', '#00bc70', '#e65ebe', '#fadd41'];
-// El taller sin imagen en la web usa una foto del sitio.
-const RESPALDO = '/sitio/img/fo-teatro.webp';
+// Fotos reales por taller (licencia libre, Wikimedia Commons): fotos/fotos.json → [{archivo, credito}] en el orden de los talleres.
+const FOTOS = JSON.parse(fs.readFileSync(path.join(SALIDA, 'fotos/fotos.json'), 'utf8'));
 
-const uri = f => 'data:image/' + (f.endsWith('.svg') ? 'svg+xml' : 'webp') + ';base64,' +
-  fs.readFileSync(path.join(WEB, f)).toString('base64');
+const tipo = f => f.endsWith('.svg') ? 'svg+xml' : f.endsWith('.webp') ? 'webp' : 'jpeg';
+const uri = (f, base = WEB) => 'data:image/' + tipo(f) + ';base64,' + fs.readFileSync(path.join(base, f)).toString('base64');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -30,19 +30,17 @@ const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 const logo = uri('assets/logo.svg');
 
 function html(t, i) {
-  const img = t.imagen || RESPALDO;
-  const foto = !t.imagen; // foto real: va enmarcada; ilustración: va suelta sobre el color
-  const fondo = FONDOS[i % FONDOS.length];
+  const foto = FOTOS[i];
+  const acento = FONDOS[i % FONDOS.length];
   const detalles = String(t.lista || '').split('\n').map(s => s.trim()).filter(Boolean);
   return `<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=block" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
-body{width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-serif;background:${fondo};position:relative}
-.patron{position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.22),transparent 45%),radial-gradient(circle at 85% 60%,rgba(0,0,0,.12),transparent 50%)}
-.temporada{position:absolute;top:90px;left:96px;background:#111;color:#fff;font-weight:800;font-size:34px;letter-spacing:.08em;text-transform:uppercase;padding:14px 26px;border-radius:8px}
-.arte{position:absolute;top:190px;left:0;right:0;height:${foto ? 720 : 800}px;display:flex;align-items:center;justify-content:center}
-.arte img{max-width:${foto ? 900 : 820}px;max-height:100%;${foto ? 'border-radius:28px;border:10px solid #fff;box-shadow:0 20px 50px rgba(0,0,0,.3);width:900px;height:720px;object-fit:cover' : 'filter:drop-shadow(0 18px 30px rgba(0,0,0,.25))'}}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-serif;background:#111;position:relative}
+.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${foto.posicion || 'center'}}
+.sombra{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.35) 0,transparent 18%,transparent 45%,rgba(0,0,0,.45) 100%)}
+.temporada{position:absolute;top:90px;left:96px;background:${acento};color:${acento === '#fadd41' ? '#111' : '#fff'};font-weight:800;font-size:34px;letter-spacing:.08em;text-transform:uppercase;padding:14px 26px;border-radius:8px}
 .caja{position:absolute;left:125px;right:125px;bottom:200px}
 .titulo{background:#31b4e7;color:#fff;font-weight:800;font-size:44px;line-height:1.15;padding:24px 34px}
 .texto{background:#fff;color:#111;padding:28px 34px 32px;font-weight:700;font-size:29px;line-height:1.38}
@@ -50,13 +48,14 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-seri
 .fecha b{font-weight:800;font-size:34px}
 .fecha span{color:#31b4e7;font-weight:800}
 ul{list-style:none;padding:0;margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
-li{background:${fondo};color:${fondo === '#fadd41' ? '#111' : '#fff'};font-weight:800;font-size:25px;padding:8px 16px;border-radius:999px}
+li{background:${acento};color:${acento === '#fadd41' ? '#111' : '#fff'};font-weight:800;font-size:25px;padding:8px 16px;border-radius:999px}
 .cta{margin-top:20px;padding-top:18px;border-top:3px solid #eee;font-weight:800;font-size:26px}
 .logo{position:absolute;right:70px;bottom:52px;width:120px;filter:brightness(0) invert(1);opacity:.9}
+.credito{position:absolute;left:40px;bottom:30px;max-width:780px;color:rgba(255,255,255,.75);font-size:17px;font-weight:600;text-shadow:0 1px 3px #000}
 </style></head><body>
-<div class="patron"></div>
+<img class="foto" src="${uri(foto.archivo, path.join(SALIDA, 'fotos'))}" alt="">
+<div class="sombra"></div>
 <div class="temporada">Talleres de verano</div>
-<div class="arte"><img src="${uri(img.replace(/^\//, ''))}" alt=""></div>
 <div class="caja">
   <div class="titulo">${esc(t.titulo)}</div>
   <div class="texto">
@@ -67,6 +66,7 @@ li{background:${fondo};color:${fondo === '#fadd41' ? '#111' : '#fff'};font-weigh
   </div>
 </div>
 <img class="logo" src="${logo}" alt="">
+<div class="credito">Foto: ${esc(foto.credito)}</div>
 </body></html>`;
 }
 
