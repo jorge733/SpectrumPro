@@ -52,10 +52,11 @@ grant all on public.mentorias_horarios, public.mentorias_bloqueos, public.mentor
 -- Horario inicial (bloques de 1 hora). Ajústalo en Table Editor › mentorias_horarios.
 --   · Dibujo Digital o Análogo (Naru):  lunes a miércoles, 11:00 a 13:00 y 15:00 a 19:00.
 --   · Videojuegos y Animación 3D (Bruno): martes y jueves, 11:00 a 13:00 y 15:00 a 19:00.
---   · Edición de Videos e IA (Gonzalo):   provisorio, lunes a viernes 15:00, 16:00 y 17:00.
--- Quita el horario provisorio común (mentoria vacía) de la primera versión de esta migración.
+--   · Edición de Videos e IA (Gonzalo):   miércoles, 9:00 a 13:00 y 15:00 a 17:00.
+-- Quita los horarios provisorios de versiones anteriores de esta migración (común y de Gonzalo).
 delete from public.mentorias_horarios
- where mentoria = '' and dia between 1 and 5 and hora in ('15:00', '16:00', '17:00');
+ where mentoria in ('', 'edicion') and dia between 1 and 5 and hora in ('15:00', '16:00', '17:00')
+   and not (mentoria = 'edicion' and dia = 3 and hora in ('15:00', '16:00'));
 
 insert into public.mentorias_horarios (mentoria, dia, hora)
 select m.mentoria, d.dia, h.hora::time
@@ -63,7 +64,6 @@ select m.mentoria, d.dia, h.hora::time
   cross join lateral unnest(m.dias) as d(dia)
   cross join (values ('11:00'), ('12:00'), ('15:00'), ('16:00'), ('17:00'), ('18:00')) as h(hora)
 union all
-select 'edicion', d.dia, h.hora::time
-  from generate_series(1, 5) as d(dia)
-  cross join (values ('15:00'), ('16:00'), ('17:00')) as h(hora)
+select 'edicion', 3, h.hora::time
+  from (values ('09:00'), ('10:00'), ('11:00'), ('12:00'), ('15:00'), ('16:00')) as h(hora)
 on conflict (mentoria, dia, hora) do nothing;
