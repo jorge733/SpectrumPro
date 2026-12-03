@@ -74,6 +74,7 @@ li{background:${acento};color:${acento === '#fadd41' ? '#111' : '#fff'};font-wei
   const navegador = await chromium.launch();
   const pagina = await navegador.newPage({ viewport: { width: 1080, height: 1920 } });
   for (const [i, t] of talleres.entries()) {
+    if (!fs.existsSync(path.join(SALIDA, 'fotos', FOTOS[i].archivo))) { console.log('falta foto', i + 1); continue; }
     await pagina.setContent(html(t, i), { waitUntil: 'networkidle' });
     await pagina.evaluate(() => document.fonts.ready);
     const nombre = `${String(i + 1).padStart(2, '0')}-${slug(t.titulo)}${/enero/.test(t.subtitulo) ? '-enero' : ''}.png`;
