@@ -80,6 +80,7 @@ Si `config.js` no tiene datos de Supabase, la plataforma entra en **modo demostr
    | `20261201130000_psicologia_agenda.sql` | Agenda de la Consulta individual de Psicología (horarios, días bloqueados y citas). Ver «Consulta individual: Psicología» |
    | `20261202000000_inventario.sql` | Inventario: aparatos, reservas sin choques y bucket público `inventario` para las fotos. Parte vacío. Ver «Inventario» |
    | `20261202010000_mentorias_agenda.sql` | Agenda de las Mentorías individuales (horarios, días bloqueados y citas). Ver «Mentorías: agenda» |
+   | `20261203000000_sitio_aviso_monty.sql` | Aviso superior del sitio para votar por Monty, finalista de la mascota de Santiago 2027 (reemplaza el aviso que hubiera; se cambia en **Sitio web → Aviso**) |
 
 3. En el mismo editor, ejecuta `supabase/seed.sql` para cargar los talleres iniciales. Los horarios son de ejemplo; después se ajustan desde la plataforma.
 4. Ejecuta también, en orden, las demás migraciones de `supabase/migrations/`. La de `…_programa_taller.sql` crea el espacio de archivos privado `programas` (Storage) donde se guarda el PDF con el programa de cada taller: todo el equipo activo lo puede abrir y solo dirección lo sube o lo quita. Acepta solo PDF de hasta 10 MB.

@@ -99,6 +99,56 @@ window.SITIO_CAMPOS = {
      ]
     },
     {
+     "clave": "inicio_vota_monty",
+     "nombre": "Santiago 2027 · Olimpiadas Especiales",
+     "campos": [
+      {
+       "clave": "inicio_vota_monty_antetitulo",
+       "etiqueta": "Antetítulo",
+       "tipo": "linea",
+       "defecto": "Santiago 2027 · Olimpiadas Especiales"
+      },
+      {
+       "clave": "inicio_vota_monty_titulo",
+       "etiqueta": "Título",
+       "tipo": "linea",
+       "defecto": "¡Vota por Monty!"
+      },
+      {
+       "clave": "inicio_vota_monty_imagen2",
+       "etiqueta": "Imagen 1",
+       "tipo": "imagen",
+       "defecto": "/sitio/img/monty-nombre.webp",
+       "alt": ""
+      },
+      {
+       "clave": "inicio_vota_monty_texto",
+       "etiqueta": "Texto 1",
+       "tipo": "linea",
+       "defecto": "Nuestra mascota quedó entre las 5 finalistas para ser la mascota oficial de los Juegos Mundiales de Olimpiadas Especiales Santiago 2027. Elige a Monty, completa el formulario y confirma tu voto en el correo que te llega."
+      },
+      {
+       "clave": "inicio_vota_monty_boton",
+       "etiqueta": "Botón",
+       "tipo": "linea",
+       "defecto": "Votar por Monty"
+      },
+      {
+       "clave": "inicio_vota_monty_nota",
+       "etiqueta": "Texto 2",
+       "tipo": "linea",
+       "defecto": "Pueden votar personas mayores de 14 años, con un voto por correo electrónico."
+      },
+      {
+       "clave": "inicio_vota_monty_imagen",
+       "etiqueta": "Imagen 2",
+       "tipo": "imagen",
+       "defecto": "/sitio/img/monty-mascota.webp",
+       "alt": "Monty, un monito café con orejas grandes, polera de Santiago 2027, zapatillas de colores y cola arcoíris, saltando feliz."
+      }
+     ]
+    },
+    {
      "clave": "inicio_quienes_somos",
      "nombre": "Quiénes somos",
      "campos": [
@@ -2293,6 +2343,8 @@ window.SITIO_CAMPOS = {
   "/sitio/img/fo-portada.webp",
   "/sitio/img/fo-quienes.webp",
   "/sitio/img/fo-teatro.webp",
+  "/sitio/img/monty-mascota.webp",
+  "/sitio/img/monty-nombre.webp",
   "/sitio/img/pr-gruffalo.webp",
   "/sitio/img/pr-jeremias.webp",
   "/sitio/img/pr-maldicion.webp",
