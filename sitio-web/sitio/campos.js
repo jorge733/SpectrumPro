@@ -2433,7 +2433,7 @@ window.SITIO_CAMPOS = {
        "etiqueta": "Imagen",
        "tipo": "imagen",
        "defecto": "/sitio/img/monty-deportes.webp",
-       "alt": "Monty andando en bicicleta, montando a caballo y jugando fútbol."
+       "alt": "Monty corriendo, montando a caballo y jugando fútbol."
       }
      ]
     },
