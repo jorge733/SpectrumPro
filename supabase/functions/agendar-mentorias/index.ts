@@ -7,7 +7,7 @@
 //        a la familia (con la cita para el calendario, .ics).
 //
 // Tablas: mentorias_horarios, mentorias_bloqueos y mentorias_citas
-//         (supabase/migrations/20261202000000_mentorias_agenda.sql). Usa también comunidad_intentos.
+//         (supabase/migrations/20261202010000_mentorias_agenda.sql). Usa también comunidad_intentos.
 // Secretos: RESEND_API_KEY (el mismo de la Comunidad; o COMUNIDAD_RESEND_API_KEY).
 // Opcionales: MENTORIAS_AVISOS    (a quién avisar; por defecto «rosario@spectrumpro.cl»)
 //             MENTORIAS_REMITENTE (por defecto «SpectrumPro <agenda@spectrumpro.cl>»)

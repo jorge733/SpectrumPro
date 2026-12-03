@@ -76,7 +76,7 @@ h3 { line-height: 1.1; letter-spacing: -.015em; }
 .marca svg { width: 40px; height: auto; }
 .marca span { font: 400 18px/1 var(--display); letter-spacing: -.03em; }
 .menu { display: flex; align-items: center; gap: 2px; }
-.menu a { text-decoration: none; font-weight: 700; font-size: 16px; padding: 11px 15px; border-radius: 999px; color: var(--suave); transition: background .2s, color .2s; }
+.menu a { white-space: nowrap; text-decoration: none; font-weight: 700; font-size: 16px; padding: 11px 15px; border-radius: 999px; color: var(--suave); transition: background .2s, color .2s; }
 .menu a:hover { color: var(--tinta); background: var(--papel-2); }
 .menu a[aria-current="page"] { color: var(--tinta); background: var(--papel-2); box-shadow: inset 0 -3px 0 var(--kk); }
 .menu a.colabora { background: var(--tinta); color: var(--papel); margin-left: 8px; padding-inline: 20px; }
@@ -486,7 +486,7 @@ a.contacto-item:hover { translate: 0 -5px; rotate: -.5deg; box-shadow: 0 20px 40
 .aviso-comunidad { max-width: 860px; margin: 0 auto 24px; font-size: 17px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
 .aviso-comunidad .btn { padding: 12px 18px; font-size: 15px; }
 
-@media (max-width: 1180px) {
+@media (max-width: 1300px) {
   .abrir-menu { display: inline-flex; }
   .barra { border-radius: 30px; flex-wrap: wrap; }
   .menu { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 4px; padding: 6px 4px 8px; }
@@ -670,3 +670,51 @@ a.contacto-item:hover { translate: 0 -5px; rotate: -.5deg; box-shadow: 0 20px 40
 .elegir-mentoria { display: grid; gap: 6px; font-weight: 700; font-size: 15px; margin-bottom: 20px; }
 .elegir-mentoria select, .form-psi select { font: 600 16px/1.3 var(--texto); padding: 13px 14px; border-radius: 12px; border: 2px solid var(--linea); background: var(--papel); color: var(--tinta); width: 100%; }
 .elegir-mentoria select:focus, .form-psi select:focus { outline: none; border-color: var(--c5); box-shadow: 0 0 0 3px rgb(99 92 199 / .25); }
+
+/* ---------- Modo calma (botón en la cabecera; lo pone sitio.js) ---------- */
+.boton-calma { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 999px; border: 2px solid var(--linea); background: transparent; color: var(--tinta); font: 700 15px/1 var(--texto); cursor: pointer; transition: background .2s, border-color .2s; }
+.boton-calma svg { width: 18px; height: 18px; flex: none; }
+.boton-calma:hover { border-color: var(--tinta); }
+.boton-calma[aria-pressed="true"] { background: var(--p3); border-color: var(--c3); color: var(--sobre); }
+.aviso-calma { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); z-index: 90; translate: -50% 12px; max-width: calc(100% - 32px); width: max-content; padding: 12px 18px; border-radius: 16px; background: var(--tinta); color: var(--papel); font-size: 16px; font-weight: 600; text-align: center; box-shadow: 0 12px 30px rgb(var(--sombra) / .25); opacity: 0; pointer-events: none; transition: opacity .25s, translate .25s var(--ease); }
+.aviso-calma.visible { opacity: 1; translate: -50% 0; }
+@media (max-width: 1300px) {
+  .barra .marca { order: 0; }
+  .boton-calma { order: 1; margin-left: auto; }
+  .barra .abrir-menu { order: 2; }
+  .barra .menu { order: 3; }
+}
+/* Solo el ícono donde no cabe el texto (escritorio, junto al menú completo, y celular); el nombre queda en aria-label y title. */
+@media (min-width: 1301px), (max-width: 560px) {
+  .boton-calma { width: 44px; padding: 0; justify-content: center; }
+  .boton-calma span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (min-width: 1301px) {
+  .barra { gap: 10px; }
+  .menu a { padding-inline: 11px; }
+  .menu a.colabora { margin-left: 4px; padding-inline: 16px; }
+}
+@media (max-width: 440px) {
+  .barra { gap: 8px; }
+  .boton-calma { width: 42px; min-height: 42px; }
+}
+@media (max-width: 400px) {
+  .barra .marca span { display: none; }
+}
+
+/* Lo que cambia con el modo calma */
+html.calma { scroll-behavior: auto; }
+html.calma *, html.calma *::before, html.calma *::after { animation: none !important; transition: none !important; }
+html.calma.js .revelar { opacity: 1; }
+/* Nada se mueve, se inclina ni se agranda al pasar el mouse. */
+html.calma :is(.btn, .btn .flecha, .video img, .video .play, .camino, .camino img, .camino .ir, .vitrina a, .tarjeta, .persona .foto img, .taller, .taller .ilus img, .verano, .funcion, .funcion .afiche img, a.contacto-item, .recurso, .reaccion, .atajos a, .rv-autores a, .rv-collage .rv-ampliar, .rv-articulo, .rv-articulo .rv-foto img, .rv-fondo .btn, .rv-juegos a, .rv-pasos a, .collage .pegatina, .cabeza .ave, .cabeza .rv-pegatina) { transform: none !important; translate: none !important; rotate: none !important; scale: none !important; }
+html.calma .cinta { transform: none; margin-inline: 0; }
+html.calma .cinta .rueda { flex-wrap: wrap; width: auto; justify-content: center; row-gap: 12px; padding-inline: 16px; }
+html.calma .cinta ul + ul { display: none; }
+html.calma .cinta ul { flex-wrap: wrap; justify-content: center; row-gap: 12px; }
+html.calma .cinta li { font-size: clamp(20px, 2.2vw, 28px); }
+/* Letra algo más grande y con más aire. */
+html.calma body { font-size: 20px; line-height: 1.75; }
+html.calma :is(p, li, dd) { letter-spacing: .01em; word-spacing: .06em; }
+html.calma :is(.intro, .portada .bajada) { font-size: clamp(20px, 1.8vw, 23px); line-height: 1.7; }
+html.calma .eyebrow { letter-spacing: .08em; }

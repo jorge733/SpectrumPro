@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#635CC7">
+<meta name="theme-color" content="#fbf7ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121019" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Plataforma del equipo de SpectrumPro: talleres, asistencia, fichas, cumpleaños, posts, tienda, sitio web y comunidad.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://gestionspectrumpro.cl/">
@@ -33,7 +34,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Lexend+Zetta:wght@600&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=Montserrat:wght@700&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="resolviendo">
@@ -58,6 +59,7 @@
       <p class="acceso-nombre">SpectrumPro</p>
       <p class="acceso-lema">Transformando la perspectiva del mundo</p>
       <p class="acceso-desc">Plataforma interna del equipo: asistencia a talleres, fichas del alumnado, cumpleaños, posts para Instagram, tienda y sitio web.</p>
+      <a class="acceso-sitio" href="https://spectrumpro.cl/" target="_blank" rel="noopener">Ir a spectrumpro.cl <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7v2h6.6L5.6 17 7 18.4l8-8V17h2V7z"/></svg></a>
       <address class="acceso-contacto">
         <span>Doctor Roberto del Río 1137, Providencia</span>
         <a href="https://wa.me/56996389673" target="_blank" rel="noopener">WhatsApp +56 9 9638 9673</a>
@@ -146,6 +148,7 @@
           <a href="#talleres" data-vista="talleres" title="Talleres semestrales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V4z"/></svg><span class="largo">Talleres semestrales</span><span class="corto">Semestre</span></a>
           <a href="#verano" data-vista="verano" title="Talleres de verano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10M2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2m18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2M11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0m0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0M6 4.6a1 1 0 0 0-1.4 1.4l1 1A1 1 0 0 0 7 5.6zm12.4 12.4a1 1 0 0 0-1.4 1.4l1 1a1 1 0 0 0 1.4-1.4zM19.4 6A1 1 0 0 0 18 4.6l-1 1A1 1 0 0 0 18.4 7zM7 18.4A1 1 0 0 0 5.6 17l-1 1A1 1 0 0 0 6 19.4z"/></svg><span class="largo">Talleres de verano</span><span class="corto">Verano</span></a>
           <a href="#online" data-vista="online" title="Talleres online"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2H0v2h24v-2zM4 6h16v10H4zm6 2v6l5-3z"/></svg><span class="largo">Talleres online</span><span class="corto">Online</span></a>
+          <a href="#inventario" data-vista="inventario" title="Inventario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg><span>Inventario</span></a>
         </div>
       </div>
       <div class="nav-grupo" id="grupo-edicion" data-grupo="edicion">
@@ -159,6 +162,7 @@
       </div>
       <a href="#administracion" data-vista="administracion" data-solo="admin" title="Administración"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7" transform="translate(-1 0)"/></svg><span>Administración</span></a>
     </nav>
+    <a class="ir-sitio" href="https://spectrumpro.cl/" target="_blank" rel="noopener" title="Abrir spectrumpro.cl en una pestaña nueva" aria-label="Ir a la página principal, spectrumpro.cl (se abre en una pestaña nueva)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8M12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.4 1.1-2.8 1.9-4M4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h3a15.7 15.7 0 0 0 1.3 3.6A8 8 0 0 1 5.1 16M8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8m4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.4-1.1 2.8-1.9 4m2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4m.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6m1.8-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg><span>Página principal</span><svg class="ir-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7v2h6.6L5.6 17 7 18.4l8-8V17h2V7z"/></svg></a>
     <div class="usuario">
       <button type="button" class="usuario-btn" data-accion="mi-cumple" title="Mi fecha de nacimiento">
         <span class="avatar" id="usuario-avatar" aria-hidden="true"></span>
@@ -411,6 +415,79 @@
 
 <dialog id="dlg-boletin" class="dialogo dialogo-ancho dialogo-boletin" aria-labelledby="boletin-titulo"></dialog>
 
+<dialog id="dlg-equipo" class="dialogo dialogo-ancho dialogo-marco" aria-labelledby="equipo-titulo"></dialog>
+
+<dialog id="dlg-reserva" class="dialogo" aria-labelledby="reserva-titulo"></dialog>
+
+<dialog id="dlg-equipo-form" class="dialogo" aria-labelledby="equipo-form-titulo">
+  <form id="form-equipo" novalidate>
+    <header class="dlg-cab">
+      <h2 id="equipo-form-titulo">Nuevo aparato</h2>
+      <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+    </header>
+    <div class="dlg-cuerpo">
+      <div class="foto-producto">
+        <div class="foto-marco"><img id="eq-foto-vista" alt="" hidden><span id="eq-foto-vacia">Sin foto</span></div>
+        <div class="foto-acciones">
+          <label class="btn btn-sec btn-peq">Elegir foto<input id="eq-foto" type="file" accept="image/jpeg,image/png,image/webp" class="solo-lector"></label>
+          <button type="button" class="enlace-texto" id="eq-foto-quitar" hidden>Quitar foto</button>
+          <p class="nota-suave">Opcional. Ayuda a reconocer el aparato. Se reduce sola antes de subirla.</p>
+        </div>
+      </div>
+      <div class="campos">
+        <label class="ancho">Nombre *<input id="eq-nombre" required maxlength="80" autocomplete="off" placeholder="Ej: Cámara de cine principal"></label>
+        <label>Tipo <small class="muted" id="eq-tipo-auto"></small>
+          <select id="eq-categoria">
+            <option value="camaras">Cámaras</option>
+            <option value="lentes">Lentes</option>
+            <option value="audio">Audio</option>
+            <option value="iluminacion">Iluminación</option>
+            <option value="soportes">Trípodes y estabilizadores</option>
+            <option value="monitoreo">Monitoreo y proyección</option>
+            <option value="computacion">Computación</option>
+            <option value="accesorios">Accesorios</option>
+          </select>
+        </label>
+        <label>Estado
+          <select id="eq-estado">
+            <option value="operativo">Operativo</option>
+            <option value="reparacion">En reparación (no se puede reservar)</option>
+          </select>
+        </label>
+        <label>Marca y modelo<input id="eq-marca" maxlength="80" autocomplete="off" placeholder="Ej: Sony FX3"></label>
+        <label>N° de serie o código<input id="eq-serie" maxlength="60" autocomplete="off" placeholder="Ej: SP-CAM-01"></label>
+        <label class="ancho">Incluye<input id="eq-incluye" maxlength="300" autocomplete="off" placeholder="Ej: 2 baterías, cargador y tarjeta de 128 GB"></label>
+        <label class="ancho">Notas <small class="muted">· cuidados, dónde se guarda o qué le pasa si está en reparación</small><textarea id="eq-notas" rows="2" maxlength="500"></textarea></label>
+      </div>
+      <p id="equipo-error" class="aviso-error" role="alert" hidden></p>
+    </div>
+    <footer class="dlg-pie">
+      <button type="button" class="btn btn-sec" id="eq-eliminar" hidden>Quitar del inventario</button>
+      <button type="button" class="btn btn-sec" data-cerrar>Cancelar</button>
+      <button type="submit" class="btn">Guardar aparato</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="dlg-devolver" class="dialogo dialogo-peq" aria-labelledby="devolver-titulo">
+  <form id="form-devolver" novalidate>
+    <header class="dlg-cab">
+      <h2 id="devolver-titulo">¿Lo devolviste?</h2>
+      <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+    </header>
+    <div class="dlg-cuerpo">
+      <ul id="devolver-que"></ul>
+      <label class="inv-campo">¿Cómo quedó? <small class="muted">· opcional</small><textarea id="dv-nota" rows="2" maxlength="500" placeholder="Ej: La batería quedó al 20%, la tarjeta está vacía…"></textarea></label>
+      <label class="check-suelto"><input type="checkbox" id="dv-falla"> Tiene una falla o le falta algo</label>
+      <p id="devolver-error" class="aviso-error" role="alert" hidden></p>
+    </div>
+    <footer class="dlg-pie">
+      <button type="button" class="btn btn-sec" data-cerrar>Cancelar</button>
+      <button type="submit" class="btn">Devuelto</button>
+    </footer>
+  </form>
+</dialog>
+
 <dialog id="dlg-mi-cumple" class="dialogo dialogo-peq" aria-labelledby="mi-cumple-titulo">
   <form id="form-mi-cumple" novalidate>
     <header class="dlg-cab">
@@ -449,5 +526,6 @@
 <script src="js/sitio.js"></script>
 <script src="supabase/functions/_compartido/correo-boletin.js"></script>
 <script src="js/comunidad.js"></script>
+<script src="js/inventario.js"></script>
 </body>
 </html>

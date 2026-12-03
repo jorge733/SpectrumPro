@@ -15,12 +15,15 @@ Sigue la estructura de la Plataforma II° Medio del Colegio Michelangelo: pantal
 | **Talleres semestrales** | Talleres del semestre agrupados por área (FormaPro arriba, luego Centro de Formación, Mentorías, SpectrumOnline, Terapia Ocupacional y al final Arte y Apoyo). Cada taller tiene horario, quién está a cargo y su correo, inscritos, y una ficha con pestañas **Información**, **Programa** (texto y PDF opcional) y **Afiches** (material promocional). Botón **Horario para imprimir**: grilla semanal que se arma sola y se imprime o guarda en PDF (o se descarga para Excel). Dirección crea y edita talleres, sube programa y afiches, y cambia el orden con flechas ↑ ↓ dentro de cada área |
 | **Talleres de verano** | Lo mismo para los talleres de la temporada de verano; su horario imprimible va por fechas |
 | **Talleres online** | Talleres por videollamada de cualquier temporada, con su enlace y un botón «Unirse». Se pasa lista igual que en los presenciales, que quedan en las dos secciones anteriores |
+| **Inventario** | Todo el equipo. Los aparatos de la productora (cámaras, lentes, audio, luces, trípodes…) con su estado: **Disponible**, **En uso** (quién lo tiene, para qué y hasta cuándo), **Sin devolver** o **En reparación**. «Lo ocupo ahora», reservas a futuro de uno o varios aparatos a la vez, «Lo devolví» (con nota y aviso de falla), calendario semanal e historial con CSV. Dirección y el rol Equipo agregan, editan y quitan aparatos. El Panel muestra «Inventario hoy». Ver «Inventario» más abajo |
 | **Sitio web** | Dirección y rol Equipo. Edita todo https://spectrumpro.cl: cada título, párrafo, botón e imagen de las 8 páginas y del pie, títulos para Google, secciones visibles, aviso superior, contacto y las listas (equipo, talleres, producciones, clientes…), con vista previa en vivo. Ver «Editar el sitio desde la plataforma» más abajo |
 | **Posts** | Solo dirección. Estudio para crear posts de Instagram con la gráfica de la marca (reemplaza a Canva). Ver «Estudio de posts» más abajo |
 | **Comunidad** | Dirección y rol Equipo. Boletines por correo para quienes se suscriben en https://spectrumpro.cl/comunidad: escribirlos con vista previa, enviarse una prueba y mandarlos a todas las personas suscritas; lista de suscriptores con baja y CSV. Ver «Comunidad» más abajo |
 | **Administración** | Invitar cuentas y asignar roles, auditoría de cambios y exportación a CSV |
 
-El menú tiene dos submenús: **Gestión** (**Asistencia**, **Cumpleaños**, **Fichas**, **Talleres semestrales**, **Talleres de verano** y **Talleres online**) y **Edición** (**Posts**, **Tienda**, **Sitio web** y **Comunidad**); **Panel** (arriba) y **Administración** (abajo) quedan aparte. Los submenús se despliegan en el menú lateral; con el menú plegado o en el celular se abren como una ventanita. Cada persona ve solo las secciones que su rol permite, y si no puede abrir ninguna de un submenú, ese submenú no aparece.
+El menú tiene dos submenús: **Gestión** (**Asistencia**, **Cumpleaños**, **Fichas**, **Talleres semestrales**, **Talleres de verano**, **Talleres online** e **Inventario**) y **Edición** (**Posts**, **Tienda**, **Sitio web** y **Comunidad**); **Panel** (arriba) y **Administración** (abajo) quedan aparte. Los submenús se despliegan en el menú lateral; con el menú plegado o en el celular se abren como una ventanita. Cada persona ve solo las secciones que su rol permite, y si no puede abrir ninguna de un submenú, ese submenú no aparece.
+
+Al pie del menú lateral, el botón **Página principal** abre https://spectrumpro.cl en una pestaña nueva (en el celular es el ícono del globo junto al avatar, y en la pantalla de inicio de sesión está el botón «Ir a spectrumpro.cl»). La interfaz usa la misma gráfica del sitio público: fondo papel, títulos en Archivo Black, texto en Inter y botones en forma de píldora, con modo oscuro.
 
 ### Roles
 
@@ -75,7 +78,8 @@ Si `config.js` no tiene datos de Supabase, la plataforma entra en **modo demostr
    | `20261129000000_comunidad.sql` | Comunidad: listas «Recursos» y «Podcasts» del sitio, suscriptores, boletines y bucket público `documentos` (ver «Comunidad») |
    | `20261130000000_comunidad_comentarios.sql` | Reacciones y comentarios (con moderación) en los boletines de la página Comunidad |
    | `20261201130000_psicologia_agenda.sql` | Agenda de la Consulta individual de Psicología (horarios, días bloqueados y citas). Ver «Consulta individual: Psicología» |
-   | `20261202000000_mentorias_agenda.sql` | Agenda de las Mentorías individuales (horarios, días bloqueados y citas). Ver «Mentorías: agenda» |
+   | `20261202000000_inventario.sql` | Inventario: aparatos, reservas sin choques y bucket público `inventario` para las fotos. Parte vacío. Ver «Inventario» |
+   | `20261202010000_mentorias_agenda.sql` | Agenda de las Mentorías individuales (horarios, días bloqueados y citas). Ver «Mentorías: agenda» |
 
 3. En el mismo editor, ejecuta `supabase/seed.sql` para cargar los talleres iniciales. Los horarios son de ejemplo; después se ajustan desde la plataforma.
 4. Ejecuta también, en orden, las demás migraciones de `supabase/migrations/`. La de `…_programa_taller.sql` crea el espacio de archivos privado `programas` (Storage) donde se guarda el PDF con el programa de cada taller: todo el equipo activo lo puede abrir y solo dirección lo sube o lo quita. Acepta solo PDF de hasta 10 MB.
@@ -174,6 +178,23 @@ La publishable key es pública por diseño: la seguridad la dan las políticas R
 
 Son archivos estáticos y se publican en Vercel. El dominio oficial es **https://gestionspectrumpro.cl**: en Vercel, *Project → Settings → Domains → Add*, escribe `gestionspectrumpro.cl` (y `www.gestionspectrumpro.cl`, que Vercel redirige al principal) y crea en el DNS del dominio los registros que Vercel indica (hoy: un `A` de `gestionspectrumpro.cl` hacia `216.150.1.1` y un `CNAME` de `www` hacia `gestionspectrumpro.cl`). Las etiquetas Open Graph de `index.html` y `encuesta.html` ya apuntan a este dominio. La encuesta queda en https://gestionspectrumpro.cl/encuesta.html. La tienda está en el sitio público (https://spectrumpro.cl/tienda); `tienda/index.html` de la plataforma solo redirige allá los enlaces antiguos.
 
+## Inventario
+
+Sección **Gestión → Inventario**, para saber qué aparato está libre, quién lo tiene y para cuándo está reservado.
+
+1. Ejecuta `supabase/migrations/20261202000000_inventario.sql` en el **SQL Editor**. Activa `btree_gist` (viene con Supabase), crea las tablas `inventario_equipos` e `inventario_reservas` y el bucket público `inventario` para las fotos (JPG, PNG o WebP de hasta 3 MB). El inventario parte vacío: Dirección o el rol Equipo agregan cada aparato con **+ Nuevo aparato**.
+   - **Tipo automático**: al escribir el nombre (o la marca) se elige solo el tipo: Cámaras, Lentes, Audio, Iluminación, Trípodes y estabilizadores, Monitoreo y proyección, Computación o Accesorios. Por ejemplo, «Micrófono Rode» va a Audio, «Canon 50 mm» a Lentes y «Batería de cámara» a Accesorios. Si no lo reconoce o se equivoca, se elige a mano; en los aparatos ya guardados se respeta el tipo que tienen.
+   - La primera versión de esta migración cargaba 31 aparatos de ejemplo. Para quitarlos (con sus reservas), ejecuta `supabase/quitar-aparatos-de-ejemplo.sql` en el SQL Editor; no toca los aparatos agregados con otro nombre.
+2. Cómo se usa:
+   - **Lo ocupo ahora**: el aparato queda a tu nombre hasta la hora que indiques. **Reservar**: lo apartas desde y hasta una fecha y hora; puedes elegir varios aparatos a la vez (por ejemplo, cámara, trípode y micrófono para un rodaje).
+   - **Lo devolví**: lo deja disponible al tiro, aunque fuera antes de la hora reservada. Se puede dejar una nota («la batería quedó al 20%») y marcar **Tiene una falla o le falta algo**: el aviso aparece en la tarjeta del aparato hasta su próximo uso.
+   - Si alguien no lo devuelve a tiempo, aparece como **Sin devolver** en el inventario y en el Panel, y sigue contando como ocupado.
+   - **Calendario**: semana a semana, las reservas de cada aparato; el «+» de un día libre abre una reserva para ese día. **Historial**: el último año de usos, con descarga en CSV.
+3. Permisos (los aplica la base de datos):
+   - Todas las cuentas activas ven el inventario y reservan **a su propio nombre**, y solo cambian, devuelven o cancelan sus reservas.
+   - **Dirección** y el rol **Equipo** además agregan, editan y quitan aparatos, los marcan **En reparación** (así nadie los puede reservar) y pueden devolver o cancelar las reservas de otras personas.
+   - La base de datos rechaza dos reservas del mismo aparato que se crucen, y la hora de devolución la pone el servidor. Cada cambio queda en la auditoría.
+
 ## Sitio web público (spectrumpro.cl)
 
 `sitio-web/` es el sitio público que reemplaza al WordPress de https://spectrumpro.cl: Inicio, Nosotros, Formación, Arte y Apoyo, Productora, Comunidad, Tienda, Colabora y Contacto. Son archivos estáticos, separados de la plataforma: se publican como un **segundo proyecto de Vercel** desde este mismo repositorio, así gestionspectrumpro.cl no cambia.
@@ -257,7 +278,7 @@ Marca lo nuevo con su clave sin tocar lo ya marcado y regenera `sitio-web/sitio/
 
 ### Activarla
 
-1. En **SQL Editor** ejecuta `supabase/migrations/20261202000000_mentorias_agenda.sql`.
+1. En **SQL Editor** ejecuta `supabase/migrations/20261202010000_mentorias_agenda.sql`.
 2. Publica la función, sin verificación de JWT:
    ```bash
    supabase functions deploy agendar-mentorias --no-verify-jwt

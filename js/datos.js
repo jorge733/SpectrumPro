@@ -99,6 +99,25 @@
     if (a.size > 25 * 1048576) throw new Error(`«${a.name}» pesa más de 25 MB. Comprímelo o súbelo a Google Drive y pega el enlace.`);
   }
 
+  /* ---------- inventario ---------- */
+  const ERROR_INVENTARIO = 'Falta activar el Inventario en Supabase: ejecuta supabase/migrations/20261202000000_inventario.sql en el SQL Editor.';
+  const CAMPOS_EQUIPO = ['nombre', 'categoria', 'marca', 'serie', 'incluye', 'notas', 'imagen', 'estado'];
+  const equipoAFila = e => {
+    const f = {};
+    for (const c of CAMPOS_EQUIPO) f[c] = String(e[c] ?? '').trim();
+    f.estado = e.estado === 'reparacion' ? 'reparacion' : 'operativo';
+    return f;
+  };
+  const reservaAFila = r => ({
+    inicio: new Date(r.inicio).toISOString(), fin: new Date(r.fin).toISOString(),
+    motivo: String(r.motivo || '').trim(), lugar: String(r.lugar || '').trim(),
+  });
+  // Rango efectivo de una reserva: si se devolvió antes, termina en la devolución.
+  const finEfectivo = r => r.devuelto_en && r.devuelto_en < r.fin ? r.devuelto_en : r.fin;
+  const seCruzan = (a, b) => a.equipo_id === b.equipo_id && a.id !== b.id
+    && new Date(a.inicio) < new Date(finEfectivo(b)) && new Date(b.inicio) < new Date(finEfectivo(a));
+  window.SPInventario = { finEfectivo, seCruzan };
+
   /* ---------- errores legibles ---------- */
   function traducir(e) {
     const m = String(e?.message || e || '');
@@ -122,6 +141,14 @@
     if (/Bucket not found/i.test(m)) return new Error('Falta crear el espacio de archivos «programas» en Supabase (ver README).');
     if (/talleres_encargado_email_formato/i.test(m)) return new Error('Revisa el correo de la persona a cargo (si son varios, sepáralos con coma).');
     if (/encargado_email|programa_texto|afiches|aviso_cumple/i.test(m) && /schema cache|does not exist|column/i.test(m)) return new Error('Falta actualizar la base de datos: ejecuta las migraciones de noviembre 2026 (ver README).');
+    if (/inventario_sin_choque|conflicting key value violates exclusion/i.test(m)) return new Error('Ese aparato ya está reservado en parte de ese horario. Revisa el calendario y elige otro horario.');
+    if (/inventario_en_reparacion/i.test(m)) return new Error('Ese aparato está en reparación: no se puede reservar hasta que vuelva a estar operativo.');
+    if (/inventario_reserva_orden/i.test(m)) return new Error('La hora de devolución debe ser posterior a la de inicio.');
+    if (/inventario_reserva_largo/i.test(m)) return new Error('Una reserva puede durar como máximo 62 días.');
+    if (/inventario_motivo_largo/i.test(m)) return new Error('Escribe para qué necesitas el aparato (hasta 160 caracteres).');
+    if (/inventario_nombre_largo/i.test(m)) return new Error('Escribe el nombre del aparato (hasta 80 caracteres).');
+    if (/inventario_\w+_largo/i.test(m)) return new Error('Uno de los textos es demasiado largo. Acórtalo e inténtalo de nuevo.');
+    if (/inventario_(equipos|reservas)/i.test(m) && /schema cache|does not exist|not found/i.test(m)) return new Error(ERROR_INVENTARIO);
     if (/duplicate key/i.test(m)) return new Error('Ese registro ya existe.');
     if (/tienda_(productos|ajustes)|bucket not found/i.test(m) && /schema cache|does not exist|not found/i.test(m)) return new Error('Falta activar la tienda en Supabase: ejecuta supabase/migrations/20261124060000_tienda.sql en el SQL Editor.');
     if (/tienda_whatsapp_formato/i.test(m)) return new Error('El WhatsApp debe tener solo números, con el código de país (por ejemplo 56912345678).');
@@ -482,6 +509,41 @@
         if (error) throw /bucket not found/i.test(error.message) ? new Error(ERROR_COMUNIDAD) : traducir(error);
         return sb.storage.from('documentos').getPublicUrl(ruta).data.publicUrl;
       },
+      /* ----- inventario ----- */
+      // Aparatos y reservas: todas las que no han terminado y el historial de los últimos 365 días.
+      async inventario() {
+        const desde = new Date(Date.now() - 365 * 864e5).toISOString();
+        const [equipos, reservas] = await Promise.all([
+          todo(() => sb.from('inventario_equipos').select('*').order('categoria').order('nombre').order('id')),
+          todo(() => sb.from('inventario_reservas').select('*').gte('fin', desde).order('inicio').order('id')),
+        ]);
+        return { equipos, reservas };
+      },
+      async guardarEquipo(e) {
+        if (e.id) { ok(await sb.from('inventario_equipos').update(equipoAFila(e)).eq('id', e.id)); return e.id; }
+        return ok(await sb.from('inventario_equipos').insert(equipoAFila(e)).select('id').single()).id;
+      },
+      async eliminarEquipo(id) { ok(await sb.from('inventario_equipos').delete().eq('id', id)); },
+      async subirFotoEquipo(blob) {
+        const ruta = `equipos/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+        const { error } = await sb.storage.from('inventario').upload(ruta, blob, { contentType: 'image/jpeg', cacheControl: '31536000', upsert: false });
+        if (error) throw /bucket not found/i.test(error.message) ? new Error(ERROR_INVENTARIO) : traducir(error);
+        return sb.storage.from('inventario').getPublicUrl(ruta).data.publicUrl;
+      },
+      async borrarFotoEquipo(url) {
+        const m = String(url || '').match(/\/storage\/v1\/object\/public\/inventario\/(.+)$/);
+        if (m) await sb.storage.from('inventario').remove([decodeURIComponent(m[1])]);
+      },
+      // La persona y su nombre los pone la base de datos (la persona conectada).
+      async reservarEquipo(r) {
+        return ok(await sb.from('inventario_reservas').insert({ ...reservaAFila(r), equipo_id: r.equipo_id }).select('id').single()).id;
+      },
+      async cambiarReserva(id, r) { ok(await sb.from('inventario_reservas').update(reservaAFila(r)).eq('id', id)); },
+      // La hora de devolución la fija el servidor.
+      async devolverEquipo(id, nota = '', falla = false) {
+        ok(await sb.from('inventario_reservas').update({ devuelto_en: new Date().toISOString(), nota_devolucion: String(nota).trim(), falla: !!falla }).eq('id', id));
+      },
+      async cancelarReserva(id) { ok(await sb.from('inventario_reservas').delete().eq('id', id)); },
       async auditoria(limite = 200) {
         return ok(await sb.from('auditoria').select('*').order('creado', { ascending: false }).limit(limite));
       },
@@ -682,6 +744,74 @@
     };
   }
 
+  // Aparatos de ejemplo, solo para el modo demostración (el inventario real parte vacío),
+  // con algunos usos y reservas alrededor de hoy.
+  const EQUIPOS_INICIALES = [
+    ['cam-cine', 'Cámara de cine principal', 'camaras', '2 baterías, cargador y tarjeta de memoria'],
+    ['cam-mirror', 'Cámara mirrorless secundaria', 'camaras', 'Batería, cargador y tarjeta de memoria'],
+    ['cam-accion', 'Cámara de acción', 'camaras', 'Carcasa sumergible, soportes y 2 baterías'],
+    ['dron', 'Dron con cámara', 'camaras', 'Control remoto, 3 baterías y hélices de repuesto'],
+    ['l-2470', 'Lente zoom 24-70 mm', 'lentes', 'Tapas y parasol'],
+    ['l-1635', 'Lente gran angular 16-35 mm', 'lentes', 'Tapas y parasol'],
+    ['l-50', 'Lente fijo 50 mm', 'lentes', 'Tapas'],
+    ['l-70200', 'Lente teleobjetivo 70-200 mm', 'lentes', 'Tapas, parasol y collar de trípode'],
+    ['shotgun', 'Micrófono shotgun', 'audio', 'Antiviento, cable XLR y suspensión'],
+    ['lav', 'Kit de micrófonos inalámbricos (lavalier)', 'audio', '2 transmisores, receptor y cables'],
+    ['grab', 'Grabadora de audio de campo', 'audio', 'Pilas y tarjeta de memoria'],
+    ['boom', 'Pértiga (boom)', 'audio', ''],
+    ['audif', 'Audífonos de monitoreo', 'audio', ''],
+    ['led1', 'Panel LED bicolor 1', 'iluminacion', 'Fuente, batería y soporte'],
+    ['led2', 'Panel LED bicolor 2', 'iluminacion', 'Fuente, batería y soporte'],
+    ['cob', 'Foco LED COB con softbox', 'iluminacion', 'Softbox, grilla y pie de luz'],
+    ['kit3', 'Kit de luces de tres puntos', 'iluminacion', '3 luces, 3 pies y bolso'],
+    ['refl', 'Reflector 5 en 1', 'iluminacion', 'Funda'],
+    ['tri-video', 'Trípode de video con cabezal fluido', 'soportes', 'Zapata y bolso'],
+    ['tri-foto', 'Trípode fotográfico', 'soportes', ''],
+    ['gimbal', 'Gimbal estabilizador', 'soportes', 'Cargador y placa de montaje'],
+    ['slider', 'Slider de cámara', 'soportes', 'Bolso'],
+    ['monitor', 'Monitor de campo 7"', 'monitoreo', 'Batería, cable HDMI y parasol'],
+    ['prompter', 'Teleprompter', 'monitoreo', 'Soporte para tablet o celular'],
+    ['proyector', 'Proyector', 'monitoreo', 'Cable HDMI y control remoto'],
+    ['croma', 'Pantalla verde (croma) con soportes', 'monitoreo', '2 soportes, barra y pinzas'],
+    ['notebook', 'Notebook de edición', 'computacion', 'Cargador y mouse'],
+    ['ssd', 'Disco SSD externo 1 TB', 'computacion', 'Cable USB-C'],
+    ['tarjetas', 'Kit de tarjetas de memoria', 'accesorios', 'Estuche y lector de tarjetas'],
+    ['baterias', 'Kit de baterías y cargadores', 'accesorios', ''],
+    ['claqueta', 'Claqueta', 'accesorios', 'Plumón'],
+  ];
+  function crearInventarioDemo(perfiles) {
+    const ahora = new Date(), t = hoy();
+    const a = (dias, h, m = 0) => { const d = sumarDias(t, dias); d.setHours(h, m, 0, 0); return d.toISOString(); };
+    const enHoras = h => new Date(Math.ceil((ahora.getTime() + h * 36e5) / 18e5) * 18e5).toISOString();
+    const nombre = id => perfiles.find(p => p.id === id)?.nombre || '';
+    const equipos = EQUIPOS_INICIALES.map(([id, n, categoria, incluye]) => ({
+      id: 'eq-' + id, nombre: n, categoria, marca: '', serie: '', incluye, notas: '', imagen: '', estado: 'operativo',
+      creado: ahora.toISOString(), actualizado: ahora.toISOString(),
+    }));
+    const gimbal = equipos.find(e => e.id === 'eq-gimbal');
+    Object.assign(gimbal, { estado: 'reparacion', notas: 'El motor del eje vertical hace ruido. Está en el servicio técnico.' });
+    const r = (equipo, perfil, inicio, fin, motivo, lugar = '', devuelto = null, nota = '') => ({
+      id: nuevoId(), equipo_id: 'eq-' + equipo, perfil_id: perfil, nombre: nombre(perfil), inicio, fin, motivo, lugar,
+      devuelto_en: devuelto, nota_devolucion: nota, falla: false, creado: ahora.toISOString(),
+    });
+    const haceHoras = h => new Date(ahora.getTime() - h * 36e5).toISOString();
+    const reservas = [
+      r('cam-cine', 'u-equipo', haceHoras(2), enHoras(4), 'Rodaje de la cápsula de Revisteros', 'Exterior: Parque Bustamante'),
+      r('shotgun', 'u-equipo', haceHoras(2), enHoras(4), 'Rodaje de la cápsula de Revisteros', 'Exterior: Parque Bustamante'),
+      r('boom', 'u-equipo', haceHoras(2), enHoras(4), 'Rodaje de la cápsula de Revisteros', 'Exterior: Parque Bustamante'),
+      r('tri-video', 'u-talle', a(-1, 15), a(-1, 18), 'Taller de Animación Digital: stop motion', 'Sala 2'),
+      r('l-50', 'u-admin', haceHoras(1), enHoras(2), 'Fotos del equipo para el sitio web', 'Sede'),
+      r('led1', 'u-talle', a(1, 15), a(1, 18), 'Taller de Videojuegos: grabación de tráiler', 'Sala 3'),
+      r('led2', 'u-talle', a(1, 15), a(1, 18), 'Taller de Videojuegos: grabación de tráiler', 'Sala 3'),
+      r('proyector', 'u-admin', a(3, 18), a(3, 21), 'Función del Cine Club', 'Auditorio'),
+      r('cam-mirror', 'u-equipo', a(5, 9), a(6, 19), 'Rodaje de la Muestra Audiovisual', 'Exterior: Valparaíso'),
+      r('cam-mirror', 'u-talle', a(-6, 10), a(-6, 13), 'Taller de Teatro: registro del ensayo', 'Sala 1', a(-6, 12, 40), 'La batería quedó al 20%.'),
+      r('dron', 'u-equipo', a(-4, 9), a(-4, 14), 'Tomas aéreas para el video institucional', 'Exterior: Cajón del Maipo', a(-4, 13, 30), ''),
+      r('notebook', 'u-admin', a(-3, 9), a(-2, 18), 'Edición del video institucional', 'Sede', a(-2, 17), ''),
+    ];
+    return { equipos, reservas };
+  }
+
   function backendDemo() {
     let db;
     try { db = JSON.parse(leer(CLAVE_DEMO)); } catch { db = null; }
@@ -701,6 +831,20 @@
       db.auditoria.unshift({ id: Date.now(), creado: new Date().toISOString(), actor_nombre: yo()?.nombre || 'sistema', accion, tabla, registro: '', detalle });
       db.auditoria = db.auditoria.slice(0, 500);
     };
+    // Mismas reglas que la base de datos para las reservas del inventario.
+    const reservaPropia = id => {
+      const x = db.inventario?.reservas.find(r => r.id === id);
+      if (!x) throw new Error('Esa reserva ya no existe.');
+      if (x.perfil_id !== yo()?.id && !editaTienda()) prohibido();
+      return x;
+    };
+    function validarReservaDemo(r) {
+      if (!r.motivo || r.motivo.length > 160) throw traducir('inventario_motivo_largo');
+      if (r.lugar.length > 120) throw traducir('inventario_lugar_largo');
+      if (!(new Date(r.fin) > new Date(r.inicio))) throw traducir('inventario_reserva_orden');
+      if (new Date(r.fin) - new Date(r.inicio) > 62 * 864e5) throw traducir('inventario_reserva_largo');
+      if (db.inventario.reservas.some(o => seCruzan(r, o))) throw traducir('inventario_sin_choque');
+    }
 
     return {
       modo: 'demo',
@@ -1065,6 +1209,77 @@
         if (!editaTienda()) prohibido();
         validarDocumento(archivo);
         return URL.createObjectURL(archivo);
+      },
+      /* Inventario: todo el equipo activo ve y reserva; Dirección y el rol Equipo editan el catálogo. */
+      async inventario() {
+        if (!yo()?.activo) prohibido();
+        await espera();
+        db.inventario ??= crearInventarioDemo(db.perfiles);
+        guardar();
+        return copia(db.inventario);
+      },
+      async guardarEquipo(e) {
+        if (!editaTienda()) prohibido();
+        await espera();
+        db.inventario ??= crearInventarioDemo(db.perfiles);
+        const ahora = new Date().toISOString();
+        const fila = equipoAFila(e);
+        if (!fila.nombre || fila.nombre.length > 80) throw traducir('inventario_nombre_largo');
+        const previo = db.inventario.equipos.find(x => x.id === e.id);
+        if (previo) Object.assign(previo, fila, { actualizado: ahora });
+        else db.inventario.equipos.push({ ...fila, id: e.id = nuevoId(), creado: ahora, actualizado: ahora });
+        auditar(previo ? 'update' : 'insert', 'inventario_equipos', { equipo: fila.nombre });
+        guardar(); return e.id;
+      },
+      async eliminarEquipo(id) {
+        if (!editaTienda()) prohibido();
+        const e = db.inventario.equipos.find(x => x.id === id);
+        db.inventario.equipos = db.inventario.equipos.filter(x => x.id !== id);
+        db.inventario.reservas = db.inventario.reservas.filter(x => x.equipo_id !== id);
+        auditar('delete', 'inventario_equipos', { equipo: e?.nombre });
+        guardar();
+      },
+      async subirFotoEquipo(blob) {
+        if (!editaTienda()) prohibido();
+        return await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(blob); });
+      },
+      async borrarFotoEquipo() { },
+      async reservarEquipo(r) {
+        if (!yo()?.activo) prohibido();
+        await espera();
+        const e = db.inventario.equipos.find(x => x.id === r.equipo_id);
+        if (!e) throw new Error('Ese aparato ya no existe.');
+        if (e.estado === 'reparacion') throw traducir('inventario_en_reparacion');
+        const nueva = { ...reservaAFila(r), id: nuevoId(), equipo_id: e.id, perfil_id: yo().id, nombre: yo().nombre || yo().email, devuelto_en: null, nota_devolucion: '', falla: false, creado: new Date().toISOString() };
+        validarReservaDemo(nueva);
+        db.inventario.reservas.push(nueva);
+        auditar('insert', 'inventario_reservas', { equipo: e.nombre });
+        guardar(); return nueva.id;
+      },
+      async cambiarReserva(id, r) {
+        const x = reservaPropia(id);
+        await espera();
+        const nueva = { ...x, ...reservaAFila(r) };
+        validarReservaDemo(nueva);
+        Object.assign(x, reservaAFila(r));
+        auditar('update', 'inventario_reservas', {});
+        guardar();
+      },
+      async devolverEquipo(id, nota = '', falla = false) {
+        const x = reservaPropia(id);
+        await espera();
+        const ahora = new Date().toISOString();
+        x.devuelto_en = ahora > x.inicio ? ahora : x.inicio;
+        x.nota_devolucion = String(nota).trim().slice(0, 500);
+        x.falla = !!falla;
+        auditar('update', 'inventario_reservas', { campos: ['devuelto_en'] });
+        guardar();
+      },
+      async cancelarReserva(id) {
+        reservaPropia(id);
+        db.inventario.reservas = db.inventario.reservas.filter(x => x.id !== id);
+        auditar('delete', 'inventario_reservas', {});
+        guardar();
       },
       async auditoria(limite = 200) { if (!esAdmin()) prohibido(); await espera(); return copia(db.auditoria.slice(0, limite)); },
       async restablecer() { db.talleres.forEach(t => { escribir(CLAVE_PROGRAMA(t.id), null); (t.afiches || []).forEach(x => escribir(CLAVE_AFICHE(x.ruta), null)); }); db = crearDemo(); guardar(); },

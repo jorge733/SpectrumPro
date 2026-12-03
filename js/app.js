@@ -82,6 +82,7 @@ const S = {
   tienda: null,       // { productos, ajustes } · se carga al abrir la sección Tienda
   sitio: null,        // { textos, elementos } · se carga al abrir la sección Sitio web (js/sitio.js)
   comunidad: null,    // { boletines, suscriptores } · se carga al abrir la sección Comunidad (js/comunidad.js)
+  inventario: null,   // { equipos, reservas } · se carga al abrir Inventario o el Panel (js/inventario.js)
 };
 const ui = {
   fecha: iso(hoy()), taller: null, modoAsis: 'lista', mes: iso(hoy()).slice(0, 7), tallerMes: null,
@@ -350,7 +351,7 @@ async function cargarTodo(texto = 'Cargando talleres, fichas y asistencia…') {
     throw e;
   }
   const [talleres, alumnos, asistencia, cumple, cumpleEquipo, usuarios] = datos;
-  Object.assign(S, { talleres, alumnos, cumple, cumpleEquipo, usuarios, asistencia: indexarAsistencia(asistencia), auditoria: null, tienda: null, sitio: null, comunidad: null });
+  Object.assign(S, { talleres, alumnos, cumple, cumpleEquipo, usuarios, asistencia: indexarAsistencia(asistencia), auditoria: null, tienda: null, sitio: null, comunidad: null, inventario: null, inventarioError: null });
   mostrarApp();
 }
 
@@ -594,6 +595,7 @@ function vistaPanel(el) {
             ${chipPct(x.r.pct)}
           </li>`).join('')}</ul>` : '<p class="vacio">Todo el alumnado está sobre 75% de asistencia.</p>'}
       </section>
+      ${window.SPTarjetaInventario?.() || ''}
     </div>`;
 }
 
@@ -632,6 +634,7 @@ function vistaPanelEquipo(el) {
         <h3 class="subtitulo-lista">Jóvenes</h3>
         ${lista(prox(S.cumple), 'Ningún joven cumple años en los próximos 30 días.')}
       </section>
+      ${window.SPTarjetaInventario?.() || ''}
     </div>`;
 }
 
@@ -1209,7 +1212,7 @@ document.addEventListener('submit', async ev => {
 });
 
 const ACCIONES = { insert: 'creó', update: 'editó', delete: 'eliminó', upsert: 'registró', login: 'entró' };
-const TABLAS = { alumnos: 'ficha', alumnos_privado: 'datos privados de una ficha', inscripciones: 'inscripción', talleres: 'taller', taller_equipo: 'equipo de un taller', perfiles: 'cuenta', asistencia: 'asistencia', sesion: 'a la plataforma', tienda_productos: 'producto de la tienda', tienda_ajustes: 'contacto de la tienda', sitio_textos: 'texto del sitio web', sitio_elementos: 'elemento del sitio web', boletines: 'boletín de la comunidad' };
+const TABLAS = { alumnos: 'ficha', alumnos_privado: 'datos privados de una ficha', inscripciones: 'inscripción', talleres: 'taller', taller_equipo: 'equipo de un taller', perfiles: 'cuenta', asistencia: 'asistencia', sesion: 'a la plataforma', tienda_productos: 'producto de la tienda', tienda_ajustes: 'contacto de la tienda', sitio_textos: 'texto del sitio web', sitio_elementos: 'elemento del sitio web', boletines: 'boletín de la comunidad', inventario_equipos: 'aparato del inventario', inventario_reservas: 'reserva del inventario' };
 function detalleAuditoria(r) {
   const d = r.detalle || {};
   const partes = [];
@@ -1217,6 +1220,7 @@ function detalleAuditoria(r) {
   if (d.taller) partes.push(d.taller);
   if (d.producto) partes.push(d.producto);
   if (d.elemento) partes.push(d.elemento);
+  if (d.equipo) partes.push(d.motivo ? `${d.equipo} · ${d.motivo}` : d.equipo);
   if (d.email) partes.push(d.email);
   if (d.fecha) partes.push(`${fechaCorta(d.fecha)} · ${d.estado}${d.registros > 1 ? ` · ${d.registros} jóvenes` : ''}`);
   if (d.rol && r.tabla !== 'sesion') partes.push(ROLES[d.rol] || d.rol);
@@ -2024,7 +2028,7 @@ function exportarAsistencia() {
    ===================================================================== */
 const VISTAS = { panel: vistaPanel, asistencia: vistaAsistencia, cumpleanos: vistaCumpleanos, alumnos: vistaAlumnos, talleres: vistaTalleres, verano: vistaVerano, online: vistaOnline, tienda: vistaTienda, administracion: vistaAdministracion };
 // js/posts.js agrega VISTAS.posts (Estudio de posts, solo dirección), js/sitio.js agrega VISTAS.sitio (Sitio web)
-// y js/comunidad.js agrega VISTAS.comunidad (boletines y suscriptores).
+// js/comunidad.js agrega VISTAS.comunidad (boletines y suscriptores) y js/inventario.js agrega VISTAS.inventario (aparatos y reservas).
 function vistaActual() {
   const v = location.hash.slice(1);
   if (!VISTAS[v]) return 'panel';
@@ -2157,7 +2161,7 @@ document.addEventListener('click', async ev => {
     if (acc === 'volver-entrar') mostrarAcceso('entrar');
     if (acc === 'salir') {
       try { await conCarga(() => D.salir(), 'Cerrando sesión…'); } catch { /* se sale igual */ }
-      S.perfil = null; S.tienda = null; S.sitio = null; S.comunidad = null;
+      S.perfil = null; S.tienda = null; S.sitio = null; S.comunidad = null; S.inventario = null; S.inventarioError = null;
       mostrarAcceso('entrar');
     }
     if (acc === 'mi-cumple') abrirMiCumple();
