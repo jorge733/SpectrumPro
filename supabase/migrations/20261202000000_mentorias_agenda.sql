@@ -49,12 +49,21 @@ alter table public.mentorias_citas    enable row level security;
 revoke all on public.mentorias_horarios, public.mentorias_bloqueos, public.mentorias_citas from anon, authenticated;
 grant all on public.mentorias_horarios, public.mentorias_bloqueos, public.mentorias_citas to service_role;
 
--- Horario inicial (provisorio, para todas las mentorías): lunes a viernes 15:00, 16:00 y 17:00 (bloques de 1 hora).
--- Ajústalo en Table Editor › mentorias_horarios.
-insert into public.mentorias_horarios (mentoria, dia, hora) values
-  ('', 1, '15:00'), ('', 1, '16:00'), ('', 1, '17:00'),
-  ('', 2, '15:00'), ('', 2, '16:00'), ('', 2, '17:00'),
-  ('', 3, '15:00'), ('', 3, '16:00'), ('', 3, '17:00'),
-  ('', 4, '15:00'), ('', 4, '16:00'), ('', 4, '17:00'),
-  ('', 5, '15:00'), ('', 5, '16:00'), ('', 5, '17:00')
+-- Horario inicial (bloques de 1 hora). Ajústalo en Table Editor › mentorias_horarios.
+--   · Dibujo Digital o Análogo (Naru):  lunes a miércoles, 11:00 a 13:00 y 15:00 a 19:00.
+--   · Videojuegos y Animación 3D (Bruno): martes y jueves, 11:00 a 13:00 y 15:00 a 19:00.
+--   · Edición de Videos e IA (Gonzalo):   provisorio, lunes a viernes 15:00, 16:00 y 17:00.
+-- Quita el horario provisorio común (mentoria vacía) de la primera versión de esta migración.
+delete from public.mentorias_horarios
+ where mentoria = '' and dia between 1 and 5 and hora in ('15:00', '16:00', '17:00');
+
+insert into public.mentorias_horarios (mentoria, dia, hora)
+select m.mentoria, d.dia, h.hora::time
+  from (values ('dibujo', array[1, 2, 3]), ('videojuegos', array[2, 4])) as m(mentoria, dias)
+  cross join lateral unnest(m.dias) as d(dia)
+  cross join (values ('11:00'), ('12:00'), ('15:00'), ('16:00'), ('17:00'), ('18:00')) as h(hora)
+union all
+select 'edicion', d.dia, h.hora::time
+  from generate_series(1, 5) as d(dia)
+  cross join (values ('15:00'), ('16:00'), ('17:00')) as h(hora)
 on conflict (mentoria, dia, hora) do nothing;
