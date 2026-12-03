@@ -129,9 +129,15 @@ window.SITIO_CAMPOS = {
       },
       {
        "clave": "inicio_vota_monty_boton",
-       "etiqueta": "Botón",
+       "etiqueta": "Botón 1",
        "tipo": "linea",
        "defecto": "Votar por Monty"
+      },
+      {
+       "clave": "inicio_vota_monty_boton2",
+       "etiqueta": "Botón 2",
+       "tipo": "linea",
+       "defecto": "Conoce a Monty"
       },
       {
        "clave": "inicio_vota_monty_nota",
@@ -2264,6 +2270,269 @@ window.SITIO_CAMPOS = {
    ]
   },
   {
+   "id": "monty",
+   "nombre": "Vota por Monty",
+   "ruta": "/monty",
+   "seo": {
+    "titulo": {
+     "clave": "seo_monty_titulo",
+     "defecto": "Vota por Monty, mascota de Santiago 2027 · SpectrumPro"
+    },
+    "descripcion": {
+     "clave": "seo_monty_descripcion",
+     "defecto": "Monty, la mascota creada con SpectrumPro, es finalista para ser la mascota oficial de los Juegos Mundiales de Olimpiadas Especiales Santiago 2027. Vota por Monty y conoce SpectrumPro."
+    }
+   },
+   "secciones": [
+    {
+     "clave": "monty_cabeza",
+     "nombre": "Encabezado",
+     "campos": [
+      {
+       "clave": "monty_cabeza_antetitulo",
+       "etiqueta": "Antetítulo",
+       "tipo": "linea",
+       "defecto": "Santiago 2027 · Olimpiadas Especiales"
+      },
+      {
+       "clave": "monty_cabeza_titulo",
+       "etiqueta": "Título de la página",
+       "tipo": "linea",
+       "defecto": "¡Vota por Monty!"
+      },
+      {
+       "clave": "monty_cabeza_imagen",
+       "etiqueta": "Imagen 1",
+       "tipo": "imagen",
+       "defecto": "/sitio/img/monty-nombre.webp",
+       "alt": ""
+      },
+      {
+       "clave": "monty_cabeza_texto",
+       "etiqueta": "Texto",
+       "tipo": "linea",
+       "defecto": "Monty quedó entre las 5 finalistas para ser la mascota oficial de los Juegos Mundiales de Olimpiadas Especiales Santiago 2027. ¡Ahora depende de tu voto!"
+      },
+      {
+       "clave": "monty_cabeza_boton",
+       "etiqueta": "Botón 1",
+       "tipo": "linea",
+       "defecto": "Votar por Monty"
+      },
+      {
+       "clave": "monty_cabeza_boton2",
+       "etiqueta": "Botón 2",
+       "tipo": "linea",
+       "defecto": "Cómo votar"
+      },
+      {
+       "clave": "monty_cabeza_imagen2",
+       "etiqueta": "Imagen 2",
+       "tipo": "imagen",
+       "defecto": "/sitio/img/monty-mascota.webp",
+       "alt": "Monty, un monito café con orejas grandes, polera de Santiago 2027, zapatillas de colores y cola arcoíris, saltando feliz."
+      }
+     ]
+    },
+    {
+     "clave": "monty_como_votar",
+     "nombre": "Cómo votar",
+     "campos": [
+      {
+       "clave": "monty_como_votar_antetitulo",
+       "etiqueta": "Antetítulo",
+       "tipo": "linea",
+       "defecto": "Cómo votar"
+      },
+      {
+       "clave": "monty_como_votar_titulo",
+       "etiqueta": "Título",
+       "tipo": "linea",
+       "defecto": "Tres pasos y listo"
+      },
+      {
+       "clave": "monty_como_votar_subtitulo",
+       "etiqueta": "Subtítulo 1",
+       "tipo": "linea",
+       "defecto": "Entra a la votación"
+      },
+      {
+       "clave": "monty_como_votar_texto",
+       "etiqueta": "Texto 1",
+       "tipo": "linea",
+       "defecto": "Pulsa «Votar por Monty» y se abre la página oficial de Santiago 2027."
+      },
+      {
+       "clave": "monty_como_votar_subtitulo2",
+       "etiqueta": "Subtítulo 2",
+       "tipo": "linea",
+       "defecto": "Elige a Monty"
+      },
+      {
+       "clave": "monty_como_votar_texto2",
+       "etiqueta": "Texto 2",
+       "tipo": "linea",
+       "defecto": "Selecciona a Monty entre las 5 mascotas y completa el formulario con tu nombre, correo y fecha de nacimiento."
+      },
+      {
+       "clave": "monty_como_votar_subtitulo3",
+       "etiqueta": "Subtítulo 3",
+       "tipo": "linea",
+       "defecto": "Confirma en tu correo"
+      },
+      {
+       "clave": "monty_como_votar_texto3",
+       "etiqueta": "Texto 3",
+       "tipo": "linea",
+       "defecto": "Te llega un enlace por correo: tu voto cuenta recién cuando lo abres. Si no lo ves, revisa la carpeta de spam."
+      },
+      {
+       "clave": "monty_como_votar_texto4",
+       "etiqueta": "Texto 4",
+       "tipo": "linea",
+       "defecto": "Pueden votar personas mayores de 14 años, con un voto por correo electrónico. ¡Comparte esta página con tu familia y amigos!"
+      },
+      {
+       "clave": "monty_como_votar_boton",
+       "etiqueta": "Botón",
+       "tipo": "linea",
+       "defecto": "Votar por Monty"
+      }
+     ]
+    },
+    {
+     "clave": "monty_quien_es",
+     "nombre": "¿Quién es Monty?",
+     "campos": [
+      {
+       "clave": "monty_quien_es_antetitulo",
+       "etiqueta": "Antetítulo",
+       "tipo": "linea",
+       "defecto": "¿Quién es Monty?"
+      },
+      {
+       "clave": "monty_quien_es_titulo",
+       "etiqueta": "Título",
+       "tipo": "linea",
+       "defecto": "Un monito con cola arcoíris"
+      },
+      {
+       "clave": "monty_quien_es_texto",
+       "etiqueta": "Texto 1",
+       "tipo": "linea",
+       "defecto": "Su nombre nace del «Monito del Monte»: corto, cercano y amistoso. Monty es enérgico, auténtico, amable y empático. Para Monty, participar y encontrarse con otros importa más que competir, y recibe a todos con una gran sonrisa."
+      },
+      {
+       "clave": "monty_quien_es_texto2",
+       "etiqueta": "Texto 2",
+       "tipo": "linea",
+       "defecto": "Lo creamos en SpectrumPro junto a estudiantes de Ilustración de Duoc UC, con cinco valores: inclusión, empatía, autenticidad, alegría y participación."
+      },
+      {
+       "clave": "monty_quien_es_imagen",
+       "etiqueta": "Imagen",
+       "tipo": "imagen",
+       "defecto": "/sitio/img/monty-deportes.webp",
+       "alt": "Monty andando en bicicleta, montando a caballo y jugando fútbol."
+      }
+     ]
+    },
+    {
+     "clave": "monty_conoce",
+     "nombre": "Ya que estás aquí",
+     "campos": [
+      {
+       "clave": "monty_conoce_antetitulo",
+       "etiqueta": "Antetítulo",
+       "tipo": "linea",
+       "defecto": "Ya que estás aquí"
+      },
+      {
+       "clave": "monty_conoce_titulo",
+       "etiqueta": "Título",
+       "tipo": "linea",
+       "defecto": "Conoce SpectrumPro"
+      },
+      {
+       "clave": "monty_conoce_texto",
+       "etiqueta": "Texto 1",
+       "tipo": "linea",
+       "defecto": "Somos una productora audiovisual y centro de formación artística que apuesta por el talento neurodivergente."
+      },
+      {
+       "clave": "monty_conoce_imagen",
+       "etiqueta": "Imagen 1",
+       "tipo": "imagen",
+       "defecto": "/sitio/img/ta-dibujo.webp",
+       "alt": ""
+      },
+      {
+       "clave": "monty_conoce_subtitulo",
+       "etiqueta": "Subtítulo 1",
+       "tipo": "linea",
+       "defecto": "Centro de Formación"
+      },
+      {
+       "clave": "monty_conoce_texto2",
+       "etiqueta": "Texto 2",
+       "tipo": "linea",
+       "defecto": "Talleres, mentorías y programas para aprender técnicas audiovisuales y artísticas."
+      },
+      {
+       "clave": "monty_conoce_imagen2",
+       "etiqueta": "Imagen 2",
+       "tipo": "imagen",
+       "defecto": "/sitio/img/ta-escena.webp",
+       "alt": ""
+      },
+      {
+       "clave": "monty_conoce_subtitulo2",
+       "etiqueta": "Subtítulo 2",
+       "tipo": "linea",
+       "defecto": "Arte y Apoyo"
+      },
+      {
+       "clave": "monty_conoce_texto3",
+       "etiqueta": "Texto 3",
+       "tipo": "linea",
+       "defecto": "Arte terapia y terapia ocupacional para crecer desde la creatividad."
+      },
+      {
+       "clave": "monty_conoce_imagen3",
+       "etiqueta": "Imagen 3",
+       "tipo": "imagen",
+       "defecto": "/sitio/img/ta-stopmotion.webp",
+       "alt": ""
+      },
+      {
+       "clave": "monty_conoce_subtitulo3",
+       "etiqueta": "Subtítulo 3",
+       "tipo": "linea",
+       "defecto": "Productora"
+      },
+      {
+       "clave": "monty_conoce_texto4",
+       "etiqueta": "Texto 4",
+       "tipo": "linea",
+       "defecto": "Servicios audiovisuales con un equipo de producción completamente inclusivo."
+      },
+      {
+       "clave": "monty_conoce_boton",
+       "etiqueta": "Botón 1",
+       "tipo": "linea",
+       "defecto": "Ir al inicio"
+      },
+      {
+       "clave": "monty_conoce_boton2",
+       "etiqueta": "Botón 2",
+       "tipo": "linea",
+       "defecto": "Súmate a la comunidad"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "pie",
    "nombre": "Pie de página",
    "ruta": "/",
@@ -2343,6 +2612,7 @@ window.SITIO_CAMPOS = {
   "/sitio/img/fo-portada.webp",
   "/sitio/img/fo-quienes.webp",
   "/sitio/img/fo-teatro.webp",
+  "/sitio/img/monty-deportes.webp",
   "/sitio/img/monty-mascota.webp",
   "/sitio/img/monty-nombre.webp",
   "/sitio/img/pr-gruffalo.webp",

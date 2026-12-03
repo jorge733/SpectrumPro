@@ -23,6 +23,7 @@ const PAGINAS = [
   { id: 'comunidad', nombre: 'Comunidad', ruta: '/comunidad', archivo: 'comunidad.html' },
   { id: 'colabora', nombre: 'Colabora', ruta: '/colabora', archivo: 'colabora.html' },
   { id: 'contacto', nombre: 'Contacto', ruta: '/contacto', archivo: 'contacto.html' },
+  { id: 'monty', nombre: 'Vota por Monty', ruta: '/monty', archivo: 'monty.html' },
 ];
 // Claves que se editan en la pestaña «Contacto y enlaces» y no en las páginas.
 const GLOBALES = new Set(['direccion', 'whatsapp', 'correo', 'instagram', 'youtube', 'linkedin', 'patreon', 'enlace_inscripcion']);
