@@ -74,7 +74,6 @@ h3 { line-height: 1.1; letter-spacing: -.015em; }
 :root[data-theme="dark"] .barra { background: rgb(31 28 41 / .82); }
 .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
 .marca svg { width: 40px; height: auto; }
-.marca span { font: 400 18px/1 var(--display); letter-spacing: -.03em; }
 .menu { display: flex; align-items: center; gap: 2px; }
 .menu a { white-space: nowrap; text-decoration: none; font-weight: 700; font-size: 16px; padding: 11px 15px; border-radius: 999px; color: var(--suave); transition: background .2s, color .2s; }
 .menu a:hover { color: var(--tinta); background: var(--papel-2); }
@@ -703,9 +702,6 @@ a.contacto-item:hover { translate: 0 -5px; rotate: -.5deg; box-shadow: 0 20px 40
 @media (max-width: 440px) {
   .barra { gap: 8px; }
   .boton-calma { width: 42px; min-height: 42px; }
-}
-@media (max-width: 400px) {
-  .barra .marca span { display: none; }
 }
 
 /* Lo que cambia con el modo calma */
