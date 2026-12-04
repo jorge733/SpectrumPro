@@ -31,26 +31,29 @@ def logo_color(ancho):
         ic = np.where(t[..., None], ic, d); t = dt
     col = cv2.resize(ic, (a.shape[1], a.shape[0]), interpolation=cv2.INTER_CUBIC)
     return a, col
-A_COLOR, C_COLOR = logo_color(400)
+LOGO_PECHO = logo_color(112); LOGO_ESPALDA = logo_color(420)   # como la polera blanca de la tienda
 def hexbgr(h): h = h.lstrip('#'); return np.array([int(h[4:6], 16), int(h[2:4], 16), int(h[0:2], 16)], np.float32)
-def polera(color, fondo, espalda=False):  # espalda=True: cierre con el logo a color
+def polera(color, fondo, modo=None):
+    # modo None: logo de una tinta al frente; 'pecho': logo a color chico; 'espalda': logo a color grande
     c = hexbgr(color); f = hexbgr(fondo)
     shirt = c * sh[..., None] + det[..., None] * (90 if c.mean() < 90 else 160)
     if color == '#ffffff': shirt = img.copy()
     bg = f * shb[..., None]
-    fr = shirt * m[..., None] + bg * (1 - m[..., None])
+    fr = shirt * m[..., None] + bg * (1 - m[..., None]); S = sh
+    if modo == 'espalda': fr = fr[:, ::-1].copy(); S = sh[:, ::-1]   # la polera "gira": se ve en espejo
     # estampado de una tinta con el sombreado de la tela: blanco, o negro sobre poleras claras
     tinta = np.array([30, 28, 28], np.float32) if (0.114 * c[0] + 0.587 * c[1] + 0.299 * c[2]) > 190 else np.array([246, 246, 246], np.float32)
-    a = A_COLOR if espalda else A_FRENTE; hh, ww = a.shape
-    if espalda: tinta = C_COLOR
-    x = W // 2 - ww // 2 + 48 - (20 if espalda else 0); y = 630
-    sl = (slice(y, y + hh), slice(x, x + ww)); s2 = np.clip(sh[sl], .55, 1.05)[..., None] ** .7
+    if modo == 'pecho': (a, tinta), x, y = LOGO_PECHO, W // 2 + 140, 640          # pecho izquierdo de quien la usa
+    elif modo == 'espalda': (a, tinta), x, y = LOGO_ESPALDA, W // 2 - 210, 570
+    else: a, x, y = A_FRENTE, W // 2 - A_FRENTE.shape[1] // 2 + 48, 630
+    hh, ww = a.shape
+    sl = (slice(y, y + hh), slice(x, x + ww)); s2 = np.clip(S[sl], .55, 1.05)[..., None] ** .7
     fr[sl] = fr[sl] * (1 - a[..., None] * .96) + tinta * s2 * a[..., None] * .96
     return np.clip(fr, 0, 255)
 # colores de polera y fondo pastel
 COLORES = [('#1d1d22', '#ffe9c7'), ('#e8363f', '#fdf3c4'), ('#635cc7', '#fde0e2'), ('#00bc70', '#e7e4fd'),
            ('#31b4e7', '#fbe2f4'), ('#e65ebe', '#d5f4e6'), ('#fadd41', '#e7e4fd'), ('#9a9ca3', '#fde0e2'),
-           ('#ffffff', '#dbf1fb'), ('#ffffff', '#fadd41', True)]
+           ('#ffffff', '#dbf1fb'), ('#ffffff', '#fadd41', 'pecho'), ('#ffffff', '#fadd41', 'espalda')]
 cache = {}
 def get(i):
     if i not in cache: cache[i] = polera(*COLORES[i])
@@ -78,7 +81,8 @@ for n in range(N):
     t = n / FPS
     if t < 2: i, tb = 0, t                          # intro: polera blanca
     elif t < 8.5: i, tb = 1 + int((t - 2) / BEAT) % 8, (t - 2) % BEAT   # un color por beat
-    else: i, tb = 9, t - 8.5                        # final: polera negra sobre amarillo
+    elif t < 10: i, tb = 9, t - 8.5                 # final: polera blanca, logo a color en el pecho
+    else: i, tb = 10, t - 10                        # y la espalda con el logo grande
     fr = get(i)
     if t < 2: z = 1.08 - .08 * ease(t / 2)          # acercamiento suave de entrada
     else: z = 1 + .045 * (1 - ease(tb / .25))       # golpe de zoom en cada cambio
