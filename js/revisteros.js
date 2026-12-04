@@ -267,7 +267,7 @@ function panelAutores() {
       <div class="campos">
         ${campo(`autores.${i}.nombre`, 'Nombre *', { max: 80 })}
         <p class="nota-suave rv-dato-fila">${nArt(p.id)} ${nArt(p.id) === 1 ? 'artículo' : 'artículos'}</p>
-        ${campoImagen(`autores.${i}`, 'Imagen', { plano: true, quitar: false, ayuda: 'Por ejemplo, el pájaro de SpectrumPro con un cartel con su nombre.' })}
+        ${campoImagen(`autores.${i}`, 'Imagen', { plano: true, quitar: false, ayuda: 'Una foto de la persona, mejor vertical (por ejemplo 420 × 525).' })}
       </div>
       ${mover('autores', i, as.length, p.nombre)}
     </li>`).join('')}</ul>

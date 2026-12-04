@@ -113,42 +113,42 @@
    "nombre": "Joaquín Merino",
    "imagen": "/revisteros/img/autor-joaquin-merino.webp",
    "w": 420,
-   "h": 368
+   "h": 525
   },
   {
    "id": "santiago-mora",
    "nombre": "Santiago Mora",
    "imagen": "/revisteros/img/autor-santiago-mora.webp",
    "w": 420,
-   "h": 555
+   "h": 525
   },
   {
    "id": "bruno-cominetti",
    "nombre": "Bruno Cominetti",
    "imagen": "/revisteros/img/autor-bruno-cominetti.webp",
    "w": 420,
-   "h": 629
+   "h": 525
   },
   {
    "id": "francisco-canales",
    "nombre": "Francisco Canales",
    "imagen": "/revisteros/img/autor-francisco-canales.webp",
    "w": 420,
-   "h": 405
+   "h": 525
   },
   {
    "id": "simon-hernandez",
    "nombre": "Simón Hernández",
    "imagen": "/revisteros/img/autor-simon-hernandez.webp",
    "w": 420,
-   "h": 446
+   "h": 525
   },
   {
    "id": "mateo-tempini",
    "nombre": "Mateo Tempini",
    "imagen": "/revisteros/img/autor-mateo-tempini.webp",
    "w": 420,
-   "h": 405
+   "h": 525
   }
  ],
  "articulos": [

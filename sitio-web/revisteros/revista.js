@@ -184,7 +184,7 @@ function paginaArticulo(T, slug) {
 <section class="banda papel-2 rv-fin">
   <div class="wrap">
     <div class="rv-autor">
-      <img src="${esc(p.imagen)}" alt="Ilustración del pájaro de SpectrumPro con un cartel que dice ${esc(p.nombre)}"${p.w ? ` width="${p.w}" height="${p.h}"` : ''} loading="lazy">
+      <img src="${esc(p.imagen)}" alt="${p.imagen === AVE ? 'Ilustración del pájaro de SpectrumPro' : 'Foto de ' + esc(p.nombre)}"${p.w ? ` width="${p.w}" height="${p.h}"` : ''} loading="lazy">
       <div>
         <p class="eyebrow">Escrito por</p>
         <h2 class="titulo-seccion">${esc(p.nombre)}</h2>
