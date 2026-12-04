@@ -149,7 +149,8 @@
    "nombre": "Mateo Tempini",
    "imagen": "/revisteros/img/autor-mateo-tempini.webp",
    "w": 420,
-   "h": 525
+   "h": 525,
+   "video": "/revisteros/video/mateo-tempini.mp4"
   }
  ],
  "articulos": [
