@@ -1,4 +1,5 @@
 # Revisteros: lleva a las páginas estáticas de spectrumpro.cl/revisteros lo publicado en la plataforma del equipo.
+# También deja escritas en el HTML del resto del sitio las listas y textos editados en «Sitio web» (sitio-estatico.mjs).
 # Cada 3 horas trae de Supabase los tomos guardados, regenera las páginas (las que lee Google) y, si algo
 # cambió, lo sube a main; Vercel vuelve a publicar el sitio solo. Si nada cambió, no hace nada.
 # También se puede correr a mano: pestaña Actions → «Revisteros» → Run workflow.
@@ -28,11 +29,13 @@ jobs:
           node-version: 22
       - name: Traer de la plataforma y regenerar
         run: node herramientas/revisteros.mjs --supabase
+      - name: Escribir en el HTML las listas y textos del sitio (lo que lee Google)
+        run: node herramientas/sitio-estatico.mjs --supabase
       - name: Subir los cambios
         run: |
-          git add -A sitio-web/revisteros sitio-web/sitemap.xml sitio-web/vercel.json
+          git add -A sitio-web/revisteros sitio-web/sitemap.xml sitio-web/vercel.json sitio-web/*.html sitio-web/tienda/index.html
           if git diff --cached --quiet; then echo "Sin cambios."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Revisteros: páginas al día con la plataforma"
+          git commit -m "Sitio y Revisteros: páginas al día con la plataforma"
           git push

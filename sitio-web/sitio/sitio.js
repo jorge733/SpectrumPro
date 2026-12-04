@@ -116,6 +116,20 @@
     },
   };
 
+  // HTML de una lista ([data-lista]). También lo usa herramientas/sitio-estatico.mjs para dejar
+  // las listas escritas en el HTML (lo que leen Google y los buscadores que no ejecutan JavaScript).
+  function htmlLista(tipo, porTipo, filtro, max) {
+    let items = porTipo[tipo] || [];
+    if (filtro) items = items.filter(x => x.subtitulo === filtro);
+    // Cartelera: por fecha y solo las funciones de hoy en adelante.
+    if (tipo === 'funcion') { const hoy = hoyISO(); items = items.filter(x => !/^\d{4}-\d{2}-\d{2}$/.test(x.subtitulo || '') || x.subtitulo >= hoy).sort((a, b) => String(a.subtitulo).localeCompare(String(b.subtitulo)) || (a.orden - b.orden)); }
+    if (max) items = items.slice(0, Number(max));
+    const html = tipo === 'equipo'
+      ? porGrupo(items).map(([n, xs]) => `<div class="grupo-equipo"><h3 class="eyebrow">${esc(n)}</h3><div class="equipo">${xs.map((x, i) => PLANTILLAS.equipo(x, i)).join('')}</div></div>`).join('')
+      : items.map((x, i) => PLANTILLAS[tipo](x, i)).join('');
+    return { html, items };
+  }
+
   /* ---------- Pintar ---------- */
   // Lo que trae el HTML es el «original»: se vuelve a él cuando un texto no tiene valor guardado
   // (por ejemplo, al restaurar un campo en la vista previa de la plataforma).
@@ -156,15 +170,7 @@
       if (alt != null) img.alt = alt;
     });
     document.querySelectorAll('[data-lista]').forEach(el => {
-      const tipo = el.dataset.lista;
-      let items = porTipo[tipo] || [];
-      if (el.dataset.filtro) items = items.filter(x => x.subtitulo === el.dataset.filtro);
-      // Cartelera: por fecha y solo las funciones de hoy en adelante.
-      if (tipo === 'funcion') { const hoy = hoyISO(); items = items.filter(x => !/^\d{4}-\d{2}-\d{2}$/.test(x.subtitulo || '') || x.subtitulo >= hoy).sort((a, b) => String(a.subtitulo).localeCompare(String(b.subtitulo)) || (a.orden - b.orden)); }
-      if (el.dataset.max) items = items.slice(0, Number(el.dataset.max));
-      const html = tipo === 'equipo'
-        ? porGrupo(items).map(([n, xs]) => `<div class="grupo-equipo"><h3 class="eyebrow">${esc(n)}</h3><div class="equipo">${xs.map((x, i) => PLANTILLAS.equipo(x, i)).join('')}</div></div>`).join('')
-        : items.map((x, i) => PLANTILLAS[tipo](x, i)).join('');
+      const { html, items } = htmlLista(el.dataset.lista, porTipo, el.dataset.filtro, el.dataset.max);
       // Si Supabase trae lo mismo que ya está pintado, no se toca (así no vuelve a animarse).
       if (el._fuente !== html) { el._fuente = html; el.innerHTML = html; }
       const caja = el.closest('[data-si-hay]');

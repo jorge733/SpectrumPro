@@ -63,6 +63,20 @@ function marcar(html, pag) {
   proteger(/<div class="cinta-caja"[\s\S]*?<\/div><\/div><\/div>/g);
   proteger(/<div class="legal">[\s\S]*?<\/div>/g);   // el pie legal se marca aparte
   proteger(/<div[^>]*\sdata-texto="[^"]+"[^>]*>[\s\S]*?<\/div>/g);   // bloques de párrafos que ya tienen clave
+  // Listas de la plataforma ([data-lista]): herramientas/sitio-estatico.mjs las deja escritas en el HTML,
+  // pero se editan en «Sitio web» como listas, no como textos sueltos.
+  for (const m of html.matchAll(/<([a-z][a-z0-9]*)\b[^>]*\sdata-lista="[^"]*"[^>]*>/g)) {
+    const abre = new RegExp(`<${m[1]}\\b`, 'g'), cierra = `</${m[1]}>`;
+    let prof = 1, i = m.index + m[0].length;
+    while (prof > 0) {
+      const c = html.indexOf(cierra, i);
+      if (c < 0) break;
+      abre.lastIndex = i;
+      const a = abre.exec(html);
+      if (a && a.index < c) { prof++; i = a.index + 1; } else { prof--; i = c + cierra.length; }
+    }
+    protegidas.push([m.index, i]);
+  }
   const protegido = (a, b) => protegidas.some(([x, y]) => a >= x && b <= y);
 
   // Secciones: cada <section> (o el pie entero).
