@@ -89,10 +89,36 @@ h1 b{color:#fadd41;font-weight:400}
 ${franja}
 </body></html>`;
 
+
+// Historia: espacio libre al centro para el sticker de link de Instagram.
+// Zonas seguras: nada importante en los 250 px de arriba ni en los 300 px de abajo.
+const historia = `<!DOCTYPE html><html><head><meta charset="utf-8">${base}<style>
+body{background:#fadd41}
+.chip{top:270px}
+h1{position:absolute;top:350px;left:0;right:0;font-size:132px;color:#111}
+.nombre{position:absolute;top:490px;left:50%;transform:translateX(-50%) rotate(-2deg);width:700px}
+.toca{position:absolute;top:1170px;left:0;right:0;text-align:center;font-family:'Archivo Black';font-size:64px;color:#111;letter-spacing:-.02em}
+.flecha{position:absolute;top:1255px;font-size:70px}
+.logo{filter:brightness(0);left:50%;transform:translateX(-50%);width:92px;bottom:330px}
+</style></head><body>
+<div class="chip">Santiago 2027 · Olimpiadas Especiales</div>
+<h1>¡Vota por</h1>
+<img class="nombre" src="${img('monty-nombre.png')}">
+<img class="st" src="${img('s62-0.png')}" style="left:30px;top:720px;width:340px;transform:rotate(-6deg)">
+<img class="st" src="${img('s62-2.png')}" style="left:350px;top:790px;width:380px;transform:rotate(3deg)">
+<img class="st" src="${img('s62-1.png')}" style="left:730px;top:730px;width:320px;transform:rotate(7deg)">
+<p class="toca">¡Toca el link y vota!</p>
+<span class="flecha" style="left:250px;transform:rotate(-15deg)">👇</span><span class="flecha" style="right:250px;transform:rotate(15deg)">👇</span>
+<img class="st" src="${img('s64-2.png')}" style="left:12px;top:1420px;width:260px;transform:rotate(-5deg)">
+<img class="st" src="${img('s62-3.png')}" style="left:730px;top:1440px;width:340px;transform:rotate(4deg)">
+<img class="logo" src="${logo}">
+${franja}
+</body></html>`;
+
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  for (const [nombre, html] of [['post-monty-vota-aqui', vota], ['post-monty-video-youtube', video]]) {
+  for (const [nombre, html] of [['post-monty-vota-aqui', vota], ['post-monty-video-youtube', video], ['historia-monty-vota', historia]]) {
     await p.setContent(html, { waitUntil: 'networkidle' });
     await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: path.join(DIR, nombre + '.png') });
