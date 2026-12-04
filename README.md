@@ -220,12 +220,18 @@ Sección **Gestión → Inventario**, para saber qué aparato está libre, quié
 
 ### Revisteros (spectrumpro.cl/revisteros)
 
-Revisteros es la revista audiovisual juvenil de SpectrumPro. El Tomo 4 se trajo completo desde Google Sites: la portada de la revista está en https://spectrumpro.cl/revisteros, y cada uno de sus 17 artículos tiene su propia página en `/revisteros/<artículo>`, con su texto, sus imágenes, sus videos y su autor. Usa la cabecera, el pie, los colores y la tipografía del resto del sitio.
+Revisteros es la revista audiovisual juvenil de SpectrumPro, ordenada por tomo y armada como una revista de verdad. Usa la cabecera, el pie, los colores y la tipografía del resto del sitio.
 
-- **Contenido**: `herramientas/revisteros/revista.json` guarda el editorial, las secciones, los autores, los juegos y cada artículo como una lista de bloques (párrafo, subtítulo, imagen con pie, video de YouTube, dato).
+- **`/revisteros`, el revistero**: muestra el último número con su portada y sus secciones, y abajo el estante con todos los tomos, del más nuevo al más antiguo.
+- **`/revisteros/tomo-<n>`, el tomo**: abre con la portada de la revista (cabecera, foto, titulares con su página y código de barras), sigue con el sumario numerado por página, el editorial, el equipo, cada sección con su página de apertura (número grande y collage) y sus artículos, A Fondo y los juegos. Cada bloque lleva arriba el folio de revista: tomo, sección y número de página.
+- **`/revisteros/tomo-<n>/<artículo>`, el artículo**: migas (Revisteros / Tomo / Sección), sus páginas dentro del tomo, letra capitular, autor, y los botones de página anterior y siguiente siguen el orden del sumario.
+- **Números de página**: los calcula el generador (portada 1, sumario 2–3, editorial 4–5, equipo 6, una apertura por sección y cada artículo según su largo y sus imágenes), así que se reordenan solos al agregar o quitar artículos.
+- **Contenido**: un archivo por tomo, `herramientas/revisteros/tomo-<n>.json`, con el editorial, la portada (color, foto y titulares en `portada.llamados`), las secciones, los autores, los juegos y cada artículo como una lista de bloques (párrafo, subtítulo, imagen con pie, video de YouTube, dato). El orden de las secciones en el JSON es el orden del sumario.
+- **Para agregar un tomo**: copia `tomo-4.json` como `tomo-5.json`, cambia `tomo`, `anio`, la portada y los artículos, pon sus imágenes en `sitio-web/revisteros/img/` y ejecuta el comando. El nuevo tomo pasa a ser el «último número» y el Tomo 4 queda en el estante.
 - **Imágenes**: están en `sitio-web/revisteros/img/`, en formato WebP. Las de autor son el pájaro de SpectrumPro con un cartel que lleva el nombre de cada persona.
 - **Estilos y visor**: `sitio-web/revisteros/revisteros.css` tiene los estilos propios de la revista y `revisteros.js` es el visor que amplía las imágenes.
-- **Para cambiar un texto o agregar un artículo**: edita el JSON y ejecuta `node herramientas/revisteros.mjs`. Ese comando regenera la portada, todos los artículos y sus entradas en `sitemap.xml`, y copia la cabecera y el pie de `sitio-web/psicologia.html`, así que conviene ejecutarlo de nuevo después de cambiar el menú o el pie del sitio.
+- **El comando**: `node herramientas/revisteros.mjs` regenera el revistero, cada tomo, todos los artículos y sus entradas en `sitemap.xml`, y copia la cabecera y el pie de `sitio-web/psicologia.html`, así que conviene ejecutarlo de nuevo después de cambiar el menú o el pie del sitio.
+- **Enlaces antiguos**: el Tomo 4 se publicó primero con sus artículos en `/revisteros/<artículo>`; el comando mantiene en `sitio-web/vercel.json` las redirecciones de esas direcciones a `/revisteros/tomo-4/<artículo>`.
 - **Qué no cambia el comando**: las páginas de la revista no se editan desde la plataforma (sección «Sitio web»), y los juegos siguen alojados en sus propios sitios (app-sorteos.com y puzzel.org).
 
 ### Editar el sitio desde la plataforma

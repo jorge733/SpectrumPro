@@ -112,6 +112,176 @@
       "source": "/nuestros-clientes/",
       "destination": "/productora#clientes",
       "permanent": true
+    },
+    {
+      "source": "/revisteros/infinity-run",
+      "destination": "/revisteros/tomo-4/infinity-run",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/infinity-run/",
+      "destination": "/revisteros/tomo-4/infinity-run",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/museo-del-sonido",
+      "destination": "/revisteros/tomo-4/museo-del-sonido",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/museo-del-sonido/",
+      "destination": "/revisteros/tomo-4/museo-del-sonido",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/chespirito",
+      "destination": "/revisteros/tomo-4/chespirito",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/chespirito/",
+      "destination": "/revisteros/tomo-4/chespirito",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/guardian-tales",
+      "destination": "/revisteros/tomo-4/guardian-tales",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/guardian-tales/",
+      "destination": "/revisteros/tomo-4/guardian-tales",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/warhammer-40k",
+      "destination": "/revisteros/tomo-4/warhammer-40k",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/warhammer-40k/",
+      "destination": "/revisteros/tomo-4/warhammer-40k",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/pixar",
+      "destination": "/revisteros/tomo-4/pixar",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/pixar/",
+      "destination": "/revisteros/tomo-4/pixar",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/dreamworks",
+      "destination": "/revisteros/tomo-4/dreamworks",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/dreamworks/",
+      "destination": "/revisteros/tomo-4/dreamworks",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/el-sonido-en-el-cine",
+      "destination": "/revisteros/tomo-4/el-sonido-en-el-cine",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/el-sonido-en-el-cine/",
+      "destination": "/revisteros/tomo-4/el-sonido-en-el-cine",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/series-animadas",
+      "destination": "/revisteros/tomo-4/series-animadas",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/series-animadas/",
+      "destination": "/revisteros/tomo-4/series-animadas",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/ciencia-ficcion",
+      "destination": "/revisteros/tomo-4/ciencia-ficcion",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/ciencia-ficcion/",
+      "destination": "/revisteros/tomo-4/ciencia-ficcion",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/como-surgen-las-peliculas",
+      "destination": "/revisteros/tomo-4/como-surgen-las-peliculas",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/como-surgen-las-peliculas/",
+      "destination": "/revisteros/tomo-4/como-surgen-las-peliculas",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/la-ia-y-sus-influencias",
+      "destination": "/revisteros/tomo-4/la-ia-y-sus-influencias",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/la-ia-y-sus-influencias/",
+      "destination": "/revisteros/tomo-4/la-ia-y-sus-influencias",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/la-invitacion",
+      "destination": "/revisteros/tomo-4/la-invitacion",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/la-invitacion/",
+      "destination": "/revisteros/tomo-4/la-invitacion",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/christopher-nolan",
+      "destination": "/revisteros/tomo-4/christopher-nolan",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/christopher-nolan/",
+      "destination": "/revisteros/tomo-4/christopher-nolan",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/digger",
+      "destination": "/revisteros/tomo-4/digger",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/digger/",
+      "destination": "/revisteros/tomo-4/digger",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/caballo-salvaje-nueve",
+      "destination": "/revisteros/tomo-4/caballo-salvaje-nueve",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/caballo-salvaje-nueve/",
+      "destination": "/revisteros/tomo-4/caballo-salvaje-nueve",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/historia-de-los-videojuegos",
+      "destination": "/revisteros/tomo-4/historia-de-los-videojuegos",
+      "permanent": true
+    },
+    {
+      "source": "/revisteros/historia-de-los-videojuegos/",
+      "destination": "/revisteros/tomo-4/historia-de-los-videojuegos",
+      "permanent": true
     }
   ]
 }
