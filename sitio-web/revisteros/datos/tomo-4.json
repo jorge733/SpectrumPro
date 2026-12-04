@@ -116,7 +116,8 @@
    "nombre": "Santiago Mora",
    "imagen": "/revisteros/img/autor-santiago-mora.webp",
    "w": 420,
-   "h": 525
+   "h": 525,
+   "video": "/revisteros/video/santiago-mora.mp4"
   },
   {
    "id": "bruno-cominetti",
@@ -132,14 +133,16 @@
    "nombre": "Francisco Canales",
    "imagen": "/revisteros/img/autor-francisco-canales.webp",
    "w": 420,
-   "h": 525
+   "h": 525,
+   "video": "/revisteros/video/francisco-canales.mp4"
   },
   {
    "id": "simon-hernandez",
    "nombre": "Simón Hernández",
    "imagen": "/revisteros/img/autor-simon-hernandez.webp",
    "w": 420,
-   "h": 525
+   "h": 525,
+   "video": "/revisteros/video/simon-hernandez.mp4"
   },
   {
    "id": "mateo-tempini",
