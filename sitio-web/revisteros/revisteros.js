@@ -33,6 +33,35 @@
     });
   }
 
+  /* ---------- Video del autor desde «El equipo de este tomo»: se abre en grande ---------- */
+  if (typeof HTMLDialogElement === 'function') {
+    let visorVideo = null;
+    document.addEventListener('click', e => {
+      const a = e.target.closest('.rv-autor-play');
+      if (!a) return;
+      e.preventDefault();
+      if (!visorVideo) {
+        visorVideo = document.createElement('dialog');
+        visorVideo.className = 'rv-visor';
+        visorVideo.innerHTML = '<button type="button" aria-label="Cerrar video">✕</button><figure><video controls playsinline></video><figcaption></figcaption></figure>';
+        visorVideo.querySelector('button').addEventListener('click', () => visorVideo.close());
+        visorVideo.addEventListener('click', e => { if (e.target === visorVideo || e.target.tagName === 'FIGURE') visorVideo.close(); });
+        visorVideo.addEventListener('close', () => {
+          const v = visorVideo.querySelector('video'); v.pause(); v.removeAttribute('src'); v.load();
+          document.documentElement.classList.remove('sin-scroll');
+        });
+        document.body.append(visorVideo);
+      }
+      const v = visorVideo.querySelector('video');
+      v.poster = a.dataset.poster || '';
+      v.src = a.getAttribute('href');
+      visorVideo.querySelector('figcaption').textContent = (a.getAttribute('aria-label') || '').replace(/^Ver el video de /, '');
+      document.documentElement.classList.add('sin-scroll');
+      visorVideo.showModal();
+      v.play().catch(() => {});
+    });
+  }
+
   /* ---------- Video del autor: se reproduce dentro de su foto ---------- */
   document.addEventListener('click', e => {
     const a = e.target.closest('.rv-autor-video');

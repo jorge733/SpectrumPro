@@ -322,7 +322,7 @@ ${T.autores.length ? `<section class="banda" id="autores">
     ${folio(T, 'Quienes escriben', 6)}
     <div class="cab"><div><p class="eyebrow">Quienes escriben</p><h2 class="titulo-seccion">El equipo de este tomo</h2></div></div>
     <ul class="rv-autores" role="list">
-      ${T.autores.map((p, i) => { const suyos = A.filter(a => a.autor === p.id), n = suyos.length; return `<li style="--kc:${COLORES[i % COLORES.length]}"><a href="${suyos.length ? suyos[0].ruta : '#sumario'}"><img src="${esc(p.imagen)}" alt=""${p.w ? ` width="${p.w}" height="${p.h}"` : ''} loading="lazy"><b>${esc(p.nombre)}</b><span>${n} ${n === 1 ? 'artículo' : 'artículos'}${n ? ` · desde pág. ${dos(suyos[0].pag)}` : ''}</span></a></li>`; }).join('\n      ')}
+      ${T.autores.map((p, i) => { const suyos = A.filter(a => a.autor === p.id), n = suyos.length; return `<li style="--kc:${COLORES[i % COLORES.length]}"><a href="${suyos.length ? suyos[0].ruta : '#sumario'}"><img src="${esc(p.imagen)}" alt=""${p.w ? ` width="${p.w}" height="${p.h}"` : ''} loading="lazy"><b>${esc(p.nombre)}</b><span>${n} ${n === 1 ? 'artículo' : 'artículos'}${n ? ` · desde pág. ${dos(suyos[0].pag)}` : ''}</span></a>${p.video ? `<a class="rv-autor-play" href="${esc(p.video)}" data-poster="${esc(p.imagen)}" aria-label="Ver el video de ${esc(p.nombre)}" title="Ver su video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a>` : ''}</li>`; }).join('\n      ')}
     </ul>
   </div>
 </section>` : ''}
