@@ -12,6 +12,9 @@
 //   node herramientas/revisteros.mjs              usa sitio-web/revisteros/datos/tomo-<n>.json
 //   node herramientas/revisteros.mjs --supabase   antes trae de Supabase los tomos publicados y actualiza esos JSON
 //
+// Nadie tiene que ejecutarlo a mano: .github/workflows/revisteros.yml lo corre con --supabase cada pocas horas
+// y sube a main lo que cambió (Vercel vuelve a publicar el sitio solo). Si nada cambió, no sube nada.
+//
 // Las páginas se arman con sitio-web/revisteros/revista.js (el mismo archivo que usa el navegador).
 // Cabecera y pie se copian de sitio-web/psicologia.html, así la revista se ve igual que el resto del sitio.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
@@ -32,8 +35,14 @@ if (process.argv.includes('--supabase')) {
   const url = (cfg.match(/supabaseUrl:\s*'([^']+)'/) || [])[1], clave = (cfg.match(/supabaseAnonKey:\s*'([^']+)'/) || [])[1];
   if (!url || !clave) { console.error('Falta la configuración de Supabase en sitio-web/config.js'); process.exit(1); }
   const r = await fetch(url.replace(/\/$/, '') + '/rest/v1/rpc/revista_publica', { method: 'POST', headers: { apikey: clave, 'Content-Type': 'application/json' }, body: '{}' });
-  if (!r.ok) { console.error('Supabase respondió', r.status, await r.text()); process.exit(1); }
-  for (const f of await r.json()) {
+  const filas = r.ok ? await r.json() : null;
+  if (!r.ok) {
+    const txt = await r.text();
+    // Sin la migración 20261204000000_revisteros.sql la función no existe: se sigue con los JSON del repositorio.
+    if (r.status === 404 || /PGRST202|revista_publica/.test(txt)) console.warn('Aún no está revista_publica en Supabase; se usan los JSON del repositorio.');
+    else { console.error('Supabase respondió', r.status, txt); process.exit(1); }
+  }
+  for (const f of filas || []) {
     const archivo = join(DATOS, `tomo-${f.tomo}.json`);
     if (f.visible && f.datos) { writeFileSync(archivo, JSON.stringify({ ...f.datos, tomo: f.tomo }, null, 1) + '\n'); console.log(`Tomo ${f.tomo}: traído de la plataforma.`); }
     else { rmSync(archivo, { force: true }); console.log(`Tomo ${f.tomo}: oculto en la plataforma, no se publica.`); }
@@ -93,6 +102,16 @@ ${pie}
 
 /* ---------- Escribir ---------- */
 mkdirSync(SALIDA, { recursive: true });
+// Lo generado antes, para saber qué páginas cambiaron (su fecha en el mapa del sitio solo cambia si cambiaron).
+const antes = {};
+for (const f of readdirSync(SALIDA, { recursive: true })) if (String(f).endsWith('.html')) antes[String(f).replace(/\\/g, '/')] = readFileSync(join(SALIDA, String(f)), 'utf8');
+const rutaDeArchivo = f => '/revisteros' + ('/' + f.replace(/\.html$/, '')).replace(/\/index$/, '');
+const cambiadas = new Set();
+const escribir = (archivo, html) => {
+  const rel = archivo.slice(SALIDA.length + 1).replace(/\\/g, '/');
+  if (antes[rel] !== html) cambiadas.add(rutaDeArchivo(rel));
+  writeFileSync(archivo, html);
+};
 // Borra las páginas generadas antes (tomos y artículos) para que no queden huérfanas.
 for (const f of readdirSync(SALIDA, { withFileTypes: true })) {
   if (f.isFile() && f.name.endsWith('.html')) rmSync(join(SALIDA, f.name));
@@ -100,12 +119,12 @@ for (const f of readdirSync(SALIDA, { withFileTypes: true })) {
 }
 // Índice de los tomos que traen datos en el sitio (lo usan la plataforma y revisteros.js).
 writeFileSync(join(DATOS, 'indice.json'), JSON.stringify(TOMOS.map(t => t.tomo)) + '\n');
-writeFileSync(join(SALIDA, 'index.html'), documento(Revista.paginaRevistero(TOMOS)));
+escribir(join(SALIDA, 'index.html'), documento(Revista.paginaRevistero(TOMOS)));
 for (const T of TOMOS) {
   const dir = join(SALIDA, `tomo-${T.tomo}`);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), documento(Revista.paginaTomo(T, TOMOS)));
-  for (const a of T.orden) writeFileSync(join(dir, `${a.slug}.html`), documento(Revista.paginaArticulo(T, a.slug)));
+  escribir(join(dir, 'index.html'), documento(Revista.paginaTomo(T, TOMOS)));
+  for (const a of T.orden) escribir(join(dir, `${a.slug}.html`), documento(Revista.paginaArticulo(T, a.slug)));
 }
 // Plantilla para los tomos y artículos que se crean en la plataforma y aún no tienen página estática:
 // Vercel la sirve en su dirección (ver «rewrites» en vercel.json) y revisteros.js la pinta con los datos de Supabase.
@@ -117,10 +136,14 @@ writeFileSync(join(SALIDA, 'plantilla.html'), documento({ titulo: 'Revisteros ·
 // Mapa del sitio: reemplaza las entradas de la revista.
 const mapaRuta = join(SITIO, 'sitemap.xml');
 const hoy = new Date().toISOString().slice(0, 10);
-let mapa = readFileSync(mapaRuta, 'utf8').split('\n').filter(l => !l.includes('/revisteros')).join('\n');
-const entradas = [`  <url><loc>${DOMINIO}/revisteros</loc><lastmod>${hoy}</lastmod><priority>0.7</priority></url>`,
-  ...TOMOS.flatMap(T => [`  <url><loc>${DOMINIO}${T.ruta}</loc><lastmod>${hoy}</lastmod><priority>0.7</priority></url>`,
-    ...T.orden.map(a => `  <url><loc>${DOMINIO}${a.ruta}</loc><lastmod>${hoy}</lastmod><priority>0.5</priority></url>`)])];
+const lineas = readFileSync(mapaRuta, 'utf8').split('\n');
+const fechaAntes = {};
+for (const l of lineas) { const m = l.match(/<loc>[^<]*?(\/revisteros[^<]*)<\/loc><lastmod>([^<]+)</); if (m) fechaAntes[m[1]] = m[2]; }
+const fecha = r => cambiadas.has(r) || !fechaAntes[r] ? hoy : fechaAntes[r];
+let mapa = lineas.filter(l => !l.includes('/revisteros')).join('\n');
+const entradas = [`  <url><loc>${DOMINIO}/revisteros</loc><lastmod>${fecha('/revisteros')}</lastmod><priority>0.7</priority></url>`,
+  ...TOMOS.flatMap(T => [`  <url><loc>${DOMINIO}${T.ruta}</loc><lastmod>${fecha(T.ruta)}</lastmod><priority>0.7</priority></url>`,
+    ...T.orden.map(a => `  <url><loc>${DOMINIO}${a.ruta}</loc><lastmod>${fecha(a.ruta)}</lastmod><priority>0.5</priority></url>`)])];
 mapa = mapa.replace('</urlset>', entradas.join('\n') + '\n</urlset>');
 writeFileSync(mapaRuta, mapa);
 
