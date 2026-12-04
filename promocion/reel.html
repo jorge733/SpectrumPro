@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Archivo Black";src:url(archivo.woff2) format("woff2");}
+:root{--papel:#fbf7ef;--tinta:#17151f;--c1:#f8384b;--c2:#fadd41;--c3:#00bc70;--c4:#31b4e7;--c5:#635cc7;--c6:#e65ebe;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--tinta)}
+body{font-family:Inter,sans-serif;color:var(--tinta)}
+.t{font-family:"Archivo Black",sans-serif;letter-spacing:-.02em;line-height:.9;text-transform:uppercase}
+.scene{position:absolute;inset:0;opacity:0;overflow:hidden}
+.bars{position:absolute;left:0;right:0;display:flex;height:28px}
+.bars i{flex:1}
+.bars i:nth-child(1){background:var(--c1)}.bars i:nth-child(2){background:var(--c2)}.bars i:nth-child(3){background:var(--c3)}
+.bars i:nth-child(4){background:var(--c4)}.bars i:nth-child(5){background:var(--c5)}.bars i:nth-child(6){background:var(--c6)}
+/* intro */
+#intro{background:var(--papel)}
+#intro .logo{position:absolute;left:50%;top:430px;width:300px;transform:translateX(-50%)}
+#intro .eyebrow{position:absolute;top:840px;width:100%;text-align:center;font:800 40px Inter;letter-spacing:.3em;color:var(--c5)}
+#intro h1{position:absolute;top:900px;width:100%;text-align:center;font-size:150px;line-height:.95}
+#intro h1 span{display:block}
+#intro .sub{position:absolute;top:1440px;width:100%;text-align:center;font:600 50px Inter}
+/* product */
+.prod .bg{position:absolute;inset:0}
+.prod .big{position:absolute;left:-40px;top:60px;font-size:420px;color:rgba(255,255,255,.18);white-space:nowrap}
+.prod .card{position:absolute;left:110px;top:250px;width:860px;height:1000px;background:#fff;border-radius:56px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.25)}
+.prod .card img{width:100%;height:118%;object-fit:cover;object-position:center 30%}
+.prod .num{position:absolute;right:150px;top:210px;background:var(--tinta);color:#fff;font:800 40px Inter;padding:18px 30px;border-radius:999px}
+.prod .info{position:absolute;left:90px;right:90px;top:1330px}
+.prod .cat{font:800 34px Inter;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
+.prod h2{font-size:120px;margin-top:22px}
+.prod p{font:600 44px/1.25 Inter;margin-top:26px;max-width:900px}
+.prod .chip{display:inline-block;margin-top:30px;background:var(--tinta);color:#fff;font:700 38px Inter;padding:16px 34px;border-radius:999px}
+.light{color:#fff}
+/* grid */
+#grid{background:var(--papel)}
+#grid h2{position:absolute;top:150px;width:100%;text-align:center;font-size:120px}
+#grid .g{position:absolute;left:60px;right:60px;top:430px;display:grid;grid-template-columns:repeat(2,1fr);gap:30px}
+#grid .g div{height:300px;border-radius:36px;overflow:hidden;background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.12)}
+#grid .g img{width:100%;height:150%;object-fit:cover;object-position:center 20%}
+/* cta */
+#cta{background:var(--c5);color:#fff}
+#cta h2{position:absolute;top:360px;left:80px;right:80px;font-size:150px}
+#cta h2 em{font-style:normal;color:var(--c2)}
+#cta .wa{position:absolute;top:1020px;left:80px;right:80px;background:#25d366;color:#fff;border-radius:999px;padding:44px 0;text-align:center;font:800 56px Inter}
+#cta .wa small{display:block;font:700 38px Inter;opacity:.95;margin-top:10px}
+#cta .lines{position:absolute;top:1330px;left:80px;right:80px;font:700 50px/1.6 Inter}
+#cta .logo{position:absolute;bottom:150px;left:50%;width:220px;background:#fff;padding:34px;border-radius:50%;transform:translateX(-50%)}
+</style></head>
+<body>
+<div class="scene" id="intro">
+  <div class="bars" style="top:0"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <img class="logo" src="../sitio-web/assets/logo.svg">
+  <div class="eyebrow">NUEVA COLECCIÓN</div>
+  <h1 class="t"><span>Tienda</span><span style="color:var(--c1)">Spectrum</span><span>Pro</span></h1>
+  <div class="sub">Lleva la marca contigo ▶▶</div>
+  <div class="bars" style="bottom:0"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<div id="prods"></div>
+<div class="scene" id="grid">
+  <h2 class="t">8 productos<br><span style="color:var(--c1)">1 marca</span></h2>
+  <div class="g"></div>
+</div>
+<div class="scene" id="cta">
+  <div class="bars" style="top:0"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <h2 class="t">¿Cuál es<br>el <em>tuyo</em>?</h2>
+  <div class="wa">Pide por WhatsApp<small>+56 9 9638 9673</small></div>
+  <div class="lines">🛍️ spectrumpro.cl/tienda<br>📸 @spectrumpro.cl</div>
+  <img class="logo" src="../sitio-web/assets/logo.svg">
+  <div class="bars" style="bottom:0"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<script>
+const P=[
+ ['Poleras unisex','Ropa','Con el logo de SpectrumPro adelante y atrás.','Negra y roja','poleras.jpg','--c1',1],
+ ['Polerón unisex','Ropa','Logo pequeño adelante y grande en la espalda.','Gris','poleron.jpg','--c4',1],
+ ['Tazón + chapita','Accesorios','Edición Muestra Audiovisual 2026.','Edición especial','tazon.jpg','--c2',0],
+ ['Calendarios','Papelería','De escritorio, para todo el año.','A color o blanco y negro','calendarios.jpg','--c3',1],
+ ['Cuadernos','Papelería','Con el logo o con Pipiripiolo para colorear.','Logo o Pipiripiolo','cuadernos.jpg','--c6',1],
+ ['Chapitas','Accesorios','Con los logos de SpectrumPro.','Negra o a color','chapitas.jpg','--c5',1],
+ ['Bolso blanco','Accesorios','Tote bag con el logo de SpectrumPro en negro.','Tote bag','bolso.jpg','--c2',0],
+ ['Morral negro','Accesorios','Mochila de cuerdas con el logo en blanco.','Mochila de cuerdas','morral.jpg','--c1',1],
+];
+const wrap=document.getElementById('prods');
+P.forEach((p,i)=>{
+  wrap.insertAdjacentHTML('beforeend',`<div class="scene prod ${p[6]?'light':''}" id="p${i}">
+   <div class="bg" style="background:var(${p[5]})"></div>
+   <div class="big t">${p[0].split(' ')[0]}</div>
+   <div class="card"><img src="../sitio-web/tienda/img/${p[4]}"></div>
+   <div class="num">${String(i+1).padStart(2,'0')} / 08</div>
+   <div class="info"><div class="cat">${p[1]}</div><h2 class="t">${p[0]}</h2><p>${p[2]}</p><span class="chip">${p[3]}</span></div></div>`);
+  document.querySelector('#grid .g').insertAdjacentHTML('beforeend',`<div><img src="../sitio-web/tienda/img/${p[4]}"></div>`);
+});
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+const back=x=>{x=Math.max(0,Math.min(1,x));const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const INTRO=2.6, PD=2.3, GRID=2.6, CTA=3.4;
+const T0=INTRO, TG=T0+P.length*PD, TC=TG+GRID;
+window.DURATION=TC+CTA;
+function show(el,on){el.style.opacity=on?1:0}
+window.render=function(t){
+  // intro
+  const intro=document.getElementById('intro');show(intro,t<T0);
+  if(t<T0){
+    intro.querySelector('.logo').style.transform=`translateX(-50%) scale(${back(t/0.5)}) rotate(${(1-ease(t/0.6))*-30}deg)`;
+    intro.querySelector('.eyebrow').style.opacity=ease((t-.3)/.3);
+    [...intro.querySelectorAll('h1 span')].forEach((s,i)=>{const k=ease((t-.4-i*.15)/.4);s.style.transform=`translateY(${(1-k)*120}px)`;s.style.opacity=k});
+    intro.querySelector('.sub').style.opacity=ease((t-1.1)/.4);
+    intro.querySelectorAll('.bars').forEach((b,j)=>b.style.transform=`scaleX(${ease((t-.1)/.6)})`);
+    const out=ease((t-(T0-.25))/.25);intro.style.transform=`translateY(${-out*1920}px)`;
+  }
+  // products
+  P.forEach((p,i)=>{
+    const el=document.getElementById('p'+i),s=T0+i*PD,lt=t-s;
+    const on=lt>=0&&lt<PD;show(el,on);if(!on)return;
+    const inn=ease(lt/.3);el.style.clipPath=`circle(${inn*150}% at ${i%2?'100%':'0%'} 50%)`;
+    const card=el.querySelector('.card');const kc=back((lt-.08)/.5);
+    card.style.transform=`translateY(${(1-kc)*500}px) rotate(${(1-kc)*(i%2?8:-8)+Math.sin(lt*1.5)*1.2}deg) scale(${1+lt*0.02})`;
+    card.querySelector('img').style.transform=`translateY(${-lt*20}px)`;
+    el.querySelector('.big').style.transform=`translateX(${-lt*160}px)`;
+    el.querySelector('.num').style.transform=`scale(${back((lt-.3)/.35)})`;
+    const info=el.querySelector('.info');
+    [...info.children].forEach((c,j)=>{const k=ease((lt-.25-j*.09)/.35);c.style.opacity=k;c.style.transform=`translateX(${(1-k)*-80}px)`});
+  });
+  // grid
+  const g=document.getElementById('grid'),gl=t-TG;show(g,gl>=0&&gl<GRID);
+  if(gl>=0&&gl<GRID){
+    g.style.clipPath=`inset(${(1-ease(gl/.3))*100}% 0 0 0)`;
+    g.querySelector('h2').style.transform=`scale(${back(gl/.45)})`;
+    [...g.querySelectorAll('.g div')].forEach((d,i)=>{const k=back((gl-.2-i*.07)/.4);d.style.transform=`scale(${k}) rotate(${(1-Math.min(1,k))*(i%2?6:-6)}deg)`});
+  }
+  // cta
+  const c=document.getElementById('cta'),cl=t-TC;show(c,cl>=0);
+  if(cl>=0){
+    c.style.clipPath=`circle(${ease(cl/.35)*150}% at 50% 50%)`;
+    c.querySelector('h2').style.transform=`translateY(${(1-ease((cl-.1)/.4))*200}px)`;c.querySelector('h2').style.opacity=ease((cl-.1)/.4);
+    const w=c.querySelector('.wa');w.style.transform=`scale(${back((cl-.4)/.4)*(1+0.03*Math.sin(cl*6)*(cl>1?1:0))})`;
+    const l=c.querySelector('.lines');l.style.opacity=ease((cl-.8)/.4);
+    c.querySelector('.logo').style.transform=`translateX(-50%) scale(${back((cl-1)/.4)})`;
+    c.querySelectorAll('.bars').forEach(b=>b.style.transform=`scaleX(${ease(cl/.6)})`);
+  }
+};
+render(0);
+</script></body></html>
