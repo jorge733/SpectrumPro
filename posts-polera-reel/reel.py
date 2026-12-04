@@ -6,7 +6,9 @@ W, H, FPS = 1080, 1920, 30
 img = cv2.imread(foto).astype(np.float32)
 m = cv2.imread(mascara, 0).astype(np.float32) / 255
 # encuadre 9:16 (la foto es 1280x1933)
-s = H / img.shape[0]; img = cv2.resize(img, None, fx=s, fy=s, interpolation=cv2.INTER_CUBIC); m = cv2.resize(m, None, fx=s, fy=s)
+m = cv2.resize(m, (img.shape[1], img.shape[0]), interpolation=cv2.INTER_CUBIC)   # la máscara sirve también para la foto en alta
+s = H / img.shape[0]; it = cv2.INTER_AREA if s < 1 else cv2.INTER_LANCZOS4
+img = cv2.resize(img, None, fx=s, fy=s, interpolation=it); m = np.clip(cv2.resize(m, None, fx=s, fy=s, interpolation=it), 0, 1)
 x0 = (img.shape[1] - W) // 2; img = img[:H, x0:x0 + W]; m = m[:H, x0:x0 + W]
 L = cv2.cvtColor(img.astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32)
 ref = np.percentile(L[m > .5], 92); sh = np.clip(L / ref, 0, 1.15)          # sombreado de la tela
@@ -68,7 +70,7 @@ def placa(fr, nombre, t0, t1=None):
     return sobre(fr, capa[nombre + '-amar'], sal, W * (1 - e2) + (W * (1 - sal)))
 def zoom(fr, z):
     if abs(z - 1) < 1e-3: return fr
-    M = cv2.getRotationMatrix2D((W / 2, H * .45), 0, z); return cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+    M = cv2.getRotationMatrix2D((W / 2, H * .45), 0, z); return cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
 ease = lambda p: 1 - (1 - min(max(p, 0), 1)) ** 3
 os.makedirs(out, exist_ok=True)
 DUR = 12.0; BEAT = .5; N = int(DUR * FPS)
@@ -85,5 +87,5 @@ for n in range(N):
     elif t < 8.5: fr = placa(fr, 'colores', 2.1, 8.2)
     else: fr = placa(fr, 'final', 8.7)
     if t < .2: fr = fr * (t / .2)
-    cv2.imwrite(os.path.join(out, f'{n:04d}.jpg'), fr.astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])
+    cv2.imwrite(os.path.join(out, f'{n:04d}.png'), np.clip(fr, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])   # PNG: sin pérdida
 print(N, 'frames')
