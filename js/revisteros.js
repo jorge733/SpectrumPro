@@ -185,8 +185,9 @@ function panelPortada(T) {
   return `<section class="tarjeta">
     <h2><span>Portada del tomo</span><small>Así se ve en el revistero y arriba del tomo</small></h2>
     <div class="rv-portada-edicion">
-      <div class="rv-muestra-tapa"><div class="rv-tapa-mini" style="--tapa:${esc(color)}"><b>REVISTEROS</b><span>Tomo ${ui.rv.tomo} · ${esc(d.anio || '')}</span>${d.portada?.imagen?.src ? `<img src="${esc(urlImagen(d.portada.imagen.src))}" alt="">` : '<i>Sin foto</i>'}<em>${esc(llamados[0]?.linea || 'Titular principal')}</em></div></div>
+      <div class="rv-muestra-tapa"><div class="rv-tapa-mini" style="--tapa:${esc(color)}"><b>REVISTEROS</b><span>Tomo ${ui.rv.tomo} · ${esc(d.anio || '')}</span>${d.portada?.imagen?.src ? `<img src="${esc(urlImagen(d.portada.imagen.src))}" alt="">` : '<i>Sin foto</i>'}<em>${esc(d.editorial?.titulo || llamados[0]?.linea || 'Frase del editorial')}</em></div></div>
       <div class="campos">
+        <p class="nota-suave">La frase grande de la portada es el <b>título del editorial</b> (pestaña Editorial).</p>
         ${campo('anio', 'Año', { max: 20, ayuda: 'Aparece en la portada y en el estante. Ej: 2026' })}
         <label>Color de la portada
           <span class="rv-colores">${Object.entries(COLORES_TAPA).map(([c, nom]) => `<button type="button" data-rv-color="${c}" style="--c:${c}" aria-label="${nom}" title="${nom}" aria-pressed="${c.toLowerCase() === color.toLowerCase()}"></button>`).join('')}
@@ -197,17 +198,17 @@ function panelPortada(T) {
     </div>
   </section>
   <section class="tarjeta">
-    <h2><span>Titulares de la portada</span><small>${llamados.length} de 4</small></h2>
-    <p class="nota-suave">El primero va grande, con el nombre de su sección; los otros tres van abajo con su número de página. Escribe una frase corta para cada uno.</p>
+    <h2><span>Titulares de la portada</span><small>${llamados.length} de 3</small></h2>
+    <p class="nota-suave">Van abajo de la frase del editorial, con su número de página. Escribe una frase corta para cada uno.</p>
     <ul class="lista rv-filas">${llamados.map((l, i) => `<li class="rv-fila">
       <span class="rv-num-fila">${i + 1}</span>
       <div class="campos">
         <label>Artículo<select data-rv-campo="portada.llamados.${i}.slug">${opcionesArt(l.slug)}</select></label>
-        ${campo(`portada.llamados.${i}.linea`, i === 0 ? 'Titular principal' : 'Titular', { max: 90, ph: 'Frase corta para la portada' })}
+        ${campo(`portada.llamados.${i}.linea`, 'Titular', { max: 90, ph: 'Frase corta para la portada' })}
       </div>
       ${mover('llamados', i, llamados.length, l.linea || 'titular')}
     </li>`).join('')}</ul>
-    ${llamados.length < 4 ? '<button type="button" class="btn btn-sec" data-rv-agregar="llamados">+ Agregar titular</button>' : ''}
+    ${llamados.length < 3 ? '<button type="button" class="btn btn-sec" data-rv-agregar="llamados">+ Agregar titular</button>' : ''}
   </section>`;
 }
 
@@ -500,7 +501,7 @@ function preparar(d0) {
     if (!j.titulo) errores.push(`El juego ${i + 1} no tiene nombre.`);
     if (!/^https?:\/\//.test(j.url)) errores.push(`El enlace del juego «${j.titulo || i + 1}» debe empezar con https://`);
   });
-  if (d.portada) d.portada.llamados = (d.portada.llamados || []).filter(l => l.slug && String(l.linea || '').trim() && slugs.has(l.slug)).slice(0, 4);
+  if (d.portada) d.portada.llamados = (d.portada.llamados || []).filter(l => l.slug && String(l.linea || '').trim() && slugs.has(l.slug)).slice(0, 3);
   if (d.portada && (!d.portada.logo || !d.portada.logo.src)) delete d.portada.logo;
   return { datos: d, errores };
 }

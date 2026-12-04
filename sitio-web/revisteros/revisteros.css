@@ -31,11 +31,10 @@ a.rv-tapa:hover, a.rv-tapa:focus-visible { rotate: -1.5deg; translate: 0 -6px; b
 .rv-tapa-lema { margin-top: 1.8cqi; padding-top: 1.6cqi; border-top: .6cqi solid #17151f; font: 700 2.9cqi/1 var(--texto); letter-spacing: .16em; text-transform: uppercase; }
 .rv-tapa-foto { flex: 1; min-height: 0; margin-top: 3.4cqi; border: .8cqi solid #17151f; border-radius: 3cqi; overflow: hidden; background: #fff; rotate: -1deg; box-shadow: 2cqi 2cqi 0 #17151f; }
 .rv-tapa-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 4%; }
-.rv-tapa-frase { position: relative; z-index: 1; align-self: flex-start; max-width: 74%; margin: -9cqi 0 0 -2.4cqi; padding: 2cqi 3cqi 2.2cqi; background: #17151f; color: #fff; font: 400 4.3cqi/1.08 var(--display); letter-spacing: -.02em; text-wrap: balance; rotate: -2deg; box-shadow: 1.4cqi 1.4cqi 0 rgb(0 0 0 / .25); }
-.rv-tapa-frase::first-line { color: var(--tapa, #fadd41); }
 .rv-tapa-ave { position: absolute; width: 30cqi; height: auto; right: -1cqi; top: 76cqi; rotate: -10deg; filter: drop-shadow(1cqi 1cqi 0 rgb(0 0 0 / .3)); }
 .rv-tapa-principal { margin-top: 4.4cqi; font: 400 6cqi/.98 var(--display); letter-spacing: -.035em; text-wrap: balance; max-width: 80%; }
 .rv-tapa small { display: block; font: 700 2.2cqi/1.15 var(--texto); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1.2cqi; }
+.rv-tapa-principal.frase { font-size: 5.3cqi; max-width: 76%; }
 .rv-tapa-principal small { background: #17151f; color: var(--tapa, #fff); padding: 1cqi 1.6cqi; border-radius: 99px; display: table; }
 .rv-tapa-llamados { margin-top: 3.6cqi; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqi; }
 .rv-tapa-llamados > span { font: 700 3.1cqi/1.12 var(--texto); padding-top: 1.8cqi; border-top: .5cqi solid #17151f; text-wrap: balance; }

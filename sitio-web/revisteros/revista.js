@@ -73,15 +73,18 @@ const img = (i, extra = '', lazy = true) => i && i.src ? `<img${extra} src="${es
 function tapa(T, { chica = false, enlace = true } = {}) {
   // La portada del tomo, armada con HTML para que el texto se lea y se adapte a cualquier tamaño.
   const P = T.portada, lls = (P.llamados || []).map(l => ({ ...l, a: T.porSlug[l.slug] })).filter(l => l.a && l.linea);
-  const [prin, ...resto] = lls;
+  // El titular grande de la portada es la frase del editorial; debajo van hasta 3 titulares que llevan a sus artículos.
+  // (Si el tomo no tiene frase en el editorial, el primer titular pasa a ser el grande.)
+  const frase = T.editorial && String(T.editorial.titulo || '').trim();
+  const resto = (frase ? lls : lls.slice(1)).slice(0, 3);
+  const grande = frase ? esc(frase) : lls[0] ? `<small>${esc(lls[0].a.sec.titulo)}</small>${esc(lls[0].linea)}` : '';
   const dentro = `<span class="rv-tapa-in"><span class="rv-tapa-sup"><span>Tomo ${T.tomo}</span><span>${esc(T.anio)}</span><span>Gratis</span></span>
       <span class="rv-tapa-cabecera">Revisteros</span>
       <span class="rv-tapa-lema">Cine · Series · Videojuegos · Animación</span>
       <span class="rv-tapa-foto">${img({ ...(P.imagen || { src: AVE, w: 700, h: 744 }), alt: '' }, '', chica)}</span>
-      ${T.editorial && T.editorial.titulo ? `<span class="rv-tapa-frase">${esc(T.editorial.titulo)}</span>` : ''}
       <img class="rv-tapa-ave" src="${AVE}" alt="" width="700" height="744"${chica ? ' loading="lazy"' : ''}>
-      ${prin ? `<span class="rv-tapa-principal"><small>${esc(prin.a.sec.titulo)}</small>${esc(prin.linea)}</span>` : ''}
-      <span class="rv-tapa-llamados">${resto.slice(0, 3).map(l => `<span><small>Pág. ${dos(l.a.pag)}</small>${esc(l.linea)}</span>`).join('')}</span>
+      ${grande ? `<span class="rv-tapa-principal${frase ? ' frase' : ''}">${grande}</span>` : ''}
+      <span class="rv-tapa-llamados">${resto.map(l => `<span><small>Pág. ${dos(l.a.pag)}</small>${esc(l.linea)}</span>`).join('')}</span>
       <span class="rv-tapa-pie"><span>${T.orden.length} artículos · ${T.autores.length} autores · ${T.juegos.length} juegos</span><span class="rv-tapa-barras"></span></span></span>`;
   const attrs = `class="rv-tapa${chica ? ' chica' : ''}" style="--tapa:${esc(P.color || '#fadd41')}"`;
   return enlace
