@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Instructivo · Plataforma del equipo SpectrumPro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg: #fbf7ef; --surface: #fff; --surface-2: #f3ecdf; --ink: #17151f; --muted: #5d5a68; --line: #e6decf;
+    --accent: #4f48b5; --accent-soft: #e7e4fd;
+    --violeta: #635cc7; --azul: #31b4e7; --verde: #00bc70; --amarillo: #fadd41; --rojo: #f8384b; --rosa: #e65ebe;
+    --ok: #0a8f57; --ok-soft: #dcf5e9; --warn: #a86b00; --warn-soft: #fdf0cf; --bad: #d42438; --bad-soft: #fde1e4; --info: #1878a8; --info-soft: #dbf0fa;
+  }
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  @page :first { margin: 0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 10pt; line-height: 1.5; color: var(--ink); background: #fff; }
+  h1, h2 { font-family: "Archivo Black", "Arial Black", sans-serif; font-weight: 400; letter-spacing: -.02em; line-height: 1.05; margin: 0; }
+  h3 { font-size: 11.5pt; margin: 14pt 0 4pt; font-weight: 700; }
+  p { margin: 0 0 6pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+  b, strong { font-weight: 700; }
+  .espectro { display: flex; height: 6px; }
+  .espectro span { flex: 1; }
+  .espectro span:nth-child(1) { background: var(--violeta); } .espectro span:nth-child(2) { background: var(--azul); }
+  .espectro span:nth-child(3) { background: var(--verde); } .espectro span:nth-child(4) { background: var(--amarillo); }
+  .espectro span:nth-child(5) { background: var(--rojo); } .espectro span:nth-child(6) { background: var(--rosa); }
+
+  /* Portada */
+  .portada { height: 297mm; width: 210mm; background: var(--bg); position: relative; display: flex; flex-direction: column; page-break-after: always; overflow: hidden; }
+  .portada .espectro { height: 14px; }
+  .portada-cuerpo { flex: 1; padding: 30mm 22mm 0; display: flex; flex-direction: column; }
+  .portada img.logo { width: 42mm; margin-bottom: 22mm; }
+  .portada .kicker { font-size: 10pt; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin-bottom: 6mm; display: flex; align-items: center; gap: 8px; }
+  .portada .kicker::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .portada h1 { font-size: 46pt; letter-spacing: -.03em; margin-bottom: 8mm; }
+  .portada h1 em { font-style: normal; color: var(--accent); }
+  .portada .bajada { font-size: 13pt; color: var(--muted); max-width: 135mm; }
+  .portada .bloques { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4mm; margin-top: auto; margin-bottom: 18mm; }
+  .portada .bloques span { height: 24mm; border-radius: 16px; }
+  .portada-pie { background: var(--ink); color: #fff; padding: 9mm 22mm; display: flex; justify-content: space-between; align-items: center; font-size: 9pt; }
+  .portada-pie b { font-family: "Archivo Black", sans-serif; font-weight: 400; font-size: 12pt; }
+  .portada-pie .lema { color: #c9c6d6; }
+
+  /* Secciones */
+  section.cap { page-break-before: always; }
+  section.cap.sigue { page-break-before: auto; margin-top: 18pt; }
+  .cab { margin-bottom: 12pt; }
+  .num { display: inline-flex; align-items: center; gap: 8px; font-size: 8.5pt; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin-bottom: 4pt; }
+  .num::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .cab h2 { font-size: 24pt; }
+  .cab .bajada { color: var(--muted); font-size: 10.5pt; margin-top: 5pt; }
+  .cap h2.sub { font-size: 15pt; margin: 18pt 0 6pt; }
+
+  figure { margin: 8pt 0 12pt; break-inside: avoid; }
+  figure img { width: 88%; margin: 0 auto; display: block; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 6px 20px rgb(23 21 31 / .08); }
+  figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 5pt; text-align: center; }
+  h2, h3, .cab { break-after: avoid; page-break-after: avoid; }
+  .pasos, .dos > div { break-inside: avoid; }
+
+  .pasos { list-style: none; padding: 0; counter-reset: paso; }
+  .pasos li { counter-increment: paso; position: relative; padding-left: 26pt; margin-bottom: 6pt; break-inside: avoid; }
+  .pasos li::before { content: counter(paso); position: absolute; left: 0; top: -1pt; width: 18pt; height: 18pt; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; font-size: 8.5pt; display: flex; align-items: center; justify-content: center; }
+
+  .nota { border-radius: 14px; padding: 9pt 12pt; margin: 8pt 0 10pt; break-inside: avoid; background: var(--accent-soft); border-left: 5px solid var(--accent); }
+  .nota.ok { background: var(--ok-soft); border-color: var(--ok); }
+  .nota.warn { background: var(--warn-soft); border-color: var(--warn); }
+  .nota.bad { background: var(--bad-soft); border-color: var(--bad); }
+  .nota > b:first-child { display: block; margin-bottom: 2pt; }
+  .nota p:last-child { margin: 0; }
+
+  table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 6pt 0 12pt; font-size: 9pt; break-inside: avoid; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th { background: var(--ink); color: #fff; text-align: left; padding: 6pt 8pt; font-weight: 600; }
+  td { padding: 6pt 8pt; border-top: 1px solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg); }
+
+  .pill { display: inline-block; padding: 0 7pt; border-radius: 999px; font-weight: 600; font-size: 8.5pt; line-height: 1.6; border: 1px solid var(--line); background: #fff; white-space: nowrap; }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+  .pill.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+  .pill.info { background: var(--info-soft); color: var(--info); border-color: transparent; }
+  .pill.dark { background: var(--ink); color: #fff; border-color: transparent; }
+
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; }
+  .tarjetas { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; margin: 8pt 0; }
+  .tarjeta { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 9pt 11pt; break-inside: avoid; }
+  .tarjeta h3 { margin: 0 0 3pt; display: flex; align-items: center; gap: 6pt; }
+  .tarjeta h3 i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .tarjeta p { margin: 0; font-size: 9pt; color: var(--muted); }
+
+  /* Índice */
+  .indice { list-style: none; padding: 0; margin-top: 10pt; }
+  .indice li { display: flex; align-items: baseline; gap: 10pt; padding: 7pt 0; border-bottom: 1px solid var(--line); font-size: 11pt; }
+  .indice li span.n { font-family: "Archivo Black", sans-serif; width: 26pt; color: var(--accent); }
+  .indice li small { color: var(--muted); margin-left: auto; font-size: 9pt; text-align: right; }
+
+  .contacto { margin-top: 16pt; background: var(--ink); color: #fff; border-radius: 18px; padding: 16pt 18pt; display: flex; gap: 16pt; align-items: center; break-inside: avoid; }
+  .contacto img { width: 22mm; background: #fff; border-radius: 12px; padding: 6pt; }
+  .contacto h2 { font-size: 15pt; margin-bottom: 4pt; }
+  .contacto p { color: #d9d6e4; margin: 0 0 2pt; }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div class="portada">
+  <div class="espectro"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="portada-cuerpo">
+    <img class="logo" src="img/logo.svg" alt="SpectrumPro">
+    <p class="kicker">Instructivo para el equipo</p>
+    <h1>Cómo usar la <em>plataforma</em> del equipo</h1>
+    <p class="bajada">Guía paso a paso de gestionspectrumpro.cl: asistencia, cumpleaños, fichas, talleres, inventario, citas, posts, tienda, sitio web, Revisteros y Comunidad.</p>
+    <div class="bloques">
+      <span style="background:var(--violeta)"></span><span style="background:var(--azul)"></span><span style="background:var(--verde)"></span>
+      <span style="background:var(--amarillo)"></span><span style="background:var(--rojo)"></span><span style="background:var(--rosa)"></span>
+    </div>
+  </div>
+  <div class="portada-pie">
+    <div><b>SpectrumPro</b><br><span class="lema">Transformando la perspectiva del mundo</span></div>
+    <div style="text-align:right">gestionspectrumpro.cl<br>Diciembre 2026</div>
+  </div>
+</div>
+
+<!-- ÍNDICE -->
+<section>
+  <div class="cab">
+    <p class="num">Contenido</p>
+    <h2>Índice</h2>
+    <p class="bajada">Cada persona ve solo las secciones que su rol permite. Si en tu menú no aparece una sección, es porque tu rol no la usa.</p>
+  </div>
+  <ol class="indice">
+    <li><span class="n">01</span>Primeros pasos: entrar, roles y menú<small>Todo el equipo</small></li>
+    <li><span class="n">02</span>Panel<small>Todo el equipo</small></li>
+    <li><span class="n">03</span>Asistencia<small>Dirección, Terapeutas, Talleristas</small></li>
+    <li><span class="n">04</span>Cumpleaños<small>Todo el equipo</small></li>
+    <li><span class="n">05</span>Fichas del alumnado<small>Dirección, Terapeutas, Talleristas</small></li>
+    <li><span class="n">06</span>Talleres: semestrales, de verano y online<small>Todo el equipo</small></li>
+    <li><span class="n">07</span>Inventario de la productora<small>Todo el equipo</small></li>
+    <li><span class="n">08</span>Citas de Psicología y Mentorías<small>Dirección y Terapeutas</small></li>
+    <li><span class="n">09</span>Posts para Instagram<small>Dirección</small></li>
+    <li><span class="n">10</span>Tienda<small>Dirección y Equipo</small></li>
+    <li><span class="n">11</span>Sitio web<small>Dirección y Equipo</small></li>
+    <li><span class="n">12</span>Revisteros<small>Dirección y Equipo</small></li>
+    <li><span class="n">13</span>Comunidad (boletines)<small>Dirección y Equipo</small></li>
+    <li><span class="n">14</span>Administración<small>Dirección</small></li>
+    <li><span class="n">15</span>Buenas prácticas y ayuda<small>Todo el equipo</small></li>
+  </ol>
+</section>
+
+<!-- 01 PRIMEROS PASOS -->
+<section class="cap">
+  <div class="cab">
+    <p class="num">01 · Primeros pasos</p>
+    <h2>Entrar a la plataforma</h2>
+    <p class="bajada">La plataforma funciona en el navegador del computador o del celular, en <b>gestionspectrumpro.cl</b>. No hay que instalar nada.</p>
+  </div>
+
+  <h3>Tu primera vez: la invitación</h3>
+  <ol class="pasos">
+    <li>Dirección te invita desde <b>Administración</b>. Te llega un correo de SpectrumPro con un enlace.</li>
+    <li>Abre el enlace y <b>crea tu contraseña</b> (mínimo 10 caracteres). Escríbela dos veces y pulsa <span class="pill dark">Guardar y entrar</span>.</li>
+    <li>Desde ahí entras con tu correo y esa contraseña, desde cualquier dispositivo.</li>
+  </ol>
+
+  <h3>Iniciar sesión</h3>
+  <ol class="pasos">
+    <li>Entra a <b>gestionspectrumpro.cl</b>.</li>
+    <li>Escribe tu <b>correo electrónico</b> y tu <b>contraseña</b> (con <i>Mostrar</i> puedes ver lo que escribiste).</li>
+    <li>Pulsa <span class="pill dark">Entrar</span>.</li>
+  </ol>
+  <div class="nota">
+    <b>¿Olvidaste tu contraseña?</b>
+    <p>Pulsa <i>¿Olvidaste tu contraseña?</i>, escribe tu correo y pulsa <b>Enviar enlace</b>. Te llegará un correo para crear una nueva. Si no aparece, revisa la carpeta de spam.</p>
+  </div>
+
+  <h3>Tenerla como app en el celular</h3>
+  <p>La plataforma se puede instalar en la pantalla de inicio del celular o del computador y se abre como una app:</p>
+  <ul>
+    <li><b>iPhone (Safari):</b> botón Compartir → <i>Agregar a pantalla de inicio</i>.</li>
+    <li><b>Android (Chrome):</b> menú ⋮ → <i>Instalar app</i> o <i>Agregar a pantalla principal</i>.</li>
+    <li><b>Computador (Chrome o Edge):</b> ícono de instalar en la barra de direcciones.</li>
+  </ul>
+  <div class="nota warn">
+    <b>Sin internet no se guarda nada</b>
+    <p>Si se corta la conexión, arriba aparece «Sin conexión. Los cambios no se guardarán hasta que vuelva internet». Espera a que vuelva antes de seguir pasando lista o editando.</p>
+  </div>
+</section>
+
+<section class="cap sigue">
+  <div style="break-inside:avoid">
+  <h2 class="sub">Roles: qué ve cada persona</h2>
+  <p>Los permisos los aplica la base de datos: aunque alguien modifique la página en su navegador, no recibe datos que su rol no puede ver.</p>
+  <table>
+    <tr><th style="width:22%">Rol</th><th>Qué ve y qué puede hacer</th></tr>
+    <tr><td><b>Dirección</b></td><td>Todo. Gestiona cuentas, talleres y fichas; ve la auditoría; crea posts.</td></tr>
+    <tr><td><b>Terapeuta</b></td><td>Todo el alumnado, incluidos los datos privados (medicación y observaciones). Crea y edita fichas. Pasa lista en cualquier taller. Ve las citas.</td></tr>
+    <tr><td><b>Tallerista</b></td><td>Solo a quienes están inscritos en sus talleres: contacto, apoyos y alergias. Pasa lista solo en sus talleres. Ve los cumpleaños de todo el alumnado y del equipo.</td></tr>
+    <tr><td><b>Equipo</b></td><td>Gestión, asistentes y productora. No pasa lista ni ve fichas. Ve talleres y cumpleaños, usa el inventario y edita tienda, sitio web, Revisteros y Comunidad.</td></tr>
+  </table>
+  </div>
+
+  <h2 class="sub">El menú</h2>
+  <figure>
+    <img src="img/panel.png" alt="">
+    <figcaption>Menú lateral a la izquierda y Panel a la derecha (vista de Dirección).</figcaption>
+  </figure>
+  <ul>
+    <li><b>Panel</b> (arriba): el resumen del día.</li>
+    <li><b>Gestión</b>: Asistencia, Cumpleaños, Fichas, Talleres semestrales, Talleres de verano, Talleres online, Inventario y Citas.</li>
+    <li><b>Edición</b>: Posts, Tienda, Sitio web, Revisteros y Comunidad.</li>
+    <li><b>Administración</b> (abajo): cuentas y auditoría.</li>
+    <li>La flecha <b>‹</b> junto al logo <b>pliega el menú</b> para dejar más espacio. En el celular el menú pasa a una barra abajo.</li>
+    <li><b>Página principal</b> abre spectrumpro.cl en una pestaña nueva.</li>
+    <li>Abajo están <b>tu nombre</b> (púlsalo para poner tu fecha de nacimiento) y el botón para <b>cerrar sesión</b>.</li>
+  </ul>
+</section>
+
+<!-- 02 PANEL -->
+<section class="cap">
+  <div class="cab">
+    <p class="num">02 · Todo el equipo</p>
+    <h2>Panel</h2>
+    <p class="bajada">Lo primero que ves al entrar: un resumen de lo que pasa hoy.</p>
+  </div>
+  <div class="tarjetas">
+    <div class="tarjeta"><h3><i style="background:var(--violeta)"></i>Cifras del día</h3><p>Jóvenes vigentes, sesiones de taller de hoy, asistencia de los últimos 30 días y cumpleaños del mes.</p></div>
+    <div class="tarjeta"><h3><i style="background:var(--azul)"></i>Sesiones de hoy</h3><p>Los talleres del día, con un botón <b>Pasar lista</b> en cada uno.</p></div>
+    <div class="tarjeta"><h3><i style="background:var(--verde)"></i>Próximos cumpleaños</h3><p>Jóvenes y equipo que cumplen en los próximos 30 días.</p></div>
+    <div class="tarjeta"><h3><i style="background:var(--amarillo)"></i>Asistencia semanal</h3><p>Porcentaje de presentes y retrasos de las últimas semanas.</p></div>
+    <div class="tarjeta"><h3><i style="background:var(--rojo)"></i>Alertas</h3><p>Jóvenes con menos de 75% de asistencia, para hacer seguimiento.</p></div>
+    <div class="tarjeta"><h3><i style="background:var(--rosa)"></i>Inventario y citas</h3><p>Qué aparatos están en uso o sin devolver hoy, y las citas del día (Dirección y Terapeutas).</p></div>
+  </div>
+  <div class="nota ok"><b>Atajo</b><p>El botón <span class="pill dark">Pasar lista de hoy</span>, arriba a la derecha, te lleva directo a Asistencia.</p></div>
+</section>
+
+<!-- 03 ASISTENCIA -->
+<section class="cap">
+  <div class="cab">
+    <p class="num">03 · Dirección, Terapeutas y Talleristas</p>
+    <h2>Asistencia</h2>
+    <p class="bajada">Se pasa lista por sesión de taller. Los talleristas solo ven sus propios talleres.</p>
+  </div>
+  <figure><img src="img/asistencia.png" alt=""><figcaption>Pasar lista: cada joven con sus cuatro estados posibles.</figcaption></figure>
+  <ol class="pasos">
+    <li>Entra a <b>Gestión → Asistencia</b> (o pulsa <b>Pasar lista</b> en el Panel).</li>
+    <li>Revisa la <b>fecha</b> (por defecto, hoy) y elige el <b>taller</b> entre los del día. Si el taller no es de ese día, búscalo en <i>Otro taller</i>.</li>
+    <li>Marca a cada joven: <span class="pill ok">Presente</span> <span class="pill warn">Retraso</span> <span class="pill bad">Ausente</span> <span class="pill info">Justificada</span>. Se guarda solo al tocar.</li>
+    <li>Si vinieron casi todos, usa <b>Marcar pendientes como presentes</b> y luego corrige las excepciones.</li>
+  </ol>
+  <div class="nota bad"><b>Fíjate en las alergias</b><p>Junto al nombre aparecen en rojo las alergias registradas en la ficha (por ejemplo, «Alergia: Frutos secos»).</p></div>
+  <p>La pestaña <b>Resumen mensual</b> muestra, por taller, la asistencia de cada joven durante el mes.</p>
+</section>
+
+<!-- 04 CUMPLEAÑOS -->
+<section class="cap">
+  <div class="cab">
+    <p class="num">04 · Todo el equipo</p>
+    <h2>Cumpleaños</h2>
+    <p class="bajada">Separados en Jóvenes y Profesores: los de hoy, los de los próximos 30 días y un calendario de 12 meses.</p>
+  </div>
+  <figure><img src="img/cumpleanos.png" alt=""><figcaption>Sección Cumpleaños.</figcaption></figure>
+  <ul>
+    <li><b>Añade tu fecha:</b> en la pestaña <i>Profesores</i> pulsa <b>Añadir mi cumpleaños</b>, o pulsa tu nombre al pie del menú.</li>
+    <li><b>Aviso por correo:</b> quien lo tiene activado recibe cada mañana un correo con los cumpleaños de hoy y los de dentro de 3 días. Pídele a Dirección que lo active en tu cuenta.</li>
+  </ul>
+</section>
+
+<!-- 05 FICHAS -->
+<section class="cap">
+  <div class="cab">
+    <p class="num">05 · Dirección, Terapeutas y Talleristas</p>
+    <h2>Fichas del alumnado</h2>
+    <p class="bajada">La ficha de cada joven: datos personales, programa, talleres, familia, apoyos, salud e historial de asistencia.</p>
+  </div>
+  <figure><img src="img/alumnos.png" alt=""><figcaption>Lista de fichas con buscador.</figcaption></figure>
+  <h3>Crear o editar una ficha (Dirección y Terapeutas)</h3>
+  <ol class="pasos">
+    <li>Pulsa <b>+ Nueva ficha</b>, o abre una ficha y pulsa <b>Editar</b>.</li>
+    <li>Completa los bloques: <b>Datos personales</b> (nombre, nombre preferido, pronombres, fecha de nacimiento, RUT), <b>Programa y talleres</b>, <b>Familia y contacto</b> (persona responsable y dos contactos de emergencia), <b>Perfil y apoyos</b> y <b>Datos privados</b>.</li>
+    <li>Los campos con <b>*</b> son obligatorios. Pulsa <span class="pill dark">Guardar ficha</span>.</li>
+  </ol>
+  <table>
+    <tr><th style="width:32%">Bloque</th><th>Quién lo ve</th></tr>
+    <tr><td>Perfil y apoyos (intereses, apoyos que le sirven, alergias)</td><td>Dirección, Terapeutas y los talleristas de ese joven</td></tr>
+    <tr><td>Datos privados (medicación y observaciones)</td><td>Solo Dirección y Terapeutas</td></tr>
+  </table>
+  <div class="nota"><b>Usa el nombre y los pronombres que prefiere</b><p>La plataforma los muestra en la lista de asistencia; así todo el equipo trata a cada joven como quiere ser llamado.</p></div>
+</section>
+
+<!-- 06 TALLERES -->
+<section class="cap">
+  <div class="cab">
+    <p class="num">06 · Todo el equipo</p>
+    <h2>Talleres</h2>
+    <p class="bajada">Tres secciones: <b>semestrales</b>, <b>de verano</b> y <b>online</b>. Todas funcionan igual.</p>
+  </div>
+  <figure><img src="img/talleres.png" alt=""><figcaption>Talleres semestrales agrupados por área.</figcaption></figure>
+  <ul>
+    <li>Los talleres se agrupan por área: FormaPro, Centro de Formación, Mentorías, SpectrumOnline, Terapia Ocupacional y Arte y Apoyo.</li>
+    <li>Cada taller muestra horario, quién está a cargo (con su correo) e inscritos. Al abrirlo hay tres pestañas: <b>Información</b>, <b>Programa</b> (texto y PDF) y <b>Afiches</b> (material promocional).</li>
+    <li><b>Horario para imprimir</b> arma una grilla semanal lista para imprimir, guardar en PDF o descargar para Excel. En verano, el horario va por fechas.</li>
+    <li>En <b>Talleres online</b>, el botón <span class="pill dark">Unirse</span> abre la videollamada. La lista se pasa igual que en los presenciales.</li>
+  </ul>
+  <h3>Crear o editar un taller (Dirección)</h3>
+  <ol class="pasos">
+    <li>Pulsa <b>+ Nuevo taller</b> o <b>Editar</b> en uno existente.</li>
+    <li>Completa nombre, temporada, modalidad, área, color, horario, a cargo y correo, días (o fechas en verano) y enlace si es online.</li>
+    <li>Marca las <b>cuentas que pueden pasar lista</b>, pega el programa y sube el PDF y los afiches (hasta 10 MB cada uno).</li>
+    <li>Usa las flechas <b>↑ ↓</b> para cambiar el orden dentro de cada área.</li>
+  </ol>
+</section>
+
+<!-- 07 INVENTARIO -->
+<section class="cap">
+  <div class="cab">
+    <p class="num">07 · Todo el equipo</p>
+    <h2>Inventario</h2>
+    <p class="bajada">Qué aparato de la productora está libre, quién lo tiene y para cuándo está reservado.</p>
+  </div>
+  <figure><img src="img/inventario.png" alt=""><figcaption>Cifras de hoy, lo que tienes a tu nombre y la lista de equipos.</figcaption></figure>
+  <table>
+    <tr><th style="width:24%">Estado</th><th>Qué significa</th></tr>
+    <tr><td><span class="pill ok">Disponible</span></td><td>Libre para usar o reservar.</td></tr>
+    <tr><td><span class="pill warn">En uso</span></td><td>Alguien lo tiene: se ve quién, para qué y hasta cuándo.</td></tr>
+    <tr><td><span class="pill bad">Sin devolver</span></td><td>Pasó la hora de devolución y sigue contando como ocupado.</td></tr>
+    <tr><td><span class="pill">En reparación</span></td><td>Nadie lo puede reservar hasta que Dirección o Equipo lo habiliten.</td></tr>
+  </table>
+</section>
+<section class="cap sigue">
+  <div class="dos">
+    <div>
+      <h3>Usar un aparato ahora</h3>
+      <ol class="pasos">
+        <li>Busca el aparato (por tipo, estado o nombre).</li>
+        <li>Pulsa <b>Lo ocupo ahora</b> e indica hasta qué hora y para qué.</li>
+      </ol>
+      <h3>Reservar para otro día</h3>
+      <ol class="pasos">
+        <li>Pulsa <span class="pill dark">Reservar</span>.</li>
+        <li>Elige uno o varios aparatos (por ejemplo, cámara, trípode y micrófono para un rodaje).</li>
+        <li>Indica desde y hasta qué fecha y hora, y el motivo.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Devolver</h3>
+      <ol class="pasos">
+        <li>En <b>Lo que tienes tú</b>, pulsa <b>Lo devolví</b>.</li>
+        <li>Deja una nota si sirve («la batería quedó al 20%»).</li>
+        <li>Si algo falla o falta, marca <b>Tiene una falla o le falta algo</b>: el aviso queda en la tarjeta del aparato.</li>
+      </ol>
+      <h3>Otras pestañas</h3>
+      <p><b>Calendario:</b> las reservas semana a semana; el «+» de un día libre abre una reserva. <b>Historial:</b> el último año de usos, descargable en CSV.</p>
+    </div>
+  </div>
+  <div class="nota warn"><b>Devuelve siempre en la plataforma</b><p>Aunque entregues el aparato antes de la hora, pulsa <b>Lo devolví</b> para que quede disponible para el resto. Cada quien reserva a su propio nombre; Dirección y Equipo también agregan, editan y quitan aparatos.</p></div>
+</section>
+
+<!-- 08 CITAS -->
+<section class="cap">
+  <div class="cab">
+    <p class="num">08 · Dirección y Terapeutas</p>
+    <h2>Citas</h2>
+    <p class="bajada">Las horas que las familias reservan en el sitio para Psicología y Mentorías (Dibujo, Videojuegos, Edición).</p>
+  </div>
+  <figure><img src="img/citas.png" alt=""><figcaption>Citas: Próximas, Por marcar e Historial.</figcaption></figure>
+  <ul>
+    <li><b>Próximas</b>, <b>Por marcar</b> (horas pasadas que siguen como «Reservada») e <b>Historial</b> (últimos 6 meses). Se filtran por servicio y se buscan por familia, joven, correo o teléfono.</li>
+    <li>Cambia el estado de cada hora: <span class="pill info">Reservada</span> <span class="pill ok">Realizada</span> <span class="pill warn">No asistió</span> <span class="pill bad">Cancelada</span>.</li>
+    <li>Al tocar una cita ves los datos de la familia (correo, WhatsApp, motivo) y todas las horas de esa reserva.</li>
+  </ul>
+  <div class="nota bad"><b>Cancelar no avisa a la familia</b><p>Cancelar libera la hora en la agenda del sitio, pero no envía ningún aviso. Contacta a la familia por WhatsApp o correo.</p></div>
+</section>
+
+<!-- 09 POSTS -->
+<section class="cap">
+  <div class="cab">
+    <p class="num">09 · Dirección</p>
+    <h2>Posts para Instagram</h2>
+    <p class="bajada">Un estudio para crear posts con la gráfica de la marca, listos para publicar.</p>
+  </div>
+  <figure><img src="img/posts.png" alt=""><figcaption>Vista previa a la izquierda y opciones de la lámina a la derecha.</figcaption></figure>
+  <ol class="pasos">
+    <li>Escribe el <b>nombre del post</b> y elige el <b>formato</b>: vertical 4:5, cuadrado o reel/historia 9:16.</li>
+    <li>Elige la <b>plantilla</b> de cada lámina: Título grande, Foto con etiquetas, Foto con ficha, Foto y bloque de color, Presentación del equipo, Frases y testimonios, Texto y foto, Foto con titulares o Video (reel).</li>
+    <li>Escribe los textos, sube fotos (con zoom y posición) y elige fondo, color de texto y logo.</li>
+    <li>Agrega láminas con <b>+</b> para hacer un carrusel (hasta 20).</li>
+    <li>Pulsa <b>Descargar lámina</b> (PNG a tamaño real) o todo en ZIP. En el celular, <b>Compartir…</b> lo manda directo a Instagram.</li>
+    <li><b>Guardar</b> lo deja en <i>Guardados</i> para reutilizarlo.</li>
+  </ol>
+  <div class="nota"><b>Reels</b><p>Sube un video (hasta 50 MB), elige el tramo con Inicio y Fin (máximo 3 minutos) y pulsa <b>Descargar video</b>. La grabación tarda lo mismo que el tramo: deja la pestaña abierta y a la vista.</p></div>
+</section>
+
+<!-- 10 TIENDA -->
+<section class="cap">
+  <div class="cab">
+    <p class="num">10 · Dirección y Equipo</p>
+    <h2>Tienda</h2>
+    <p class="bajada">Los productos de spectrumpro.cl/tienda. Los cambios se ven al instante en la tienda.</p>
+  </div>
+  <figure><img src="img/tienda.png" alt=""><figcaption>Productos de la tienda.</figcaption></figure>
+  <ul>
+    <li>De cada producto se edita: nombre, foto, tipo (Ropa, Accesorios, Papelería), precio, tallas o colores, descripción y orden.</li>
+    <li><b>Agotado</b> lo muestra sin stock; desmarcar <b>Mostrar en la tienda</b> lo oculta.</li>
+    <li>También se editan el WhatsApp, Instagram, forma de pago y entrega. Las fotos se reducen solas antes de subirlas.</li>
+  </ul>
+</section>
+
+<!-- 11 SITIO WEB -->
+<section class="cap">
+  <div class="cab">
+    <p class="num">11 · Dirección y Equipo</p>
+    <h2>Sitio web</h2>
+    <p class="bajada">Todo spectrumpro.cl se edita desde aquí: textos, botones, imágenes, listas, Google y el aviso superior.</p>
+  </div>
+  <figure><img src="img/sitio.png" alt=""><figcaption>Pestañas del editor, páginas del sitio y buscador.</figcaption></figure>
+  <table>
+    <tr><th style="width:26%">Pestaña</th><th>Qué se edita</th></tr>
+    <tr><td><b>Páginas</b></td><td>Cada título, párrafo, botón e imagen de cada página y del pie; título y descripción para Google; interruptor <i>Mostrar esta sección</i>. El buscador encuentra cualquier texto.</td></tr>
+    <tr><td><b>Contacto y enlaces</b></td><td>Dirección, WhatsApp, correo, redes y formulario de inscripción. Un enlace vacío oculta su ícono.</td></tr>
+    <tr><td><b>Aviso</b></td><td>La franja de color arriba de todas las páginas (inscripciones, una muestra, un cambio de horario).</td></tr>
+    <tr><td><b>Listas</b></td><td>Equipo, Valores, Talleres, Talleres de verano, Cine Club, Módulos FormaPro, Mentorías, Producciones, Clientes, etc. Cada elemento se crea, duplica, oculta (ojo), elimina y ordena con ↑ ↓.</td></tr>
+    <tr><td><b>Copia de seguridad</b></td><td>Descarga todo el contenido y muestra los últimos textos editados.</td></tr>
+  </table>
+</section>
+<section class="cap sigue">
+  <h3>Cómo editar y publicar</h3>
+  <ol class="pasos">
+    <li>Pulsa <b>Vista previa en vivo</b> para ver el sitio al lado (en tamaño computador o celular).</li>
+    <li>Elige la página y cambia el texto. Al entrar a un campo, la vista previa salta a ese texto y lo marca.</li>
+    <li>Los cambios quedan como <b>borrador</b> («Sin guardar»): no se pierden al cambiar de pestaña.</li>
+    <li>Cuando todo esté listo, usa la <b>barra de abajo</b> para <b>publicar todos los cambios juntos</b> (o descartarlos).</li>
+  </ol>
+  <div class="nota"><b>¿Te equivocaste?</b><p>Cada campo tiene <b>Restaurar original</b>, que lo devuelve al texto inicial. Para resaltar una frase en color, enciérrala entre asteriscos: <code>*a tu medida*</code>.</p></div>
+  <div class="nota warn"><b>Antes de publicar</b><p>La plataforma revisa que WhatsApp tenga código de país, que los enlaces empiecen con https:// (o una página del sitio, como /formacion) y que los asteriscos estén cerrados. Google puede tardar días en mostrar un título nuevo.</p></div>
+</section>
+
+<!-- 12 REVISTEROS -->
+<section class="cap">
+  <div class="cab">
+    <p class="num">12 · Dirección y Equipo</p>
+    <h2>Revisteros</h2>
+    <p class="bajada">La revista audiovisual juvenil de spectrumpro.cl/revisteros, tomo por tomo.</p>
+  </div>
+  <figure><img src="img/revisteros.png" alt=""><figcaption>Editor de Revisteros.</figcaption></figure>
+  <ol class="pasos">
+    <li>Elige el <b>tomo</b> (o crea uno con <b>+ Nuevo tomo</b>, que puede copiar secciones, autores y juegos del último).</li>
+    <li>Edita sus pestañas: <b>Portada</b>, <b>Editorial</b>, <b>Secciones</b>, <b>Autores</b>, <b>Artículos</b> y <b>Juegos</b>.</li>
+    <li>Los artículos se arman por bloques: párrafo, subtítulo, imagen con pie, video de YouTube, dato, lista y enlace. Si pegas un texto con líneas en blanco, se separa solo en párrafos.</li>
+    <li>Revisa con <b>Vista previa en vivo</b> y pulsa <b>Guardar y publicar</b>.</li>
+  </ol>
+  <div class="nota"><b>Tomos nuevos</b><p>Un tomo nuevo queda oculto hasta marcar <b>Mostrar en el sitio</b>. Los números de página se calculan solos.</p></div>
+</section>
+
+<!-- 13 COMUNIDAD -->
+<section class="cap">
+  <div class="cab">
+    <p class="num">13 · Dirección y Equipo</p>
+    <h2>Comunidad</h2>
+    <p class="bajada">Boletines por correo para quienes se suscriben en spectrumpro.cl/comunidad.</p>
+  </div>
+  <figure><img src="img/comunidad.png" alt=""><figcaption>Boletines, suscriptores y comentarios.</figcaption></figure>
+  <h3>Enviar un boletín</h3>
+  <ol class="pasos">
+    <li>Escribe título, resumen, texto, imagen y botón. La vista previa muestra cómo llegará el correo.</li>
+    <li>Pulsa <b>Enviarme una prueba</b> y revísala en tu correo.</li>
+    <li>Pulsa <b>Enviar a N personas</b>. Si marcas <b>Publicarlo en la página Comunidad</b>, aparece en «Boletines anteriores».</li>
+    <li>Si el envío se corta, el boletín queda «Enviando…»: pulsa <b>Continuar envío</b> (no repite correos).</li>
+  </ol>
+  <ul>
+    <li><b>Suscriptores:</b> confirmados, sin confirmar y de baja; <i>Dar de baja</i>, <i>Eliminar</i> y <i>Descargar CSV</i>.</li>
+    <li><b>Comentarios:</b> todos llegan por revisar. Se aprueban, se dejan sin publicar, se responden (como «SpectrumPro») o se eliminan.</li>
+  </ul>
+  <div class="nota warn"><b>Un envío no se puede deshacer</b><p>Revisa siempre la prueba antes de enviar a toda la lista.</p></div>
+</section>
+
+<!-- 14 ADMINISTRACIÓN -->
+<section class="cap">
+  <div class="cab">
+    <p class="num">14 · Dirección</p>
+    <h2>Administración</h2>
+    <p class="bajada">Cuentas del equipo, auditoría de cambios y exportación de datos.</p>
+  </div>
+  <figure><img src="img/administracion.png" alt=""><figcaption>Cuentas del equipo.</figcaption></figure>
+  <ul>
+    <li><b>Cuentas del equipo:</b> <b>+ Invitar persona</b> con nombre, correo, rol, fecha de nacimiento (opcional) y, para talleristas, los <b>talleres a su cargo</b>. Le llega un correo para crear su contraseña y entrar.</li>
+    <li><b>Editar una cuenta:</b> cambiar rol o talleres, activar el <b>aviso de cumpleaños por correo</b>, desmarcar <b>Cuenta activa</b> cuando alguien deja el equipo, o <b>Eliminar cuenta</b>.</li>
+    <li><b>Auditoría:</b> los últimos 200 cambios (quién, qué y cuándo), con buscador.</li>
+    <li><b>Exportar datos:</b> descarga en CSV para Excel.</li>
+  </ul>
+</section>
+
+<!-- 15 BUENAS PRÁCTICAS -->
+<section class="cap">
+  <div class="cab">
+    <p class="num">15 · Todo el equipo</p>
+    <h2>Buenas prácticas y ayuda</h2>
+  </div>
+  <div class="tarjetas">
+    <div class="tarjeta"><h3><i style="background:var(--violeta)"></i>Cuida los datos</h3><p>Las fichas tienen información sensible de jóvenes y familias. No hagas capturas ni compartas datos fuera de la plataforma.</p></div>
+    <div class="tarjeta"><h3><i style="background:var(--azul)"></i>Tu cuenta es personal</h3><p>No compartas tu contraseña. Cierra sesión si usas un computador que no es tuyo.</p></div>
+    <div class="tarjeta"><h3><i style="background:var(--verde)"></i>Pasa lista el mismo día</h3><p>Así el Panel y las alertas de asistencia reflejan la realidad.</p></div>
+    <div class="tarjeta"><h3><i style="background:var(--amarillo)"></i>Devuelve los equipos</h3><p>Marca <b>Lo devolví</b> y avisa las fallas para que nadie se lleve un aparato con problemas.</p></div>
+    <div class="tarjeta"><h3><i style="background:var(--rojo)"></i>Revisa antes de publicar</h3><p>Sitio, tienda, revista y boletines son públicos: usa la vista previa o la prueba antes.</p></div>
+    <div class="tarjeta"><h3><i style="background:var(--rosa)"></i>Todo queda registrado</h3><p>Cada cambio queda en la auditoría con nombre y fecha.</p></div>
+  </div>
+
+  <h3>Problemas frecuentes</h3>
+  <table>
+    <tr><th style="width:38%">Si te pasa esto…</th><th>Haz esto</th></tr>
+    <tr><td>No me llegó el correo de invitación o de recuperación</td><td>Revisa spam y promociones. Si no está, pide a Dirección que te reenvíe la invitación.</td></tr>
+    <tr><td>No veo una sección del menú</td><td>Tu rol no la usa. Si la necesitas, pídele a Dirección que revise tu rol.</td></tr>
+    <tr><td>No veo a un joven o un taller</td><td>Si eres tallerista, solo ves tus talleres. Pide a Dirección que te asigne al taller.</td></tr>
+    <tr><td>La pantalla se queda en «Preparando la plataforma…»</td><td>Revisa tu conexión y pulsa <b>Reintentar</b> o recarga la página.</td></tr>
+    <tr><td>Aparece «Sin conexión»</td><td>Espera a que vuelva internet antes de seguir; lo hecho sin conexión no se guarda.</td></tr>
+  </table>
+
+  <div class="contacto">
+    <img src="img/logo.svg" alt="">
+    <div>
+      <h2>¿Dudas? Escríbenos</h2>
+      <p>administracion@spectrumpro.cl · WhatsApp +56 9 9638 9673</p>
+      <p>Doctor Roberto del Río 1137, Providencia · spectrumpro.cl</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
