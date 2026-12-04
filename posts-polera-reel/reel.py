@@ -1,7 +1,7 @@
 # Reel de poleras SpectrumPro: la polera cambia de color al ritmo de la música (120 BPM, un cambio por beat).
-# Uso: python3 reel.py <foto-polera.jpg> <mascara.png> <logo-color.png> <capas-texto-dir> <salida-frames-dir>
+# Uso: python3 reel.py <foto-polera.jpg> <mascara.png> <logo-una-tinta.png> <capas-texto-dir> <salida-frames-dir> <icono-color.png>
 import sys, os, numpy as np, cv2
-foto, mascara, logo_p, textos, out = sys.argv[1:6]
+foto, mascara, logo_p, textos, out, icono_p = sys.argv[1:7]
 W, H, FPS = 1080, 1920, 30
 img = cv2.imread(foto).astype(np.float32)
 m = cv2.imread(mascara, 0).astype(np.float32) / 255
@@ -17,9 +17,21 @@ lg = cv2.imread(logo_p, cv2.IMREAD_UNCHANGED); la = lg[..., 3].astype(np.float32
 ys, xs = np.where(la > 0); la = la[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
 def logo_a(ancho):
     k = ancho / la.shape[1]; return cv2.resize(la, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
-A_FRENTE = logo_a(360); A_ESPALDA = logo_a(600)
+A_FRENTE = logo_a(360)
+# logo a color (cierre: polera blanca como en la tienda): colores del ícono, recortados con la forma nítida del logo
+def logo_color(ancho):
+    a = logo_a(ancho); ic = cv2.imread(icono_p).astype(np.float32)
+    tinta = (255 - ic.min(2)) > 60; ys, xs = np.where(tinta)
+    ic = ic[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; t = tinta[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    # extiende cada color hacia afuera para que el borde del logo no tome el blanco del fondo
+    for _ in range(12):
+        d = cv2.dilate(ic * t[..., None], np.ones((3, 3))); dt = cv2.dilate(t.astype(np.uint8), np.ones((3, 3))) > 0
+        ic = np.where(t[..., None], ic, d); t = dt
+    col = cv2.resize(ic, (a.shape[1], a.shape[0]), interpolation=cv2.INTER_CUBIC)
+    return a, col
+A_COLOR, C_COLOR = logo_color(400)
 def hexbgr(h): h = h.lstrip('#'); return np.array([int(h[4:6], 16), int(h[2:4], 16), int(h[0:2], 16)], np.float32)
-def polera(color, fondo, espalda=False):
+def polera(color, fondo, espalda=False):  # espalda=True: cierre con el logo a color
     c = hexbgr(color); f = hexbgr(fondo)
     shirt = c * sh[..., None] + det[..., None] * (90 if c.mean() < 90 else 160)
     if color == '#ffffff': shirt = img.copy()
@@ -27,15 +39,16 @@ def polera(color, fondo, espalda=False):
     fr = shirt * m[..., None] + bg * (1 - m[..., None])
     # estampado de una tinta con el sombreado de la tela: blanco, o negro sobre poleras claras
     tinta = np.array([30, 28, 28], np.float32) if (0.114 * c[0] + 0.587 * c[1] + 0.299 * c[2]) > 190 else np.array([246, 246, 246], np.float32)
-    a = A_ESPALDA if espalda else A_FRENTE; hh, ww = a.shape
-    x = W // 2 - ww // 2 + (0 if espalda else 48); y = 700 if espalda else 640
+    a = A_COLOR if espalda else A_FRENTE; hh, ww = a.shape
+    if espalda: tinta = C_COLOR
+    x = W // 2 - ww // 2 + 48 - (20 if espalda else 0); y = 630
     sl = (slice(y, y + hh), slice(x, x + ww)); s2 = np.clip(sh[sl], .55, 1.05)[..., None] ** .7
     fr[sl] = fr[sl] * (1 - a[..., None] * .96) + tinta * s2 * a[..., None] * .96
     return np.clip(fr, 0, 255)
 # colores de polera y fondo pastel
 COLORES = [('#1d1d22', '#ffe9c7'), ('#e8363f', '#fdf3c4'), ('#635cc7', '#fde0e2'), ('#00bc70', '#e7e4fd'),
            ('#31b4e7', '#fbe2f4'), ('#e65ebe', '#d5f4e6'), ('#fadd41', '#e7e4fd'), ('#9a9ca3', '#fde0e2'),
-           ('#ffffff', '#dbf1fb'), ('#1d1d22', '#fadd41', True)]
+           ('#ffffff', '#dbf1fb'), ('#ffffff', '#fadd41', True)]
 cache = {}
 def get(i):
     if i not in cache: cache[i] = polera(*COLORES[i])
