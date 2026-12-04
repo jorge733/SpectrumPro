@@ -109,7 +109,8 @@
    "nombre": "Joaquín Merino",
    "imagen": "/revisteros/img/autor-joaquin-merino.webp",
    "w": 420,
-   "h": 525
+   "h": 525,
+   "video": "/revisteros/video/joaquin-merino.mp4"
   },
   {
    "id": "santiago-mora",
