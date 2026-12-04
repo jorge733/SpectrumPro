@@ -19,8 +19,8 @@ const capas = {
   'intro-amar': placa(1430, 'Nuevas poleras', '', 'amar'),
   'colores-azul': placa(1430, 'Elige tu color', '', 'azul'),
   'colores-amar': placa(1430, 'Elige tu color', '', 'amar'),
-  'final-azul': placa(1430, 'Poleras SpectrumPro', 'spectrumpro.cl/tienda', 'azul'),
-  'final-amar': placa(1430, 'Poleras SpectrumPro', 'spectrumpro.cl/tienda', 'amar'),
+  'final-azul': placa(1430, 'Poleras SpectrumPro', '', 'azul'),
+  'final-amar': placa(1430, 'Poleras SpectrumPro', '', 'amar'),
 };
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
