@@ -33,6 +33,22 @@
     });
   }
 
+  /* ---------- Video del autor: se reproduce dentro de su foto ---------- */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('.rv-autor-video');
+    if (!a || a.classList.contains('reproduciendo')) return;
+    e.preventDefault();
+    const v = document.createElement('video');
+    v.src = a.getAttribute('href');
+    v.poster = a.dataset.poster || '';
+    v.controls = true; v.playsInline = true; v.autoplay = true;
+    v.setAttribute('aria-label', a.getAttribute('aria-label') || 'Video');
+    a.classList.add('reproduciendo');
+    a.removeAttribute('href');
+    a.replaceChildren(v);
+    v.play().catch(() => {});
+  });
+
   /* ---------- Contenido de la plataforma ---------- */
   const R = window.Revista;
   const ruta = R && R.leerRuta(location.pathname);

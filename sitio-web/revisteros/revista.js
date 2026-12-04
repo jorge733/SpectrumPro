@@ -188,7 +188,7 @@ function paginaArticulo(T, slug) {
 <section class="banda papel-2 rv-fin">
   <div class="wrap">
     <div class="rv-autor">
-      <img src="${esc(p.imagen)}" alt="${p.imagen === AVE ? 'Ilustración del pájaro de SpectrumPro' : 'Foto de ' + esc(p.nombre)}"${p.w ? ` width="${p.w}" height="${p.h}"` : ''} loading="lazy">
+      ${fotoAutor(p)}
       <div>
         <p class="eyebrow">Escrito por</p>
         <h2 class="titulo-seccion">${esc(p.nombre)}</h2>
@@ -208,6 +208,14 @@ function paginaArticulo(T, slug) {
 `;
   return { titulo: `${a.titulo} · Revisteros Tomo ${T.tomo} · SpectrumPro`, descripcion: desc, ruta: a.ruta, imagen, tipo: 'article', ld,
     clase: 'p-revisteros rv-pag-articulo', estilo: `--kk:${sec.color};--k:${sec.suave}`, main };
+}
+
+// Foto del autor al final del artículo. Si la persona tiene video («video» en sus datos), la foto lleva
+// un botón de reproducir y el video se ve dentro del mismo marco (revisteros.js); sin JS, el enlace lo abre.
+function fotoAutor(p) {
+  const foto = `<img src="${esc(p.imagen)}" alt="${p.imagen === AVE ? 'Ilustración del pájaro de SpectrumPro' : 'Foto de ' + esc(p.nombre)}"${p.w ? ` width="${p.w}" height="${p.h}"` : ''} loading="lazy">`;
+  if (!p.video) return foto;
+  return `<a class="rv-autor-video" href="${esc(p.video)}" data-poster="${esc(p.imagen)}" aria-label="Ver el video de ${esc(p.nombre)}">${foto}<span class="rv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rv-video-etq">Mira su video</span></a>`;
 }
 
 /* ---------- El tomo ---------- */

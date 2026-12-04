@@ -207,6 +207,17 @@ a.rv-tapa:hover, a.rv-tapa:focus-visible { rotate: -1.5deg; translate: 0 -6px; b
 .rv-autor { display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; max-width: 980px; }
 .rv-autor img { width: clamp(150px, 18vw, 230px); height: auto; border-radius: 26px; border: 3px solid var(--tinta); box-shadow: 8px 8px 0 var(--kk); rotate: -4deg; background: #000; }
 .rv-autor .titulo-seccion { font-size: clamp(32px, 4.4vw, 56px); }
+.rv-autor-video { position: relative; display: block; width: clamp(150px, 18vw, 230px); border-radius: 26px; border: 3px solid var(--tinta); box-shadow: 8px 8px 0 var(--kk); rotate: -4deg; background: #000; overflow: hidden; color: #fff; text-decoration: none; transition: rotate .3s var(--ease); }
+.rv-autor-video:hover, .rv-autor-video:focus-visible { rotate: -1deg; }
+.rv-autor .rv-autor-video img { display: block; width: 100%; border: 0; border-radius: 0; box-shadow: none; rotate: 0deg; }
+.rv-autor-video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(0,0,0,.6)); pointer-events: none; }
+.rv-play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; display: grid; place-items: center; border-radius: 50%; background: var(--kk); border: 3px solid var(--tinta); box-shadow: 3px 3px 0 var(--tinta); z-index: 1; transition: scale .3s var(--ease); }
+.rv-play svg { width: 26px; height: 26px; fill: var(--tinta); margin-left: 3px; }
+.rv-autor-video:hover .rv-play { scale: 1.1; }
+.rv-video-etq { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-weight: 700; font-size: 14px; z-index: 1; }
+.rv-autor-video.reproduciendo { rotate: 0deg; cursor: default; }
+.rv-autor-video.reproduciendo::after { display: none; }
+.rv-autor-video video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: contain; background: #000; }
 .rv-otros { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; }
 .rv-otros a { font-size: 17px; }
 .rv-pasos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-block: clamp(48px, 6vw, 72px); }
