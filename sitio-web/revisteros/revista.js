@@ -10,6 +10,9 @@
 const DOMINIO = 'https://spectrumpro.cl';
 const AVE = '/revisteros/img/pajaro-revisteros.webp';
 const COLORES = ['var(--c5)', 'var(--c4)', 'var(--c3)', 'var(--c2)', 'var(--c1)', 'var(--c6)'];
+// La frase del editorial va destacada (subrayada con el color de la portada) en el tomo, el revistero y el editorial.
+const lema = (T, etiqueta = 'p', clase = '') => T.editorial && T.editorial.titulo
+  ? `<${etiqueta} class="rv-lema${clase ? ' ' + clase : ''}" style="--tapa:${esc(T.portada.color || '#fadd41')}"><mark>${esc(T.editorial.titulo)}</mark></${etiqueta}>` : '';
 const SUAVES = ['var(--p5)', 'var(--p4)', 'var(--p3)', 'var(--p2)', 'var(--p1)', 'var(--p6)'];
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -265,7 +268,8 @@ function paginaTomo(T, tomos) {
       <div class="rv-tomo-info">
         <p class="eyebrow">Revista audiovisual juvenil · ${esc(T.anio)}</p>
         <h1>Revisteros <span>Tomo ${T.tomo}</span></h1>
-        ${E.titulo ? `<p class="intro">${esc(E.titulo)}. Una revista escrita por jóvenes de SpectrumPro.</p>` : ''}
+        ${lema(T)}
+        <p class="intro">Una revista escrita por jóvenes de SpectrumPro.</p>
         <ul class="rv-cifras" role="list"><li><b>${A.length}</b> artículos</li><li><b>${T.secs.length}</b> secciones</li><li><b>${T.autores.length}</b> autores</li><li><b>${T.paginas}</b> páginas</li></ul>
         <div class="acciones">${primero ? `<a class="btn oscuro" href="${primero.ruta}">Empezar a leer <span class="flecha" aria-hidden="true">→</span></a>` : ''}<a class="btn borde" href="#sumario">Ver el sumario</a></div>
       </div>
@@ -294,7 +298,7 @@ function paginaTomo(T, tomos) {
     <div class="dos-col">
     <div>
       <p class="eyebrow">Editorial</p>
-      <h2 class="titulo-seccion">${esc(tituloEd)}</h2>
+      ${E.titulo ? lema(T, 'h2', 'titulo-seccion') : '<h2 class="titulo-seccion">Editorial</h2>'}
       ${img({ ...E.imagen, alt: (E.imagen && E.imagen.alt) || 'Collage de fotos del equipo de SpectrumPro' }, ' class="rv-foto-editorial"')}
     </div>
     <div class="parrafos intro rv-editorial">
@@ -375,7 +379,7 @@ ${T ? `
       <div class="rv-ultimo-info">
         <p class="eyebrow">Último número · ${esc(T.anio)}</p>
         <h2 class="titulo-seccion">Tomo ${T.tomo}</h2>
-        ${T.editorial.titulo ? `<p class="intro">${esc(T.editorial.titulo)}.</p>` : ''}
+        ${lema(T)}
         <p class="rv-ultimo-sub">En este tomo</p>
         <ul class="rv-ultimo-secs" role="list">
           ${T.secs.map(s => `<li style="--kc:${s.color}"><a href="${T.ruta}#${esc(s.id)}"><span>${dos(s.n)}</span><b>${esc(s.titulo)}</b><small>${s.articulos.length} · pág. ${dos(s.pag)}</small></a></li>`).join('\n          ')}

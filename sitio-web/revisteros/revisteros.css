@@ -249,3 +249,9 @@ a.rv-tapa:hover, a.rv-tapa:focus-visible { rotate: -1.5deg; translate: 0 -6px; b
   .rv-galeria.dos { grid-template-columns: 1fr; }
   .rv-tomo-caja .rv-tapa, .rv-ultimo .rv-tapa { width: min(100%, 340px); }
 }
+
+/* Frase del editorial destacada (lema de cada tomo): subrayador con el color de la portada. */
+.rv-lema { margin: 14px 0 18px; font-family: "Archivo Black", sans-serif; font-size: clamp(1.25rem, 2.4vw, 1.65rem); line-height: 1.35; letter-spacing: -.01em; color: #17151f; max-width: 34ch; }
+.rv-lema mark { color: inherit; background: linear-gradient(transparent 12%, var(--tapa, #fadd41) 12%, var(--tapa, #fadd41) 92%, transparent 92%); padding: 0 .2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+h2.rv-lema.titulo-seccion { font-size: clamp(1.6rem, 3.4vw, 2.4rem); max-width: 20ch; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rv-lema { color: inherit; } :root:not([data-theme="light"]) .rv-lema mark { color: #17151f; } }
