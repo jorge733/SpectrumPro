@@ -1,0 +1,3857 @@
+{
+ "tomo": 3,
+ "anio": "2026",
+ "portada": {
+  "color": "#31b4e7",
+  "imagen": {
+   "src": "/revisteros/img/tomo-3/portada-equipo.webp",
+   "w": 900,
+   "h": 1074
+  },
+  "llamados": [
+   {
+    "slug": "hayao-miyazaki",
+    "linea": "Hayao Miyazaki"
+   },
+   {
+    "slug": "michael",
+    "linea": "Michael, en el cine"
+   },
+   {
+    "slug": "halo",
+    "linea": "Halo: historia e impacto"
+   }
+  ]
+ },
+ "editorial": {
+  "titulo": "Nos encontramos en cada página… y ahora también en cada interacción",
+  "parrafos": [
+   "Nuestra revista sigue creciendo y, en este nuevo tomo, los invitamos a habitarla de otra manera: ampliando su experiencia como lectores, navegando, interactuando y descubriendo el mundo audiovisual en un nuevo formato, sin perder nuestra esencia de siempre: compartir, imaginar y reflexionar en comunidad.",
+   "Seguimos siendo un proyecto dedicado al análisis y a la crítica de contenidos audiovisuales —cine, series, documentales, juegos, entre otros—. Combinamos una opinión informada con una mirada creativa, buscando generar conversaciones en torno a las narrativas, estilos y mensajes que dan forma a la cultura audiovisual contemporánea. A través de reseñas, ensayos y recomendaciones, queremos ser un espacio cercano y accesible, tanto para quienes disfrutan ver y comentar, como para quienes buscan una reflexión más profunda sobre lo que ven.",
+   "Gracias por ser parte de este viaje que sigue transformándose. Nos encontramos en cada página… y ahora también en cada interacción.",
+   "Ilustraciones: Nico y Bruno. Edición y revisión: Nicolás Echavarría y Gabriela Banderas."
+  ],
+  "firma": "Equipo Revisteros",
+  "imagen": {
+   "src": "/revisteros/img/tomo-3/editorial-equipo.webp",
+   "w": 900,
+   "h": 1364
+  }
+ },
+ "secciones": [
+  {
+   "id": "documentales",
+   "titulo": "Documentales y making of",
+   "texto": "",
+   "collage": {
+    "src": "/revisteros/img/tomo-3/seccion-documentales.webp",
+    "w": 900,
+    "h": 900
+   }
+  },
+  {
+   "id": "musica",
+   "titulo": "Música y mundos sonoros",
+   "texto": "",
+   "collage": {
+    "src": "/revisteros/img/tomo-3/seccion-musica.webp",
+    "w": 900,
+    "h": 911
+   }
+  },
+  {
+   "id": "redes",
+   "titulo": "Camino hacia las redes sociales",
+   "texto": "",
+   "collage": {
+    "src": "/revisteros/img/tomo-3/seccion-redes.webp",
+    "w": 900,
+    "h": 914
+   }
+  },
+  {
+   "id": "comics",
+   "titulo": "Tiras cómicas y superhéroes",
+   "texto": "",
+   "collage": {
+    "src": "/revisteros/img/tomo-3/seccion-comics.webp",
+    "w": 900,
+    "h": 900
+   }
+  },
+  {
+   "id": "peliculas",
+   "titulo": "Películas y directores",
+   "texto": "Comentarios cinematográficos: películas que vimos y directores que admiramos.",
+   "collage": {
+    "src": "/revisteros/img/tomo-3/seccion-peliculas.webp",
+    "w": 900,
+    "h": 900
+   }
+  },
+  {
+   "id": "personajes",
+   "titulo": "Grandes personajes de todos los tiempos",
+   "texto": "",
+   "collage": {
+    "src": "/revisteros/img/tomo-3/seccion-personajes.webp",
+    "w": 900,
+    "h": 917
+   }
+  },
+  {
+   "id": "actividades",
+   "titulo": "Microcine SpectrumPro en Lollapalooza",
+   "texto": "",
+   "collage": {
+    "src": "/revisteros/img/tomo-3/seccion-actividades.webp",
+    "w": 900,
+    "h": 659
+   }
+  },
+  {
+   "id": "creaciones",
+   "titulo": "Nuestras creaciones",
+   "texto": "",
+   "collage": {
+    "src": "/revisteros/img/tomo-3/seccion-creaciones.webp",
+    "w": 900,
+    "h": 753
+   }
+  },
+  {
+   "id": "caricaturas",
+   "titulo": "Caricaturas desde los años 80",
+   "texto": "",
+   "collage": {
+    "src": "/revisteros/img/tomo-3/seccion-caricaturas.webp",
+    "w": 900,
+    "h": 759
+   }
+  },
+  {
+   "id": "reportajes",
+   "titulo": "Reportajes",
+   "texto": "",
+   "collage": {
+    "src": "/revisteros/img/tomo-3/seccion-reportajes.webp",
+    "w": 900,
+    "h": 659
+   }
+  }
+ ],
+ "autores": [
+  {
+   "id": "francisco-canales",
+   "nombre": "Francisco Canales",
+   "imagen": "/revisteros/img/autor-francisco-canales.webp",
+   "w": 420,
+   "h": 525
+  },
+  {
+   "id": "simon-hernandez",
+   "nombre": "Simón Hernández",
+   "imagen": "/revisteros/img/autor-simon-hernandez.webp",
+   "w": 420,
+   "h": 525
+  },
+  {
+   "id": "bruno-cominetti",
+   "nombre": "Bruno Cominetti",
+   "imagen": "/revisteros/img/autor-bruno-cominetti.webp",
+   "w": 420,
+   "h": 525
+  },
+  {
+   "id": "joaquin-merino",
+   "nombre": "Joaquín Merino",
+   "imagen": "/revisteros/img/autor-joaquin-merino.webp",
+   "w": 420,
+   "h": 525
+  },
+  {
+   "id": "nicolas-hernandez",
+   "nombre": "Nicolás Hernández",
+   "imagen": "/revisteros/img/pajaro-revisteros.webp",
+   "w": 700,
+   "h": 744
+  },
+  {
+   "id": "santiago-mora",
+   "nombre": "Santiago Mora",
+   "imagen": "/revisteros/img/autor-santiago-mora.webp",
+   "w": 420,
+   "h": 525
+  }
+ ],
+ "articulos": [
+  {
+   "slug": "documentales",
+   "seccion": "documentales",
+   "titulo": "Documentales: el cine que cuenta lo real",
+   "autor": "francisco-canales",
+   "bloques": [
+    {
+     "t": "p",
+     "x": "Los documentales son, en esencia, obras que representan la realidad mediante hechos reales; o sea, que si tú quieres contar la historia de un personaje o un hecho histórico, no puedes inventar un rasgo de él ni cambiar un aspecto. Debes contar los hechos tal y como pasaron. Su función es principalmente informativa y educativa. Obviamente, también buscan entretener a la audiencia, pero siempre con el fin de informar."
+    },
+    {
+     "t": "p",
+     "x": "Para hacer un documental es necesario investigar a fondo el tema del que vas a hablar, definir el mensaje, realizar la producción y, en algunos casos, grabar entrevistas, escenas de apoyo y editar el material para construir la narrativa."
+    },
+    {
+     "t": "p",
+     "x": "Al igual que una obra o historia, el documental cuenta con planteamiento, desarrollo y desenlace, para crear una estructura coherente con el tema que queremos tratar."
+    },
+    {
+     "t": "p",
+     "x": "Los documentales se organizan en tres fases de desarrollo: clasificación, ordenación y descripción. Vamos a verlas."
+    },
+    {
+     "t": "p",
+     "x": "La clasificación en los documentales es el proceso donde se organiza la información, tanto física como digital. Esta es la más importante, ya que es donde se crea la base de todo el documental."
+    },
+    {
+     "t": "p",
+     "x": "La ordenación del documental es donde se organiza la información en orden cronológico, desde lo más antiguo hasta lo más actual."
+    },
+    {
+     "t": "p",
+     "x": "La descripción es donde se verifica la veracidad de la información obtenida. Analiza, identifica y registra las características de lo que tenemos."
+    },
+    {
+     "t": "p",
+     "x": "Según Bill Nichols (fundador del estudio contemporáneo del cine documental), existen seis formas de clasificar un documental: expositivo, observacional, participativo, reflexivo, performativo y poético. Comencemos analizándolos."
+    },
+    {
+     "t": "p",
+     "x": "El documental expositivo es la forma más pura del documental, dedicado a enseñar y persuadir a la audiencia mediante datos y narración. Estos documentales suelen usar la voz en off o “voz de Dios”, donde el narrador posee un conocimiento omnisciente y está al tanto de todo; de ahí el nombre. También utilizan entrevistas y material de archivo para sustentar su punto de vista o definir el tema."
+    },
+    {
+     "t": "h2",
+     "x": "Algunos Ejemplos"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/documentales-02.webp",
+     "w": 675,
+     "h": 1000
+    },
+    {
+     "t": "h2",
+     "x": "1) The Social Dilema"
+    },
+    {
+     "t": "p",
+     "x": "Explica cómo las redes sociales influyen en el comportamiento humano, usando entrevistas a expertos y una narración que guía al espectador."
+    },
+    {
+     "t": "p",
+     "x": "https://www.netflix.com/cl/title/81254224"
+    },
+    {
+     "t": "p",
+     "x": "Opinión: Voy a ser sincero, yo no soy de usar redes sociales; a lo mucho uso YouTube y algo de WhatsApp. Y aun así veo y me preocupan los problemas que el documental comenta, pues es muy detallista en sus puntos. Al principio no parece muy alarmante y sobra texto, pero a medida que avanza no puedes evitar preguntarte: ¿esto estará pasando aquí también? También el uso de una familia medio disfuncional como medio de exposición, en plan película, me gustó y creo que es la parte más entretenida."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/documentales-03.webp",
+     "w": 250,
+     "h": 333
+    },
+    {
+     "t": "h2",
+     "x": "2) March of the Penguins"
+    },
+    {
+     "t": "p",
+     "x": "Narra la vida de los pingüinos emperador en la Antártida, utilizando una voz en off que guía la historia."
+    },
+    {
+     "t": "p",
+     "x": "El documental observacional (o cine directo), como su nombre indica, busca mostrar y recopilar información, pero sin intervenir. Surgido en los años 60, evita entrevistas, narraciones y puestas en escena, quedándose con la pura observación para que el espectador lo interprete como quiera."
+    },
+    {
+     "t": "p",
+     "x": "Ejemplos:"
+    },
+    {
+     "t": "p",
+     "x": "Salesman"
+    },
+    {
+     "t": "p",
+     "x": "Sigue a vendedores puerta a puerta, mostrando su día a día sin intervenir ni dirigir lo que ocurre."
+    },
+    {
+     "t": "p",
+     "x": "Primary"
+    },
+    {
+     "t": "p",
+     "x": "Sigue la campaña presidencial de John F. Kennedy sin intervenir, mostrando los hechos tal como ocurren."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/documentales-04.webp",
+     "w": 1100,
+     "h": 1563
+    },
+    {
+     "t": "h2",
+     "x": "3) Super Size Me"
+    },
+    {
+     "t": "yt",
+     "id": "gOS-Uo0jEKQ",
+     "titulo": "Super Size Me - Súper Engórdame (2004) Español Latino"
+    },
+    {
+     "t": "p",
+     "x": "El director se convierte en protagonista al someterse a una dieta de comida rápida para evidenciar sus efectos en la salud."
+    },
+    {
+     "t": "p",
+     "x": "https://www.youtube.com/watch?v=gOS-Uo0jEKQ"
+    },
+    {
+     "t": "p",
+     "x": "Opinión: Esta película me gustó bastante. Explica muy bien los peligros de la comida chatarra sin que se sienta aburrida, haciendo un gran hincapié en la obesidad mórbida y cómo afecta a Estados Unidos, que es donde ocurre el documental. Se burla no solo de las empresas (como McDonald's), sino de la comida chatarra en general. Un buen documental; lástima que no puedo decir lo mismo de su director, pero eso es historia para otro día."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/documentales-05.webp",
+     "w": 338,
+     "h": 480
+    },
+    {
+     "t": "h2",
+     "x": "4) Man White Movie a Camera"
+    },
+    {
+     "t": "p",
+     "x": "Michael Moore investiga la violencia armada en EE.UU., interactuando directamente con las personas."
+    },
+    {
+     "t": "p",
+     "x": "El documental reflexivo (o antirrealista) se cuestiona constantemente, tanto su lenguaje como su propia cámara. Busca explorar la supuesta objetividad y autenticidad de la documentación mediante recursos subjetivos."
+    },
+    {
+     "t": "p",
+     "x": "Ejemplos:"
+    },
+    {
+     "t": "yt",
+     "id": "cGYZ5847FiI",
+     "titulo": "Man with a Movie Camera (1929) movie"
+    },
+    {
+     "t": "p",
+     "x": "Man with a Movie Camera"
+    },
+    {
+     "t": "p",
+     "x": "Muestra la vida cotidiana mientras reflexiona sobre el cine mismo, haciendo visible la cámara y el proceso de filmación."
+    },
+    {
+     "t": "p",
+     "x": "https://www.youtube.com/watch?v=cGYZ5847FiI"
+    },
+    {
+     "t": "p",
+     "x": "Opinión: El cortometraje nos muestra diferentes situaciones de los años 20, pero no oímos ningún diálogo, solo la música que lo acompaña y nos mete en situación. No tiene una historia específica, por lo que si viste los primeros 15 minutos, viste prácticamente todo el documental. Su significado varía según quien lo vea. Por mi parte, no le saqué una respuesta clara."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/documentales-06.webp",
+     "w": 1100,
+     "h": 1630
+    },
+    {
+     "t": "h2",
+     "x": "5) Stories We Tell"
+    },
+    {
+     "t": "p",
+     "x": "La directora cuestiona la verdad de los recuerdos familiares, mostrando cómo se construyen las historias y la memoria."
+    },
+    {
+     "t": "p",
+     "x": "El documental performativo es donde el propio cineasta es el eje central y cuenta su experiencia del tema, algo así como un autorreportaje. A diferencia de los otros, aquí hay un componente más subjetivo, mezclando técnicas de ficción y la presencia activa del autor para conectar emocionalmente con la audiencia."
+    },
+    {
+     "t": "p",
+     "x": "Ejemplos:"
+    },
+    {
+     "t": "yt",
+     "id": "IxoTPSydS50",
+     "titulo": "Documental Politico: Fahrenheit 9-11 Michael Moore"
+    },
+    {
+     "t": "p",
+     "x": "Fahrenheit 9/11"
+    },
+    {
+     "t": "p",
+     "x": "Presenta una visión personal y crítica sobre la política estadounidense, con fuerte presencia del punto de vista del director."
+    },
+    {
+     "t": "p",
+     "x": "https://www.youtube.com/watch?v=IxoTPSydS50&rco=1"
+    },
+    {
+     "t": "p",
+     "x": "Opinión: Este documental no se anda con rodeos. Sabe que su temática es cruel y cruda, y no tiene miedo de mostrarlo. De hecho, no podría recomendarlo a personas sensibles. Está claro que el director tiene una postura en contra del gobierno y no tiene miedo de decirlo."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/documentales-07.webp",
+     "w": 354,
+     "h": 500
+    },
+    {
+     "t": "h2",
+     "x": "6) Tarnation"
+    },
+    {
+     "t": "p",
+     "x": "El director cuenta su propia vida y la de su familia, usando material personal para generar una experiencia emocional."
+    },
+    {
+     "t": "p",
+     "x": "El documental poético prioriza la atmósfera, el tono, la estética y la experiencia sensorial. Nacido en la década de 1920, usa un montaje más rítmico con sonidos y música para apelar a las emociones y crear una experiencia más subjetiva, a menudo abstracta."
+    },
+    {
+     "t": "p",
+     "x": "En los últimos diez años, gracias en gran medida al surgimiento de plataformas como Netflix, estamos viviendo una época dorada en la popularidad de los documentales."
+    },
+    {
+     "t": "p",
+     "x": "Ejemplos:"
+    },
+    {
+     "t": "p",
+     "x": "Los dinosaurios"
+    },
+    {
+     "t": "p",
+     "x": "Explora la historia evolutiva de los dinosaurios, recorriendo las distintas eras del Mesozoico: triásico, jurásico y cretácico."
+    },
+    {
+     "t": "p",
+     "x": "https://www.netflix.com/cl/title/81612719"
+    },
+    {
+     "t": "p",
+     "x": "Opinión: Los Dinosaurios es una obra que se divide en cuatro episodios, y cada uno busca transmitir los momentos y acciones que vivieron estos animales, mostrando cómo se adaptan a un mundo en constante cambio. Tiene efectos visuales y diseño de escenario increíbles. Este documental quiere que nos pongamos en los pies de estas bestias magníficas, con un tono más emocional sin dejar de lado su carácter informativo."
+    },
+    {
+     "t": "p",
+     "x": "Koyaanisqatsi"
+    },
+    {
+     "t": "p",
+     "x": "No tiene narración tradicional; usa imágenes y música para transmitir sensaciones sobre la vida moderna y la relación con la tecnología."
+    },
+    {
+     "t": "p",
+     "x": "Baraka"
+    },
+    {
+     "t": "p",
+     "x": "Presenta imágenes impactantes de distintas culturas y paisajes del mundo sin narración, enfocándose en lo visual y lo sensorial."
+    },
+    {
+     "t": "h2",
+     "x": "Opiniones y Resumen"
+    },
+    {
+     "t": "p",
+     "x": "Todos estos documentales tuvieron su impacto y dejaron huella, pero los más relevantes fueron Shoah (1985), Noche y niebla (1956) y The Thin Blue Line (1988). Cada uno rompió su propia fórmula y sirvió de inspiración para el género."
+    },
+    {
+     "t": "p",
+     "x": "Por ejemplo, Shoah aborda el genocidio judío ocurrido en Alemania y la burocracia que hubo detrás. En sus nueve horas de duración, interroga a víctimas, testigos y responsables. También está Noche y niebla, que trata el Holocausto y sus consecuencias, siendo un documental mucho más crudo. Por último, The Thin Blue Line presenta el caso de un hombre condenado a muerte por un crimen que no cometió, exponiendo la corrupción del sistema judicial en Texas."
+    },
+    {
+     "t": "p",
+     "x": "En resumen, los documentales son otra forma de ver las historias; se alejan del formato más fantasioso y apelan a uno más realista que, más que contar una historia, busca informar sobre distintos temas. Algunos los podrán considerar aburridos, pero no hay que demeritar su función, pues cuentan la historia más larga y extensa de todas: nuestra historia."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/documentales-08.webp",
+     "w": 954,
+     "h": 1063
+    }
+   ]
+  },
+  {
+   "slug": "making-of",
+   "seccion": "documentales",
+   "titulo": "Making of: lo que no se ve de una película",
+   "autor": "santiago-mora",
+   "bloques": [
+    {
+     "t": "p",
+     "x": "Un making off es un tipo de contenido audiovisual que muestra cómo se realizó una película o una serie, ya sea animada o live action. En este se puede ver todo el proceso de creación, desde la grabación hasta la postproducción. Muchas veces, cuando uno ve una película o serie, piensa que todo sale perfecto, pero el making off demuestra que no es así, ya que durante el rodaje pueden ocurrir errores, dificultades o bloopers. Esto es algo completamente normal dentro de la industria del cine, donde equivocarse también forma parte del proceso creativo."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/making-of-02.webp",
+     "w": 1100,
+     "h": 961
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/making-of-03.webp",
+     "w": 1100,
+     "h": 1375
+    },
+    {
+     "t": "p",
+     "x": "Un ejemplo de making off es el de Una batalla tras otra, que fue filmada desde septiembre de 2024 hasta febrero de 2025, con un presupuesto de entre 170 y 190 millones de dólares. Fue rodada en formato VistaVision, algo significativo para el cine, ya que fue la primera película desde la década de 1970 en utilizar este formato. Cuando la película entró en postproducción, el montaje estuvo a cargo de Andy Jürgensen."
+    },
+    {
+     "t": "p",
+     "x": "Durante el rodaje, Leonardo DiCaprio utilizó múltiples vestuarios que aparecen a lo largo del filme, los cuales fueron diseñados y confeccionados por la tres veces ganadora del Óscar, Colleen Atwood. Ella le dio a la película un aire oscuro y sucio en los vestuarios, especialmente en las telas, que van cambiando conforme avanza la historia, generando una atmósfera de ciudad setentera más ambigua, en conjunto con el diseño de producción."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/making-of-04.webp",
+     "w": 260,
+     "h": 385
+    },
+    {
+     "t": "p",
+     "x": "Otro ejemplo es el de Digger, una comedia negra y la próxima cinta de Alejandro González Iñárritu, que también fue filmada en VistaVision. Primero surge la pregunta: ¿qué es VistaVision? Fue un formato muy popular en la década de 1970, que luego cayó en desuso hasta tener un resurgimiento en los años 2020."
+    },
+    {
+     "t": "p",
+     "x": "La película sufrió varios problemas durante su rodaje. Uno de los más destacados fue el accidente de John Goodman, quien resultó herido y sufrió una grave lesión en el pie. Fue trasladado al hospital, pero posteriormente continuó con la filmación."
+    },
+    {
+     "t": "p",
+     "x": "Para esta película, Iñárritu se propuso el desafío de realizar una comedia, un género poco explorado en su filmografía, centrada en un hombre que intenta solucionar un desastre mundial que él mismo provocó. Para ello, reclutó a actores como Tom Cruise, Riz Ahmed, John Goodman y Jesse Plemons."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/making-of-05.webp",
+     "w": 432,
+     "h": 616
+    },
+    {
+     "t": "p",
+     "x": "Otro ejemplo es Wendy, una reinterpretación de Peter Pan de J. M. Barrie, estrenada en 2020 y realizada con un presupuesto de solo 6 millones de dólares. Fue filmada en las islas de Montserrat en marzo de 2017. Allí, el director Benh Zeitlin se propuso trabajar con actores con poca experiencia y llevarlos a un entorno real para construir una atmósfera convincente."
+    },
+    {
+     "t": "p",
+     "x": "La película utiliza ángulos de cámara que pueden resultar mareantes, pero que forman parte de esta versión poco convencional del País de Nunca Jamás. A su vez, lo presenta como un lugar donde el privilegio de crecer no existe. Todo está visto desde la perspectiva de Wendy Darling."
+    },
+    {
+     "t": "p",
+     "x": "Según el director, la música cumple un rol fundamental, ya que representa la madurez y las etapas de la vida de Wendy y sus hermanos. Para ello, Zeitlin trabajó junto a su colaborador habitual, Dan Romer, creando un soundtrack que transmite la sensación de que el tiempo pasa rápido y que la vida es corta."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/making-of-06.webp",
+     "w": 1100,
+     "h": 1374
+    },
+    {
+     "t": "p",
+     "x": "Otro ejemplo de making off es el de 31 minutos: Calurosa Navidad, donde la película fue realizada con una tecnología superior, utilizando pantallas LED 3D, en comparación con la primera entrega estrenada en 2008. Fue grabada en estudio, utilizando este tipo de tecnología avanzada."
+    },
+    {
+     "t": "p",
+     "x": "La película incluyó una gran cantidad de personajes nuevos, que fueron trabajados y doblados en postproducción. La música estuvo a cargo de Ángelo Pierattini y Pablo Ilabaca. Además, el proceso de grabación de voces comenzó en enero de 2024 y finalizó en agosto del mismo año, cerrando un proyecto complejo que tardó años en concretarse. Aun así, el resultado valió la pena, ya que se convirtió en una de las películas más vistas en Amazon Prime Video."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/making-of-07.webp",
+     "w": 220,
+     "h": 326
+    },
+    {
+     "t": "p",
+     "x": "Otro ejemplo es Fantastic Mr. Fox, uno de los trabajos más influyentes del director Wes Anderson. En este caso, Anderson decidió realizar un proyecto distinto dentro de su filmografía."
+    },
+    {
+     "t": "p",
+     "x": "La música fue compuesta por Alexandre Desplat y la dirección de fotografía estuvo a cargo de Tristan Oliver, quien fotografió los modelos cuadro por cuadro. La película fue realizada en los estudios Babelsberg, en Alemania, utilizando la técnica de animación en volumen, conocida como stop motion."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/making-of-08.webp",
+     "w": 808,
+     "h": 878
+    },
+    {
+     "t": "p",
+     "x": "Yo soy Santiago Mora y esto ha sido mi reportaje en Revisteros"
+    }
+   ]
+  },
+  {
+   "slug": "la-musica-en-el-cine",
+   "seccion": "musica",
+   "titulo": "La importancia de la música en el cine",
+   "autor": "santiago-mora",
+   "bloques": [
+    {
+     "t": "p",
+     "x": "La música en el cine no es solo un complemento: muchas veces es el alma de una historia. A través de ella se transmiten emociones, se construyen personajes y se refuerzan momentos que quedan grabados en la memoria del espectador."
+    },
+    {
+     "t": "p",
+     "x": "Actualmente existen distintas formas de crear bandas sonoras. Algunos compositores trabajan con grandes orquestas de entre 80 y 100 músicos para transmitir sentimientos y dar profundidad a las imágenes. Otros prefieren combinar instrumentos tradicionales con tecnología digital, sintetizadores y programas de composición musical."
+    },
+    {
+     "t": "p",
+     "x": "Un ejemplo de esto es John Powell, quien utiliza herramientas tecnológicas y recursos electrónicos para complementar sus composiciones. En contraste, Alan Silvestri apuesta por un enfoque más sinfónico y orquestal, trabajando frecuentemente con grandes agrupaciones musicales para dar vida a sus bandas sonoras."
+    },
+    {
+     "t": "p",
+     "x": "Otro caso interesante es el de Danny Elfman, conocido por su estilo coral y oscuro. A lo largo de su carrera ha colaborado en numerosas ocasiones con directores como Sam Raimi. En sus trabajos, la música logra ser reconocible y al mismo tiempo inquietante, adaptándose a las necesidades narrativas de cada película."
+    },
+    {
+     "t": "h3",
+     "x": "El reflejo de la psicología en la pantalla"
+    },
+    {
+     "t": "p",
+     "x": "La construcción musical de los personajes también es fundamental. En la película Sing, el compositor Joby Talbot desarrolló temas específicos para cada uno: Buster Moon es representado mediante un saxofón, mientras que Meena, la tímida elefanta, está asociada a un piano y un violonchelo que reflejan su inseguridad y miedo escénico. De esta forma, la música ayuda al espectador a comprender las emociones antes de que sean expresadas con palabras."
+    },
+    {
+     "t": "p",
+     "x": "Esta capacidad para retratar la psicología humana también se aprecia en las colaboraciones entre el director Paul Thomas Anderson y el músico Jonny Greenwood. En películas como Petróleo Sangriento (There Will Be Blood), la banda sonora no solo acompaña la acción, sino que representa la codicia, la ambición y la oscuridad de los protagonistas, construyendo atmósferas complejas que aportan información adicional sobre el mundo en pantalla."
+    },
+    {
+     "t": "p",
+     "x": "Por su parte, en Happy Feet, John Powell vuelve a demostrar este recurso al desarrollar temas musicales que reflejan los conflictos de Mumble, un personaje que lucha por ser aceptado. A través de instrumentos como el arpa y el violín, la melodía transmite tanto su vulnerabilidad como su perseverancia."
+    },
+    {
+     "t": "p",
+     "x": "Todos estos ejemplos demuestran que los compositores, a través de instrumentos, melodías o ritmos específicos, tienen el poder de representar emociones, personalidades e incluso conflictos internos, convirtiendo a la música cinematográfica en uno de los aspectos más fascinantes del séptimo arte."
+    },
+    {
+     "t": "h2",
+     "x": "Mis compositores favoritos"
+    },
+    {
+     "t": "p",
+     "x": "A lo largo de los años he descubierto muchos compositores cuya obra me ha marcado como espectador. Cada uno posee un estilo diferente, pero todos comparten la capacidad de emocionar y enriquecer las historias que acompañan."
+    },
+    {
+     "t": "p",
+     "x": "Entre ellos destacan Hans Zimmer, Alexandre Desplat, Thomas Newman, Ludwig Göransson, Alberto Iglesias, Patrick Doyle, Ennio Morricone, Philip Glass, Yann Tiersen, Hildur Guðnadóttir, Mark Mancina, Geoff Zanelli, Harry Gregson-Williams, Daniel Pemberton, Nicholas Britell y muchos otros. Algunos privilegian las grandes orquestas; otros exploran la electrónica, los sintetizadores o las fusiones culturales, aportando nuevas formas de entender la relación entre imagen y sonido."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/la-musica-en-el-cine-02.webp",
+     "w": 452,
+     "h": 452
+    },
+    {
+     "t": "h3",
+     "x": "Theodore Shapiro"
+    },
+    {
+     "t": "p",
+     "x": "Uno de mis compositores favoritos es Theodore Shapiro. Ha trabajado en películas como El Diablo Viste a la Moda y mantiene una estrecha colaboración con el director Paul Feig. Lo que más me llama la atención de su trabajo es su habilidad para transmitir emociones complejas a través de la música incidental."
+    },
+    {
+     "t": "p",
+     "x": "En El Diablo Viste a la Moda, por ejemplo, utiliza sintetizadores y elementos orquestales para reflejar la tensión existente entre Miranda Priestly y Andy Sachs. En Piratas: Una Loca Aventura, combina instrumentos como la tuba y el violín para mostrar el paso del tiempo y los sueños de su protagonista."
+    },
+    {
+     "t": "yt",
+     "id": "k-_SX5MheDI",
+     "titulo": "Main Titles"
+    },
+    {
+     "t": "p",
+     "x": "LINK MUSICAL (THEODORE SHAPIRO)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/la-musica-en-el-cine-03.webp",
+     "w": 500,
+     "h": 500
+    },
+    {
+     "t": "h3",
+     "x": "Christophe Beck"
+    },
+    {
+     "t": "p",
+     "x": "Otro creador que admiro es Christophe Beck. Su carrera incluye trabajos para Marvel, Disney y numerosas producciones cinematográficas, entre las que destacan Peanuts: La Película, Nimona y Free Guy."
+    },
+    {
+     "t": "p",
+     "x": "En Peanuts, Beck utiliza una gran orquesta para retratar la inocencia y torpeza de Charlie Brown, mientras que en Nimona incorpora guitarras y sonidos contemporáneos que ayudan a expresar el aislamiento y la rebeldía del personaje principal."
+    },
+    {
+     "t": "yt",
+     "id": "O_5NwVy8L5M",
+     "titulo": "Marvel’s Ant Man: Official Main Theme (by Christophe Beck)"
+    },
+    {
+     "t": "p",
+     "x": "LINK MUSICAL (CHRISTOPHE BECK)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/la-musica-en-el-cine-04.webp",
+     "w": 447,
+     "h": 447
+    },
+    {
+     "t": "h3",
+     "x": "Henry Jackman"
+    },
+    {
+     "t": "p",
+     "x": "Henry Jackman es otro de los compositores que más disfruto escuchar. Su trabajo en películas como Grandes Héroes, Un Mundo Extraño y Monstruos vs. Aliens demuestra una enorme versatilidad."
+    },
+    {
+     "t": "p",
+     "x": "Lo que más destaco de Jackman es su capacidad para combinar sintetizadores con instrumentos orquestales, creando bandas sonoras modernas pero cargadas de emoción. En Grandes Héroes logra fusionar elementos orientales y occidentales para representar la identidad única de San Fransokyo y el crecimiento de Hiro Hamada como protagonista."
+    },
+    {
+     "t": "yt",
+     "id": "wETLZI8jHKc",
+     "titulo": "Henry Jackman - The Comedown (From the Apple Original Film 'Cherry')  (Official Video)"
+    },
+    {
+     "t": "p",
+     "x": "LINK MUSICAL (HENRY JACKMAN)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/la-musica-en-el-cine-05.webp",
+     "w": 497,
+     "h": 497
+    },
+    {
+     "t": "h3",
+     "x": "Randy Newman"
+    },
+    {
+     "t": "p",
+     "x": "Hablar de música para el cine animado implica necesariamente hablar de Randy Newman. Su trabajo en películas como Toy Story, Cars y Bichos ayudó a definir el sonido de Pixar durante décadas."
+    },
+    {
+     "t": "p",
+     "x": "Canciones como Yo Soy Tu Amigo Fiel se han convertido en parte de la historia del cine de animación. La capacidad de Newman para transmitir amistad, nostalgia y crecimiento personal lo convierte en uno de los compositores más influyentes del género."
+    },
+    {
+     "t": "yt",
+     "id": "1MPZRcyTrcU",
+     "titulo": "Randy Newman - You've Got a Friend in Me (From \"Toy Story\")"
+    },
+    {
+     "t": "p",
+     "x": "LINK MUSICAL (RANDY NEWMAN)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/la-musica-en-el-cine-06.webp",
+     "w": 444,
+     "h": 444
+    },
+    {
+     "t": "h3",
+     "x": "James Newton Howard"
+    },
+    {
+     "t": "p",
+     "x": "James Newton Howard es otro de los grandes nombres de la música cinematográfica. Sus bandas sonoras para películas como Atlantis: El Imperio Perdido, Raya y el Último Dragón, Animales Fantásticos y Jungle Cruise demuestran una extraordinaria capacidad para crear mundos sonoros."
+    },
+    {
+     "t": "p",
+     "x": "En Atlantis, por ejemplo, combina sintetizadores y orquesta para construir una atmósfera misteriosa y aventuera. En Animales Fantásticos tuvo la difícil tarea de respetar el legado musical de Harry Potter mientras desarrollaba una identidad propia para la nueva saga."
+    },
+    {
+     "t": "yt",
+     "id": "EqMqb6A7deU",
+     "titulo": "Blood Diamond - Solomon Vandy (James Newton Howard)"
+    },
+    {
+     "t": "p",
+     "x": "LINK MUSICAL (JAMES NEWTON HOWARD)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/la-musica-en-el-cine-07.webp",
+     "w": 452,
+     "h": 452
+    },
+    {
+     "t": "h3",
+     "x": "El poder del leitmotiv"
+    },
+    {
+     "t": "p",
+     "x": "Uno de los recursos más importantes de la música cinematográfica es el leitmotiv: un tema musical asociado específicamente a un personaje, lugar o idea."
+    },
+    {
+     "t": "p",
+     "x": "Compositores como John Williams han llevado esta técnica a la perfección. Basta escuchar unos pocos segundos de las melodías de Star Wars, Indiana Jones o Harry Potter para reconocer inmediatamente a sus personajes y universos."
+    },
+    {
+     "t": "p",
+     "x": "Lo mismo ocurre con Michael Giacchino, quien ha utilizado leitmotivs memorables en películas como Los Increíbles, Up, Ratatouille e Intensamente. Sus composiciones permiten que cada personaje tenga una identidad sonora propia, fortaleciendo el vínculo emocional con el espectador."
+    },
+    {
+     "t": "yt",
+     "id": "BXsWn9DhF5g",
+     "titulo": "Welcome To Jurassic Park"
+    },
+    {
+     "t": "p",
+     "x": "LINK MUSICAL (JOHN WILLIAMS)"
+    },
+    {
+     "t": "yt",
+     "id": "vs4DNJxG4v4",
+     "titulo": "Life's Incredible Again"
+    },
+    {
+     "t": "p",
+     "x": "LINK MUSICAL (MICHAEL GIACCHINO)"
+    },
+    {
+     "t": "h2",
+     "x": "Conclusión"
+    },
+    {
+     "t": "p",
+     "x": "La música es uno de los pilares fundamentales del cine. No solo acompaña las imágenes, sino que ayuda a comprender las emociones de los personajes, fortalece la narrativa y construye atmósferas que permanecen en nuestra memoria."
+    },
+    {
+     "t": "p",
+     "x": "Desde las composiciones clásicas de John Williams hasta las propuestas contemporáneas de Ludwig Göransson o Daniel Pemberton, la música sigue siendo el puente que conecta al espectador con la historia, siendo capaz de transmitir alegría, tristeza, miedo, esperanza o nostalgia sin necesidad de palabras."
+    },
+    {
+     "t": "p",
+     "x": "Por eso, cuando pensamos en nuestras películas favoritas, muchas veces recordamos primero una melodía. Porque detrás de cada gran historia existe una banda sonora que le da vida, emoción y significado. La música no solo acompaña al cine: es una parte esencial de su corazón"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/la-musica-en-el-cine-08.webp",
+     "w": 1100,
+     "h": 1409
+    }
+   ]
+  },
+  {
+   "slug": "redes-sociales",
+   "seccion": "redes",
+   "titulo": "Camino hacia las redes sociales",
+   "autor": "nicolas-hernandez",
+   "bloques": [
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-02.webp",
+     "w": 1100,
+     "h": 1021
+    },
+    {
+     "t": "p",
+     "x": "La historia de la web y las redes sociales muestra cómo pasamos de simples mensajes de texto en foros y páginas cerradas a una comunicación global e inmediata entre millones de personas."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-03.webp",
+     "w": 654,
+     "h": 607
+    },
+    {
+     "t": "p",
+     "x": "Con el paso de los años, internet evolucionó no solo como una herramienta tecnológica, sino también como un espacio de interacción social que cambió la manera en que las personas se comunican, comparten información y se relacionan entre sí."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-04.webp",
+     "w": 327,
+     "h": 303
+    },
+    {
+     "t": "p",
+     "x": "Este proceso puede dividirse en distintas etapas que marcaron tanto la evolución de la tecnología como el comportamiento de los usuarios en internet."
+    },
+    {
+     "t": "p",
+     "x": "PRIMEROS PASOS"
+    },
+    {
+     "t": "p",
+     "x": "Antes de que existieran las grandes plataformas actuales, comenzaron a aparecer los primeros espacios digitales donde las personas podían interactuar. En esos años surgieron conceptos que hoy son fundamentales en las redes sociales, como los “perfiles”, las “listas de amigos” y los sistemas de mensajería entre usuarios."
+    },
+    {
+     "t": "p",
+     "x": "Foros, chats y páginas comunitarias fueron los primeros lugares donde las personas podían compartir opiniones, intereses y experiencias a través de internet. Aunque eran plataformas mucho más simples que las actuales, sentaron las bases de las redes sociales modernas."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-05.webp",
+     "w": 282,
+     "h": 80
+    },
+    {
+     "t": "p",
+     "x": "Es considerada la primera red social moderna. Permitía crear un perfil y listar amigos. Aunque llegó a tener un millón de clientes de usuarios, se cerró en el año 2001, porque la infraestructura de internet de la época aún no era lo suficientemente rápida."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-06.webp",
+     "w": 1000,
+     "h": 288
+    },
+    {
+     "t": "p",
+     "x": "Fue el primer gran fenómeno de masas. Introdujo el concepto de “círculos de amigos”, pero sus servidores colapsaban constantemente ante el tráfico masivo, lo que permitió que otros competidores tomarán la delantera."
+    },
+    {
+     "t": "h2",
+     "x": "Aplicaciones"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-07.webp",
+     "w": 1024,
+     "h": 576
+    },
+    {
+     "t": "h2",
+     "x": "Facebook"
+    },
+    {
+     "t": "p",
+     "x": "Mark Zuckerberg la creó inicialmente para los estudiantes de Harvard. Su diseño limpio y la exclusividad la hicieron aspiracional. En 2006, abrió al público general, cambiando las reglas del juego para siempre."
+    },
+    {
+     "t": "p",
+     "x": "LOGOS"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-08.webp",
+     "w": 1100,
+     "h": 215
+    },
+    {
+     "t": "p",
+     "x": "Antes: The facebook es renombrado a facebook, su nombre desde el 23 de agosto de 2005, usado en la página de la carga, en algunos anuncios y algunas suscripciones."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-09.webp",
+     "w": 1100,
+     "h": 215
+    },
+    {
+     "t": "p",
+     "x": "Después: El logotipo de Facebook, desde 2019, la barra azul está eliminada, la tipografía es cambiada por su color más azul en el sitio web."
+    },
+    {
+     "t": "p",
+     "x": "ICONOS"
+    },
+    {
+     "t": "p",
+     "x": "En el año 2009 en el celular veíamos una letra F minúscula, en el año 2019, cambió la forma de rectángulo a círculo esférico."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-10.webp",
+     "w": 257,
+     "h": 258
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-11.webp",
+     "w": 512,
+     "h": 512
+    },
+    {
+     "t": "p",
+     "x": "YOUTUBE"
+    },
+    {
+     "t": "p",
+     "x": "YouTube representó un gran cambio en la manera de consumir contenido audiovisual, pasando de un modelo pasivo, como la televisión tradicional, a uno mucho más activo y social, donde los usuarios no solo ven videos, sino que también pueden crearlos, comentarlos y compartirlos con otras personas."
+    },
+    {
+     "t": "p",
+     "x": "logos"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-12.webp",
+     "w": 1000,
+     "h": 398
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-13.webp",
+     "w": 300,
+     "h": 67
+    },
+    {
+     "t": "p",
+     "x": "iconos del celular"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-14.webp",
+     "w": 301,
+     "h": 356
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-15.webp",
+     "w": 512,
+     "h": 358
+    },
+    {
+     "t": "h2",
+     "x": "Twitter"
+    },
+    {
+     "t": "p",
+     "x": "Twitter revolucionó la comunicación digital al introducir la inmediatez y el formato de mensajes breves de 140 caracteres. Gracias a esto, se convirtió rápidamente en una de las principales plataformas para seguir noticias de último minuto, compartir opiniones y debatir temas de interés público en tiempo real."
+    },
+    {
+     "t": "p",
+     "x": "La red social permitía a los usuarios publicar mensajes conocidos como “tuits”, interactuar con otras personas y utilizar servicios conectados con distintas aplicaciones web. Hasta el año 2020, también era posible publicar tuits mediante mensajes de texto desde teléfonos móviles."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-16.webp",
+     "w": 350,
+     "h": 413
+    },
+    {
+     "t": "p",
+     "x": "EVOLUCIÓN DE LOGOTIPO"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-17.webp",
+     "w": 512,
+     "h": 118
+    },
+    {
+     "t": "p",
+     "x": "Antes:"
+    },
+    {
+     "t": "p",
+     "x": "El logotipo original de Twitter utilizaba una tipografía gruesa de color azul con letras blancas. Durante sus primeros años, la plataforma funcionó bajo esa identidad visual, antes de consolidarse como empresa independiente en 2007."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-18.webp",
+     "w": 512,
+     "h": 421
+    },
+    {
+     "t": "p",
+     "x": "Después:"
+    },
+    {
+     "t": "p",
+     "x": "Con el paso del tiempo, el diseño evolucionó hacia la imagen del famoso pájaro blanco conocido como “Larry the Bird”, introducido alrededor de 2010. Más adelante, en 2012, el logotipo eliminó completamente el texto y dejó únicamente el ícono del pájaro azul, que se transformó en uno de los símbolos más reconocidos de internet."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-19.webp",
+     "w": 512,
+     "h": 463
+    },
+    {
+     "t": "h3",
+     "x": "El cambio a X"
+    },
+    {
+     "t": "p",
+     "x": "En 2023, Elon Musk impulsó el cambio de nombre de Twitter a X. El nuevo logotipo, basado en una letra “X”, fue inspirado en un diseño creado originalmente por Alex J. Tourville para un podcast. Posteriormente, una versión modificada fue presentada por Sawyer Merritt en julio de 2023, y ambos autores autorizaron públicamente su uso gratuito por parte de Elon Musk."
+    },
+    {
+     "t": "p",
+     "x": "Con este cambio, la plataforma buscó proyectar una nueva identidad enfocada en expandirse más allá de las redes sociales tradicionales."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-20.webp",
+     "w": 644,
+     "h": 1200
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-21.webp",
+     "w": 512,
+     "h": 98
+    },
+    {
+     "t": "h2",
+     "x": "Whatsapp"
+    },
+    {
+     "t": "p",
+     "x": "WhatsApp nació originalmente como una aplicación de mensajería instantánea, pero con el paso del tiempo evolucionó incorporando funciones como los “estados”, las comunidades y los grupos, acercándose cada vez más al concepto de una red social privada y de comunicación constante."
+    },
+    {
+     "t": "p",
+     "x": "La aplicación fue creada por Brian Acton y Jan Koum en 2009, con el objetivo de facilitar la comunicación mediante mensajes gratuitos a través de internet. Además de enviar textos, la plataforma permite realizar llamadas telefónicas y videollamadas desde dispositivos móviles inteligentes."
+    },
+    {
+     "t": "h3",
+     "x": "Evolución del logotipo"
+    },
+    {
+     "t": "p",
+     "x": "Tipografía:"
+    },
+    {
+     "t": "p",
+     "x": "Desde sus inicios, WhatsApp utilizó una tipografía sencilla y gruesa, inspirada en el estilo Helvetica. El nombre destacaba por el uso de las letras “W” y “A” en mayúscula, mientras el resto permanecía en minúsculas, entregando una imagen moderna y fácil de reconocer."
+    },
+    {
+     "t": "p",
+     "x": "Aplicación del logo:"
+    },
+    {
+     "t": "p",
+     "x": "El símbolo más característico de la plataforma es un globo de mensaje de color verde con un teléfono blanco en el centro. Este diseño representa la comunicación instantánea entre usuarios y se transformó rápidamente en uno de los íconos más reconocibles de las aplicaciones móviles. El color verde, además, pasó a ser parte esencial de la identidad visual de la aplicación."
+    },
+    {
+     "t": "h2",
+     "x": "Instagram"
+    },
+    {
+     "t": "p",
+     "x": "Instagram aprovechó la mejora de las cámaras de los teléfonos móviles para transformar la manera en que las personas compartían fotografías y videos en internet. La aplicación se enfocó en la estética visual, los filtros y la edición de imágenes, ayudando a popularizar la fotografía “artística” entre millones de usuarios."
+    },
+    {
+     "t": "p",
+     "x": "La plataforma fue fundada por Kevin Systrom y Mike Krieger, y rápidamente se convirtió en una de las redes sociales más utilizadas del mundo."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-22.webp",
+     "w": 512,
+     "h": 485
+    },
+    {
+     "t": "h3",
+     "x": "Evolución del logotipo"
+    },
+    {
+     "t": "p",
+     "x": "Antes:"
+    },
+    {
+     "t": "p",
+     "x": "El primer logotipo de Instagram estaba inspirado en las cámaras fotográficas retro y en el estilo Polaroid. Su diseño incluía detalles que imitaban una cámara antigua y una franja con colores similares a un arcoíris, representando la creatividad y la fotografía clásica."
+    },
+    {
+     "t": "p",
+     "x": "Aplicación del logo:"
+    },
+    {
+     "t": "p",
+     "x": "El diseño original fue creado pensando en la fotografía móvil y tomó inspiración de cámaras como las Bell & Howell. La imagen transmitía una sensación vintage y artística, acorde con el enfoque inicial de la aplicación."
+    },
+    {
+     "t": "p",
+     "x": "Después:"
+    },
+    {
+     "t": "p",
+     "x": "Con el paso de los años, Instagram renovó completamente su identidad visual. El nuevo logotipo adoptó un diseño más minimalista y moderno, utilizando una combinación de colores degradados entre amarillo, rojo, rosado y morado. Además, la plataforma incorporó nuevas funciones como los reels, hashtags, historias y herramientas de contacto entre usuarios."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-23.webp",
+     "w": 180,
+     "h": 180
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-24.webp",
+     "w": 1000,
+     "h": 1000
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-25.webp",
+     "w": 1000,
+     "h": 336
+    },
+    {
+     "t": "p",
+     "x": "TIK TOK"
+    },
+    {
+     "t": "p",
+     "x": "Tik Tok (Desde 2016)"
+    },
+    {
+     "t": "p",
+     "x": "TikTok revolucionó la industria de las redes sociales gracias a su algoritmo de recomendación altamente preciso y al formato de videos cortos en orientación vertical. Su éxito fue tan grande que obligó a plataformas como Instagram, YouTube y Facebook a reinventar sus propios formatos de contenido."
+    },
+    {
+     "t": "p",
+     "x": "La aplicación pertenece a la empresa china ByteDance y se expandió rápidamente por Asia, Europa y el resto del mundo. En 2018, TikTok se fusionó con Musical.ly, una popular plataforma enfocada en videos musicales y lip-sync, lo que ayudó a aumentar aún más su popularidad internacional."
+    },
+    {
+     "t": "p",
+     "x": "A pesar de su crecimiento, la aplicación también ha enfrentado restricciones y debates en distintos países debido a temas relacionados con privacidad, seguridad y uso de datos."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-26.webp",
+     "w": 453,
+     "h": 512
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-27.webp",
+     "w": 512,
+     "h": 117
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/redes-sociales-28.webp",
+     "w": 941,
+     "h": 1119
+    }
+   ]
+  },
+  {
+   "slug": "tiras-comicas",
+   "seccion": "comics",
+   "titulo": "Tiras cómicas: de los diarios a Condorito",
+   "autor": "bruno-cominetti",
+   "bloques": [
+    {
+     "t": "h2",
+     "x": "¿Qué Son las Tiras Cómicas?"
+    },
+    {
+     "t": "p",
+     "x": "Una tira cómica es una historieta publicada periódicamente (generalmente de forma diaria o semanal) en diarios, revistas y, más recientemente, en páginas de internet. Estelarizadas, por lo general, por personajes fijos, pueden ser obra exclusiva de un dibujante o el resultado de su colaboración con un guionista o incluso con todo un equipo de trabajo. Antiguamente, se distinguían dos tipos de tiras cómicas según su periodicidad:"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-02.webp",
+     "w": 580,
+     "h": 385
+    },
+    {
+     "t": "h2",
+     "x": "Las Tiras Diarias (Daily Strip)"
+    },
+    {
+     "t": "p",
+     "x": "Se desarrollan en unas pocas viñetas (normalmente entre tres y cuatro), alineadas horizontalmente. Suelen estar dibujadas en blanco y negro debido al ritmo de publicación, aunque hoy en día también existen tiras a color editadas diariamente."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-03.webp",
+     "w": 1024,
+     "h": 695
+    },
+    {
+     "t": "h2",
+     "x": "Las Tiras Dominicales (Sunday Strip)"
+    },
+    {
+     "t": "p",
+     "x": "Suelen ocupar toda la página y se presentan siempre a color."
+    },
+    {
+     "t": "p",
+     "x": "Hoy en día, la mayoría se adscriben al género cómico, pero no siempre fue así. En el pasado destacaron tiras de aventura (Tarzán de los monos), de ciencia ficción (Flash Gordon), históricas (Príncipe Valiente), policíacas (Dick Tracy ) o incluso románticas (The Heart of Juliet Jones)."
+    },
+    {
+     "t": "h2",
+     "x": "¿Qué tipo de tiras cómicas tenemos en Chile?"
+    },
+    {
+     "t": "p",
+     "x": "Las tiras cómicas chilenas tienen una rica tradición, destacan por su humor criollo y sátira política. Condorito es el ícono máximo, seguido por clásicos como Mampato, Barrabases y Pepe Antártico. Además, la historieta nacional abarca desde el pionero Von Pilsener hasta la sátira política de Topaze."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-04.webp",
+     "w": 1080,
+     "h": 1350
+    },
+    {
+     "t": "h2",
+     "x": "Condorito (1949)"
+    },
+    {
+     "t": "p",
+     "x": "Creado por Pepo, es el cómic chileno más famoso, ambientado en el pueblo ficticio de Pelotillehue."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-05.webp",
+     "w": 1080,
+     "h": 1350
+    },
+    {
+     "t": "h2",
+     "x": "Mampato (1968)"
+    },
+    {
+     "t": "p",
+     "x": "Las aventuras de un niño que viaja en el tiempo y espacio con su amigo Ogú, creado por Themo Lobos."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-06.webp",
+     "w": 1080,
+     "h": 1350
+    },
+    {
+     "t": "h2",
+     "x": "Barrabases (1953)"
+    },
+    {
+     "t": "p",
+     "x": "Famosa historieta futbolística creada por Guido Vallejos, centrada en un equipo de niños."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-07.webp",
+     "w": 1080,
+     "h": 1350
+    },
+    {
+     "t": "h2",
+     "x": "Pepe Antártico (1947)"
+    },
+    {
+     "t": "p",
+     "x": "Creado por Percy Eaglehurts, un mujeriego empedernido muy popular en la prensa."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-08.webp",
+     "w": 1080,
+     "h": 1350
+    },
+    {
+     "t": "h2",
+     "x": "Von Pilsener (1906)"
+    },
+    {
+     "t": "p",
+     "x": "El primer personaje de cómic chileno, un alemán en Chile."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-09.webp",
+     "w": 1080,
+     "h": 1350
+    },
+    {
+     "t": "h2",
+     "x": "Doctor Mortis (1967)"
+    },
+    {
+     "t": "p",
+     "x": "Historieta de terror chilena muy influyente."
+    },
+    {
+     "t": "h2",
+     "x": "Humor Gráfico y Sátira Política"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-10.webp",
+     "w": 1100,
+     "h": 1100
+    },
+    {
+     "t": "h2",
+     "x": "Topaze (1931-1970)"
+    },
+    {
+     "t": "p",
+     "x": "Conocida por el “barómetro de la política chilena”, fue clave en la caricatura política nacional."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-11.webp",
+     "w": 1100,
+     "h": 1100
+    },
+    {
+     "t": "h2",
+     "x": "El Peneca (1908)"
+    },
+    {
+     "t": "p",
+     "x": "Mítica revista infantil que marcó a generaciones."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-12.webp",
+     "w": 432,
+     "h": 432
+    },
+    {
+     "t": "h2",
+     "x": "Mala Imagen"
+    },
+    {
+     "t": "p",
+     "x": "Reconocido por sus críticas políticas y sociales actuales."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-13.webp",
+     "w": 203,
+     "h": 203
+    },
+    {
+     "t": "h2",
+     "x": "Alberto Montt"
+    },
+    {
+     "t": "h2",
+     "x": "(En dosis diarias)"
+    },
+    {
+     "t": "p",
+     "x": "Humor gráfico con un estilo único y absurdo."
+    },
+    {
+     "t": "h2",
+     "x": "Revistas y Movimiento Underground"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-14.webp",
+     "w": 275,
+     "h": 372
+    },
+    {
+     "t": "h2",
+     "x": "Maliki en Tinta China (Marcela Trujillo) (2011)"
+    },
+    {
+     "t": "p",
+     "x": "Cómic autobiográfico y de estilo underground."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-15.webp",
+     "w": 384,
+     "h": 520
+    },
+    {
+     "t": "h2",
+     "x": "Trauko (Años 80)"
+    },
+    {
+     "t": "p",
+     "x": "Revista de cómic para adultos que representó un hito en el movimiento underground."
+    },
+    {
+     "t": "h2",
+     "x": "¿Qué otras tiras cómicas hay en Latinoamérica?"
+    },
+    {
+     "t": "p",
+     "x": "El talento latinoamericano no se limita a Chile; países como Argentina y México han exportado personajes icónicos al mundo entero."
+    },
+    {
+     "t": "p",
+     "x": "Tiras cómicas argentinas"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-16.webp",
+     "w": 418,
+     "h": 369
+    },
+    {
+     "t": "h2",
+     "x": "Mafalda"
+    },
+    {
+     "t": "p",
+     "x": "La niña filósofa que cuestiona el mundo, creado por Joaquín Salvador Lavado (“Quino”)."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-17.webp",
+     "w": 475,
+     "h": 421
+    },
+    {
+     "t": "h2",
+     "x": "Gaturro"
+    },
+    {
+     "t": "p",
+     "x": "El gato que se presenta como un antihéroe, un soñador y un observador del mundo, creado por Cristian Gustavo Dzwonik (“Nik”)."
+    },
+    {
+     "t": "p",
+     "x": "Tiras cómicas MEXICANAS"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-18.webp",
+     "w": 516,
+     "h": 808
+    },
+    {
+     "t": "h2",
+     "x": "La Familia Burron"
+    },
+    {
+     "t": "p",
+     "x": "Retrato costumbrista y humorístico de la clase baja mexicana, creado por Gabriel Vargas."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-19.webp",
+     "w": 694,
+     "h": 1082
+    },
+    {
+     "t": "h2",
+     "x": "Memín Pinguin"
+    },
+    {
+     "t": "p",
+     "x": "Memín Pingüín: Historieta melodramática de Yolanda Vargas Dulché que narra las aventuras de un niño afrodescendiente, logrando su popularidad."
+    },
+    {
+     "t": "h2",
+     "x": "¿ Y Cuáles son las tiras cómicas más famosas de EE.UU?"
+    },
+    {
+     "t": "p",
+     "x": "Saliendo de Latinoamérica, vayamos a Estados Unidos, para conocer otras tiras cómicas, como “”Dilbert”, “Snoopy y Charlie Brown”, “Calvin y Hobbes”, “Garfield”, “The Far Side”, “La vida en el infierno”, “Krazy Kat”, entre otras tiras cómicas estadounidenses."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-20.webp",
+     "w": 387,
+     "h": 387
+    },
+    {
+     "t": "h2",
+     "x": "Snoppy y Charlie Brown"
+    },
+    {
+     "t": "p",
+     "x": "Creada por Charles M. Schulz, es considerada la más importante, destacando por personajes como Charlie Brown y Snoopy."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-21.webp",
+     "w": 438,
+     "h": 438
+    },
+    {
+     "t": "h2",
+     "x": "Calvin y Hobbes"
+    },
+    {
+     "t": "p",
+     "x": "De Bill Watterson, aclamada por su humor reflexivo y arte, considerada la última gran tira clásica."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-22.webp",
+     "w": 512,
+     "h": 512
+    },
+    {
+     "t": "h2",
+     "x": "Garfield"
+    },
+    {
+     "t": "p",
+     "x": "Creada por Jim Davis, famosa por el gato anaranjado amante de la lasaña."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-23.webp",
+     "w": 600,
+     "h": 600
+    },
+    {
+     "t": "p",
+     "x": "THE FAR SIDE"
+    },
+    {
+     "t": "p",
+     "x": "De Gary Larson, conocida por su humor absurdo y surrealista."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-24.webp",
+     "w": 768,
+     "h": 768
+    },
+    {
+     "t": "h2",
+     "x": "Dilbert"
+    },
+    {
+     "t": "p",
+     "x": "Enfocada en la sátira del entorno laboral corporativo."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-25.webp",
+     "w": 422,
+     "h": 422
+    },
+    {
+     "t": "h2",
+     "x": "La Vida en el Infierno"
+    },
+    {
+     "t": "p",
+     "x": "De Matt Groening, una tira de humor alternativo."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-26.webp",
+     "w": 432,
+     "h": 432
+    },
+    {
+     "t": "h2",
+     "x": "Krazy Kat"
+    },
+    {
+     "t": "p",
+     "x": "De George Herriman, destacada por su estilo artístico único."
+    },
+    {
+     "t": "h2",
+     "x": "¿Qué tipos de películas están basadas en tiras cómicas?"
+    },
+    {
+     "t": "p",
+     "x": "El éxito de estas tiras ha sido tan grande que muchas han dado el salto al cine, creando franquicias globales. Entre las producciones más recientes destacan:"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-27.webp",
+     "w": 456,
+     "h": 673
+    },
+    {
+     "t": "h2",
+     "x": "Condorito la Pelicula"
+    },
+    {
+     "t": "p",
+     "x": "Dirigida por Eduardo Schuldt, este es el primer largometraje de Condorito."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-28.webp",
+     "w": 455,
+     "h": 673
+    },
+    {
+     "t": "h2",
+     "x": "Snoopy y Charlie Brown la Pelicula"
+    },
+    {
+     "t": "p",
+     "x": "Producida por Blue Sky Studios y distribuida por 20th Century Fox, este es el más reciente largometraje de Snoopy y Charlie Brown."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-29.webp",
+     "w": 340,
+     "h": 501
+    },
+    {
+     "t": "h2",
+     "x": "Garfield Fuera de Casa"
+    },
+    {
+     "t": "p",
+     "x": "Producida por Columbia Pictures, este es el largometraje más reciente de Garfield."
+    },
+    {
+     "t": "p",
+     "x": "He tenido la oportunidad de ver algunas de estas adaptaciones. Junto a mi papá, disfrutamos en el cine de \"Snoopy y Charlie Brown\", una historia conmovedora sobre la perseverancia. Recientemente vimos \"Garfield: Fuera de casa\", la cual se convirtió en mi favorita. En ella, Garfield y Odie abandonan su vida cómoda para unirse al gato callejero Vic en un arriesgado atraco. Me identifiqué mucho con el personaje porque, al igual que él, ¡hay ocasiones en las que también odio los lunes!"
+    },
+    {
+     "t": "p",
+     "x": "Por otro lado, decidí no ver la película de Condorito, ya que la trama sobre alienígenas planeando invadir la Tierra me produce algo de pánico. Sin embargo, es innegable que las tiras cómicas siguen siendo un pilar fundamental del entretenimiento actual."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/tiras-comicas-30.webp",
+     "w": 943,
+     "h": 1066
+    }
+   ]
+  },
+  {
+   "slug": "superheroes",
+   "seccion": "comics",
+   "titulo": "La creación de los superhéroes",
+   "autor": "nicolas-hernandez",
+   "bloques": [
+    {
+     "t": "p",
+     "x": "El concepto moderno de superhéroe nació en 1938 con la aparición de Superman, personaje que marcó el inicio de un género que posteriormente daría origen a figuras tan importantes como Batman, Wonder Woman, Spider-Man y muchos otros héroes creados por las editoriales DC Comics y Marvel Comics."
+    },
+    {
+     "t": "h2",
+     "x": "Descripción de los Superhéroes"
+    },
+    {
+     "t": "p",
+     "x": "La creación de un superhéroe implica definir diversos elementos que le dan identidad, como su historia de origen, poderes, debilidades, personalidad, símbolo y diseño de vestuario. Generalmente, estos personajes poseen un nombre memorable, una misión clara y una narrativa que los conecta con la protección de los demás o la lucha contra el mal."
+    },
+    {
+     "t": "h2",
+     "x": "La Edad de Oro (1938 - mediados de los años 50)"
+    },
+    {
+     "t": "p",
+     "x": "Esta etapa corresponde al nacimiento de los superhéroes. Muchos de estos personajes surgieron en un contexto marcado por la Gran Depresión y la Segunda Guerra Mundial, convirtiéndose en símbolos de esperanza, justicia y valentía para millones de lectores."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/superheroes-02.webp",
+     "w": 333,
+     "h": 512
+    },
+    {
+     "t": "h2",
+     "x": "Superman (1938)"
+    },
+    {
+     "t": "p",
+     "x": "Creado por Jerry Siegel y Joe Shuster, Superman es considerado el primer gran superhéroe de los cómics. Representa el ideal del héroe que utiliza sus extraordinarios poderes para proteger a la humanidad. Su identidad secreta es Clark Kent, un periodista que oculta su origen extraterrestre proveniente del planeta Krypton."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/superheroes-03.webp",
+     "w": 1000,
+     "h": 1529
+    },
+    {
+     "t": "h2",
+     "x": "Batman (1939)"
+    },
+    {
+     "t": "p",
+     "x": "Creado por Bob Kane y Bill Finger, Batman introdujo una visión más oscura del héroe. A diferencia de Superman, no posee poderes sobrenaturales. Bruce Wayne dedica su vida a combatir el crimen después de presenciar el asesinato de sus padres cuando era niño. Con la ayuda de Robin, su compañero de aventuras, protege la ciudad gotica enfrentando a peligrosos villanos."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/superheroes-04.webp",
+     "w": 369,
+     "h": 512
+    },
+    {
+     "t": "h2",
+     "x": "Wonder Woman (1941)"
+    },
+    {
+     "t": "p",
+     "x": "Creada por William Moulton Marston, Wonder Woman incorporó elementos de la mitología griega y se convirtió en uno de los primeros grandes íconos femeninos de los cómics. Su verdadero nombre es Diana Prince y destaca por su fuerza, valentía y el uso de su famoso lazo de la verdad."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/superheroes-05.webp",
+     "w": 336,
+     "h": 512
+    },
+    {
+     "t": "h2",
+     "x": "Capitán América (1941)"
+    },
+    {
+     "t": "p",
+     "x": "Creado por Joe Simon y Jack Kirby, Capitán América nació durante la Segunda Guerra Mundial como un símbolo patriótico. Su identidad es Steve Rogers, un joven que, gracias a un experimento científico, adquiere fuerza, resistencia y habilidades físicas extraordinarias. Su escudo se transformó en uno de los símbolos más reconocibles de los cómics."
+    },
+    {
+     "t": "h2",
+     "x": "La Edad del Plata (1956 - 1970)"
+    },
+    {
+     "t": "p",
+     "x": "Tras un declive en la popularidad de los superhéroes, la industria se reinventó con un enfoque en la ciencia ficción y la creatividad visual."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/superheroes-06.webp",
+     "w": 250,
+     "h": 377
+    },
+    {
+     "t": "h2",
+     "x": "The Flash (1957)"
+    },
+    {
+     "t": "p",
+     "x": "Creado por Robert Kanigher y Carmine Infantino, The Flash se convirtió en uno de los símbolos de la Edad de Plata de los cómics. Su identidad es Barry Allen, un investigador forense de Central City que obtiene sus poderes tras un accidente provocado por un rayo y productos químicos. Gracias a ello adquiere una velocidad sobrehumana que le permite correr a velocidades increíbles, atravesar objetos e incluso viajar en el tiempo en algunas historias."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/superheroes-07.webp",
+     "w": 333,
+     "h": 512
+    },
+    {
+     "t": "p",
+     "x": "La Linterna Verde (1960)"
+    },
+    {
+     "t": "p",
+     "x": "Hal Jordan recibe un anillo de poder perteneciente a una organización intergaláctica conocida como los Green Lantern Corps. El anillo le permite crear construcciones de energía y utilizar una amplia variedad de habilidades impulsadas por su fuerza de voluntad."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/superheroes-08.webp",
+     "w": 735,
+     "h": 1131
+    },
+    {
+     "t": "h2",
+     "x": "Los Cuatro Fantásticos (1961)"
+    },
+    {
+     "t": "p",
+     "x": "Grupo de superhéroes de Marvel Comics, creado por Jack Kirby y Stan Lee, definidos más como una familia que como un grupo de combate. Compuesto por cuatro exploradores que obtuvieron poderes tras una misión especial, el equipo combina ciencia, aventura y drama familiar. Sus uniformes fantasticos son de color azúl con su símbolo número 4."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/superheroes-09.webp",
+     "w": 1100,
+     "h": 1659
+    },
+    {
+     "t": "h3",
+     "x": "Spider-Man (1962)"
+    },
+    {
+     "t": "p",
+     "x": "Creado por Stan Lee y Steve Ditko, Spider-Man es uno de los personajes más populares de Marvel Comics. Su identidad es Peter Parker, un adolescente que obtiene poderes después de ser mordido por una araña radiactiva. Además de combatir el crimen, debe enfrentar problemas cotidianos relacionados con los estudios, la familia y la responsabilidad. La muerte de su tío Ben se convierte en una de las experiencias más importantes de su vida y en la base de su filosofía heroica."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/superheroes-10.webp",
+     "w": 335,
+     "h": 512
+    },
+    {
+     "t": "h2",
+     "x": "Hulk (1962)"
+    },
+    {
+     "t": "p",
+     "x": "Bruce Banner es un brillante científico que queda expuesto a una explosión de rayos gamma mientras salva la vida de un joven llamado Rick Jones. Como consecuencia, se transforma en Hulk, una poderosa criatura de color verde cuya fuerza aumenta en función de su ira."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/superheroes-11.webp",
+     "w": 1100,
+     "h": 1570
+    },
+    {
+     "t": "h3",
+     "x": "X Men (1963)"
+    },
+    {
+     "t": "p",
+     "x": "Al igual que Los Cuatro Fantásticos. Esta banda de superhéroes mutantes nacen con muchas habilidades sobrehumanas debido al “Gen X”. Liderados por Charles Xavier, luchan por la coexistencia pacífica entre humanos y mutantes en todo el mundo que a menudo les teme y discrimina."
+    },
+    {
+     "t": "p",
+     "x": "Integrantes de Superhéroes:"
+    },
+    {
+     "t": "p",
+     "x": "Professor X (Charles Xavier): Fundador y líder telépata del grupo."
+    },
+    {
+     "t": "p",
+     "x": "Cyclops (Scott Summers): Primer estudiante reclutado, capaz de lanzar rayos con mucha energía."
+    },
+    {
+     "t": "p",
+     "x": "Beast (Hank McCoy): Mutante con fuerza y agilidad sobrehumanas, caracterizado por sus manos y pies grandes."
+    },
+    {
+     "t": "p",
+     "x": "Angel (Warren Worthington III): Mutante con alas emplumadas que le permiten volar."
+    },
+    {
+     "t": "p",
+     "x": "Iceman (Bobby Drake): Mutante de capaz manipulando al hielo y las bajas temperaturas."
+    },
+    {
+     "t": "p",
+     "x": "Jean Grey: Telequinesis y telépata, única integrante femenina original"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/superheroes-12.webp",
+     "w": 354,
+     "h": 512
+    },
+    {
+     "t": "h3",
+     "x": "Wolverine (1974)"
+    },
+    {
+     "t": "p",
+     "x": "Creado por Len Wein y Herb Trimpe, Wolverine, también conocido como Logan, es uno de los personajes más populares de Marvel. Posee sentidos altamente desarrollados, un poderoso factor de curación y garras retráctiles. Su personalidad fuerte y su carácter impulsivo lo convierten en uno de los miembros más destacados de los X-Men."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/superheroes-13.webp",
+     "w": 348,
+     "h": 512
+    },
+    {
+     "t": "h2",
+     "x": "Series de Televisión"
+    },
+    {
+     "t": "h3",
+     "x": "Teen Titans (2003-2006): Es una serie animada de Cartoon Network, creada por Glen Murakami y David Slack, producida por Warner Bros. Animation Television. Cinco personajes inspirados de los años 80. The New Teen Titans deben salvar la tierra de Jump City mientras enfrentan conflictos emocionales en su crecimiento."
+    },
+    {
+     "t": "p",
+     "x": "Robin (Dick Grayson): Líder de los Titanes. Es disciplinado, estratégico y suele asumir grandes responsabilidades. Serio y autoritario, suele molestarse con las travesuras de Titanes. Mantiene una intensa rivalidad con el villano Slade."
+    },
+    {
+     "t": "p",
+     "x": "Cyborg (Victor Stone): Mitad humano y mitad máquina. Destaca por su inteligencia, fuerza y tecnología avanzada. Aunque a veces puede ser impulsivo, es un compañero leal y divertido."
+    },
+    {
+     "t": "p",
+     "x": "Starfire (Koriand'r): Princesa extraterrestre de gran bondad y optimismo. Posee la capacidad de volar y disparar poderosos rayos de energía."
+    },
+    {
+     "t": "p",
+     "x": "Chico Bestia (Garfield Logan): Alegre y bromista. Tiene la habilidad de transformarse en distintos animales, lo que le permite adaptarse a múltiples situaciones."
+    },
+    {
+     "t": "p",
+     "x": "Raven: La integrante más reservada del grupo. Utiliza poderes mágicos relacionados con la energía oscura y suele actuar con calma y racionalidad frente a los problemas. Seria y depreseiva."
+    },
+    {
+     "t": "p",
+     "x": "Desde la aparición de Superman en 1938 hasta los héroes modernos de la televisión y el cine, los superhéroes han evolucionado junto con la sociedad. Cada generación ha creado personajes que reflejan los desafíos, valores y sueños de su época. Ya sea mediante la fuerza de Superman, la inteligencia de Batman o la perseverancia de Spider-Man, estos personajes continúan inspirando a millones de personas alrededor del mundo y siguen siendo una parte fundamental de la cultura popular."
+    }
+   ]
+  },
+  {
+   "slug": "hoppers",
+   "seccion": "peliculas",
+   "titulo": "Hoppers: Operación Castor",
+   "autor": "santiago-mora",
+   "bloques": [
+    {
+     "t": "p",
+     "x": "Es la nueva apuesta original de Pixar para este 2026. Pero la verdadera pregunta es: ¿Pixar acierta esta vez en la pantalla grande o deberías verla en Disney Plus?"
+    },
+    {
+     "t": "p",
+     "x": "Para entender este punto de vista, primero debemos comprender la decadencia que atraviesa Pixar. Tras múltiples secuelas, se podría decir que el estudio del flexo saltarín ya no es lo que era. ¿A qué me refiero con esto?"
+    },
+    {
+     "t": "p",
+     "x": "Tras la salida y el despido de John Lasseter por acusaciones sexuales durante la década de 2010, el estudio comenzó a estrenar secuelas que, aunque no fueron aclamadas por la crítica, sí resultaron muy exitosas en taquilla, tales como Monsters University, Cars 3, Los Increíbles 2 y Toy Story 4. Ahí, digamos, Pixar empezó a seguir un patrón más comercial, similar al de Walt Disney Animation Studios: más secuelas y menos interés por contar historias originales. Al estudio del flexo ya no le interesa tanto crear largometrajes originales, sino secuelas inferiores a sus primeras partes. Repito: Pixar ya no es lo que era antes."
+    },
+    {
+     "t": "p",
+     "x": "O al menos eso creía hasta que vi su última película, la cual me ha sorprendido. Estoy seguro de que marcará una nueva época de renacimiento en el estudio."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hoppers-02.webp",
+     "w": 766,
+     "h": 731
+    },
+    {
+     "t": "p",
+     "x": "John Lasseter Animador estadounidense y ex director creativo de Pixar"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hoppers-03.webp",
+     "w": 640,
+     "h": 506
+    },
+    {
+     "t": "h2",
+     "x": "Otros Éxitos de Pixar"
+    },
+    {
+     "t": "p",
+     "x": "Digamos que, tras éxitos moderados en taquilla como Elementos (2023) y Lightyear (2022), el estudio Pixar se recupera esta vez de su traspié con Elio (2025) al contar una historia llena de corazón. Y cuando digo corazón, me refiero al espíritu que solía representar a las películas más antiguas del estudio, como Los Increíbles, Ratatouille y Monsters Inc."
+    },
+    {
+     "t": "p",
+     "x": "Puedo decir que ninguna película de Pixar ha logrado emocionarme desde Coco, algo que esta cinta consigue con facilidad."
+    },
+    {
+     "t": "h2",
+     "x": "Historia de la Película"
+    },
+    {
+     "t": "p",
+     "x": "Escrita y dirigida por el animador chino-estadounidense Daniel Chong, quien ya había trabajado en otras películas del estudio como artista de storyboard y animador, aquí Chong hace su gran debut como director. ¡Y vaya manera de empezar! Su película es increíble y realmente merece más aprecio del que ha recibido."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hoppers-04.webp",
+     "w": 500,
+     "h": 305
+    },
+    {
+     "t": "p",
+     "x": "Ambientada en Beaverton, esta historia relata las desventuras de Mabel Tanaka, una joven de 19 años que desde niña siempre fue diferente a los otros chicos por ser una ecologista. Tras ver que están por talar el bosque de Beaverton, en Oregón, a manos del avaro alcalde Jerry Generazzo —quien siempre está en su contra—, Mabel decide meterse en el cuerpo de un castor robótico para detener y frustrar los planes de Jerry y, en primer lugar, salvar la reserva y el río."
+    },
+    {
+     "t": "p",
+     "x": "Celebramos que Pixar Animation Studios apueste por historias originales en lugar de secuelas de sus películas más aclamadas por la crítica. Eso es algo que se nota en Hoppers: la esencia divertida, emocional y extrovertida, algo que faltaba en sus últimas películas desde Lightyear y Elio."
+    },
+    {
+     "t": "p",
+     "x": "Información hecha y escrita por Santiago Mora."
+    },
+    {
+     "t": "p",
+     "x": "Hoppers es propiedad de Pixar Animation Studios y Walt Disney Pictures 2026. Escandalosos es propiedad de Cartoon Network 2015."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hoppers-05.webp",
+     "w": 1100,
+     "h": 1401
+    },
+    {
+     "t": "p",
+     "x": "Yo soy Santiago Mora y esta ha sido mi crítica para Revisteros. Por último, vayan a ver esta película porque literalmente vale mucho la pena, es muy divertida y emocional, tanto para la audiencia infantil como para los adultos. Puede que para algunos no sea una nueva Monsters Inc. o una nueva Toy Story, pero lo que sí tiene es corazón y mucha emoción para los adultos, algo que Pixar iba perdiendo en sus últimos estrenos hasta que esta película se estrenó."
+    },
+    {
+     "t": "p",
+     "x": "Mi calificación para Hoppers: Operación Castor es un 9.0 / 10."
+    }
+   ]
+  },
+  {
+   "slug": "michael",
+   "seccion": "peliculas",
+   "titulo": "Michael: la película de Michael Jackson",
+   "autor": "santiago-mora",
+   "bloques": [
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/michael-02.webp",
+     "w": 280,
+     "h": 280
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/michael-03.webp",
+     "w": 365,
+     "h": 365
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/michael-04.webp",
+     "w": 452,
+     "h": 452
+    },
+    {
+     "t": "p",
+     "x": "Las biopics son, básicamente, biografías de cantantes, artistas o incluso figuras públicas. Esta tendencia tomó fuerza con producciones de alto perfil, como Bohemian Rhapsody. Pero si nos vamos a algo más reciente, tenemos la película Michael (2026), que trata sobre la vida del cantante estadounidense Michael Jackson."
+    },
+    {
+     "t": "p",
+     "x": "La película fue recibida con críticas mixtas, pero para mí ha sido una de las sorpresas de lo que va de este 2026. Sobre todo porque pone énfasis en la vida de Michael más allá de su carrera y de éxitos como Billie Jean. No es solo eso: la película es muy entretenida y su historia muestra el ascenso de los Jackson 5 hasta su eventual separación en 1984."
+    },
+    {
+     "t": "p",
+     "x": "A diferencia de otras biopics, Michael muestra los abusos que sufrió el cantante y todo lo que tuvo que vivir para llegar a la cima. Así lo retrata el director Antoine Fuqua, quien muestra el esfuerzo del “Rey del Pop” para alcanzar el éxito mundial."
+    },
+    {
+     "t": "p",
+     "x": "Esto no solo hace que la película sea más disfrutable, sino que también logra que el espectador se enganche con su vida más allá de la fama. Incluso se exploran etapas importantes como Bad o Thriller, incluyendo su icónico video musical de terror de 1982 y el álbum del mismo nombre."
+    },
+    {
+     "t": "p",
+     "x": "Por eso, aunque la vida de Michael Jackson para algunos no sea tan “entretenida” como la de Freddie Mercury o Bob Dylan, la forma en que aquí se presenta resulta realmente interesante, y permite descubrir aspectos que muchos no conocían."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/michael-05.webp",
+     "w": 736,
+     "h": 736
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/michael-06.webp",
+     "w": 718,
+     "h": 718
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/michael-07.webp",
+     "w": 736,
+     "h": 736
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/michael-08.webp",
+     "w": 736,
+     "h": 736
+    },
+    {
+     "t": "p",
+     "x": "La película no solo trata los abusos que sufrió. Su padre, Joseph Jackson, lo obligó a hacer muchas cosas que él no quería, convirtiendo su infancia prácticamente en un infierno. Lo explotó desde muy pequeño junto a sus hermanos en los Jackson 5. Es bien sabido que la vida de Michael Jackson no fue color de rosa."
+    },
+    {
+     "t": "p",
+     "x": "También se aborda, aunque de forma más superficial, su cambio de apariencia: el color de piel, las cirugías, como la de su nariz, y el rechazo que esto generaba, incluso dentro de su propia familia. Fuqua retrata una época donde las apariencias y los prejuicios estaban mucho más marcados que hoy en día."
+    },
+    {
+     "t": "p",
+     "x": "En general, la película cubre gran parte de su vida, desde 1966 hasta 1988, en su era Bad, cuando hizo vibrar el estadio de Wembley en Inglaterra. Sin embargo, no aborda ciertos temas más polémicos de su vida personal, lo que se siente como una omisión importante."
+    },
+    {
+     "t": "p",
+     "x": "Algo que sí queda muy claro a través de la música es el mensaje que Michael quería transmitir: que las personas pudieran escapar de sus problemas cotidianos y dejarse llevar por el ritmo. Esto se refleja especialmente en tres canciones presentes en la película."
+    },
+    {
+     "t": "p",
+     "x": "La primera es Bad, que simboliza su liberación: el momento en que deja de ser el hijo sobreexplotado y pasa a convertirse en un artista independiente."
+    },
+    {
+     "t": "p",
+     "x": "La segunda es Billie Jean, que muestra su esencia más simple y auténtica, y cómo evoluciona desde la era de los Jackson 5 hasta convertirse en una leyenda. Aquí se nota un cambio importante en su madurez artística."
+    },
+    {
+     "t": "p",
+     "x": "Y, en general, la película transmite la idea de que la fama puede llegar en cualquier momento, pero que depende de uno tener un objetivo claro, perseverar y creer en sí mismo."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/michael-09.webp",
+     "w": 971,
+     "h": 1241
+    },
+    {
+     "t": "p",
+     "x": "Soy Santiago Mora y esta fue mi comentario sobre Michael. En general, es una muy buena película: entretenida y que, aunque tenga detractores —como el hecho de suavizar algunos aspectos de la vida del “Rey del Pop”—, no deja de ser una de las mejores de lo que va de este 2026."
+    },
+    {
+     "t": "p",
+     "x": "Incluso, podría posicionarse como una de las favoritas para los premios Óscar del próximo año 2027."
+    },
+    {
+     "t": "p",
+     "x": "Les recomiendo ir a verla. Créanme, no se van a decepcionar. Puede que incluso salgan impresionados y se lleven una gran sorpresa."
+    },
+    {
+     "t": "p",
+     "x": "Esta ha sido mi crítica, aquí en Revisteros."
+    }
+   ]
+  },
+  {
+   "slug": "hayao-miyazaki",
+   "seccion": "peliculas",
+   "titulo": "Hayao Miyazaki",
+   "autor": "simon-hernandez",
+   "bloques": [
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hayao-miyazaki-02.webp",
+     "w": 850,
+     "h": 478
+    },
+    {
+     "t": "p",
+     "x": "Hayao Miyazaki, nacido en 1941 en Bunkyō, es mucho más que un cineasta; es una leyenda viva cuya obra ha redefinido la animación. Desde sus inicios humildes en el manga hasta la fundación de Studio Ghibli, su trayectoria es un testimonio de visión artística, perseverancia y compromiso con temas universales. 🖌️"
+    },
+    {
+     "t": "p",
+     "x": "Los Orígenes de un Creador ✍️🎭"
+    },
+    {
+     "t": "p",
+     "x": "Antes de convertirse en el maestro que hoy conocemos, Miyazaki tuvo una juventud marcada por el dibujo, aunque su pasión inicial por el manga decayó al no encontrarle un propósito. Fue durante sus estudios universitarios cuando un encuentro fortuito en el cine cambió su destino: la película animada Panda y la Serpiente Mágica (Hakujaden) le ofreció la inspiración necesaria para dedicarse al cine."
+    },
+    {
+     "t": "p",
+     "x": "Sus primeros pasos en la industria lo llevaron a Toei Animation, donde trabajó arduamente como animador, ascendiendo en la escala de producción. Crucial en esta etapa fue su encuentro con Isao Takahata, con quien forjó una sociedad de amistad y colaboración que se mantendría a lo largo de décadas. 🎬📽️"
+    },
+    {
+     "t": "p",
+     "x": "A pesar de su inmenso talento, el inicio de su carrera en la dirección fue difícil. Su primer largometraje, El Castillo de Cagliostro (1979), fue un fracaso de taquilla en su momento, que incluso le valió burlas en la empresa. No obstante, el tiempo ha reivindicado la cinta, hoy considerada una obra de culto. En sus primeros años, también contribuyó en obras como Los Viajes de Gulliver y Horus, el Príncipe del Sol.La Génesis de un Universo: Studio Ghibli"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hayao-miyazaki-03.webp",
+     "w": 735,
+     "h": 490
+    },
+    {
+     "t": "p",
+     "x": "A mediados de su carrera, rondando los 40 años, el sentimiento de estancamiento lo invadió. Fue entonces cuando un amigo le propuso crear un manga, dando luz a Nausicaä del Valle del Viento (1982). El éxito de este trabajo sentaría las bases para un proyecto monumental."
+    },
+    {
+     "t": "p",
+     "x": "En 1985, Miyazaki cofundó Studio Ghibli junto a figuras clave como Toshio Suzuki, Isao Takahata y Yasuyoshi Tokuma. Ghibli no fue solo un estudio, sino un refugio y un centro de excelencia, diseñado para proporcionar la infraestructura y el ambiente necesarios para que animadores y dibujantes pudieran crear libremente.Pilares de su Arte"
+    },
+    {
+     "t": "p",
+     "x": "El arte de Miyazaki se distingue por varios elementos recurrentes y profundos:"
+    },
+    {
+     "t": "p",
+     "x": "Realismo Ambiental: Sus películas presentan escenarios tan detallados y vivos que a menudo se inspiran en lugares reales que el espectador puede visitar. Un ejemplo famoso es la inspiración de paisajes holandeses en El Castillo Ambulante."
+    },
+    {
+     "t": "p",
+     "x": "Folclore y Sintoísmo: Una profunda conexión con el folclore japonés y la espiritualidad sintoísta, poblando sus mundos con dioses, espíritus y criaturas míticas."
+    },
+    {
+     "t": "p",
+     "x": "Mensaje Social: Un marcado y constante mensaje antibelicista y de profunda conciencia medioambiental, evidenciado en obras como La Princesa Mononoke y Nausicaä del Valle del Viento."
+    },
+    {
+     "t": "p",
+     "x": "Obras Inolvidables"
+    },
+    {
+     "t": "p",
+     "x": "Las películas de Studio Ghibli no solo han sido éxitos de crítica y taquilla, sino que han dejado una huella indeleble, a menudo reflejando aspectos de la vida de Miyazaki (como la enfermedad de su madre en Mi Vecino Totoro o el negocio familiar de aviones en Se levanta el Viento)."
+    },
+    {
+     "t": "p",
+     "x": "Nausicaä del Valle del Viento 1984 Post-apocalipsis, ecologismo, guerra."
+    },
+    {
+     "t": "p",
+     "x": "El Castillo en el Cielo, 1986 Aventura, búsqueda de un hogar, mitos."
+    },
+    {
+     "t": "p",
+     "x": "Mi Vecino Totoro, 1988 Magia infantil, naturaleza, apoyo familiar."
+    },
+    {
+     "t": "p",
+     "x": "Kiki: Entregas a Domicilio, 1989 Madurez, independencia, búsqueda de un lugar."
+    },
+    {
+     "t": "p",
+     "x": "Porco Rosso, 1992 Aviación, honor, consecuencias de la guerra."
+    },
+    {
+     "t": "p",
+     "x": "La Princesa Mononoke, 1997 Conflicto naturaleza-industria, maldiciones."
+    },
+    {
+     "t": "p",
+     "x": "El Viaje de Chihiro, 2001 Madurez, reino espiritual, identidad."
+    },
+    {
+     "t": "p",
+     "x": "El Castillo Ambulante, 2004 Magia, guerra, amor en tiempos difíciles."
+    },
+    {
+     "t": "p",
+     "x": "Arrietty, 2010 Vida secreta, conexión entre mundos."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hayao-miyazaki-04.webp",
+     "w": 736,
+     "h": 1104
+    },
+    {
+     "t": "h2",
+     "x": "El Castillo de Cagliostro"
+    },
+    {
+     "t": "p",
+     "x": "(1986)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hayao-miyazaki-05.webp",
+     "w": 374,
+     "h": 560
+    },
+    {
+     "t": "h2",
+     "x": "Horus, el Principe del Sol"
+    },
+    {
+     "t": "p",
+     "x": "(1968)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hayao-miyazaki-06.webp",
+     "w": 1100,
+     "h": 1650
+    },
+    {
+     "t": "h2",
+     "x": "El Castillo en el Cielo"
+    },
+    {
+     "t": "p",
+     "x": "(1986)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hayao-miyazaki-07.webp",
+     "w": 730,
+     "h": 1000
+    },
+    {
+     "t": "h2",
+     "x": "Nausicaa del Valle del Viento"
+    },
+    {
+     "t": "p",
+     "x": "Este manga fue publicado en (1982–1994 ) publicó este manga en sus momentos más importantes de su vida , siendo apoyado por su amigo Toshio Suzuki."
+    },
+    {
+     "t": "h2",
+     "x": "Historia"
+    },
+    {
+     "t": "p",
+     "x": "Nausicaä es la princesa de un pequeño valle escondido, que sobrevive en profunda conexión con la naturaleza, en un mundo post-apocalíptico, donde una guerra ha terminado con buena parte del planeta, el cual se encuentra en una situación crítica debido a la contaminación."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hayao-miyazaki-08.webp",
+     "w": 736,
+     "h": 1063
+    },
+    {
+     "t": "h2",
+     "x": "El Castillo de Cagliostro"
+    },
+    {
+     "t": "p",
+     "x": "Esta obra representó uno de los mayores fracasos de Miyazaki como director."
+    },
+    {
+     "t": "yt",
+     "id": "_8FGCzxIWEk",
+     "titulo": "Video"
+    },
+    {
+     "t": "p",
+     "x": "Algunos de los problemas de la película fueron darle una personalidad opuesta al protagonista (en vez de un ladrón pícaro y antihéroe, a uno que era más romántico y noble), además de haber sido floja en taquilla y la baja recaudación de la misma. Ahora es una obra de culto, pero en esa época fue el mayor fracaso, siendo el entretenimiento de la época considerado menor o poco importante, además de ser una inspiración para futuros cineastas y un éxito."
+    },
+    {
+     "t": "h2",
+     "x": "Fundación de Studio Ghibli"
+    },
+    {
+     "t": "p",
+     "x": "En 1985, Miyazaki cofundó Studio Ghibli junto a figuras clave como Toshio Suzuki, Isao Takahata y Yasuyoshi Tokuma. Ghibli no fue solo un estudio, sino un refugio y un centro de excelencia, diseñado para proporcionar la infraestructura y el ambiente necesarios para que animadores y dibujantes pudieran crear libremente."
+    },
+    {
+     "t": "h2",
+     "x": "Fundadores de Studio Ghibli"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hayao-miyazaki-09.webp",
+     "w": 736,
+     "h": 736
+    },
+    {
+     "t": "p",
+     "x": "HAYAO MIYAZAKI"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hayao-miyazaki-10.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "t": "p",
+     "x": "ISAO TAKAHATA"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hayao-miyazaki-11.webp",
+     "w": 736,
+     "h": 736
+    },
+    {
+     "t": "p",
+     "x": "TOSHIO SUZUKI"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hayao-miyazaki-12.webp",
+     "w": 234,
+     "h": 234
+    },
+    {
+     "t": "p",
+     "x": "Yasushoshi Tokuma"
+    },
+    {
+     "t": "h2",
+     "x": "Documental"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hayao-miyazaki-13.webp",
+     "w": 1100,
+     "h": 508
+    },
+    {
+     "t": "yt",
+     "id": "_kJM7hfdeSI",
+     "titulo": "Hayao Miyazaki: The Life Of A Hardworking Tyrant | Full Biography (Howl's Moving Castle)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hayao-miyazaki-14.webp",
+     "w": 500,
+     "h": 500
+    },
+    {
+     "t": "h2",
+     "x": "El Viaje de Chihiro"
+    },
+    {
+     "t": "p",
+     "x": "En El viaje de Chihiro, la protagonista está creciendo. Con sus padres, realiza un recorrido hacia su nueva escuela, despidiéndose de sus antiguos amigos a través de una carta en las flores. Se nos presenta a ella y a sus padres en un viaje por carretera; al ver que el camino se corta, toman una ruta alternativa y llegan a lo que parece un parque temático abandonado. Deciden explorarlo, algo que, sin saberlo, se convertiría en una de las más grandes aventuras de su vida. Allí, el mundo de los espíritus se le manifiesta a Chihiro, además de Haku, un misterioso joven que le mostrará las verdades de este mundo fantasioso, lleno de espíritus y seres muy extraños para los humanos como nosotros. Esta película nos muestra una reflexión sobre el crecimiento, los amigos en el camino, la realidad adulta y las expectativas que se rompen en el proceso."
+    },
+    {
+     "t": "yt",
+     "id": "5Fgq4Osh6XQ",
+     "titulo": "EL VIAJE DE CHIHIRO - Tráiler Español | HD"
+    },
+    {
+     "t": "yt",
+     "id": "1TjdpnrfM1E",
+     "titulo": "El Viaje De Chihiro es... PERFECTA | Analisis y resumen"
+    },
+    {
+     "t": "h2",
+     "x": "Conan y el Niño del Futuro"
+    },
+    {
+     "t": "p",
+     "x": "Future Boy Conan nos presenta un mundo dividido entre la paz y los restos de una guerra que destruyó gran parte de la civilización. En este escenario posapocalíptico, surge una amenaza encabezada por un régimen autoritario que busca recuperar las antiguas tecnologías del pasado, especialmente la energía solar y otras armas del viejo mundo con las que pretenden volver a dominar a la humanidad."
+    },
+    {
+     "t": "p",
+     "x": "La historia sigue a Conan, un niño que vive junto a su abuelo en una isla aislada del resto del mundo. Su abuelo, un sobreviviente de la catástrofe, llegó allí junto a un grupo de personas después de que su nave espacial se estrellara al intentar escapar de la Tierra durante la guerra. Con el tiempo, ellos construyeron un hogar improvisado en esa isla, llamada la Isla Perdida, mucho antes de los acontecimientos principales de la serie."
+    },
+    {
+     "t": "p",
+     "x": "La tranquilidad de Conan cambia cuando el mar arrastra a Lana a la orilla de su isla. Ella es una niña perseguida por la nación de Industria, quienes desean utilizar el conocimiento de su abuelo, el doctor Lao, para revivir la energía solar del pasado. A partir de ese momento, comienza una aventura llena de viajes, persecuciones y conflictos entre naturaleza e industrialización, un tema sumamente característico de las obras de Hayao Miyazaki.La serie mezcla paisajes naturales con ciudades industriales y ruinas tecnológicas, creando un mundo muy atractivo visualmente. También destacan personajes entrañables como Lana, el capitán Dyce y su confiable barco, además de los distintos habitantes de los pueblos, donde cada persona cumple un oficio importante para la comunidad."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hayao-miyazaki-15.webp",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "t": "p",
+     "x": "Incluso aparecen grupos de pandilleros y pastores armados que protegen sus rebaños, mostrando cómo cada región ha desarrollado sus propias formas de sobrevivir.Aunque Miyazaki ha mencionado que no quedó completamente satisfecho con algunos aspectos de la obra, la serie sigue siendo muy querida por los fanáticos de la animación clásica. Es una historia ideal para disfrutar en familia, especialmente para quienes aman las aventuras, los barcos, los aviones y los mundos pos-apocalípticos. Además, la serie destaca por el detallado realismo con el que muestra el funcionamiento y pilotaje de aeronaves, así como por la increíble fuerza física de Conan, uno de los rasgos más recordados del personaje."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hayao-miyazaki-16.webp",
+     "w": 400,
+     "h": 225
+    },
+    {
+     "t": "p",
+     "x": "La película también es recordada por la participación de importantes figuras que más tarde revolucionarían la industria del anime, entre ellos Isao Takahata en su debut como director y Hayao Miyazaki como animador clave y diseñador de escenarios. Muchos consideran esta obra como el germen de varias de las ideas narrativas y visuales que años después definirían el estilo de Studio Ghibli."
+    },
+    {
+     "t": "p",
+     "x": "Aunque en su estreno sufrió graves problemas de producción y un rendimiento comercial discreto, con el tiempo fue reconocida como una película adelantada a su época gracias a su animación experimental, su narrativa madura y la profundidad psicológica de sus personajes. Actualmente es vista como una pieza fundamental para entender la evolución del anime moderno."
+    },
+    {
+     "t": "h2",
+     "x": "Horus, el Principe del Sol"
+    },
+    {
+     "t": "p",
+     "x": "Horus: Prince of the Sun (conocida también como Las aventuras de Horus, Príncipe del Sol) es considerada una de las obras más importantes e influyentes en la historia de la animación japonesa. La película nos presenta una historia de fantasía y aventura centrada en Horus, un joven que debe enfrentarse a fuerzas oscuras para unir a su pueblo y descubrir su verdadero destino."
+    },
+    {
+     "t": "p",
+     "x": "La obra destaca por mostrar un mundo inspirado en leyendas nórdicas y la cultura ainu, donde las comunidades humanas luchan constantemente por sobrevivir frente a monstruos, el miedo y la opresión. Durante su viaje, Horus conoce a aliados y enemigos que marcarán su crecimiento, especialmente a la misteriosa Hilda, una joven atormentada por su lealtad al villano Grunwald, convirtiéndose en uno de los personajes más complejos y trágicos de la animación de su época."
+    },
+    {
+     "t": "yt",
+     "id": "isY1_I-9tAc",
+     "titulo": "LAS AVENTURAS DE HOLS / EL PRINCIPE DEL SOL / LA PRINCESA ENCANTADA (Trailer subtitulado en Español)"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hayao-miyazaki-17.webp",
+     "w": 736,
+     "h": 413
+    },
+    {
+     "t": "p",
+     "x": "Además, la película plasma con crudeza el proceso de duelo de un joven obligado a madurar antes de tiempo. Refleja la inmensa carga emocional y la responsabilidad de ser el hermano mayor, mostrando hasta dónde está dispuesto a llegar Seita para alimentar a su hermana, recurriendo incluso al robo. Esto desencadena dolorosas escenas de violencia física y rechazo social por parte de una comunidad endurecida, evidenciando cómo la desesperación y la falta de empatía florecen en contextos extremos de supervivencia. La obra plantea así una durísima reflexión sobre los límites morales a los que se enfrentan las personas cuando la comida y el agua escasean."
+    },
+    {
+     "t": "h2",
+     "x": "La Tumba de las Luciernagas"
+    },
+    {
+     "t": "p",
+     "x": "En lugar de situarnos en una ficción postapocalíptica, esta obra nos sumerge en el desgarrador realismo del Japón de la Segunda Guerra Mundial. Lejos de centrarse únicamente en la acción bélica o la destrucción de los bombardeos, la película aborda las consecuencias humanas más íntimas del conflicto: la extrema pobreza, la hambruna, el luto y la orfandad. El protagonista, Seita, debe enfrentar todas estas dificultades junto a su pequeña hermana Setsuko, mientras lidia con los verdaderos antagonistas de su vida cotidiana: su tía y el resto de la familia, quienes se apropian de las pertenencias que su madre les dejó y los abandonan a su suerte en el momento más crítico."
+    },
+    {
+     "t": "p",
+     "x": "Otro elemento fundamental y profundamente conmovedor son los famosos caramelos frutales que aparecen en distintas escenas. La icónica lata de Sakuma Drops se convierte en un símbolo de la infancia perdida y de la desesperada lucha por mantener la alegría en medio del caos, un objeto tan reconocible que quedó grabado en la cultura popular."
+    },
+    {
+     "t": "yt",
+     "id": "oTUush1wXL0",
+     "titulo": "LA TUMBA DE LAS LUCIÉRNAGAS | TRÁILER"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hayao-miyazaki-18.webp",
+     "w": 736,
+     "h": 413
+    },
+    {
+     "t": "p",
+     "x": "La película es altamente recomendable para quienes disfrutan de las historias de aventura y acción, pero también para quienes buscan una obra con un fuerte mensaje sobre el equilibrio entre el ser humano y la naturaleza. Sus entrañables personajes hacen que la historia avance de manera dinámica y emocionante, mientras que la calidad de la animación y los dibujos reflejan el sello característico de las producciones de Studio Ghibli."
+    },
+    {
+     "t": "p",
+     "x": "Es una obra que puede ser disfrutada por toda la familia y que, además de entretener, deja una profunda reflexión sobre el progreso, la convivencia y el respeto por el mundo natural."
+    },
+    {
+     "t": "h2",
+     "x": "Princesa Monoke"
+    },
+    {
+     "t": "p",
+     "x": "Princesa Mononoke nos presenta un mundo marcado por el conflicto entre la naturaleza y la industrialización. Un joven príncipe, afectado por una terrible maldición, emprende un viaje en busca de una cura. En su recorrido atraviesa escenarios tan variados como castillos imperiales, fábricas, bosques y enormes paisajes naturales."
+    },
+    {
+     "t": "p",
+     "x": "Durante su travesía, se encuentra con distintos bandos enfrentados, cada uno defendiendo sus ideales y dispuesto a hacer lo necesario para cumplir sus objetivos. Entre ellos destacan Mononoke, la joven criada por los espíritus del bosque y protectora de la naturaleza, y Lady Eboshi, líder de la Ciudad del Hierro, quien busca expandir la industria incluso si eso implica destruir el bosque y su fauna."
+    },
+    {
+     "t": "yt",
+     "id": "f53ZCld72FI",
+     "titulo": "Princess Mononoke Revealed: The Real Mythology & History Explained"
+    },
+    {
+     "t": "h2",
+     "x": "Mi Vecino Totoro"
+    },
+    {
+     "t": "p",
+     "x": "Mi vecino Totoro nos presenta una maravillosa cotidianidad impregnada de la espiritualidad sintoísta, donde dos hermanas se trasladan al campo junto a su padre mientras su madre permanece hospitalizada debido a una enfermedad. Muchos consideran que la película contiene elementos inspirados en la propia vida de Hayao Miyazaki, especialmente por la figura de la madre enferma de tuberculosis, una situación que el director vivió de cerca durante su infancia."
+    },
+    {
+     "t": "p",
+     "x": "Las protagonistas exploran su nuevo hogar y descubren un mundo oculto lleno de seres espirituales y criaturas misteriosas que habitan en la naturaleza. En una de esas aventuras conocen a Totoro, el tierno espíritu del bosque cuyo diseño mezcla rasgos de un búho, un gato, un tejón y otros animales fantásticos. Junto a él y a otras criaturas mágicas, vivirán momentos entrañables que transformarán su visión del mundo y las ayudarán a lidiar con la incertidumbre familiar."
+    },
+    {
+     "t": "p",
+     "x": "La película destaca por su atmósfera tranquila, su conexión con la naturaleza y el sentido de maravilla que transmite en cada escena. Todo ello acompañado por la imaginación y sensibilidad características de las obras de Miyazaki y de Studio Ghibli."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hayao-miyazaki-19.webp",
+     "w": 642,
+     "h": 552
+    },
+    {
+     "t": "yt",
+     "id": "92a7Hj0ijLs",
+     "titulo": "My Neighbor Totoro - Official Trailer"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/hayao-miyazaki-20.webp",
+     "w": 757,
+     "h": 911
+    },
+    {
+     "t": "p",
+     "x": "Yo soy Simón Hernández y este reportaje me sirvió para conocer a este gran director, pese a que no soy muy fans, su aporte ha sido increíble."
+    }
+   ]
+  },
+  {
+   "slug": "charles-chaplin",
+   "seccion": "personajes",
+   "titulo": "¿Quién fue Charles Chaplin?",
+   "autor": "joaquin-merino",
+   "bloques": [
+    {
+     "t": "p",
+     "x": "Charles Spencer Chaplin fue un actor cómico, cineasta y compositor inglés que alcanzó la fama en la época del cine mudo. Se convirtió en un icono mundial con su personaje cinematográfico, Charlot, y es considerado una de las figuras más importantes de la historia del cine."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/charles-chaplin-02.webp",
+     "w": 1100,
+     "h": 1100
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/charles-chaplin-03.webp",
+     "w": 656,
+     "h": 656
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/charles-chaplin-04.webp",
+     "w": 1100,
+     "h": 1100
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/charles-chaplin-05.webp",
+     "w": 210,
+     "h": 210
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/charles-chaplin-06.webp",
+     "w": 500,
+     "h": 355
+    },
+    {
+     "t": "h3",
+     "x": "1889-1913: Primeros años"
+    },
+    {
+     "t": "p",
+     "x": "Charles Spencer Chaplin Jr. nació el 16 de abril de 1889 en Londres, Inglaterra. Tuvo una infancia difícil, marcada por la pobreza, pero desde muy pequeño mostró un gran talento para la actuación y el entretenimiento."
+    },
+    {
+     "t": "h3",
+     "x": "El nacimiento de Charlot"
+    },
+    {
+     "t": "p",
+     "x": "En 1914 creó a su personaje más famoso, conocido como Charlot (The Tramp en inglés). Charlot era un vagabundo amable, ingenioso y optimista que enfrentaba los problemas de la vida con humor y creatividad."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/charles-chaplin-07.webp",
+     "w": 1100,
+     "h": 780
+    },
+    {
+     "t": "h3",
+     "x": "Sus películas más famosas"
+    },
+    {
+     "t": "p",
+     "x": "Chaplin protagonizó y dirigió numerosas películas que hoy son consideradas clásicos del cine, entre ellas:"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/charles-chaplin-08.webp",
+     "w": 1100,
+     "h": 1100
+    },
+    {
+     "t": "p",
+     "x": "El chico (1921)"
+    },
+    {
+     "t": "yt",
+     "id": "yiE1mqq5bWk",
+     "titulo": "Video"
+    },
+    {
+     "t": "p",
+     "x": "VER"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/charles-chaplin-09.webp",
+     "w": 1100,
+     "h": 1100
+    },
+    {
+     "t": "p",
+     "x": "La quimera del oro (1925)"
+    },
+    {
+     "t": "yt",
+     "id": "BjAn02ynpSg",
+     "titulo": "The Gold Rush (1925) | Charlie Chaplin's Favorite Film"
+    },
+    {
+     "t": "p",
+     "x": "VER"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/charles-chaplin-10.webp",
+     "w": 960,
+     "h": 960
+    },
+    {
+     "t": "p",
+     "x": "Luces de la ciudad (1931)"
+    },
+    {
+     "t": "yt",
+     "id": "DPg5l9k3sus",
+     "titulo": "Full Movie: City Lights (1931)"
+    },
+    {
+     "t": "p",
+     "x": "VER"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/charles-chaplin-11.webp",
+     "w": 330,
+     "h": 502
+    },
+    {
+     "t": "p",
+     "x": "Tiempos modernos (1936)"
+    },
+    {
+     "t": "yt",
+     "id": "i15UCTIdfwI",
+     "titulo": "Tempos Modernos - Charlie Chaplin 1936"
+    },
+    {
+     "t": "p",
+     "x": "VER"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/charles-chaplin-12.webp",
+     "w": 960,
+     "h": 1443
+    },
+    {
+     "t": "p",
+     "x": "El gran dictador (1940)"
+    },
+    {
+     "t": "yt",
+     "id": "i1C6qZVeFtA",
+     "titulo": "The Great Dictator (1941): Original Trailer - Charlie Chaplin - Paulette Goddard - Classic Comedies"
+    },
+    {
+     "t": "p",
+     "x": "VER"
+    },
+    {
+     "t": "p",
+     "x": "Estas obras mezclaban la comedia con mensajes profundos sobre la pobreza, la justicia y la condición humana."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/charles-chaplin-13.webp",
+     "w": 1100,
+     "h": 775
+    },
+    {
+     "t": "h3",
+     "x": "Un artista completo"
+    },
+    {
+     "t": "p",
+     "x": "Además de actuar, Chaplin escribía guiones, dirigía, producía películas y componía la música de sus obras. Su creatividad y dedicación lo convirtieron en uno de los cineastas más influyentes de todos los tiempos."
+    },
+    {
+     "t": "h3",
+     "x": "Su legado"
+    },
+    {
+     "t": "p",
+     "x": "Charlie Chaplin falleció el 25 de diciembre de 1977 en Suiza, a los 88 años; sin embargo, su legado sigue más vivo que nunca. Sus películas continúan siendo vistas por millones de personas y el personaje de Charlot sigue siendo reconocido en todo el mundo."
+    },
+    {
+     "t": "h3",
+     "x": "Conclusión"
+    },
+    {
+     "t": "p",
+     "x": "Más de un siglo después de su debut en la pantalla grande, Charlie Chaplin sigue siendo un ejemplo de talento, perseverancia y creatividad. Su capacidad para hacer reír y emocionar al público lo convirtió en una leyenda que cambió para siempre la historia del séptimo arte."
+    },
+    {
+     "t": "p",
+     "x": "Dato curioso: En 1972, Chaplin recibió un premio Óscar honorífico por su extraordinaria contribución al cine, momento en el que fue ovacionado de pie durante doce minutos, una de las ovaciones más largas en la historia de estos premios."
+    },
+    {
+     "t": "p",
+     "x": "Ese ha sido mi reportaje. Soy Jota y nos vemos en la próxima edición de Revisteros."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/charles-chaplin-14.webp",
+     "w": 920,
+     "h": 1167
+    }
+   ]
+  },
+  {
+   "slug": "microcine-lollapalooza",
+   "seccion": "actividades",
+   "titulo": "Microcine SpectrumPro en Lollapalooza 2026",
+   "autor": "joaquin-merino",
+   "bloques": [
+    {
+     "t": "p",
+     "x": "Este año, el Lollapalooza 2026 se realizó en el Parque O'Higgins y como cada Año Spectrumpro colaboró con un stand, en este caso fue un microcine donde reproducimos algunos de nuestros cortos, Como “Inamible”, “El laboratorio del doctor Jeremias”,” las Monjas rebeldes” y algunos trailers de los cortos. Aparte del microcine llevamos algunos de nuestros títeres para promocionar nuestro taller."
+    },
+    {
+     "t": "p",
+     "x": "El Lineup del Lolla estuvo más legendario que nunca con grandes artistas como: 31 minutos, Los Bunkers, Chappell Roan, Lewis Cappaldi, entre otros."
+    },
+    {
+     "t": "p",
+     "x": "Uno de los shows más esperados de este año fue el de Chappell Roan. El Domingo 15 de Marzo La cantante Estadounidense se lució con un gran show con fuegos artificiales, grandes Hits y un escenario muy teatral"
+    },
+    {
+     "t": "p",
+     "x": "Anécdota: Nosotros llevamos un títere de Chappell hecho por uno de nuestros chicos y en pleno show se lo tiraron al escenario y uno de los guardias de Chappell lo revisó y dijo que se lo iba a llevar a Chappell."
+    },
+    {
+     "t": "p",
+     "x": "Ese fue mi comentario soy J y nos vemos en una siguiente edición de Revisteros"
+    },
+    {
+     "t": "p",
+     "x": "FOTOS DE SPECTRUMPRO EN LOLLAPALOOZA 2026"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/microcine-lollapalooza-02.webp",
+     "w": 899,
+     "h": 899
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/microcine-lollapalooza-03.webp",
+     "w": 899,
+     "h": 899
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/microcine-lollapalooza-04.webp",
+     "w": 757,
+     "h": 757
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/microcine-lollapalooza-05.webp",
+     "w": 757,
+     "h": 757
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/microcine-lollapalooza-06.webp",
+     "w": 920,
+     "h": 1170
+    }
+   ]
+  },
+  {
+   "slug": "zoo-tycoon",
+   "seccion": "creaciones",
+   "titulo": "Zoo Tycoon: la película",
+   "autor": "bruno-cominetti",
+   "bloques": [
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/zoo-tycoon-02.webp",
+     "w": 367,
+     "h": 413
+    },
+    {
+     "t": "p",
+     "x": "Es una película animada por computadora de 2027, de Rob Minkoff y animada por C.O.R.E. Feature Animation, en asociación con Columbia Pictures. La película fue bautizada “Zoo Tycoon” en honor al famoso videojuego de 2001."
+    },
+    {
+     "t": "p",
+     "x": "La película empieza con Cleo, una leona, contándole a su cachorro Muntu las historias de sus grandes aventuras en la vida silvestre. Muntu intenta imitar el rugido de su madre, pero lo único que logra es un molesto chirrido. Los visitantes del zoológico se ríen de él, y Muntu se enfurruña y se aleja hacia su árbol."
+    },
+    {
+     "t": "p",
+     "x": "Ya en su árbol, Muntu divisa a cuatro ranas dardo venenosas que lo convencen de ir a las “cajas verdes” sin ser visto por su madre. Aunque Cleo no se lo permite, él decide seguir sus consejos."
+    },
+    {
+     "t": "p",
+     "x": "Durante la noche, cuando el zoológico de Guadalajara cierra, todos los animales quedan libres para vagar. Cleo se dirige a jugar un partido de curling de tortugas contra un equipo de babuinos. Allí ve que su amigo Hank, la ardilla, quiere salir con una osa llamada Vanessa, pero ella siempre lo rechaza."
+    },
+    {
+     "t": "p",
+     "x": "Mientras tanto, Muntu se marcha con sus amigos Mel, un chimpancé, y Desmond, un elefante, para acechar a los impalas. Muntu intenta detenerlos con un rugido, pero en lugar de eso solo emite chirridos, lo que provoca una estampida que arruina el juego de su madre y desata su ira."
+    },
+    {
+     "t": "p",
+     "x": "Cleo reprende a Muntu, lo que hace que él se sienta frustrado y le responda que sería más fácil ser un “perdedor inútil” si su madre no fuera “Cleo, la Salvaje”."
+    },
+    {
+     "t": "p",
+     "x": "Esa noche, Muntu es secuestrado y queda atrapado en una de las “cajas verdes”. Cleo y Hank se enteran y piden ayuda a Hansel, una paloma, quien les cuenta que las cajas son llevadas hacia Cabo San Lucas (al que llaman “costas del oeste de México”) para luego zarpar. Desesperados, deciden seguirlo escondidos en un camión recolector de basura."
+    },
+    {
+     "t": "p",
+     "x": "En el camino reciben ayuda de Héctor, el avestruz; Buck, el oso hormiguero; y Vanessa. Sin embargo, accidentalmente tiran a Hank del camión. Tras casi ser aplastados en el triturador de basura, el grupo se enfrenta a una jauría de perros callejeros."
+    },
+    {
+     "t": "p",
+     "x": "Logran esconderse en un muelle. Héctor intenta arreglar una linterna golpeándola con lo que cree que es una piedra, pero en realidad es una ostra. Luego aparecen dos focas, Wade y Roy, que al principio parecen una amenaza, pero resultan ser amistosas y deciden ayudarlos a llegar a Cabo San Lucas."
+    },
+    {
+     "t": "p",
+     "x": "A la mañana siguiente, los animales roban un barco y parten desde Guadalajara. Con ayuda de Buck, Cleo logra manejarlo para perseguir el barco que transporta a Muntu. Más tarde, Hank regresa tras contratar a tres gansos para guiarlos."
+    },
+    {
+     "t": "p",
+     "x": "Mientras tanto, Muntu se da cuenta de que ha sido separado de su madre. Intenta llamarla, pero una rana toro lo silencia agresivamente. Asustado, intenta escapar, pero se encuentra con Babas, un jabalí verrugoso, y Labu, un saltarrocas, quienes le dicen que se olvide de su madre. Luego aparece Jeraha, un pájaro turaco malhumorado, que le advierte que escapar es peligroso."
+    },
+    {
+     "t": "p",
+     "x": "El barco llega a África, donde Cleo y los demás descubren una enorme manada de animales siendo capturados para ser enviados al zoológico. Un volcán entra en erupción constantemente. Aunque logran ver a Muntu, terminan en la selva. Cleo decide seguir buscándolo, revelando que en realidad no es salvaje, sino que proviene de un circo, lo que hace que pierda el respeto del grupo, excepto el de Hank."
+    },
+    {
+     "t": "p",
+     "x": "Héctor es capturado por una manada de cebras lideradas por Waovu, quien desea cambiar la cadena alimenticia. Planea hacerlo devorando a una leona. Vanessa y Buck también son capturados."
+    },
+    {
+     "t": "p",
+     "x": "Muntu se esconde en un árbol, pero es atacado por buitres. Cleo acude a salvarlo y logra ahuyentarlos. Sin embargo, pronto son rodeados por más cebras. En ese momento, Cleo le revela su pasado: cuando era pequeña, vivía en un circo y no podía rugir, lo que decepcionaba a su madre. Finalmente fue enviada al zoológico."
+    },
+    {
+     "t": "p",
+     "x": "Las cebras capturan a Muntu y empujan a Cleo por un barranco. Más tarde, ella es rescatada por Hank, y juntos deciden ir al volcán a rescatarlo. En el camino se encuentran con dos hienas, Tatu y Mohatu, que terminan ayudándolos."
+    },
+    {
+     "t": "p",
+     "x": "En el volcán, Waovu intenta sacrificar a Muntu, Vanessa y Buck. Cleo llega y lucha contra él. En el momento final, Muntu la ayuda, y cuando todo parece perdido, Cleo finalmente logra rugir con fuerza, derrotando a Waovu."
+    },
+    {
+     "t": "p",
+     "x": "Las cebras se rebelan contra su líder, cansadas de fingir ser algo que no son. Waovu termina muriendo aplastado por rocas tras una erupción."
+    },
+    {
+     "t": "p",
+     "x": "Todos logran escapar antes de que el volcán entre en erupción total. Muntu y Cleo se reconcilian, y ambos celebran haber encontrado su verdadero rugido. Hank y Vanessa comienzan una relación, y todos regresan a Guadalajara en barco celebrando con una gran fiesta."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/zoo-tycoon-03.webp",
+     "w": 1013,
+     "h": 1500
+    },
+    {
+     "t": "h2",
+     "x": "Similitud con Vida Salvaje"
+    },
+    {
+     "t": "p",
+     "x": "En lugar de ser criticada por “plagio”, la película fue elogiada por ser una referencia a Vida Salvaje de Disney, la cual comparte elementos con Madagascar de DreamWorks. Sin embargo, Zoo Tycoon: La película también presenta diferencias, incluyendo escenas que recuerdan a Buscando a Nemo."
+    },
+    {
+     "t": "h2",
+     "x": "Canciones"
+    },
+    {
+     "t": "p",
+     "x": "1) In The Mood, de Glenn Miller."
+    },
+    {
+     "t": "p",
+     "x": "2) Glory of Love, de Peter Cetera."
+    },
+    {
+     "t": "p",
+     "x": "3) Yesterday, de los Beatles."
+    },
+    {
+     "t": "p",
+     "x": "4) I miss you, de Miley Cyrus."
+    },
+    {
+     "t": "p",
+     "x": "5) Wild Child, de Ace Wilder."
+    },
+    {
+     "t": "p",
+     "x": "PERSONAJES"
+    },
+    {
+     "t": "p",
+     "x": "Melanie Minichino como Cleo: Es una leona y la protagonista de la película. Después de que su cachorro Muntu se pierde, va en su búsqueda en compañía de sus amigos del zoológico."
+    },
+    {
+     "t": "p",
+     "x": "David Mccormack como Hank: Una ardilla gris mexicana con un gran conocimiento. Él es el mejor amigo de Cleo y es el único que sabe de su pasado. Él también se siente atraído enormemente por Vanessa."
+    },
+    {
+     "t": "p",
+     "x": "Adam Sandler como Héctor: Un avestruz con mala suerte. Héctor es reconocido por el famoso peluche de Guadalajara y está harto de ser “adorable” y se molesta que por ello no lo tomen en serio."
+    },
+    {
+     "t": "p",
+     "x": "Gabrielle Union como Vanessa: Una mimada e insegura osa negra y la segunda chica del grupo. Ella es aguda y quiere ser vista como fuerte e independiente."
+    },
+    {
+     "t": "p",
+     "x": "Behzad Dabu como Buck: Un oso hormiguero de pocas luces pero de muy buen corazón, que intenta mantenerse al día con Cleo y sus amigos. A pesar de su hábito de succionar hormigas, puede resolver problemas."
+    },
+    {
+     "t": "p",
+     "x": "Benjamin Valic como Muntu: El hijo de Cleo, de siete años de edad, quien tras colarse en una caja de transporte ecológico termina siendo secuestrado y enviado a África."
+    },
+    {
+     "t": "p",
+     "x": "Rob Lowe como Waovu: Una malvada cebra de Grant que ya no quiere vivir en la parte inferior de la cadena alimenticia."
+    },
+    {
+     "t": "p",
+     "x": "Steve Blum como Isiyofaa: Teniente de Waovu. Él siempre está en problemas por las cosas más minúsculas."
+    },
+    {
+     "t": "p",
+     "x": "JP Karliak y Thomas F. Wilson como Tatu y Mohatu: Dos hienas agentes secretos. Mohatu cree en el sigilo y el acecho, pero Tatu tiene la desagradable costumbre de reír como hiena. Ellos ayudan a Cleo a salvar a Muntu."
+    },
+    {
+     "t": "p",
+     "x": "David Oyelowo como Hasira: Amigo de Isiyofaa. Él es algo malhumorado, pero simpático."
+    },
+    {
+     "t": "p",
+     "x": "Ben Stiller como Hansel: Un palomo lunático, bobo y de pocas luces, amigo de los animales del zoológico."
+    },
+    {
+     "t": "p",
+     "x": "Amish Patel y Andrew Kishino como Wade y Roy: Dos focas del muelle de Cabo San Lucas. Ellos guían a Cleo y a sus amigos al puerto de Cabo San Lucas."
+    },
+    {
+     "t": "p",
+     "x": "Jakari Fraser como Desmond: Un elefante de siete años de edad. Él es el mejor amigo de Muntu y Mel."
+    },
+    {
+     "t": "p",
+     "x": "Logan Moreau como Mel: Un chimpancé de siete años de edad. Él es el mejor amigo de Muntu y Desmond."
+    },
+    {
+     "t": "p",
+     "x": "Dan Brumm como Dan: Una suricata madura y testaruda a la que Cleo encuentra por error en su casa (una madriguera) mientras buscaba a Muntu, haciendo que se moleste por interrumpirle su limpieza de la casa."
+    },
+    {
+     "t": "p",
+     "x": "Melanie Zanetti como La madre de Cleo: Ella era una leona muy dura, habitaba en un circo con su cachorra Cleo. Debido a que Cleo no podía rugir de cachorra, cuando el circo la entregó al zoológico, su madre la detestó."
+    },
+    {
+     "t": "p",
+     "x": "Danny DeVito, Trevor Devall y Lou Bega como Tiburcio, Seymour y Chalmers: Son los que ayudan a Cleo a llegar al lugar para buscar a su cachorro."
+    },
+    {
+     "t": "p",
+     "x": "Las cebras: Son los secuaces que trabajaban para Waovu y lo ayudan en sus planes. Pero al final dejan de obedecerlo y ayudan a Cleo, a Muntu, a Isiyofaa, a Hasira y a los otros a llegar a Guadalajara."
+    },
+    {
+     "t": "p",
+     "x": "Eric Bentley como Jeraha: Un irritable pájaro turaco con una cicatriz en el ojo izquierdo hecha por un águila. Él trató de atrapar a Muntu para que respetara a los animales que viven en la sabana."
+    },
+    {
+     "t": "p",
+     "x": "Peter Sohn como Labu: Un antílope saltarrocas bastante bobo, pero optimista."
+    },
+    {
+     "t": "p",
+     "x": "Chris Evans como Babas: Un jabalí verrugoso muy glotón y holgazán."
+    },
+    {
+     "t": "p",
+     "x": "John Travolta como Clyde: El esposo de Cleo y el padre de Muntu. Él siempre se preocupa por su familia, incluyendo a Cleo y a Muntu."
+    },
+    {
+     "t": "p",
+     "x": "BCG"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/zoo-tycoon-04.webp",
+     "w": 943,
+     "h": 1208
+    }
+   ]
+  },
+  {
+   "slug": "caricaturas",
+   "seccion": "caricaturas",
+   "titulo": "Caricaturas icónicas: de los años 80 a los 2000",
+   "autor": "bruno-cominetti",
+   "bloques": [
+    {
+     "t": "p",
+     "x": "Las caricaturas de los años 80 marcaron una verdadera época dorada de la animación. Series como He-Man and the Masters of the Universe, ThunderCats, Transformers y Teenage Mutant Ninja Turtles se transformaron en clásicos inolvidables. También dejaron huella producciones como The Smurfs, Inspector Gadget, Dungeons & Dragons y Dogtanian and the Three Muskehounds, todas muy populares en Latinoamérica."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/caricaturas-02.webp",
+     "w": 484,
+     "h": 484
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/caricaturas-03.webp",
+     "w": 452,
+     "h": 452
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/caricaturas-04.webp",
+     "w": 491,
+     "h": 491
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/caricaturas-05.webp",
+     "w": 401,
+     "h": 401
+    },
+    {
+     "t": "h2",
+     "x": "Clásicos imprescindibles de los 80"
+    },
+    {
+     "t": "h3",
+     "x": "Acción y ciencia ficción"
+    },
+    {
+     "t": "p",
+     "x": "He-Man and the Masters of the Universe (1983), Transformers (1984), ThunderCats (1985), G.I. Joe (1985), Voltron (1984), The Real Ghostbusters (1986) y M.A.S.K. (1985)."
+    },
+    {
+     "t": "h3",
+     "x": "Aventura y fantasía"
+    },
+    {
+     "t": "p",
+     "x": "Dungeons & Dragons (1983) y Teenage Mutant Ninja Turtles (1987)."
+    },
+    {
+     "t": "h3",
+     "x": "Infantiles y familiares"
+    },
+    {
+     "t": "p",
+     "x": "The Smurfs (1981), David the Gnome (1985), The Littles (1983), Babar (1989) y Muppet Babies (1984)."
+    },
+    {
+     "t": "h3",
+     "x": "Adaptaciones y clásicos"
+    },
+    {
+     "t": "p",
+     "x": "Dogtanian and the Three Muskehounds, Around the World with Willy Fog (1983), Mazinger Z e Inspector Gadget (1983)."
+    },
+    {
+     "t": "p",
+     "x": "Inicios del anime y la animación japonesa"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/caricaturas-06.webp",
+     "w": 894,
+     "h": 894
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/caricaturas-07.webp",
+     "w": 335,
+     "h": 335
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/caricaturas-08.webp",
+     "w": 416,
+     "h": 416
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/caricaturas-09.webp",
+     "w": 414,
+     "h": 414
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/caricaturas-10.webp",
+     "w": 335,
+     "h": 335
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/caricaturas-11.webp",
+     "w": 366,
+     "h": 366
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/caricaturas-12.webp",
+     "w": 452,
+     "h": 452
+    },
+    {
+     "t": "p",
+     "x": "Dragon Ball (1986) y Captain Tsubasa, conocido en Latinoamérica como Oliver y Benji."
+    },
+    {
+     "t": "p",
+     "x": "Estas series no solo entretenían, sino que también impulsaban la venta masiva de juguetes, álbumes de estampas y todo tipo de mercancía relacionada."
+    },
+    {
+     "t": "p",
+     "x": "Durante los años 90 y los 2000, las caricaturas vivieron otra gran etapa dorada. La mezcla de humor, aventuras y nuevas técnicas de animación, incluido el auge del CGI, permitió la aparición de series que redefinieron la televisión infantil y juvenil. Producciones como Taz-Mania, Pinky and the Brain, Goof Troop, SpongeBob SquarePants, The Fairly OddParents, Avatar: The Last Airbender, Kim Possible, Danny Phantom y American Dragon: Jake Long ofrecieron historias tanto para niños como para adolescentes."
+    },
+    {
+     "t": "p",
+     "x": "Algunas series icónicas de los años 90 y 2000"
+    },
+    {
+     "t": "p",
+     "x": "SpongeBob SquarePants (1999): un fenómeno cultural imparable."
+    },
+    {
+     "t": "p",
+     "x": "The Fairly OddParents (2001): las aventuras mágicas de Timmy Turner."
+    },
+    {
+     "t": "p",
+     "x": "Avatar: The Last Airbender (2005): aclamada por su narrativa y construcción de mundo."
+    },
+    {
+     "t": "p",
+     "x": "The Powerpuff Girls (1998): icónicas heroínas animadas."
+    },
+    {
+     "t": "p",
+     "x": "Ed, Edd n Eddy (1999): comedia clásica llena de caos y humor absurdo."
+    },
+    {
+     "t": "p",
+     "x": "The Grim Adventures of Billy & Mandy (2001): una mezcla de terror y comedia."
+    },
+    {
+     "t": "p",
+     "x": "Courage the Cowardly Dog (1999): la historia de un perro tan miedoso como valiente."
+    },
+    {
+     "t": "p",
+     "x": "American Dragon: Jake Long (2005-2007): un joven dragón que protege Nueva York."
+    },
+    {
+     "t": "p",
+     "x": "Ben 10 (2005): un muchacho capaz de transformarse en alienígenas."
+    },
+    {
+     "t": "p",
+     "x": "House of Mouse (2001-2003): Mickey Mouse como anfitrión de un club lleno de personajes clásicos."
+    },
+    {
+     "t": "p",
+     "x": "The Proud Family (2001): una divertida mirada a la adolescencia de Penny Proud."
+    },
+    {
+     "t": "p",
+     "x": "Teen Titans (2003): las aventuras de jóvenes superhéroes de DC Comics."
+    },
+    {
+     "t": "p",
+     "x": "Family Guy (1999): una de las caricaturas para adultos más populares."
+    },
+    {
+     "t": "p",
+     "x": "The Penguins of Madagascar (2008-2015): cuatro pingüinos expertos en misiones imposibles."
+    },
+    {
+     "t": "p",
+     "x": "Happy Tree Friends (1999): una caricatura famosa por su humor violento y sangriento."
+    },
+    {
+     "t": "p",
+     "x": "CatDog (1998): la historia de un perro y un gato unidos en un mismo cuerpo."
+    },
+    {
+     "t": "p",
+     "x": "Quack Pack (1996): el Pato Donald intentando controlar a Hugo, Paco y Luis."
+    },
+    {
+     "t": "p",
+     "x": "Goof Troop (1992): las aventuras de Goofy y su hijo Max."
+    },
+    {
+     "t": "p",
+     "x": "Timon & Pumbaa (1995): humor y aventuras al estilo “Hakuna Matata”."
+    },
+    {
+     "t": "p",
+     "x": "Taz-Mania (1991): las locuras del famoso demonio de Tasmania."
+    },
+    {
+     "t": "p",
+     "x": "Pinky and the Brain (1995): dos ratones intentando conquistar el mundo."
+    },
+    {
+     "t": "p",
+     "x": "Dino-Safari (1999): pequeños dinosaurios explorando la naturaleza."
+    },
+    {
+     "t": "h2",
+     "x": "Opinión personal"
+    },
+    {
+     "t": "p",
+     "x": "En mi humilde opinión, tuve la oportunidad de ver varias de estas caricaturas, desde Las Tortugas Ninja hasta Los Pingüinos de Madagascar. También existen otras que no alcancé a ver cuando era niño, por lo que no las recuerdo tan bien."
+    },
+    {
+     "t": "p",
+     "x": "Entre mis favoritas estaban Jake Long: El Dragón Occidental, Taz-Mania, CatDog y Bob Esponja. Son series que marcaron mi infancia y que aún recuerdo con cariño por sus personajes, historias y el entretenimiento que me brindaron durante esos años."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/caricaturas-13.webp",
+     "w": 943,
+     "h": 1206
+    }
+   ]
+  },
+  {
+   "slug": "artistas-neurodivergentes",
+   "seccion": "reportajes",
+   "titulo": "Neurodivergentes en la pantalla",
+   "autor": "joaquin-merino",
+   "bloques": [
+    {
+     "t": "p",
+     "x": "La relación entre neurodivergencia y arte no es una fórmula mágica ni garantiza una genialidad automática, pero sí puede abrir puertas a formas distintas de crear, sentir y mirar el mundo. Muchas personas neurodivergentes aportan perspectivas únicas, rompen estructuras tradicionales y enriquecen el arte con nuevas maneras de expresar emociones e ideas. Más que una “ventaja”, la neurodivergencia representa una diversidad de pensamientos y sensibilidades que amplía los límites de la creatividad humana."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/artistas-neurodivergentes-02.webp",
+     "w": 578,
+     "h": 480
+    },
+    {
+     "t": "h2",
+     "x": "¿Por qué la neurodivergencia puede potenciar la creatividad?"
+    },
+    {
+     "t": "p",
+     "x": "Una de las razones tiene que ver con la forma en que muchas personas neurodivergentes perciben el entorno. En algunos casos, los colores, sonidos, texturas o emociones se experimentan con una intensidad diferente, y esa sensibilidad puede transformarse en obras profundamente expresivas y llenas de detalle."
+    },
+    {
+     "t": "p",
+     "x": "También suele aparecer una forma de pensamiento menos lineal y más intuitiva. Mientras algunas personas siguen estructuras tradicionales para resolver problemas o desarrollar ideas, muchas mentes neurodivergentes establecen conexiones inesperadas entre conceptos. De ahí nacen estilos originales, propuestas innovadoras y nuevas formas de contar historias."
+    },
+    {
+     "t": "p",
+     "x": "Otro aspecto importante es la hiperfocalización, especialmente presente en algunas personas con TDAH o autismo. Cuando algo despierta un interés genuino, pueden dedicar largos períodos de concentración a perfeccionar una técnica, desarrollar una idea o profundizar en un proceso creativo."
+    },
+    {
+     "t": "p",
+     "x": "Por supuesto, esto no significa que toda persona neurodivergente sea automáticamente artista o talentosa. Sin embargo, ciertas características asociadas a la neurodivergencia pueden favorecer la exploración creativa y abrir caminos diferentes dentro del arte."
+    },
+    {
+     "t": "h2",
+     "x": "Algunos artistas y figuras neurodivergentes que marcaron la diferencia"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/artistas-neurodivergentes-03.webp",
+     "w": 1004,
+     "h": 683
+    },
+    {
+     "t": "h3",
+     "x": "¿Conoces a Dav Pilkey?"
+    },
+    {
+     "t": "p",
+     "x": "Dav Pilkey es uno de los escritores infantiles más influyentes de las últimas décadas. Conocido por series como Capitán Calzoncillos y Dog Man, ha conectado con millones de niños alrededor del mundo gracias a su humor, su estilo sencillo y sus mensajes positivos."
+    },
+    {
+     "t": "p",
+     "x": "Pilkey nació el 4 de marzo de 1966 en Cleveland, Ohio, Estados Unidos. Durante su infancia fue diagnosticado con TDAH y dislexia, lo que le generó dificultades en el colegio. Con frecuencia tenía problemas de conducta y era enviado fuera de la sala de clases."
+    },
+    {
+     "t": "p",
+     "x": "Sin embargo, en lugar de rendirse, aprovechaba esos momentos para dibujar y crear historias. Fue precisamente durante uno de esos castigos cuando comenzó a desarrollar al personaje que más tarde se convertiría en Capitán Calzoncillos."
+    },
+    {
+     "t": "p",
+     "x": "La serie se publicó por primera vez en 1997 y rápidamente se transformó en un éxito mundial. La historia sigue las aventuras de Jorge y Berto, dos niños de cuarto grado que hipnotizan a su severo director, el señor Krupp, convirtiéndolo accidentalmente en un peculiar superhéroe vestido únicamente con ropa interior. Gracias a su humor, creatividad y estilo visual, la obra trascendió los libros y dio origen a una exitosa franquicia multimedia."
+    },
+    {
+     "t": "p",
+     "x": "Años más tarde, Pilkey creó Dog Man, una serie de novelas gráficas derivada del universo de Capitán Calzoncillos. La historia gira en torno a un híbrido entre hombre y perro que trabaja como policía y combate el crimen mientras enfrenta situaciones tan absurdas como divertidas."
+    },
+    {
+     "t": "p",
+     "x": "Dentro de la historia, Dog Man fue el primer personaje creado por Jorge y Berto cuando estaban en preescolar. Ya en cuarto grado, ambos regresan a su antiguo personaje para reinventarlo con una perspectiva más madura."
+    },
+    {
+     "t": "p",
+     "x": "La trama comienza cuando un policía llamado Knight y su perro Greg resultan gravemente heridos tras una explosión provocada por Petey, el gato más malvado del mundo. Para salvarles la vida, los médicos realizan una operación extraordinaria y unen la cabeza de Greg al cuerpo de Knight. Así nace Dog Man, quien combina las habilidades policiales del oficial con la personalidad y comportamiento de un perro."
+    },
+    {
+     "t": "h3",
+     "x": "¿Conoces a Keanu Reeves?"
+    },
+    {
+     "t": "p",
+     "x": "Keanu Reeves es un actor canadiense nacido en Beirut, Líbano. Durante su infancia vivió en distintos países y experimentó una vida familiar marcada por frecuentes cambios. Además, ha señalado que tuvo dificultades relacionadas con la dislexia durante sus años escolares."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/artistas-neurodivergentes-04.webp",
+     "w": 1100,
+     "h": 749
+    },
+    {
+     "t": "p",
+     "x": "La lectura representó un desafío importante para él, pero encontró en el teatro una forma distinta de aprender y expresarse. Su aproximación más visual, corporal y emocional a la interpretación terminó convirtiéndose en una fortaleza que impulsó una exitosa carrera, con películas tan reconocidas como Matrix y John Wick."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/artistas-neurodivergentes-05.webp",
+     "w": 500,
+     "h": 395
+    },
+    {
+     "t": "h3",
+     "x": "Anthony Hopkins y el autismo"
+    },
+    {
+     "t": "p",
+     "x": "Anthony Hopkins, uno de los actores más reconocidos y premiados del cine, reveló en su adultez que forma parte del espectro autista."
+    },
+    {
+     "t": "p",
+     "x": "Este diagnóstico le permitió comprender mejor aspectos de su personalidad, como su tendencia a la introspección, su intensa concentración y su preferencia por ciertas rutinas. El propio actor ha comentado que conocer esta condición le ayudó a entender experiencias que lo acompañaron durante gran parte de su vida."
+    },
+    {
+     "t": "h3",
+     "x": "Cher: dislexia, discalculia y disgrafía"
+    },
+    {
+     "t": "p",
+     "x": "Cher, ícono de la música popular y actriz ganadora del Oscar, pasó gran parte de su vida sin comprender el origen de sus dificultades académicas. Más adelante descubrió que presentaba dislexia, discalculia y disgrafía."
+    },
+    {
+     "t": "p",
+     "x": "Estas condiciones le dificultaron la lectura, la escritura y el aprendizaje matemático durante su infancia, convirtiendo su experiencia escolar en un período complejo. Sin embargo, logró transformar su sensibilidad artística y musical en el motor de una carrera que se ha extendido por más de cinco décadas."
+    },
+    {
+     "t": "h2",
+     "x": "Conclusión"
+    },
+    {
+     "t": "p",
+     "x": "La neurodivergencia no define por completo a una persona ni determina su talento, pero sí puede influir en la manera en que experimenta el mundo. Las historias de Dav Pilkey, Keanu Reeves, Lewis Capaldi, Anthony Hopkins y Cher muestran que las diferencias cognitivas no son necesariamente un límite para la creatividad o el éxito. Por el contrario, en muchos casos se han convertido en parte de la riqueza de sus experiencias, aportando nuevas perspectivas al arte, la música, la literatura y el cine."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/artistas-neurodivergentes-06.webp",
+     "w": 1100,
+     "h": 1209
+    },
+    {
+     "t": "p",
+     "x": "Esto ha sido mi reportaje. Soy J y nos vemos en la próxima edición de Revisteros."
+    }
+   ]
+  },
+  {
+   "slug": "evolucion-de-la-medicina",
+   "seccion": "reportajes",
+   "titulo": "Cómo el cine narró la evolución de la medicina",
+   "autor": "simon-hernandez",
+   "bloques": [
+    {
+     "t": "p",
+     "x": "Antes de iniciar con este tema, me gustaría decir que me gusta todo lo relacionado a la medicina y a cómo ha ido cambiando en el tiempo. El cine y el mundo audiovisual nos han aportado mucho para poder conocer y comprender mejor su evolución según la historia social, política, religiosa, etc. Además, cabe destacar el trabajo de todos los científicos que a lo largo de los siglos aportaron múltiples avances a la medicina que conocemos hoy, desde todos los ángulos y perspectivas; esta no es solo una rama, sino un gran experimento de teorías y éxitos que la crearon, una gran copia aplicación."
+    },
+    {
+     "t": "p",
+     "x": "Se puede abordar desde la visión de la religión, la ciencia y la medicina moderna, pasando por la medicina árabe, Leonardo da Vinci y el estudio de la anatomía, hasta llegar al descubrimiento de las bacterias, el aprendizaje y el impacto de la radiación en las personas. Todas las eminencias de la ciencia antigua y moderna, sin importar su género, aportaron su visión y construyeron lo que serían los hospitales limpios y brillantes que usamos hoy en la mayoría de los casos, a pesar de que la ciencia estuvo constantemente en conflicto con la religión y su efecto en la gente."
+    },
+    {
+     "t": "h3",
+     "x": "El reflejo de la medicina en el cine"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/evolucion-de-la-medicina-02.webp",
+     "w": 603,
+     "h": 603
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/evolucion-de-la-medicina-03.webp",
+     "w": 288,
+     "h": 288
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/evolucion-de-la-medicina-04.webp",
+     "w": 607,
+     "h": 607
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/evolucion-de-la-medicina-05.webp",
+     "w": 607,
+     "h": 607
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/evolucion-de-la-medicina-06.webp",
+     "w": 459,
+     "h": 668
+    },
+    {
+     "t": "p",
+     "x": "Aquí encontramos filmes que nos cuentan la historia médica de estos tiempos. En The Physician (El médico) podemos ver los inicios primitivos y arcaicos de la medicina y sus aplicaciones en aquella era. En Black Death vimos cómo la Edad Media caería ante los virus y enfermedades, y cómo el ser humano se vio forzado a buscar curas improvisando con lo que tenía, mezclando la teoría medieval. Por su parte, El nombre de la rosa nos muestra cómo los monasterios guardaban el conocimiento perdido de la medicina como tesoros sagrados que debían conservarse y usarse para evolucionar."
+    },
+    {
+     "t": "p",
+     "x": "VER"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/evolucion-de-la-medicina-07.webp",
+     "w": 452,
+     "h": 656
+    },
+    {
+     "t": "p",
+     "x": "En Rescatando al soldado Ryan pudimos ver métodos curativos más evolucionados, pero aún primitivos, además del uso de la morfina para eliminar el dolor y la presencia de hospitales más modernos. En Guerra Mundial Z vemos cómo la sociedad reacciona a los virus y bacterias mortales, exponiendo el método científico moderno que aportó Louis Pasteur, además de la observación que va junto a la cuarentena del paciente en un lugar aislado para evitar el contagio, la investigación de bacterias que producen la enfermedad, y el proceso de ensayo y error. Finalmente, en Blade se ve cuando la humanidad combatió los virus y bacterias y ganó, extendiendo su mortalidad, pero ahora el enemigo es la Inteligencia Artificial con su aprendizaje rápido y el control que ejerce con él, además del oscuro resultado que puede tener en nuestra sociedad, algo que también analiza Black Mirror al mostrar el sombrío impacto de la tecnología en nuestras vidas."
+    },
+    {
+     "t": "p",
+     "x": "VER"
+    },
+    {
+     "t": "h3",
+     "x": "La era moderna y las guerras"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/evolucion-de-la-medicina-08.webp",
+     "w": 829,
+     "h": 829
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/evolucion-de-la-medicina-09.webp",
+     "w": 452,
+     "h": 452
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/evolucion-de-la-medicina-10.webp",
+     "w": 452,
+     "h": 452
+    },
+    {
+     "t": "p",
+     "x": "Con el paso del tiempo, la medicina evolucionó notablemente entre 1918 y 1939. En la era militar, vista en Rescatando al soldado Ryan y en otras películas de la Primera y Segunda Guerra Mundial, se destaca el desarrollo de la morfina para eliminar el dolor y el uso de la radiación como método médico. También encontramos referencias en la película Hasta el último hombre, donde podemos ver cómo médicos de diferentes países debían sanar a los heridos de muerte entre el terror y las balas."
+    },
+    {
+     "t": "p",
+     "x": "Hacia 1844, Louis Pasteur empezó su carrera investigando las enfermedades y la fermentación, algo esencial para entender la medicina moderna que hoy conocemos. A esto se suman los aportes de Marie Curie, quien con su tesis aportó valiosos conocimientos sobre materiales radiactivos vinculados a los rayos X. En la década de 1900 no se conocían bien los impactos de la radiación, al punto de que circulaba un medicamento comercial llamado \"Radithor\" que resultaba mortal. Asimismo, destacan los aportes de Edward Jenner al crear las vacunas que serían la base de la inmunología actual."
+    },
+    {
+     "t": "p",
+     "x": "De a poco, los conocimientos empezaron a concentrarse en los hospitales modernos del siglo XX, dando origen a los centros higiénicos de hoy en día por una necesidad de estructuración. El Hospital de San Juan de Dios fue el primer hospital moderno que integró todo un modelo para mejorar la recuperación y el traslado del paciente, priorizando que fuera un centro de sanación. Tras la Segunda Guerra Mundial, el impacto provocó que se empezaran a construir hospitales con salas hiper tecnológicas en vez de enfocarse solo en la estética."
+    },
+    {
+     "t": "p",
+     "x": "Así, el mundo empezó a aplicar los métodos modernos de cirugía y recuperación. Pasaron los años 2000 hasta llegar a las pandemias actuales, donde otro de nuestros referentes, Guerra Mundial Z, muestra los procedimientos para crear los anticuerpos necesarios para combatir un virus a través del proceso de observación, hipótesis, investigación y error. Aquí entra otra vez el legado de Louis Pasteur con las bacterias y la descomposición, además de la observación de las mutaciones y variantes de un virus en todas sus fases."
+    },
+    {
+     "t": "h3",
+     "x": "El futuro y la ciencia ficción"
+    },
+    {
+     "t": "p",
+     "x": "Luego de que la humanidad dominara la eliminación de bacterias y virus de todo tipo, entramos a la era de la medicina rozando la ciencia ficción. Aquí podemos citar películas como Blade, Yo, robot y la serie Black Mirror. En estos escenarios, el ser humano superó los virus biológicos y su nuevo enemigo no es una enfermedad, sino la tecnología que aprende por sí misma —como en Yo, robot— o la clonación en Blade, que nos lleva a una medicina fantástica."
+    },
+    {
+     "t": "p",
+     "x": "Esta etapa incluye operaciones asistidas por Inteligencia Artificial que son más eficientes y reducen la mortalidad en el quirófano, el uso de nanobots que permiten curar mejor, y diversos métodos para extender la vida que ya han llegado muy lejos, acercándonos cada vez más al futuro."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/evolucion-de-la-medicina-11.webp",
+     "w": 757,
+     "h": 970
+    }
+   ]
+  },
+  {
+   "slug": "halo",
+   "seccion": "reportajes",
+   "titulo": "Halo: su historia y su impacto en los videojuegos",
+   "autor": "francisco-canales",
+   "bloques": [
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/halo-02.webp",
+     "w": 900,
+     "h": 900
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/halo-03.webp",
+     "w": 1100,
+     "h": 1100
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/halo-04.webp",
+     "w": 1100,
+     "h": 1100
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/halo-05.webp",
+     "w": 482,
+     "h": 482
+    },
+    {
+     "t": "p",
+     "x": "Halo. Si sos un veterano de los shooters o alguien a quien simplemente le gusta el género, de seguro habrás oído este nombre. Y no es para menos: fue el pilar que redefinió a una generación entera de gamers, incluyéndome. Aunque hoy la franquicia pasa por un mal momento, hoy hablaremos de cómo se creó esta saga, desde el primer juego hasta el último. Eso sí, no hablaré de las novelas ni de los spin-offs de Halo Wars principalmente porque no los he jugado y leído. Sin más que decir, comencemos."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/halo-06.webp",
+     "w": 480,
+     "h": 270
+    },
+    {
+     "t": "p",
+     "x": "Operation Desert Storn"
+    },
+    {
+     "t": "p",
+     "x": "Nuestra historia comienza en 1991 con la fundación de Bungie. Su primer juego, Operation Desert Storm (un título de tanques retro), vendió 2,500 copias; un éxito moderado para la época que les dio dinero para contratar a Jason Jones y lanzar su siguiente proyecto inspirados en el trabajo de 1992, de id Software el juego de Wolfenstein 3D, que revolucionando el mercado. Bungie creó Pathways Into Darkness (1993), un juego que mezclaba disparos y RPG, con este éxito ganaron los recursos para mudarse a oficinas más grandes."
+    },
+    {
+     "t": "p",
+     "x": "Con esto se pusieron a trabajar en Marathon (1994). Fue un exitazo y hoy es juego de culto por dos cosas: su cámara libre (mirar hacia arriba y hacia abajo con total libertad qué en 1994 parecía ciencia ficción) y su enfoque en el lore mediante terminales de texto. Su secuela, Marathon Infinity (1996), destacó por un multijugador sólido. Pero lo que realmente haría historia estaba por llegar."
+    },
+    {
+     "t": "p",
+     "x": "Originalmente, Halo iba a ser un RTS (estrategia en tiempo real) de nombre en clave Blam. Sin embargo, al probar los vehículos en tercera persona, los desarrolladores vieron que era tan divertido que, tras tres semanas de experimentos, lo convirtieron en un shooter en tercera persona. Diseñaron un mundo en forma de anillo y contrataron al artista Shikai Wang para que diseñara los bocetos del juego, como por ejemplo un protagonista con armadura militar verde: el Jefe Maestro."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/halo-07.webp",
+     "w": 200,
+     "h": 303
+    },
+    {
+     "t": "p",
+     "x": "Marathon (1994)"
+    },
+    {
+     "t": "p",
+     "x": "Lamentablemente. El desarrollo se complicó cuando su otro juego, Myth II (1998), salió con un bug masivo que costó 800,000 dólares arreglar a Bungie. Con los bolsillos vacíos, Blam era su última esperanza. Desesperados, contactaron a Steve Jobs, quien les dio un lugar en la Macworld 1999. La demo fue un éxito rotundo y allí bautizaron al proyecto como Halo. Aun así, el dinero escaseaba, por lo que Bungie contactó a Ed Fries, director de Microsoft Game Studios. Microsoft compró el estudio para tener a Halo como juego de lanzamiento de su primera consola, la Xbox. Esto salvó sus finanzas, pero los obligó a pasar el juego de PC a consola (recortando el plan original de un mundo abierto) y a cambiar la perspectiva a primera persona. El 15 de noviembre de 2001, Halo: Combat Evolved vio la luz."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/halo-08.webp",
+     "w": 1100,
+     "h": 618
+    },
+    {
+     "t": "p",
+     "x": "Halo Camping Evoled"
+    },
+    {
+     "t": "p",
+     "x": "Ufff. ¿Qué decir que no se haya dicho? Halo revolucionó los shooters en consola adaptando las mecánicas al mando: limitó el inventario a solo dos armas y asignó botones específicos para granadas y golpes cuerpo a cuerpo, haciendo el combate rápido y cómodo. Además, la inteligencia artificial de los enemigos te hacía pensar (si matabas al Elite, los Grunts huían)."
+    },
+    {
+     "t": "p",
+     "x": "La historia de la guerra contra el Covenant y el misterioso anillo convirtió al Jefe Maestro en un ícono y puso a la Xbox en el mapa. Vendió más de 4 millones de copias, pero Bungie quedó frustrado por todo el contenido recortado."
+    },
+    {
+     "t": "p",
+     "x": "Para Halo 2 querían incluir todo lo eliminado, pero el cofundador Alex Seropian dejó el estudio. En medio del caos, Joseph Staten tomó el liderazgo buscando crear una ópera espacial madura. Presentaron una demo impresionante en la E3 2003, pero tras dos años de trabajo, el diseño no era factible y decidieron empezar de cero. Microsoft presionó para lanzarlo como fuera, y Ed Fries tuvo que amenazar con renunciar para ganarles algo de tiempo. Con nuevos recortes, Halo 2 salió en 2004. Fue un exitazo brutal de 8.4 millones de copias; introdujo el poder portar dos armas (dual wielding) y su multijugador online casi hace explotar los servidores de Xbox Live por lo bueno que era. Pero Bungie estaba tan desgastado por la presión que, en secreto, pactó con Microsoft su independencia a cambio de entregar los derechos de la saga y hacer tres juegos más."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/halo-09.webp",
+     "w": 1100,
+     "h": 619
+    },
+    {
+     "t": "p",
+     "x": "Halo II Aniversario"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/halo-10.webp",
+     "w": 407,
+     "h": 400
+    },
+    {
+     "t": "p",
+     "x": "Halo II Aniversario"
+    },
+    {
+     "t": "p",
+     "x": "El primero fue Halo 3 (2007) para Xbox 360. Con un desarrollo más calmado, expandieron el final truncado de Halo 2, añadieron personalización y un sistema de cine. El cierre de la trilogía fue un éxito astronómico que creó una comunidad gigantesca. Mientras tanto, Microsoft ya buscaba sustitutos y fundó 343 Industries tras cerrar Ensemble Studios (creadores del primer Halo Wars)."
+    },
+    {
+     "t": "p",
+     "x": "A Bungie aún le quedaban dos juegos por contrato. El primero fue Halo 3: ODST (2009), que pasó de ser un DLC a un juego completo. Aquí controlamos a un soldado normal en una ciudad semi abierta, ofreciendo una atmósfera única y el aclamado modo Tiroteo. El último juego de Bungie fue Halo: Reach (2010), una precuela táctica sobre la caída del planeta Reach que se convirtió en uno de los mejores de la saga. Con esto, Bungie se despidió para crear la franquicia de Destiny, dejando el resto a 343 Industries."
+    },
+    {
+     "t": "p",
+     "x": "343 debutó encargando a Saber Interactive el accidentado remake del primer Halo (criticado por sus bugs y modelos toscos) mientras ellos desarrollaban Halo 4 (2012). Intentando competir con Call of Duty, le dieron un enfoque más realista, cambiando el estilo artístico y añadiendo armamentos personalizados en el multijugador. Aunque dividió a los fans por alejarse de la esencia clásica, la historia de la relación entre el Jefe y Cortana (una AI y compañera del jefe) fue elogiada y el juego fue un éxito comercial."
+    },
+    {
+     "t": "p",
+     "x": "Para preparar el terreno hacia la secuela, en 2014 lanzaron Halo: The Master Chief Collection, un ambicioso paquete que unificaban las entregas numéricas e incluía un excelente remake de Halo 2. Lamentablemente, el lanzamiento fue un desastre plagado de bugs que tardaron años en arreglar."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/halo-11.webp",
+     "w": 1099,
+     "h": 1080
+    },
+    {
+     "t": "p",
+     "x": "Halo IV"
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/halo-12.webp",
+     "w": 732,
+     "h": 720
+    },
+    {
+     "t": "p",
+     "x": "Halo V"
+    },
+    {
+     "t": "p",
+     "x": "El verdadero golpe llegó con Halo 5: Guardians (2015). Cambió radicalmente la jugabilidad con las \"habilidades Spartan\" y arruinó el arco narrativo de Halo 4. Lo peor fue su campaña de marketing, que prometía una caza épica contra un Jefe Maestro \"traidor\" por parte del Agente Locke, algo que en el juego final se resolvió con una cinemática aburrida. Aunque vendió más de 9.5 millones de copias, la reputación de la saga quedó muy manchada."
+    },
+    {
+     "t": "p",
+     "x": "343 tuvo que tirar sus planes a la basura y empezar de cero para la siguiente entrega. Tras lanzar Halo Wars 2 (que introdujo a los Desterrados como nueva facción), se concentraron en Halo Infinite. Su meta era volver a las raíces de Bungie y cumplir el viejo sueño del mundo abierto. Sin embargo, la falta de organización interna y la pandemia retrasaron el proyecto, especialmente tras una demo en 2020 que se volvió meme por sus malos gráficos (\"Craig el Brute\")."
+    },
+    {
+     "t": "p",
+     "x": "Para salvar el barco, reclutaron de vuelta a Joseph Staten, quien puso orden en las oficinas. Halo Infinite llegó finalmente a finales de 2021. La campaña (con el Jefe, una nueva IA y el gancho estilo Batman) gustó mucho, pero el multijugador —que pasó a ser free-to-play con pases de batalla a lo Fortnite— se quedó sin contenido nuevo por meses y se canceló la expansión de la campaña, provocando el abandono de los jugadores."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/halo-13.webp",
+     "w": 720,
+     "h": 720
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/halo-14.webp",
+     "w": 447,
+     "h": 447
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/halo-15.webp",
+     "w": 200,
+     "h": 200
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/halo-16.webp",
+     "w": 1100,
+     "h": 1100
+    },
+    {
+     "t": "p",
+     "x": "Recientemente, 343 Industries cambió su nombre a Halo Studios y confirmó su próximo proyecto: un nuevo remake del primer juego desarrollado desde cero en Unreal Engine 5. La demo técnica se vio increíble y, aunque se reporta que no tendrá multijugador para no dividir a la comunidad actual, muchos ven en este regreso a los orígenes la última esperanza de la franquicia para volver a ser el gigante que fue en 2001."
+    },
+    {
+     "t": "p",
+     "x": "Por mi parte, soy un gran fanático; mi primer juego fue Halo 4, lo jugué con mi hermano y gracias a eso conocí el resto de las entregas. Me alegra haber hecho este viaje por su historia. Y espero que para esta entrega tenga un rumbo fijo y claro. Sin más que decir adiós."
+    },
+    {
+     "t": "img",
+     "src": "/revisteros/img/tomo-3/halo-17.webp",
+     "w": 954,
+     "h": 1220
+    }
+   ]
+  }
+ ],
+ "juegos": [
+  {
+   "titulo": "Crucigrama",
+   "texto": "Completa el crucigrama con lo que aprendiste en este tomo.",
+   "url": "https://puzzel.org/es/crossword/play?p=-OodpRtehyf2-qfgw2NI"
+  },
+  {
+   "titulo": "Sopa de letras",
+   "texto": "Encuentra las palabras escondidas.",
+   "url": "https://puzzel.org/es/wordseeker/play?p=-OodyOwQe6fv7cp8LVMq"
+  },
+  {
+   "titulo": "Trivia",
+   "texto": "¿Cuánto sabes de cine, series y videojuegos?",
+   "url": "https://app-sorteos.com/play/Lywxt9CC"
+  }
+ ]
+}
