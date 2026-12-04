@@ -28,29 +28,28 @@ h1{font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:-.03em;
 // Post 1: Vota aquí, con Monty haciendo deportes.
 const deportes = [
   // archivo, left, top, ancho, giro
-  ['s62-0.png', 40, 600, 330, -6],    // básquetbol
-  ['s64-1.png', 370, 560, 360, 3],    // equitación
-  ['s62-1.png', 720, 610, 320, 7],    // pádel
-  ['s62-2.png', 30, 930, 380, 4],     // pesas
-  ['monty-cinta.png', 420, 900, 270, -5], // gimnasia rítmica
-  ['s64-2.png', 700, 935, 340, -4],   // ciclismo
-  ['s62-3.png', 250, 1180, 540, 2],   // fútbol
+  ['s62-0.png', 30, 545, 460, -5],      // básquetbol
+  ['s62-1.png', 570, 560, 440, 6],      // pádel
+  ['s62-2.png', 20, 975, 520, 4],       // pesas
+  ['monty-cinta.png', 610, 900, 390, -5], // gimnasia rítmica
+  ['s64-2.png', 50, 1330, 400, -4],     // ciclismo
+  ['s62-3.png', 470, 1360, 560, 3],     // fútbol
 ];
 const vota = `<!DOCTYPE html><html><head><meta charset="utf-8">${base}<style>
 body{background:#fadd41}
-.logo{filter:brightness(0)}
+.logo{filter:brightness(0);left:auto;right:44px;transform:none;width:84px;bottom:48px}
 h1{position:absolute;top:190px;left:0;right:0;font-size:150px;color:#111}
 .nombre{position:absolute;top:350px;left:50%;transform:translateX(-50%) rotate(-2deg);width:800px}
-.cta{position:absolute;top:1500px;left:0;right:0;text-align:center}
+.cta{position:absolute;top:1768px;left:44px;right:160px;text-align:left}
 .boton{display:inline-block;background:#111;color:#fff;font-family:'Archivo Black';font-size:96px;letter-spacing:-.02em;padding:26px 64px 30px;border-radius:999px;box-shadow:0 10px 0 #f8384b}
-.url{margin-top:34px;font-weight:800;font-size:44px;color:#111}
+.url{font-weight:800;font-size:40px;color:#111;white-space:nowrap}
 .url span{background:#fff;padding:6px 18px;border-radius:12px}
 </style></head><body>
 <div class="chip">Santiago 2027 · Olimpiadas Especiales</div>
 <h1>¡Vota por</h1>
 <img class="nombre" src="${img('monty-nombre.png')}">
 ${deportes.map(([f, x, y, w, r]) => `<img class="st" src="${img(f)}" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)">`).join('')}
-<div class="cta"><div class="boton">VOTA AQUÍ 👉</div><p class="url"><span>spectrumpro.cl/monty</span> · link en la bio</p></div>
+<div class="cta"><p class="url"><span>spectrumpro.cl/monty</span> · link en la bio</p></div>
 <img class="logo" src="${logo}">
 ${franja}
 </body></html>`;

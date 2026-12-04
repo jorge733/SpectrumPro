@@ -2,9 +2,9 @@
 
 ## Post 1 · Vota aquí
 ¡Monty necesita tu voto! 🐒🌈
-Básquetbol, pádel, pesas, fútbol, equitación, ciclismo, gimnasia… ¡Monty le pone energía a todo! 🏅
+Básquetbol, pádel, pesas, fútbol, ciclismo, gimnasia… ¡Monty le pone energía a todo! 🏅
 Es finalista para ser la mascota de los Juegos Mundiales de Olimpiadas Especiales Santiago 2027.
-🗳️ Vota aquí 👉 spectrumpro.cl/monty (link en la bio)
+🗳️ Vota en spectrumpro.cl/monty (link en la bio)
 #VotaPorMonty #Santiago2027 #OlimpiadasEspeciales #SpectrumPro
 
 ## Post 2 · Video en YouTube
