@@ -12,40 +12,47 @@ L = cv2.cvtColor(img.astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32)
 ref = np.percentile(L[m > .5], 92); sh = np.clip(L / ref, 0, 1.15)          # sombreado de la tela
 det = (L - cv2.GaussianBlur(L, (0, 0), 18)) / 255                             # pliegues finos
 refb = np.percentile(L[m < .5], 60); shb = np.clip(L / refb, 0, 1.0)         # sombreado del fondo (colgador)
-# logo a color: fondo blanco -> transparente, con base blanca de estampado
-lg = cv2.imread(logo_p).astype(np.float32)
-a = np.clip((lg.max(2) - lg.min(2)) / 70, 0, 1)
-a = cv2.GaussianBlur(a, (3, 3), 0)
-base = cv2.GaussianBlur(cv2.dilate((a > .3).astype(np.uint8), np.ones((11, 11), np.uint8)).astype(np.float32), (3, 3), 0)
-ys, xs = np.where(base > 0); lg, a, base = [z[ys.min():ys.max() + 1, xs.min():xs.max() + 1] for z in (lg, a, base)]
-LW = 400; k = LW / lg.shape[1]; lg, a, base = [cv2.resize(z, None, fx=k, fy=k, interpolation=cv2.INTER_AREA) for z in (lg, a, base)]
-LX = W // 2 - LW // 2 + 6; LY = 640
+# logo de una tinta (como en las poleras de la tienda): PNG transparente renderizado desde logo.svg
+lg = cv2.imread(logo_p, cv2.IMREAD_UNCHANGED); la = lg[..., 3].astype(np.float32) / 255
+ys, xs = np.where(la > 0); la = la[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+def logo_a(ancho):
+    k = ancho / la.shape[1]; return cv2.resize(la, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+A_FRENTE = logo_a(360); A_ESPALDA = logo_a(600)
 def hexbgr(h): h = h.lstrip('#'); return np.array([int(h[4:6], 16), int(h[2:4], 16), int(h[0:2], 16)], np.float32)
-def polera(color, fondo):
+def polera(color, fondo, espalda=False):
     c = hexbgr(color); f = hexbgr(fondo)
     shirt = c * sh[..., None] + det[..., None] * (90 if c.mean() < 90 else 160)
     if color == '#ffffff': shirt = img.copy()
     bg = f * shb[..., None]
     fr = shirt * m[..., None] + bg * (1 - m[..., None])
-    # estampado: base blanca + logo, con el sombreado de la tela
-    hh, ww = a.shape; sl = (slice(LY, LY + hh), slice(LX, LX + ww)); s2 = np.clip(sh[sl], .55, 1.05)[..., None] ** .7
-    fr[sl] = fr[sl] * (1 - base[..., None]) + 245 * s2 * base[..., None]
-    fr[sl] = fr[sl] * (1 - a[..., None]) + lg * s2 * a[..., None]
+    # estampado de una tinta con el sombreado de la tela: blanco, o negro sobre poleras claras
+    tinta = np.array([30, 28, 28], np.float32) if (0.114 * c[0] + 0.587 * c[1] + 0.299 * c[2]) > 190 else np.array([246, 246, 246], np.float32)
+    a = A_ESPALDA if espalda else A_FRENTE; hh, ww = a.shape
+    x = W // 2 - ww // 2 + (0 if espalda else 48); y = 700 if espalda else 640
+    sl = (slice(y, y + hh), slice(x, x + ww)); s2 = np.clip(sh[sl], .55, 1.05)[..., None] ** .7
+    fr[sl] = fr[sl] * (1 - a[..., None] * .96) + tinta * s2 * a[..., None] * .96
     return np.clip(fr, 0, 255)
 # colores de polera y fondo pastel
-COLORES = [('#ffffff', '#ffe9c7'), ('#1d1d22', '#dbf1fb'), ('#f8384b', '#fdf3c4'), ('#635cc7', '#fde0e2'),
-           ('#00bc70', '#e7e4fd'), ('#31b4e7', '#fbe2f4'), ('#e65ebe', '#d5f4e6'), ('#fadd41', '#e7e4fd'),
-           ('#9a9ca3', '#fde0e2'), ('#1d1d22', '#fadd41')]
+COLORES = [('#1d1d22', '#ffe9c7'), ('#e8363f', '#fdf3c4'), ('#635cc7', '#fde0e2'), ('#00bc70', '#e7e4fd'),
+           ('#31b4e7', '#fbe2f4'), ('#e65ebe', '#d5f4e6'), ('#fadd41', '#e7e4fd'), ('#9a9ca3', '#fde0e2'),
+           ('#ffffff', '#dbf1fb'), ('#1d1d22', '#fadd41', True)]
 cache = {}
 def get(i):
     if i not in cache: cache[i] = polera(*COLORES[i])
     return cache[i]
-capa = {n: cv2.imread(os.path.join(textos, n + '.png'), cv2.IMREAD_UNCHANGED) for n in ('t-intro', 't-colores', 't-final')}
-def sobre(fr, rgba, alpha=1.0, dy=0):
+capa = {n: cv2.imread(os.path.join(textos, n + '.png'), cv2.IMREAD_UNCHANGED) for n in ('intro-azul', 'intro-amar', 'colores-azul', 'colores-amar', 'final-azul', 'final-amar')}
+def sobre(fr, rgba, alpha=1.0, dx=0):
     if alpha <= 0: return fr
-    c = rgba.astype(np.float32); al = c[..., 3:] / 255 * alpha
-    if dy: c = np.roll(c, int(dy), 0); al = np.roll(al, int(dy), 0)
+    c = rgba.astype(np.float32); dx = int(dx)
+    if dx: c = np.roll(c, dx, 1); (c[:, :dx] if dx > 0 else c[:, dx:])[...] = 0
+    al = c[..., 3:] / 255 * alpha
     return fr * (1 - al) + c[..., :3] * al
+def placa(fr, nombre, t0, t1=None):
+    # entrada como en la placa del Taller de Títeres: azul desde la izquierda, amarilla desde la derecha
+    e1 = ease((t - t0) / .45); e2 = ease((t - t0 - .15) / .45)
+    sal = 1 if t1 is None else 1 - ease((t - t1) / .3)
+    fr = sobre(fr, capa[nombre + '-azul'], sal, -W * (1 - e1) - (W * (1 - sal)))
+    return sobre(fr, capa[nombre + '-amar'], sal, W * (1 - e2) + (W * (1 - sal)))
 def zoom(fr, z):
     if abs(z - 1) < 1e-3: return fr
     M = cv2.getRotationMatrix2D((W / 2, H * .45), 0, z); return cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REFLECT)
@@ -61,9 +68,9 @@ for n in range(N):
     if t < 2: z = 1.08 - .08 * ease(t / 2)          # acercamiento suave de entrada
     else: z = 1 + .045 * (1 - ease(tb / .25))       # golpe de zoom en cada cambio
     fr = zoom(fr, z)
-    if t < 2.2: fr = sobre(fr, capa['t-intro'], ease((t - .25) / .4) * (1 - ease((t - 1.9) / .3)), 40 * (1 - ease((t - .25) / .4)))
-    elif t < 8.5: fr = sobre(fr, capa['t-colores'], ease((t - 2.1) / .3))
-    else: fr = sobre(fr, capa['t-final'], ease((t - 8.7) / .4), 50 * (1 - ease((t - 8.7) / .4)))
+    if t < 2.0: fr = placa(fr, 'intro', .2, 1.7)
+    elif t < 8.5: fr = placa(fr, 'colores', 2.1, 8.2)
+    else: fr = placa(fr, 'final', 8.7)
     if t < .2: fr = fr * (t / .2)
     cv2.imwrite(os.path.join(out, f'{n:04d}.jpg'), fr.astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])
 print(N, 'frames')

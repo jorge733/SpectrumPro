@@ -1,21 +1,26 @@
-// Capas de texto transparentes (1080x1920) para el reel de poleras. Uso: node textos.js <salida>
+// Capas de texto transparentes (1080x1920) para el reel de poleras, con la gráfica del reel del Taller de Títeres
+// (barra azul con el texto + cuadro fucsia, barra amarilla desplazada debajo, Montserrat Bold).
+// Cada placa sale en dos capas (azul y amarilla) para animarlas por separado.
+// Uso: node textos.js <salida>
 const path = require('path'); const { chromium } = require('playwright');
 const OUT = process.argv[2];
-const css = `<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@700;800&display=block" rel="stylesheet">
-<style>*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:transparent;font-family:Inter;position:relative}
-.top{position:absolute;top:150px;left:0;right:0;text-align:center}
-h1{font-family:'Archivo Black';font-weight:400;font-size:112px;line-height:.95;letter-spacing:-.03em;color:#111;text-shadow:0 4px 0 #fff}
-.chip{display:inline-block;background:#111;color:#fff;font-weight:800;font-size:40px;letter-spacing:.1em;text-transform:uppercase;padding:16px 34px;border-radius:999px}
-.card{position:absolute;left:70px;right:70px;bottom:250px;background:#111;color:#fff;border-radius:34px;padding:34px 40px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.3)}
-.card b{display:block;font-family:'Archivo Black';font-weight:400;font-size:64px;letter-spacing:-.02em}
-.card span{display:block;margin-top:10px;font-weight:800;font-size:44px;color:#fadd41}
-.rayas{display:flex;height:12px;margin:22px auto 0;width:60%;border-radius:8px;overflow:hidden}.rayas i{flex:1}
-</style>`;
-const rayas = `<div class="rayas">${['#f8384b','#635cc7','#00bc70','#31b4e7','#fadd41','#e65ebe'].map(c=>`<i style="background:${c}"></i>`).join('')}</div>`;
+const css = `<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=block" rel="stylesheet">
+<style>*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:transparent;font-family:Montserrat;position:relative}
+.grupo{position:absolute;left:50%;transform:translateX(calc(-50% - 32px));width:max-content;display:flex;flex-direction:column}
+.fila{display:flex}.azul{background:#29a9e3;color:#fff;font-weight:700;font-size:66px;height:138px;display:flex;align-items:center;padding:0 34px;letter-spacing:-.5px}
+.mag{background:#e050b6;width:152px;height:138px}
+.amar{background:#f5d637;height:136px;min-width:480px;margin-left:auto;margin-right:-64px;margin-top:2px;display:flex;align-items:center;justify-content:center;padding:0 34px;color:#1d1d22;font-weight:800;font-size:50px;letter-spacing:-.5px}
+.oculto{visibility:hidden}</style>`;
+const placa = (top, texto, amarillo, ver) => `<div class="grupo" style="top:${top}px">
+  <div class="fila ${ver === 'amar' ? 'oculto' : ''}"><div class="azul">${texto}</div><div class="mag"></div></div>
+  <div class="amar ${ver === 'azul' ? 'oculto' : ''}">${amarillo}</div></div>`;
 const capas = {
-  't-intro': `<div class="top"><h1>NUEVAS<br>POLERAS</h1></div>`,
-  't-colores': `<div class="top"><span class="chip">Elige tu color</span></div>`,
-  't-final': `<div class="card"><b>Poleras SpectrumPro</b><span>spectrumpro.cl/tienda</span>${rayas}</div>`,
+  'intro-azul': placa(1430, 'Nuevas poleras', '', 'azul'),
+  'intro-amar': placa(1430, 'Nuevas poleras', '', 'amar'),
+  'colores-azul': placa(1430, 'Elige tu color', '', 'azul'),
+  'colores-amar': placa(1430, 'Elige tu color', '', 'amar'),
+  'final-azul': placa(1430, 'Poleras SpectrumPro', 'spectrumpro.cl/tienda', 'azul'),
+  'final-amar': placa(1430, 'Poleras SpectrumPro', 'spectrumpro.cl/tienda', 'amar'),
 };
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
