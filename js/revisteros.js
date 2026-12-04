@@ -269,6 +269,7 @@ function panelAutores() {
         ${campo(`autores.${i}.nombre`, 'Nombre *', { max: 80 })}
         <p class="nota-suave rv-dato-fila">${nArt(p.id)} ${nArt(p.id) === 1 ? 'artículo' : 'artículos'}</p>
         ${campoImagen(`autores.${i}`, 'Imagen', { plano: true, quitar: false, ayuda: 'Una foto de la persona, mejor vertical (por ejemplo 420 × 525).' })}
+        ${campo(`autores.${i}.descripcion`, 'Descripción (opcional)', { tipo: 'texto', filas: 2, max: 300, ayuda: 'Va bajo su nombre al final de sus artículos. Si queda vacía, dice «Parte del equipo que escribe Revisteros…».' })}
         ${campo(`autores.${i}.video`, 'Video (opcional)', { tipo: 'url', max: 300, ancho: true, ph: '/revisteros/video/nombre.mp4', ayuda: 'Dirección de un video MP4 de la persona. Al final de sus artículos, su foto lleva un botón para verlo ahí mismo.' })}
       </div>
       ${mover('autores', i, as.length, p.nombre)}
@@ -477,6 +478,7 @@ function preparar(d0) {
     p.nombre = String(p.nombre || '').trim();
     if (!p.nombre) errores.push(`La persona ${i + 1} de Autores no tiene nombre.`);
     p.video = String(p.video || '').trim(); if (!p.video) delete p.video;
+    p.descripcion = String(p.descripcion || '').trim(); if (!p.descripcion) delete p.descripcion;
     if (!p.id) p.id = unico(slugDe(p.nombre) || 'autor', idsAut);
     idsAut.add(p.id);
   });

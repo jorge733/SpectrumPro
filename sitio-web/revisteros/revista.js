@@ -192,7 +192,7 @@ function paginaArticulo(T, slug) {
       <div>
         <p class="eyebrow">Escrito por</p>
         <h2 class="titulo-seccion">${esc(p.nombre)}</h2>
-        ${otros.length ? `<p class="intro">También escribió en el Tomo ${T.tomo}:</p><ul class="rv-otros">${otros.map(o => `<li><a class="enlace-flecha" href="${o.ruta}">${esc(o.titulo)} <span aria-hidden="true">→</span></a></li>`).join('')}</ul>` : `<p class="intro">Parte del equipo que escribe Revisteros, la revista audiovisual de SpectrumPro.</p>`}
+        ${p.descripcion ? `<p class="intro">${esc(p.descripcion)}</p>${otros.length ? '\n        ' : ''}` : ''}${otros.length ? `<p class="intro">También escribió en el Tomo ${T.tomo}:</p><ul class="rv-otros">${otros.map(o => `<li><a class="enlace-flecha" href="${o.ruta}">${esc(o.titulo)} <span aria-hidden="true">→</span></a></li>`).join('')}</ul>` : p.descripcion ? '' : `<p class="intro">Parte del equipo que escribe Revisteros, la revista audiovisual de SpectrumPro.</p>`}
       </div>
     </div>
     <nav class="rv-pasos" aria-label="Pasar de página">
