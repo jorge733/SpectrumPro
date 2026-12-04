@@ -411,6 +411,7 @@ Para activarla, ejecuta en **SQL Editor** `supabase/migrations/20261125000000_fi
 | `js/comunidad.js` | Sección Comunidad: boletines (editor, vista previa, prueba y envío) y suscriptores |
 | `supabase/functions/comunidad`, `enviar-boletin`, `_compartido` | Suscripción con doble confirmación, envío de boletines y plantilla común de los correos |
 | `herramientas/campos-sitio.mjs` | Marca los textos e imágenes de `sitio-web/*.html` y genera el catálogo `sitio-web/sitio/campos.js` |
+| `herramientas/sitio-estatico.mjs` | Escribe en `sitio-web/*.html` las listas y párrafos de la plataforma (lo que lee Google) y actualiza `sitemap.xml`; `--supabase` usa lo publicado |
 | `sw.js`, `manifest.webmanifest` | Instalación como app y uso básico sin conexión. Al publicar cambios, sube `VERSION` en `sw.js` |
 | `assets/` | Logo, íconos de la app e imágenes de la Muestra (las de vista previa están en `assets/og/`) |
 | `supabase/migrations/…sql` | Tablas, RLS, auditoría, cumpleaños, rol Equipo y encuesta (ver la tabla de arriba) |
