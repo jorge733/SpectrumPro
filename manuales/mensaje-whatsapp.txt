@@ -1,0 +1,31 @@
+Textos para enviar por WhatsApp junto al manual
+«Hago mis videos con Claude» (manual-videos-con-claude-whatsapp.pdf).
+
+Envía los tres en este orden: el mensaje 1, después el PDF y al final el
+mensaje 2 (el modelo para copiar). Así el modelo queda solo y se copia
+con un toque largo.
+
+========================================================== MENSAJE 1
+
+Hola 👋 Te mando el manual *Hago mis videos con Claude*.
+
+Es para aprender a hacer videos paso a paso, con calma.
+• Ábrelo y desliza hacia abajo, una página a la vez.
+• No hay que leerlo todo hoy. Puedes parar cuando quieras.
+• La primera vez lo hacemos juntos.
+
+Después del manual te mando el modelo de pedido para copiar.
+
+========================================================== (aquí va el PDF)
+
+========================================================== MENSAJE 2
+
+Hola Claude. Quiero hacer un video.
+Tema: [de qué trata]
+Duración: [segundos]
+Forma: [vertical / horizontal / cuadrado]
+Textos, en orden: [texto 1], [texto 2]
+Colores: [colores]
+Archivos: [mis fotos adjuntas / ninguno]
+Sonido: [sin sonido / el de mi video]
+Guárdalo en MP4 y muéstramelo cuando esté listo. Solo quiero el video: no cambies nada más del repositorio.
