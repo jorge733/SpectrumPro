@@ -30,7 +30,7 @@ a.rv-tapa:hover, a.rv-tapa:focus-visible { rotate: -1.5deg; translate: 0 -6px; b
 .rv-tapa-cabecera { margin: 1.6cqi -1.6cqi 0; font: 400 14.1cqi/.86 var(--display); letter-spacing: -.04em; text-transform: uppercase; white-space: nowrap; }
 .rv-tapa-lema { margin-top: 1.8cqi; padding-top: 1.6cqi; border-top: .6cqi solid #17151f; font: 700 2.9cqi/1 var(--texto); letter-spacing: .16em; text-transform: uppercase; }
 .rv-tapa-foto { flex: 1; min-height: 0; margin-top: 3.4cqi; border: .8cqi solid #17151f; border-radius: 3cqi; overflow: hidden; background: #fff; rotate: -1deg; box-shadow: 2cqi 2cqi 0 #17151f; }
-.rv-tapa-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 4%; }
+.rv-tapa-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .rv-tapa-ave { position: absolute; width: 30cqi; height: auto; right: -1cqi; top: 76cqi; rotate: -10deg; filter: drop-shadow(1cqi 1cqi 0 rgb(0 0 0 / .3)); }
 .rv-tapa-principal { margin-top: 4.4cqi; font: 400 6cqi/.98 var(--display); letter-spacing: -.035em; text-wrap: balance; max-width: 80%; }
 .rv-tapa small { display: block; font: 700 2.2cqi/1.15 var(--texto); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1.2cqi; }

@@ -1168,7 +1168,7 @@ select.cita-estado option { background: var(--surface); color: var(--ink); }
 .rv-tapa-mini { aspect-ratio: 21 / 29.7; border: 2px solid #17151f; border-radius: 4px 10px 10px 4px; background: var(--tapa); color: #17151f; padding: 10px; display: flex; flex-direction: column; gap: 6px; box-shadow: 6px 6px 0 #17151f; overflow: hidden; }
 .rv-tapa-mini b { font: 900 1.25rem/1 var(--f-display); letter-spacing: -.04em; }
 .rv-tapa-mini span { font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; border-top: 2px solid #17151f; padding-top: 4px; }
-.rv-tapa-mini img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top; border: 2px solid #17151f; border-radius: 6px; background: #fff; }
+.rv-tapa-mini img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: center; border: 2px solid #17151f; border-radius: 6px; background: #fff; }
 .rv-tapa-mini i { flex: 1; display: grid; place-items: center; border: 2px dashed #17151f; border-radius: 6px; font-size: .7rem; font-style: normal; }
 .rv-tapa-mini em { font: 800 .78rem/1.05 var(--f-display); font-style: normal; }
 .rv-grupo { margin: 18px 0 6px; }
