@@ -81,6 +81,7 @@ const S = {
   auditoria: null,
   tienda: null,       // { productos, ajustes } · se carga al abrir la sección Tienda
   sitio: null,        // { textos, elementos } · se carga al abrir la sección Sitio web (js/sitio.js)
+  revista: null,      // { filas, estaticos } · se carga al abrir la sección Revisteros (js/revisteros.js)
   comunidad: null,    // { boletines, suscriptores } · se carga al abrir la sección Comunidad (js/comunidad.js)
   inventario: null,   // { equipos, reservas } · se carga al abrir Inventario o el Panel (js/inventario.js)
   citas: null,        // citas de Psicología y Mentorías · se cargan al abrir Citas o el Panel (js/citas.js)
@@ -354,7 +355,7 @@ async function cargarTodo(texto = 'Cargando talleres, fichas y asistencia…') {
     throw e;
   }
   const [talleres, alumnos, asistencia, cumple, cumpleEquipo, usuarios] = datos;
-  Object.assign(S, { talleres, alumnos, cumple, cumpleEquipo, usuarios, asistencia: indexarAsistencia(asistencia), auditoria: null, tienda: null, sitio: null, comunidad: null, inventario: null, inventarioError: null, citas: null, citasError: null });
+  Object.assign(S, { talleres, alumnos, cumple, cumpleEquipo, usuarios, asistencia: indexarAsistencia(asistencia), auditoria: null, tienda: null, sitio: null, revista: null, comunidad: null, inventario: null, inventarioError: null, citas: null, citasError: null });
   mostrarApp();
 }
 
@@ -1217,7 +1218,7 @@ document.addEventListener('submit', async ev => {
 });
 
 const ACCIONES = { insert: 'creó', update: 'editó', delete: 'eliminó', upsert: 'registró', login: 'entró' };
-const TABLAS = { alumnos: 'ficha', alumnos_privado: 'datos privados de una ficha', inscripciones: 'inscripción', talleres: 'taller', taller_equipo: 'equipo de un taller', perfiles: 'cuenta', asistencia: 'asistencia', sesion: 'a la plataforma', tienda_productos: 'producto de la tienda', tienda_ajustes: 'contacto de la tienda', sitio_textos: 'texto del sitio web', sitio_elementos: 'elemento del sitio web', boletines: 'boletín de la comunidad', inventario_equipos: 'aparato del inventario', inventario_reservas: 'reserva del inventario', psicologia_citas: 'cita de psicología', mentorias_citas: 'cita de mentoría' };
+const TABLAS = { alumnos: 'ficha', alumnos_privado: 'datos privados de una ficha', inscripciones: 'inscripción', talleres: 'taller', taller_equipo: 'equipo de un taller', perfiles: 'cuenta', asistencia: 'asistencia', sesion: 'a la plataforma', tienda_productos: 'producto de la tienda', tienda_ajustes: 'contacto de la tienda', sitio_textos: 'texto del sitio web', sitio_elementos: 'elemento del sitio web', revista_tomos: 'tomo de Revisteros', boletines: 'boletín de la comunidad', inventario_equipos: 'aparato del inventario', inventario_reservas: 'reserva del inventario', psicologia_citas: 'cita de psicología', mentorias_citas: 'cita de mentoría' };
 function detalleAuditoria(r) {
   const d = r.detalle || {};
   const partes = [];
@@ -2032,7 +2033,8 @@ function exportarAsistencia() {
    Enrutado y eventos
    ===================================================================== */
 const VISTAS = { panel: vistaPanel, asistencia: vistaAsistencia, cumpleanos: vistaCumpleanos, alumnos: vistaAlumnos, talleres: vistaTalleres, verano: vistaVerano, online: vistaOnline, tienda: vistaTienda, administracion: vistaAdministracion };
-// js/posts.js agrega VISTAS.posts (Estudio de posts, solo dirección), js/sitio.js agrega VISTAS.sitio (Sitio web)
+// js/posts.js agrega VISTAS.posts (Estudio de posts, solo dirección), js/sitio.js agrega VISTAS.sitio (Sitio web),
+// js/revisteros.js agrega VISTAS.revisteros (la revista Revisteros, tomo por tomo)
 // js/comunidad.js agrega VISTAS.comunidad (boletines y suscriptores), js/inventario.js agrega VISTAS.inventario (aparatos y reservas)
 // y js/citas.js agrega VISTAS.citas (citas de Psicología y Mentorías).
 function vistaActual() {
@@ -2041,7 +2043,7 @@ function vistaActual() {
   if ((v === 'administracion' || v === 'posts') && !puede.admin()) return 'panel';
   if (v === 'tienda' && !puede.tienda()) return 'panel';
   if (v === 'citas' && !puede.citas()) return 'panel';
-  if ((v === 'sitio' || v === 'comunidad') && !puede.sitio()) return 'panel';
+  if ((v === 'sitio' || v === 'revisteros' || v === 'comunidad') && !puede.sitio()) return 'panel';
   if (puede.esEquipo() && (v === 'asistencia' || v === 'alumnos')) return 'panel';
   return v;
 }
@@ -2168,7 +2170,7 @@ document.addEventListener('click', async ev => {
     if (acc === 'volver-entrar') mostrarAcceso('entrar');
     if (acc === 'salir') {
       try { await conCarga(() => D.salir(), 'Cerrando sesión…'); } catch { /* se sale igual */ }
-      S.perfil = null; S.tienda = null; S.sitio = null; S.comunidad = null; S.inventario = null; S.inventarioError = null; S.citas = null; S.citasError = null;
+      S.perfil = null; S.tienda = null; S.sitio = null; S.revista = null; S.comunidad = null; S.inventario = null; S.inventarioError = null; S.citas = null; S.citasError = null;
       mostrarAcceso('entrar');
     }
     if (acc === 'mi-cumple') abrirMiCumple();

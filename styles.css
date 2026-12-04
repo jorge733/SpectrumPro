@@ -1137,3 +1137,70 @@ select.cita-estado option { background: var(--surface); color: var(--ink); }
   .cita .txt { flex-basis: calc(100% - 64px); }
   .lista > li.cita select.cita-estado { margin-left: 64px; }
 }
+/* ---------- Revisteros (js/revisteros.js) ---------- */
+.rv-tomos { display: flex; flex-direction: column; gap: 14px; }
+.rv-tomos .paginas-sitio small { opacity: .75; }
+.rv-tomo-resumen { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--line); }
+.rv-tomo-resumen > div:first-child { margin-right: auto; min-width: 220px; }
+.rv-tomo-resumen h2 { margin: 0; }
+.rv-tomo-resumen h2 small { color: var(--muted); font-weight: 500; font-size: .8em; }
+.rv-tomo-resumen .nota-suave { margin: 2px 0 0; }
+.rv-tomo-resumen .chips { display: flex; gap: 6px; }
+.rv-tomo-resumen .check-suelto { margin: 0; }
+.rv-tomo-resumen .enlace-texto { padding: 0; }
+.enlace-texto.peligro { color: var(--bad, #c0392b); }
+.rv-filas { display: flex; flex-direction: column; gap: 12px; }
+.rv-filas > li.rv-fila { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.rv-filas > li.rv-fila:not(:has(.rv-num-fila)) { grid-template-columns: minmax(0, 1fr) auto; }
+.rv-num-fila { display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 6px; border-radius: 10px; background: var(--surface-2); font-weight: 700; font-family: var(--f-display); }
+.rv-fila .mover, .rv-bloque .mover { display: flex; gap: 4px; flex: none; }
+.rv-fila .mover button, .rv-bloque .mover button { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: .9rem; line-height: 1; color: var(--ink); }
+.rv-fila .mover button:disabled, .rv-bloque .mover button:disabled { opacity: .35; cursor: default; }
+.rv-fila .mover button:not(:disabled):hover, .rv-bloque .mover button:not(:disabled):hover { background: var(--surface-2); }
+.rv-dato-fila { align-self: end; margin: 0 0 10px; }
+.rv-campo-imagen { font-size: .8rem; color: var(--muted); font-weight: 500; }
+.rv-campo-imagen .foto-marco img { object-fit: contain; }
+.rv-colores { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+.rv-colores button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); background: var(--c); cursor: pointer; }
+.rv-colores button[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 2px; }
+.rv-colores input[type=color] { width: 40px; height: 36px; padding: 2px; border-radius: 10px; cursor: pointer; }
+.rv-portada-edicion { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 20px; align-items: start; }
+.rv-tapa-mini { aspect-ratio: 21 / 29.7; border: 2px solid #17151f; border-radius: 4px 10px 10px 4px; background: var(--tapa); color: #17151f; padding: 10px; display: flex; flex-direction: column; gap: 6px; box-shadow: 6px 6px 0 #17151f; overflow: hidden; }
+.rv-tapa-mini b { font: 900 1.25rem/1 var(--f-display); letter-spacing: -.04em; }
+.rv-tapa-mini span { font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; border-top: 2px solid #17151f; padding-top: 4px; }
+.rv-tapa-mini img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top; border: 2px solid #17151f; border-radius: 6px; background: #fff; }
+.rv-tapa-mini i { flex: 1; display: grid; place-items: center; border: 2px dashed #17151f; border-radius: 6px; font-size: .7rem; font-style: normal; }
+.rv-tapa-mini em { font: 800 .78rem/1.05 var(--f-display); font-style: normal; }
+.rv-grupo { margin: 18px 0 6px; }
+.rv-art-cab { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.rv-art-cab .enlace-texto { padding: 0; }
+.rv-art-cab .nota-suave { margin: 0 auto 0 0; }
+.rv-direccion { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.rv-direccion > span { padding: 0 4px 0 12px; color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.rv-direccion input { border: 0 !important; border-radius: 0 !important; flex: 1; min-width: 0; box-shadow: none !important; }
+.rv-bloques { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 10px; counter-reset: bloque; }
+.rv-bloque { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 12px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; background: var(--surface); }
+.rv-bloque-h2, .rv-bloque-h3 { border-left-color: #635cc7; }
+.rv-bloque-img { border-left-color: #00bc70; }
+.rv-bloque-yt { border-left-color: #f8384b; }
+.rv-bloque-dato, .rv-bloque-lista { border-left-color: #f6a04d; }
+.rv-bloque-enlace { border-left-color: #31b4e7; }
+.rv-bloque-cab { display: flex; align-items: center; gap: 8px; }
+.rv-bloque-tipo { margin-right: auto; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.rv-bloque textarea, .rv-bloque > input { width: 100%; resize: vertical; }
+.rv-bloque-h2 > input { font-size: 1.15rem; font-weight: 700; }
+.rv-bloque-h3 > input { font-weight: 700; }
+.rv-bloque .foto-producto { margin: 0; }
+.rv-agregar-bloque { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 12px; border: 1px dashed var(--line); border-radius: 12px; }
+.rv-agregar-bloque .nota-suave { margin: 0 6px 0 0; }
+.rv-elegir-bloque { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.rv-elegir-bloque .btn { justify-content: flex-start; }
+.rv-zona-peligro { display: flex; justify-content: flex-end; }
+@media (max-width: 700px) {
+  .rv-portada-edicion { grid-template-columns: 1fr; }
+  .rv-muestra-tapa { width: 150px; }
+  .rv-filas > li.rv-fila, .rv-filas > li.rv-fila:not(:has(.rv-num-fila)) { grid-template-columns: minmax(0, 1fr); }
+  .rv-num-fila { justify-self: start; }
+  .rv-fila .mover { justify-self: end; }
+  .rv-direccion > span { display: none; }
+}

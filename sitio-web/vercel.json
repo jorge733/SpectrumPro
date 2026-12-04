@@ -283,5 +283,15 @@
       "destination": "/revisteros/tomo-4/historia-de-los-videojuegos",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/revisteros/tomo-:n",
+      "destination": "/revisteros/plantilla"
+    },
+    {
+      "source": "/revisteros/tomo-:n/:articulo",
+      "destination": "/revisteros/plantilla"
+    }
   ]
 }

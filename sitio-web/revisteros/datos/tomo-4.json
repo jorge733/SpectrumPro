@@ -3,9 +3,16 @@
  "anio": 2026,
  "portada": {
   "color": "#fadd41",
-  "imagen": "/revisteros/img/collage-equipo.webp",
-  "w": 1100,
-  "h": 1424,
+  "imagen": {
+   "src": "/revisteros/img/collage-equipo.webp",
+   "w": 1100,
+   "h": 1424
+  },
+  "logo": {
+   "src": "/revisteros/img/revisteros-tomo-4.webp",
+   "w": 1280,
+   "h": 423
+  },
   "llamados": [
    {
     "slug": "historia-de-los-videojuegos",
@@ -32,7 +39,12 @@
    "En esta edición continuamos con nuestra sección Juegos y Trivias, que tanto ha gustado, y estrenamos \"A Fondo\", un espacio para detenernos y explorar con mayor profundidad aquellos temas que nos apasionan.",
    "Revisteros sigue siendo un hermoso proyecto colectivo, hecho con mucho cariño, donde cada joven aporta algo especial y nuestras diferencias enriquecen cada edición. ¡Les invitamos a disfrutar y compartir este nuevo recorrido por el fascinante mundo audiovisual!"
   ],
-  "firma": "La Gabi"
+  "firma": "La Gabi",
+  "imagen": {
+   "src": "/revisteros/img/collage-equipo.webp",
+   "w": 1100,
+   "h": 1424
+  }
  },
  "secciones": [
   {
@@ -43,95 +55,108 @@
   {
    "id": "personajes",
    "titulo": "Grandes personajes",
-   "texto": "Quienes dejaron huella en la pantalla y en varias generaciones."
+   "texto": "Quienes dejaron huella en la pantalla y en varias generaciones.",
+   "collage": {
+    "src": "/revisteros/img/seccion-personajes.webp",
+    "w": 800,
+    "h": 1036
+   }
   },
   {
    "id": "videojuegos",
    "titulo": "Acerca de videojuegos",
-   "texto": "Mundos para jugar, entender y discutir."
+   "texto": "Mundos para jugar, entender y discutir.",
+   "collage": {
+    "src": "/revisteros/img/seccion-videojuegos.webp",
+    "w": 800,
+    "h": 1036
+   }
   },
   {
    "id": "animacion",
    "titulo": "Estudios de animación",
-   "texto": "Las casas detrás de las películas animadas que nos marcaron."
+   "texto": "Las casas detrás de las películas animadas que nos marcaron.",
+   "collage": {
+    "src": "/revisteros/img/seccion-animacion.webp",
+    "w": 800,
+    "h": 1036
+   }
   },
   {
    "id": "reportajes",
    "titulo": "Reportajes",
-   "texto": "Investigamos cómo funciona el mundo audiovisual, del sonido a la inteligencia artificial."
+   "texto": "Investigamos cómo funciona el mundo audiovisual, del sonido a la inteligencia artificial.",
+   "collage": {
+    "src": "/revisteros/img/seccion-reportajes.webp",
+    "w": 800,
+    "h": 1036
+   }
   },
   {
    "id": "peliculas",
    "titulo": "Películas y directores",
-   "texto": "Críticas y perfiles para tu próxima función."
+   "texto": "Críticas y perfiles para tu próxima función.",
+   "collage": {
+    "src": "/revisteros/img/seccion-peliculas.webp",
+    "w": 800,
+    "h": 1036
+   }
   }
  ],
  "a_fondo": {
   "titulo": "A Fondo",
   "texto": "Historias que merecen más tiempo. Reportajes y lecturas para profundizar en temas que nos apasionan."
  },
- "juegos": [
+ "autores": [
   {
-   "titulo": "Trivia",
-   "texto": "¿Cuánto sabes de cine, series y videojuegos?",
-   "url": "https://app-sorteos.com/play/t49OtIBc"
-  },
-  {
-   "titulo": "Sopa de letras",
-   "texto": "Encuentra las palabras escondidas.",
-   "url": "https://puzzel.org/es/wordseeker/play?p=-P64sxesi58wSKWKmh8D"
-  },
-  {
-   "titulo": "Memorice",
-   "texto": "Da vuelta las cartas y encuentra todas las parejas.",
-   "url": "https://puzzel.org/es/memory/play?p=-P654jzJmEZbTZ7dOMlu"
-  }
- ],
- "autores": {
-  "joaquin-merino": {
+   "id": "joaquin-merino",
    "nombre": "Joaquín Merino",
    "imagen": "/revisteros/img/autor-joaquin-merino.webp",
    "w": 420,
    "h": 368
   },
-  "santiago-mora": {
+  {
+   "id": "santiago-mora",
    "nombre": "Santiago Mora",
    "imagen": "/revisteros/img/autor-santiago-mora.webp",
    "w": 420,
    "h": 555
   },
-  "bruno-cominetti": {
+  {
+   "id": "bruno-cominetti",
    "nombre": "Bruno Cominetti",
    "imagen": "/revisteros/img/autor-bruno-cominetti.webp",
    "w": 420,
    "h": 629
   },
-  "francisco-canales": {
+  {
+   "id": "francisco-canales",
    "nombre": "Francisco Canales",
    "imagen": "/revisteros/img/autor-francisco-canales.webp",
    "w": 420,
    "h": 405
   },
-  "simon-hernandez": {
+  {
+   "id": "simon-hernandez",
    "nombre": "Simón Hernández",
    "imagen": "/revisteros/img/autor-simon-hernandez.webp",
    "w": 420,
    "h": 446
   },
-  "mateo-tempini": {
+  {
+   "id": "mateo-tempini",
    "nombre": "Mateo Tempini",
    "imagen": "/revisteros/img/autor-mateo-tempini.webp",
    "w": 420,
    "h": 405
   }
- },
+ ],
  "articulos": [
   {
    "slug": "infinity-run",
    "seccion": "actividades",
    "titulo": "Infinity Run",
    "autor": "joaquin-merino",
-   "origen": "https://sites.google.com/view/infinityrun",
    "bloques": [
     {
      "t": "p",
@@ -172,7 +197,6 @@
    "seccion": "actividades",
    "titulo": "Museo del Sonido",
    "autor": "santiago-mora",
-   "origen": "https://sites.google.com/view/museo-del-sonido",
    "bloques": [
     {
      "t": "img",
@@ -215,7 +239,6 @@
    "seccion": "personajes",
    "titulo": "El legado de Chespirito: vida y obra de Roberto Gómez Bolaños",
    "autor": "bruno-cominetti",
-   "origen": "https://sites.google.com/view/chespiritoch",
    "bloques": [
     {
      "t": "img",
@@ -415,7 +438,6 @@
    "seccion": "videojuegos",
    "titulo": "Guardian Tales",
    "autor": "francisco-canales",
-   "origen": "https://sites.google.com/view/guardians-tales",
    "bloques": [
     {
      "t": "img",
@@ -550,7 +572,6 @@
    "seccion": "videojuegos",
    "titulo": "Warhammer 40K",
    "autor": "simon-hernandez",
-   "origen": "https://sites.google.com/view/warhammer1234",
    "bloques": [
     {
      "t": "p",
@@ -1074,7 +1095,6 @@
    "seccion": "animacion",
    "titulo": "Pixar, el estudio que cambió la animación",
    "autor": "mateo-tempini",
-   "origen": "https://sites.google.com/view/pixardsny",
    "bloques": [
     {
      "t": "img",
@@ -1247,7 +1267,6 @@
    "seccion": "animacion",
    "titulo": "DreamWorks: el estudio de animación que desafió a Disney y Pixar",
    "autor": "mateo-tempini",
-   "origen": "https://sites.google.com/view/workdreams",
    "bloques": [
     {
      "t": "p",
@@ -1520,7 +1539,6 @@
    "seccion": "reportajes",
    "titulo": "La historia del sonido en el cine",
    "autor": "santiago-mora",
-   "origen": "https://sites.google.com/view/elsonidodelcine",
    "bloques": [
     {
      "t": "img",
@@ -1675,7 +1693,6 @@
    "seccion": "reportajes",
    "titulo": "Series animadas que marcaron generaciones",
    "autor": "joaquin-merino",
-   "origen": "https://sites.google.com/view/animadasseries",
    "bloques": [
     {
      "t": "p",
@@ -1790,7 +1807,6 @@
    "seccion": "reportajes",
    "titulo": "Ciencia ficción: el futuro que imaginamos",
    "autor": "simon-hernandez",
-   "origen": "https://sites.google.com/view/ficcionciencia",
    "bloques": [
     {
      "t": "enlace",
@@ -2159,7 +2175,6 @@
    "seccion": "reportajes",
    "titulo": "¿Cómo surgen las películas?",
    "autor": "santiago-mora",
-   "origen": "https://sites.google.com/view/como-surgen-las-pelculas",
    "bloques": [
     {
      "t": "img",
@@ -2428,7 +2443,6 @@
    "seccion": "reportajes",
    "titulo": "La IA generativa: ¿un peligro para la sociedad?",
    "autor": "santiago-mora",
-   "origen": "https://sites.google.com/view/laiaysusinflencias",
    "bloques": [
     {
      "t": "img",
@@ -2519,7 +2533,6 @@
    "seccion": "peliculas",
    "titulo": "La invitación, de Olivia Wilde",
    "autor": "santiago-mora",
-   "origen": "https://sites.google.com/view/lainvitacin",
    "bloques": [
     {
      "t": "p",
@@ -2608,7 +2621,6 @@
    "seccion": "peliculas",
    "titulo": "Christopher Nolan",
    "autor": "santiago-mora",
-   "origen": "https://sites.google.com/view/cristopher-nolan",
    "bloques": [
     {
      "t": "img",
@@ -2731,7 +2743,6 @@
    "seccion": "peliculas",
    "titulo": "Digger: una de las mejores películas de lo que va de 2026",
    "autor": "santiago-mora",
-   "origen": "https://sites.google.com/view/diggger",
    "bloques": [
     {
      "t": "img",
@@ -2823,7 +2834,6 @@
    "seccion": "peliculas",
    "titulo": "Caballo salvaje nueve (Wild Horse Nine)",
    "autor": "santiago-mora",
-   "origen": "https://sites.google.com/view/caballo-salvaje-nueve",
    "bloques": [
     {
      "t": "img",
@@ -2876,7 +2886,6 @@
    "seccion": "a-fondo",
    "titulo": "La historia de los videojuegos: desde Atari hasta la guerra de los 16 bits",
    "autor": "francisco-canales",
-   "origen": "https://sites.google.com/view/videojuegoshistoria1",
    "bloques": [
     {
      "t": "p",
@@ -3073,6 +3082,23 @@
      "x": "¡Adiós!"
     }
    ]
+  }
+ ],
+ "juegos": [
+  {
+   "titulo": "Trivia",
+   "texto": "¿Cuánto sabes de cine, series y videojuegos?",
+   "url": "https://app-sorteos.com/play/t49OtIBc"
+  },
+  {
+   "titulo": "Sopa de letras",
+   "texto": "Encuentra las palabras escondidas.",
+   "url": "https://puzzel.org/es/wordseeker/play?p=-P64sxesi58wSKWKmh8D"
+  },
+  {
+   "titulo": "Memorice",
+   "texto": "Da vuelta las cartas y encuentra todas las parejas.",
+   "url": "https://puzzel.org/es/memory/play?p=-P654jzJmEZbTZ7dOMlu"
   }
  ]
 }

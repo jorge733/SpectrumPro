@@ -87,6 +87,7 @@
     return f;
   };
   const ERROR_SITIO = 'Falta activar el sitio web en Supabase: ejecuta supabase/migrations/20261127020000_sitio_web.sql en el SQL Editor.';
+  const ERROR_REVISTA = 'Falta activar Revisteros en Supabase: ejecuta supabase/migrations/20261204000000_revisteros.sql en el SQL Editor.';
 
   /* ---------- comunidad ---------- */
   const ERROR_COMUNIDAD = 'Falta activar la Comunidad en Supabase: ejecuta supabase/migrations/20261129000000_comunidad.sql en el SQL Editor.';
@@ -141,6 +142,8 @@
     if (/maximum allowed size|Payload too large|exceeded the maximum/i.test(m)) return new Error('El PDF es demasiado grande (máximo 10 MB).');
     if (/mime type|invalid_mime/i.test(m)) return new Error('El programa debe ser un archivo PDF.');
     if (/sitio_(textos|elementos)/i.test(m) && /schema cache|does not exist|not found/i.test(m)) return new Error(ERROR_SITIO);
+    if (/revista_(tomos|publica)/i.test(m) && /schema cache|does not exist|not found|could not find/i.test(m)) return new Error(ERROR_REVISTA);
+    if (/revista_datos_largo/i.test(m)) return new Error('El tomo quedó demasiado grande para guardarlo. Revisa que las imágenes estén subidas como archivo y no pegadas en el texto.');
     if (/(boletines|suscriptores)/i.test(m) && /schema cache|does not exist|not found/i.test(m)) return new Error(ERROR_COMUNIDAD);
     if (/sitio_tipo_valido/i.test(m) && /recurso|episodio/i.test(m)) return new Error(ERROR_COMUNIDAD);
     if (/boletin_comentarios_resp_largo/i.test(m)) return new Error('La respuesta puede tener hasta 2000 caracteres.');
@@ -469,6 +472,15 @@
         const m = String(url || '').match(/\/storage\/v1\/object\/public\/sitio\/(.+)$/);
         if (m) await sb.storage.from('sitio').remove([decodeURIComponent(m[1])]);
       },
+      /* ----- Revisteros (spectrumpro.cl/revisteros): un tomo completo por fila ----- */
+      async revista() {
+        return await todo(() => sb.from('revista_tomos').select('tomo,visible,datos,actualizado').order('tomo', { ascending: false }));
+      },
+      async guardarTomoRevista(tomo, datos, visible = true) {
+        return ok(await sb.from('revista_tomos').upsert({ tomo, datos, visible }, { onConflict: 'tomo' }).select('tomo,visible,actualizado').single());
+      },
+      async visibilidadTomoRevista(tomo, visible) { ok(await sb.from('revista_tomos').update({ visible }).eq('tomo', tomo)); },
+      async eliminarTomoRevista(tomo) { ok(await sb.from('revista_tomos').delete().eq('tomo', tomo)); },
       /* ----- comunidad (boletines y suscriptores) ----- */
       async comunidad() {
         const [boletines, suscriptores] = await Promise.all([
@@ -1191,6 +1203,34 @@
         return await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(blob); });
       },
       async borrarFotoSitio() { },
+      /* Revisteros: en la demostración los tomos editados quedan en este navegador. */
+      async revista() {
+        if (!editaTienda()) prohibido();
+        await espera();
+        return copia(db.revista || []);
+      },
+      async guardarTomoRevista(tomo, datos, visible = true) {
+        if (!editaTienda()) prohibido();
+        await espera();
+        db.revista ??= [];
+        const f = { tomo, visible, datos: copia(datos), actualizado: new Date().toISOString() };
+        const i = db.revista.findIndex(x => x.tomo === tomo);
+        if (i >= 0) db.revista[i] = f; else db.revista.push(f);
+        auditar(i >= 0 ? 'update' : 'insert', 'revista_tomos', { tomo });
+        try { guardar(); } catch { throw new Error('En la demostración no cabe tanto en este navegador. Prueba con menos imágenes.'); }
+        return { tomo, visible, actualizado: f.actualizado };
+      },
+      async visibilidadTomoRevista(tomo, visible) {
+        if (!editaTienda()) prohibido();
+        const f = (db.revista || []).find(x => x.tomo === tomo); if (f) f.visible = visible;
+        guardar();
+      },
+      async eliminarTomoRevista(tomo) {
+        if (!editaTienda()) prohibido();
+        db.revista = (db.revista || []).filter(x => x.tomo !== tomo);
+        auditar('delete', 'revista_tomos', { tomo });
+        guardar();
+      },
       /* Comunidad: en la demostración hay suscriptores de ejemplo y los envíos no mandan correos. */
       async comunidad() {
         if (!editaTienda()) prohibido();
