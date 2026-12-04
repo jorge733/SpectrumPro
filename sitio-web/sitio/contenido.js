@@ -432,7 +432,7 @@ window.SITIO_RESPALDO = {
   {
    "tipo": "modulo",
    "titulo": "Referentes Culturales",
-   "subtitulo": "",
+   "subtitulo": "Gabriela Banderas",
    "texto": "Análisis, reflexión y comprensión cultural a través de obras audiovisuales. Los participantes exploran diversos lenguajes artísticos y desarrollan una mirada crítica que nutre sus propios intereses creativos.",
    "lista": "",
    "nota": "",
@@ -443,7 +443,7 @@ window.SITIO_RESPALDO = {
   {
    "tipo": "modulo",
    "titulo": "Expresión Corporal y Creación Escénica",
-   "subtitulo": "",
+   "subtitulo": "Gabriela Banderas",
    "texto": "Expresión a través del cuerpo, la improvisación y la voz. Se desarrolla conciencia corporal, confianza y conexión con las emociones en un entorno seguro, y se montan pequeñas piezas dramáticas.",
    "lista": "",
    "nota": "",
@@ -454,7 +454,7 @@ window.SITIO_RESPALDO = {
   {
    "tipo": "modulo",
    "titulo": "Expresión vocal",
-   "subtitulo": "",
+   "subtitulo": "Gabriela Banderas",
    "texto": "Desarrollo de la expresión oral con la voz, la interpretación y herramientas de la narrativa literaria. Con improvisación y narración se construyen personajes y relatos, y el proceso termina con breves performances escénicas.",
    "lista": "",
    "nota": "",

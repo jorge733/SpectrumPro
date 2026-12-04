@@ -742,7 +742,7 @@ window.SITIO_CAMPOS = {
       },
       {
        "clave": "formacion_formapro_imagen",
-       "etiqueta": "Imagen",
+       "etiqueta": "Imagen 1",
        "tipo": "imagen",
        "defecto": "/sitio/img/ta-pipiripiolo.webp",
        "alt": ""
@@ -752,6 +752,31 @@ window.SITIO_CAMPOS = {
        "etiqueta": "Texto de FormaPro",
        "tipo": "parrafos",
        "defecto": "Actividades con foco formativo orientadas al desarrollo de conocimientos, competencias y sentido de pertenencia a un equipo de producción audiovisual.\nRequiere una entrevista previa y tomar al menos 3 módulos, incluyendo al menos uno de formación general (Referentes Culturales, Habilidades para la vida o Arte Terapia). Se pueden sumar talleres adicionales y trabajar en proyectos cuando corresponde."
+      },
+      {
+       "clave": "formacion_formapro_imagen2",
+       "etiqueta": "Imagen 2",
+       "tipo": "imagen",
+       "defecto": "/sitio/img/eq-gabriela-banderas.webp",
+       "alt": "Gabriela Banderas"
+      },
+      {
+       "clave": "formacion_formapro_texto",
+       "etiqueta": "Texto 1",
+       "tipo": "linea",
+       "defecto": "Lidera FormaPro"
+      },
+      {
+       "clave": "formacion_formapro_subtitulo",
+       "etiqueta": "Subtítulo",
+       "tipo": "linea",
+       "defecto": "Gabriela Banderas"
+      },
+      {
+       "clave": "formacion_formapro_texto2",
+       "etiqueta": "Texto 2",
+       "tipo": "linea",
+       "defecto": "Directora de Formación"
       },
       {
        "clave": "formacion_formapro_antetitulo2",
