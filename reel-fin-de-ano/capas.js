@@ -1,4 +1,4 @@
-// Genera las capas (1080x1920) del reel de recuento de fin de año, a partir de guion.json:
+// Genera las capas (1080x1920) del reel de recuento (Referentes Culturales: salidas), a partir de guion.json:
 //  - foto-NN.png: casillero de ejemplo para cada foto (se usa si no hay fotos/NN.jpg)
 //  - placa-NN.png / placa-amar.png: placas de texto como en el reel del Taller de Títeres
 //  - intro, cifra-N, cierre-titulo, cierre-placa, logo: textos de apertura, cifras y cierre
@@ -20,7 +20,6 @@ const placa = (texto, ver) => `<div class="grupo"><div class="fila ${ver === 'am
 const casillero = (f, i) => {
   const c = C[i % C.length], osc = c === '#f8dd40';
   return `<style>body{background:${c}}
-  .rayas{position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.10) 0 40px,transparent 40px 80px)}
   .marco{position:absolute;left:90px;right:90px;top:170px;height:1180px;border:8px dashed ${osc ? '#21221c' : '#fff'};border-radius:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;color:${osc ? '#21221c' : '#fff'};text-align:center;padding:60px}
   .ico{width:220px;height:170px;border:14px solid currentColor;border-radius:28px;position:relative}
   .ico:before{content:'';position:absolute;left:50%;top:50%;width:70px;height:70px;border:14px solid currentColor;border-radius:50%;transform:translate(-50%,-50%)}
@@ -29,21 +28,21 @@ const casillero = (f, i) => {
   .dur{font-family:Arial,sans-serif;font-weight:700;font-size:32px;opacity:.85}
   .intro .marco{justify-content:flex-end;padding-bottom:110px}.intro .ico{display:none}
   .cierre .marco{justify-content:flex-start;padding-top:470px;gap:14px}.cierre .ico{display:none}.cierre .num{font-size:90px}.cierre .sug{font-size:38px}.cierre .dur{display:none}</style>
-  <div class="rayas"></div><div class="${f.seccion}"><div class="marco"><div class="ico"></div><div class="num">FOTO ${String(f.n).padStart(2, '0')}</div>
+  <div class="${f.seccion}"><div class="marco"><div class="ico"></div><div class="num">FOTO ${String(f.n).padStart(2, '0')}</div>
   <div class="sug">${esc(f.sugerencia)}</div><div class="dur">${f.beats ? (f.beats * 60 / G.bpm).toFixed(1).replace('.', ',') + ' s en pantalla' : 'cierre del reel'} · vertical</div></div></div>`;
 };
 const capas = { 'placa-amar': placa('·', 'amar') };
-G.fotos.forEach((f, i) => { capas[`foto-${String(f.n).padStart(2, '0')}`] = casillero(f, i); if (f.etiqueta) capas[`placa-${String(f.n).padStart(2, '0')}`] = placa(f.etiqueta, 'azul'); });
-capas['intro'] = `<style>.chip{position:absolute;top:360px;left:50%;transform:translateX(-50%);background:#f8dd40;color:#21221c;font-size:48px;letter-spacing:6px;text-transform:uppercase;padding:18px 40px}
+G.fotos.forEach((f, i) => { capas[`foto-${String(f.n).padStart(2, '0')}`] = casillero(f, i); if (f.etiqueta) capas[`placa-${String(f.n).padStart(2, '0')}`] = placa(f.etiqueta, 'azul'); });   // fotos del mismo lugar repiten la placa
+capas['intro'] = `<style>.chip{position:absolute;top:360px;left:50%;transform:translateX(-50%);background:#f8dd40;color:#21221c;font-size:48px;letter-spacing:3px;text-transform:uppercase;padding:18px 40px;white-space:nowrap}
 .anio{position:absolute;top:450px;left:0;right:0;text-align:center;color:#fff;font-size:300px;letter-spacing:-6px;line-height:1;text-shadow:0 12px 40px rgba(0,0,0,.45)}</style>
 <div class="chip">${esc(G.intro.chip)}</div><div class="anio">${esc(G.intro.titulo)}</div>`;
 capas['intro-placa'] = placa(G.intro.placa, 'azul');
 G.cifras.forEach((c, i) => {
   const fondo = C[[3, 4, 0, 2][i % 4]], osc = fondo === '#f8dd40';
-  capas[`cifra-${i + 1}`] = `<style>body{background:${fondo}}.rayas{position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.10) 0 40px,transparent 40px 80px)}
+  capas[`cifra-${i + 1}`] = `<style>body{background:${fondo}}
   .n{position:absolute;top:560px;left:0;right:0;text-align:center;color:${osc ? '#21221c' : '#fff'};font-size:${c.numero.length > 3 ? 270 : 340}px;letter-spacing:-4px;line-height:1}
   .t{position:absolute;top:1000px;left:0;right:0;text-align:center;color:${osc ? '#21221c' : '#fff'};font-size:${c.texto.length > 12 ? 74 : 100}px;letter-spacing:-1px;line-height:1.05;padding:0 60px}</style>
-  <div class="rayas"></div><div class="n">${esc(c.numero)}</div><div class="t">${esc(c.texto)}</div>`;
+  <div class="n">${esc(c.numero)}</div><div class="t">${esc(c.texto)}</div>`;
 });
 capas['cierre-titulo'] = `<style>.t{position:absolute;top:330px;left:60px;right:60px;text-align:center;color:#fff;font-size:118px;letter-spacing:-2px;line-height:1.02;text-shadow:0 10px 36px rgba(0,0,0,.5)}</style><div class="t">${esc(G.cierre.titulo)}</div>`;
 capas['cierre-placa'] = placa(G.cierre.placa, 'azul');

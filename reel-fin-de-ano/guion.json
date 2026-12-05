@@ -1,36 +1,174 @@
 {
-  "bpm": 128,
-  "nota": "Cada beat dura 0,469 s. 'beats' es cuánto dura cada foto en pantalla.",
-  "fotos": [
-    {"n": 1,  "seccion": "intro",   "beats": 8, "etiqueta": "",                    "sugerencia": "La mejor foto grupal del año: abre el reel"},
-    {"n": 2,  "seccion": "año",     "beats": 2, "etiqueta": "Talleres de cine",    "sugerencia": "Niños grabando con cámara o celular"},
-    {"n": 3,  "seccion": "año",     "beats": 2, "etiqueta": "Stop motion",         "sugerencia": "Manos moviendo figuras de plastilina"},
-    {"n": 4,  "seccion": "año",     "beats": 2, "etiqueta": "Animación",           "sugerencia": "Alguien dibujando o animando en el computador"},
-    {"n": 5,  "seccion": "año",     "beats": 2, "etiqueta": "Videojuegos",         "sugerencia": "Niños jugando o creando su videojuego"},
-    {"n": 6,  "seccion": "año",     "beats": 2, "etiqueta": "Títeres",             "sugerencia": "Títeres hechos en el taller"},
-    {"n": 7,  "seccion": "año",     "beats": 2, "etiqueta": "Máscaras",            "sugerencia": "Máscaras pintadas por los chicos"},
-    {"n": 8,  "seccion": "año",     "beats": 2, "etiqueta": "Rodajes",             "sugerencia": "Set de grabación con claqueta"},
-    {"n": 9,  "seccion": "año",     "beats": 2, "etiqueta": "Detrás de cámara",    "sugerencia": "El equipo trabajando detrás de cámara"},
-    {"n": 10, "seccion": "año",     "beats": 2, "etiqueta": "Salidas",             "sugerencia": "Caminata, picnic o salida en grupo"},
-    {"n": 11, "seccion": "año",     "beats": 2, "etiqueta": "Muestra Audiovisual", "sugerencia": "El público en la sala de la Muestra"},
-    {"n": 12, "seccion": "año",     "beats": 2, "etiqueta": "¡Estreno!",           "sugerencia": "Niños recibiendo aplausos o diploma"},
-    {"n": 13, "seccion": "año",     "beats": 2, "etiqueta": "Nuestro equipo",      "sugerencia": "Profes y equipo SpectrumPro juntos"},
-    {"n": 14, "seccion": "rapido",  "beats": 1, "etiqueta": "", "sugerencia": "Momento rápido: risas"},
-    {"n": 15, "seccion": "rapido",  "beats": 1, "etiqueta": "", "sugerencia": "Momento rápido: abrazo o choque de manos"},
-    {"n": 16, "seccion": "rapido",  "beats": 1, "etiqueta": "", "sugerencia": "Momento rápido: detalle (cámara, claqueta, dibujo)"},
-    {"n": 17, "seccion": "rapido",  "beats": 1, "etiqueta": "", "sugerencia": "Momento rápido: celebración"},
-    {"n": 18, "seccion": "rapido",  "beats": 1, "etiqueta": "", "sugerencia": "Momento rápido: cara de concentración"},
-    {"n": 19, "seccion": "rapido",  "beats": 1, "etiqueta": "", "sugerencia": "Momento rápido: foto divertida o chistosa"},
-    {"n": 20, "seccion": "rapido",  "beats": 1, "etiqueta": "", "sugerencia": "Momento rápido: trabajo en equipo"},
-    {"n": 21, "seccion": "rapido",  "beats": 1, "etiqueta": "", "sugerencia": "Momento rápido: sonrisa a cámara"},
-    {"n": 22, "seccion": "cierre",  "beats": 0, "etiqueta": "", "sugerencia": "Foto grupal de cierre (todos juntos)"}
-  ],
-  "cifras": [
-    {"numero": "+00", "texto": "talleres"},
-    {"numero": "+00", "texto": "estudiantes"},
-    {"numero": "+00", "texto": "cortometrajes"},
-    {"numero": "1",   "texto": "Muestra Audiovisual"}
-  ],
-  "intro": {"chip": "Recuento", "titulo": "2026", "placa": "Así fue nuestro año"},
-  "cierre": {"titulo": "¡Gracias por este 2026!", "placa": "Nos vemos en 2027"}
+ "bpm": 128,
+ "duracion": 26.0,
+ "nota": "Cada beat dura 0,469 s. 'beats' es cuánto dura cada foto en pantalla. Las fotos seguidas con la misma etiqueta comparten placa.",
+ "fotos": [
+  {
+   "n": 1,
+   "seccion": "intro",
+   "beats": 8,
+   "etiqueta": "",
+   "sugerencia": "La mejor foto grupal de una salida: abre el reel"
+  },
+  {
+   "n": 2,
+   "seccion": "año",
+   "beats": 2,
+   "etiqueta": "CCLM · Cine chileno",
+   "sugerencia": "Cine chileno en el Centro Cultural La Moneda: el grupo en la entrada o en la sala"
+  },
+  {
+   "n": 3,
+   "seccion": "año",
+   "beats": 2,
+   "etiqueta": "CCLM · Cine chileno",
+   "sugerencia": "Cine chileno en el Centro Cultural La Moneda: mirando una obra, pieza o detalle"
+  },
+  {
+   "n": 4,
+   "seccion": "año",
+   "beats": 2,
+   "etiqueta": "Planetario",
+   "sugerencia": "el Planetario: el grupo en la entrada o en la sala"
+  },
+  {
+   "n": 5,
+   "seccion": "año",
+   "beats": 2,
+   "etiqueta": "Planetario",
+   "sugerencia": "el Planetario: mirando una obra, pieza o detalle"
+  },
+  {
+   "n": 6,
+   "seccion": "año",
+   "beats": 2,
+   "etiqueta": "Museo Violeta Parra",
+   "sugerencia": "el Museo Violeta Parra: el grupo en la entrada o en la sala"
+  },
+  {
+   "n": 7,
+   "seccion": "año",
+   "beats": 2,
+   "etiqueta": "Museo Violeta Parra",
+   "sugerencia": "el Museo Violeta Parra: mirando una obra, pieza o detalle"
+  },
+  {
+   "n": 8,
+   "seccion": "año",
+   "beats": 2,
+   "etiqueta": "Museo San Francisco",
+   "sugerencia": "el Museo San Francisco: el grupo en la entrada o en la sala"
+  },
+  {
+   "n": 9,
+   "seccion": "año",
+   "beats": 2,
+   "etiqueta": "Museo San Francisco",
+   "sugerencia": "el Museo San Francisco: mirando una obra, pieza o detalle"
+  },
+  {
+   "n": 10,
+   "seccion": "año",
+   "beats": 2,
+   "etiqueta": "Palacio Cousiño",
+   "sugerencia": "el Palacio Cousiño: el grupo en la entrada o en la sala"
+  },
+  {
+   "n": 11,
+   "seccion": "año",
+   "beats": 2,
+   "etiqueta": "Palacio Cousiño",
+   "sugerencia": "el Palacio Cousiño: mirando una obra, pieza o detalle"
+  },
+  {
+   "n": 12,
+   "seccion": "rapido",
+   "beats": 1,
+   "etiqueta": "",
+   "sugerencia": "Momento rápido: en el camino (bus o metro)"
+  },
+  {
+   "n": 13,
+   "seccion": "rapido",
+   "beats": 1,
+   "etiqueta": "",
+   "sugerencia": "Momento rápido: mirando con atención"
+  },
+  {
+   "n": 14,
+   "seccion": "rapido",
+   "beats": 1,
+   "etiqueta": "",
+   "sugerencia": "Momento rápido: foto grupal en una entrada"
+  },
+  {
+   "n": 15,
+   "seccion": "rapido",
+   "beats": 1,
+   "etiqueta": "",
+   "sugerencia": "Momento rápido: tomando notas o dibujando"
+  },
+  {
+   "n": 16,
+   "seccion": "rapido",
+   "beats": 1,
+   "etiqueta": "",
+   "sugerencia": "Momento rápido: conversando sobre lo que vimos"
+  },
+  {
+   "n": 17,
+   "seccion": "rapido",
+   "beats": 1,
+   "etiqueta": "",
+   "sugerencia": "Momento rápido: detalle de una obra o pieza"
+  },
+  {
+   "n": 18,
+   "seccion": "rapido",
+   "beats": 1,
+   "etiqueta": "",
+   "sugerencia": "Momento rápido: risas del grupo"
+  },
+  {
+   "n": 19,
+   "seccion": "rapido",
+   "beats": 1,
+   "etiqueta": "",
+   "sugerencia": "Momento rápido: selfie grupal"
+  },
+  {
+   "n": 20,
+   "seccion": "cierre",
+   "beats": 0,
+   "etiqueta": "",
+   "sugerencia": "Foto grupal de cierre en alguna salida"
+  }
+ ],
+ "cifras": [
+  {
+   "numero": "+00",
+   "texto": "salidas culturales"
+  },
+  {
+   "numero": "+00",
+   "texto": "museos"
+  },
+  {
+   "numero": "+00",
+   "texto": "películas analizadas"
+  },
+  {
+   "numero": "+00",
+   "texto": "estudiantes"
+  }
+ ],
+ "intro": {
+  "chip": "Referentes Culturales",
+  "titulo": "2026",
+  "placa": "Nuestras salidas"
+ },
+ "cierre": {
+  "titulo": "¡Seguimos explorando!",
+  "placa": "Nos vemos en 2027"
+ }
 }

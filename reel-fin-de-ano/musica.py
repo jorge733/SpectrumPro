@@ -1,7 +1,9 @@
-# Pista original para el reel de fin de año: 128 BPM, 27 s (intro, groove, drop, cifras y acorde final).
+# Pista original para el reel de recuento: 128 BPM, 26 s (intro, groove, drop, cifras y acorde final).
 # Generada por código: sin derechos de terceros. Uso: python3 musica.py salida.wav
 import sys, wave, numpy as np
-SR = 44100; BPM = 128; BEAT = 60 / BPM; DUR = 27.0
+SR = 44100; BPM = 128; BEAT = 60 / BPM; DUR = 26.0
+A = 5                      # compases de la sección «lugares» (5 lugares x 2 fotos x 2 beats)
+DROP = 2 + A; CIF = DROP + 2; FIN = CIF + 3
 N = int(SR * DUR); mix = np.zeros(N); rng = np.random.default_rng(26)
 def at(t): return int(t * SR)
 def add(sig, t, g=1.0):
@@ -37,12 +39,12 @@ def riser(d):
 # Re mayor: I–V–vi–IV
 acordes = [(50, [62, 66, 69]), (45, [61, 64, 69]), (47, [62, 66, 71]), (43, [62, 67, 71])]
 BAR = 4 * BEAT
-for c in range(14):
+for c in range(FIN + 1):
     t0 = c * BAR; raiz, tri = acordes[c % 4]
-    if c == 13:  # acorde final que queda sonando
+    if c == FIN:  # acorde final que queda sonando
         add(pluck([m + 12 for m in tri] + [tri[0] + 24], 3.0, 0.9), t0, 0.8); add(pad(tri, DUR - t0), t0, 0.7); add(kick(), t0, 0.9); continue
     add(pad(tri, BAR), t0, 0.55 if c >= 2 else 0.8)
-    drop = c in (8, 9)
+    drop = c in (DROP, DROP + 1)
     for b in range(4):
         tb = t0 + b * BEAT
         if c == 0:   # intro: arpegio suave
@@ -57,10 +59,10 @@ for c in range(14):
         if drop:   # en el drop: arpegio rápido arriba
             for s in range(4): add(pluck([tri[(b * 4 + s) % 3] + 24], BEAT / 2, 0.12), tb + s * BEAT / 4, 0.28)
         else: add(pluck([m + 12 for m in tri], BEAT, 0.25), tb + BEAT / 2, 0.3)
-        if c in (10, 11) and b in (0, 2): add(pluck([m + 24 for m in tri], BEAT, 0.4), tb, 0.35)   # golpe en cada cifra
+        if c in (CIF, CIF + 1) and b in (0, 2): add(pluck([m + 24 for m in tri], BEAT, 0.4), tb, 0.35)   # golpe en cada cifra
 # subidas antes de cada sección
-add(riser(BAR), 1 * BAR, 0.6); add(riser(BAR), 7 * BAR, 0.9)
-for k in range(8): add(clap(), 7 * BAR + 2 * BEAT + k * BEAT / 4, 0.3 + k * 0.06)    # redoble antes del drop
+add(riser(BAR), 1 * BAR, 0.6); add(riser(BAR), (DROP - 1) * BAR, 0.9)
+for k in range(8): add(clap(), (DROP - 1) * BAR + 2 * BEAT + k * BEAT / 4, 0.3 + k * 0.06)    # redoble antes del drop
 mix /= np.max(np.abs(mix)) * 1.1
 mix *= np.minimum(1, (N - np.arange(N)) / at(1.5))
 st = np.stack([mix, mix], 1); pcm = (st * 32767).astype('<i2')
