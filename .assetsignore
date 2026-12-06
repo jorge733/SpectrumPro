@@ -1,0 +1,20 @@
+# Lo que NO se publica en gestionspectrumpro.cl (Cloudflare). Sintaxis de .gitignore.
+# La plataforma sí usa sitio-web/ (revista.js, campos.js, contenido.js, datos de Revisteros)
+# y supabase/functions/_compartido/, así que esas carpetas se publican.
+.git
+.github
+.assetsignore
+wrangler.jsonc
+README.md
+herramientas
+supabase/migrations
+supabase/templates
+supabase/funciones-panel
+supabase/*.sql
+supabase/functions/*/index.ts
+sitio-web/wrangler.jsonc
+sitio-web/vercel.json
+sitio-web/.assetsignore
+sitio-web/_redirects
+.gitignore
+.wrangler

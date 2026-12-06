@@ -1,0 +1,14 @@
+// Cloudflare: publica el sitio público (https://spectrumpro.cl) como un Worker de solo archivos estáticos.
+// En Cloudflare (Workers Builds) el proyecto usa «Root directory» = sitio-web, sin comando de build.
+{
+  "name": "spectrumpro-sitio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    // Igual que en Vercel (cleanUrls y trailingSlash: false): /nosotros sirve nosotros.html,
+    // /nosotros.html redirige a /nosotros y /revisteros/tomo-4 va sin barra final.
+    "html_handling": "drop-trailing-slash",
+    // Direcciones que no existen: 404.html con código 404.
+    "not_found_handling": "404-page"
+  }
+}
