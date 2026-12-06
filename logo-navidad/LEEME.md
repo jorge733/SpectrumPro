@@ -11,3 +11,4 @@ Cómo se arman: `node capas.js <carpeta>` (logo y texto) y `python3 arte.py <car
 Variantes elegidas:
 - `3b-peludo-colores-con-gorro.png`: letras peludas con los colores del logo y gorro de Santa, fondo verde muy oscuro.
 - `4b-luces-fondo-negro.png`: luces sobre las letras, fondo negro.
+- `historia-luces-animadas.mp4`: el diseño de luces sobre negro animado (10 s, sin música): las luces se encienden una a una, titilan, corre una luz por la guirnalda y al final laten juntas. `python3 luces_anim.py <capas> <cuadros>`.
