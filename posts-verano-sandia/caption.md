@@ -4,7 +4,7 @@
 Este diciembre y enero: animación, videojuegos, cine, arte y mucho más, en un espacio pensado para jóvenes neurodivergentes, a su ritmo y en comunidad. 🌈
 
 🎬 Animación digital · 11, 12, 18 y 19 dic
-🧩 Stop motion · 11, 12, 18 y 19 dic
+🧩 Stop motion · 12, 18 y 19 dic
 🎮 Creación de videojuegos · diciembre y enero
 🎄 Corto de Navidad · 14, 16 y 18 dic
 🎭 Creación de máscaras · 14 y 21 dic

@@ -24,7 +24,7 @@ const icono = (n, color) => `<svg viewBox="0 0 100 100" width="118" height="118"
 const TALLERES = [
   { t: 'Animación<br>digital', ic: 'animacion', f: '11, 12, 18 y 19 de diciembre', d: 'Programa práctico intensivo de 8 horas, repartidas en dos fines de semana.',
     i: [['Horario', 'Viernes y sábado · 16:00 a 18:00'], ['Edad', '14 años o más'], ['Duración', '8 horas en total']] },
-  { t: 'Stop<br>motion', ic: 'stop', f: '11, 12, 18 y 19 de diciembre', d: 'Animación cuadro a cuadro: programa práctico intensivo de 8 horas en dos fines de semana.',
+  { t: 'Stop<br>motion', ic: 'stop', f: '12, 18 y 19 de diciembre', d: 'Animación cuadro a cuadro: programa práctico intensivo de 8 horas en dos fines de semana.',
     i: [['Horario', 'Viernes y sábado · 11:00 a 13:00'], ['Edad', '8 a 12 años'], ['Duración', '8 horas en total']] },
   { t: 'Creación de<br>videojuegos', ic: 'juegos', f: 'Diciembre y enero', d: 'Diseña y programa tu propio nivel para armar un videojuego colectivo que jugamos en grupo.',
     i: [['Diciembre', '14, 16, 18 y 21 · 11:00 a 13:00'], ['Enero', '4, 6, 8 y 11 · 11:00 a 12:45'], ['Días', 'Lunes, miércoles y viernes']] },
