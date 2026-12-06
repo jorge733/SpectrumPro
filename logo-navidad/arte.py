@@ -117,20 +117,21 @@ def gorro(img, al, cx, cy, s=1.0, giro=-18):
     capa = capa[oy:oy + hh, ox:ox + ww]; a = capa[..., 3:] / 255
     # sombreado suave del gorro
     img[:] = img * (1 - a) + capa[..., :3] * a; al[:] = np.maximum(al, a[..., 0])
-def verde(colores=False, fondo=('#c8102e', '#8e0b22'), nombre='3-verde-con-gorro'):
-    f = degradado(*fondo); copos(f, 220, alfa=.55)
-    # borde peludo: la silueta se deforma con ruido fino
+def peludo(colores=False):
+    """Letras peludas (sin gorro) a la escala del logo: devuelve (arte, alfa)."""
     n1 = cv2.GaussianBlur(rng.random((LH, LW)).astype(np.float32), (0, 0), 1.6)
     piel = cv2.GaussianBlur(A, (0, 0), 6) + (n1 - .5) * .9
     al = np.clip((piel - .5) * 6 + .5, 0, 1)
-    # textura de pelo: ruido estirado en diagonal
     n2 = rng.random((LH, LW)).astype(np.float32)
     k = np.zeros((25, 25), np.float32); cv2.line(k, (3, 21), (21, 3), 1, 1); k /= k.sum()
     pelos = cv2.filter2D(n2, -1, k); pelos = (pelos - pelos.mean()) / (pelos.std() + 1e-6)
     base = cv2.dilate(COL, np.ones((25, 25), np.uint8)) if colores else lleno('#4fb83b')   # colores del logo (extendidos al borde peludo)
     luz = np.clip(cv2.GaussianBlur(A, (0, 0), 18), 0, 1)[..., None]
     arte = base * (.75 + .25 * luz) + 26 * pelos[..., None]
-    arte = arte * (1 - .35 * (1 - luz))
+    return arte * (1 - .35 * (1 - luz)), al
+def verde(colores=False, fondo=('#c8102e', '#8e0b22'), nombre='3-verde-con-gorro'):
+    f = degradado(*fondo); copos(f, 220, alfa=.55)
+    arte, al = peludo(colores)
     arte, al = margen(arte), margen(al)
     gorro(arte, al, cx=MG + 250, cy=MG + 55, s=1.15, giro=-12)
     colocar(f, arte, al, dy=70, sdy=20, fuerza=.5)
@@ -187,7 +188,8 @@ def jengibre():
     colocar(f, arte, A.copy(), fuerza=.35)
     texto(f, 'texto-oscuro'); guardar('5-galleta-de-jengibre', f)
 
-for fn in (nevado, caramelo, verde, luces, jengibre): fn()
-# variantes elegidas: peludo con los colores del logo (fondo verde muy oscuro) y luces sobre negro
-verde(colores=True, fondo=('#123524', '#07170f'), nombre='3b-peludo-colores-con-gorro')
-luces(fondo=('#121212', '#050505'), nombre='4b-luces-fondo-negro')
+if __name__ == '__main__':
+  for fn in (nevado, caramelo, verde, luces, jengibre): fn()
+  # variantes elegidas: peludo con los colores del logo (fondo verde muy oscuro) y luces sobre negro
+  verde(colores=True, fondo=('#123524', '#07170f'), nombre='3b-peludo-colores-con-gorro')
+  luces(fondo=('#121212', '#050505'), nombre='4b-luces-fondo-negro')
