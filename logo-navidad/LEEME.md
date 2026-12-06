@@ -1,0 +1,9 @@
+# Logo SpectrumPro navideño (historias 1080x1920)
+
+1. `1-nevado.png`: letras de colores con nieve encima, cielo de noche con copos.
+2. `2-baston-de-caramelo.png`: cada letra a rayas de su color y blanco, como bastón de caramelo.
+3. `3-verde-con-gorro.png`: letras verdes peludas con gorro de Santa, sobre rojo (inspirado en los colores del Grinch, sin usar el personaje, que tiene derechos de autor).
+4. `4-luces.png`: guirnaldas de luces de colores sobre las letras.
+5. `5-galleta-de-jengibre.png`: letras de galleta de jengibre con glaseado y chispitas.
+
+Cómo se arman: `node capas.js <carpeta>` (logo y texto) y `python3 arte.py <carpeta> <salida>`.
