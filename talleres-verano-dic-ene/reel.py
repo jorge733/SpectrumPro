@@ -40,7 +40,7 @@ for k in range(int(DUR * FPS)):
         lat = 1 + (.05 * (1 - ease(((t - 4) % (2 * BEAT)) / .25)) if t > 4 and ((int((t - 4) / BEAT) % 2 == 0) == (n == 'mes1')) else 0)
         if p > 0: fr = sobre(fr, n, 1, z=back(p) * lat)
     # barra del link sube desde abajo; pie al final
-    p = (t - 4.0) / .5; fr = sobre(fr, 'cta', 1 if p > 0 else 0, dy=700 * (1 - ease(p)))
+    p = (t - 4.0) / .5; fr = sobre(fr, 'cta', 1 if p > 0 else 0, dy=700 * (1 - ease(p)), z=pulso(t, 4.5, .02) if t > 4.5 else 1)
     fr = sobre(fr, 'pie', ease((t - 4.6) / .5))
     cv2.imwrite(os.path.join(OUT, f'{k:04d}.png'), np.clip(fr, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
 print(int(DUR * FPS), 'cuadros')

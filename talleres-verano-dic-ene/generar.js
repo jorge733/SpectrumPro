@@ -28,6 +28,12 @@ const piezas = {
     cta: `<div class="cta" style="left:72px;right:72px;top:1300px;height:330px;border-radius:44px;flex-direction:column;padding-top:34px"><b class="bw" style="font-size:90px;line-height:1">¡Inscríbete ya!</b><i style="margin-top:14px"></i></div>`,
     pie: `<div class="c pie" style="top:1688px;font-size:32px">Providencia · Cupos limitados</div>`,
   }),
+  // pauta: igual al reel, pero el recuadro va completo y la flecha apunta al botón del anuncio
+  // (abajo quedan libres ~300 px, donde Instagram pone «Más información» o «Enviar mensaje»)
+  pauta: t => Object.assign(piezas.reel(t), {
+    cta: `<div class="cta" style="left:72px;right:72px;top:1300px;height:250px;border-radius:44px;flex-direction:column;justify-content:center;gap:16px"><b class="bw" style="font-size:90px;line-height:1">¡Inscríbete ya!</b><span style="font-weight:800;font-size:38px">Toca abajo para inscribirte</span><i></i></div>`,
+    pie: `<div class="c pie" style="top:1584px;font-size:32px">Providencia · Cupos limitados</div>`,
+  }),
   post: t => ({
     logo: `<img src="${logo}" style="position:absolute;left:50%;top:76px;width:250px;transform:translateX(-50%)">`,
     talleres: `<div class="c bw a" style="top:372px;font-size:168px">Talleres</div>`,
@@ -42,16 +48,16 @@ const pagina = (t, alto, cuerpo, conFondo) => `<!DOCTYPE html><html><head><meta 
 (async () => {
   const b = await chromium.launch();
   for (const [nt, t] of Object.entries(TEMAS)) {
-    for (const [formato, alto] of [['post', 1350], ['reel', 1920]]) {
+    for (const [formato, alto] of [['post', 1350], ['reel', 1920], ['pauta', 1920]]) {
       const p = await b.newPage({ viewport: { width: 1080, height: alto } }); const pz = piezas[formato](t);
       await p.setContent(pagina(t, alto, Object.values(pz).join(''), true), { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready);
-      const nombre = formato === 'post' ? `post-talleres-verano-${nt}.png` : `portada-reel-${nt}.png`;
+      const nombre = { post: `post-talleres-verano-${nt}.png`, reel: `portada-reel-${nt}.png`, pauta: `historia-pauta-${nt}.png` }[formato];
       await p.screenshot({ path: path.join(__dirname, nombre) }); console.log(nombre);
-      if (formato === 'reel' && CAPAS) {   // capas sueltas para animar
-        fs.mkdirSync(path.join(CAPAS, nt), { recursive: true });
+      if (formato !== 'post' && CAPAS) {   // capas sueltas para animar
+        const dir = path.join(CAPAS, formato === 'reel' ? nt : nt + '-pauta'); fs.mkdirSync(dir, { recursive: true });
         for (const [n, h] of Object.entries(pz)) {
           await p.setContent(pagina(t, alto, h, false), { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready);
-          await p.screenshot({ path: path.join(CAPAS, nt, n + '.png'), omitBackground: true });
+          await p.screenshot({ path: path.join(dir, n + '.png'), omitBackground: true });
         }
       }
       await p.close();
