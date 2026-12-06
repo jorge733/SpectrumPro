@@ -3,8 +3,8 @@
 // - Archivos propios (css, js, imágenes): también primero red; sin conexión, la copia guardada.
 //   (Antes se servía la copia guardada y, tras publicar, se mezclaba HTML nuevo con JS viejo.)
 // - Supabase y CDNs: pasan directo, nunca se guardan (son datos privados o con su propia caché).
-const VERSION = 'spectrumpro-v45';
-const BASE = ['./', './index.html', './styles.css', './config.js', './js/datos.js', './js/app.js', './js/posts.js', './js/sitio.js', './js/revisteros.js', './sitio-web/revisteros/revista.js', './js/comunidad.js', './js/inventario.js', './js/citas.js', './supabase/functions/_compartido/correo-boletin.js', './sitio-web/sitio/campos.js', './manifest.webmanifest', './assets/logo.svg', './assets/icono-192.png'];
+const VERSION = 'spectrumpro-v46';
+const BASE = ['./', './styles.css', './config.js', './js/datos.js', './js/app.js', './js/posts.js', './js/sitio.js', './js/revisteros.js', './sitio-web/revisteros/revista.js', './js/comunidad.js', './js/inventario.js', './js/citas.js', './supabase/functions/_compartido/correo-boletin.js', './sitio-web/sitio/campos.js', './manifest.webmanifest', './assets/logo.svg', './assets/icono-192.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(BASE)).then(() => self.skipWaiting()));
@@ -22,7 +22,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(
       fetch(req, { cache: 'no-store' })
         .then(r => { if (r.ok) { const copia = r.clone(); caches.open(VERSION).then(c => c.put(req, copia)); } return r; })
-        .catch(() => caches.match(req, { ignoreSearch: true }).then(g => g || caches.match('./index.html')))
+        .catch(() => caches.match(req, { ignoreSearch: true }).then(g => g || caches.match('./')))
     );
     return;
   }

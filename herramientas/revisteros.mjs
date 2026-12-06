@@ -21,6 +21,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'nod
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { escribirRedirects } from './redirecciones.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITIO = join(RAIZ, 'sitio-web');
@@ -127,7 +128,7 @@ for (const T of TOMOS) {
   for (const a of T.orden) escribir(join(dir, `${a.slug}.html`), documento(Revista.paginaArticulo(T, a.slug)));
 }
 // Plantilla para los tomos y artículos que se crean en la plataforma y aún no tienen página estática:
-// Vercel la sirve en su dirección (ver «rewrites» en vercel.json) y revisteros.js la pinta con los datos de Supabase.
+// Vercel la sirve en su dirección (ver «rewrites» en vercel.json; en Cloudflare la carga 404.html) y revisteros.js la pinta con los datos de Supabase.
 writeFileSync(join(SALIDA, 'plantilla.html'), documento({ titulo: 'Revisteros · Revista audiovisual juvenil · SpectrumPro', descripcion: 'Revisteros, la revista audiovisual juvenil de SpectrumPro.',
   ruta: '/revisteros', imagen: DOMINIO + Revista.AVE, tipo: 'website', clase: 'p-revisteros rv-pag-revistero', estilo: '',
   main: `\n<section class="cabeza"><div class="wrap"><div class="caja"><div><p class="eyebrow">Revisteros</p><h1>Abriendo la revista…</h1><p class="intro">Un momento, estamos buscando esta página.</p></div></div></div></section>\n` },
@@ -159,5 +160,6 @@ vercel.rewrites = [...(vercel.rewrites || []).filter(r => !r.source.startsWith('
   { source: '/revisteros/tomo-:n', destination: '/revisteros/plantilla' },
   { source: '/revisteros/tomo-:n/:articulo', destination: '/revisteros/plantilla' }];
 writeFileSync(vercelRuta, JSON.stringify(vercel, null, 2) + '\n');
+escribirRedirects(); // lo mismo para Cloudflare (sitio-web/_redirects)
 
 console.log(TOMOS.map(T => `Tomo ${T.tomo}: ${T.orden.length} artículos, ${T.paginas} páginas`).join(' · ') + ' · revistero generado.');

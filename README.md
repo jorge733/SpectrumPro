@@ -211,6 +211,22 @@ Sección **Gestión → Inventario**, para saber qué aparato está libre, quié
 
 `sitio-web/vercel.json` activa direcciones limpias (`/nosotros` en vez de `/nosotros.html`) y redirige las direcciones antiguas de WordPress (`/quienes-somos`, `/nuestros-talleres`, `/arte-terapia`, `/formapro`…) a su página nueva, para no perder enlaces ni posicionamiento en Google.
 
+### Publicar en Cloudflare (en lugar de Vercel)
+
+Los dos sitios también se pueden publicar en Cloudflare, cada uno como un **Worker de solo archivos estáticos** conectado a este repositorio (Workers Builds), sin comando de build:
+
+| Proyecto en Cloudflare | Dominio | Root directory | Configuración |
+| --- | --- | --- | --- |
+| `spectrumpro-plataforma` | gestionspectrumpro.cl | `/` | `wrangler.jsonc` y `.assetsignore` (lo que no se publica: README, herramientas, migraciones…) |
+| `spectrumpro-sitio` | spectrumpro.cl | `sitio-web` | `sitio-web/wrangler.jsonc` y `sitio-web/_redirects` |
+
+- **Direcciones**: igual que en Vercel. `/nosotros` sirve `nosotros.html`, `/nosotros.html` lleva a `/nosotros` y no hay barra final (`html_handling: drop-trailing-slash`). Las direcciones que no existen muestran `404.html` con código 404.
+- **Redirecciones**: `sitio-web/_redirects` se genera desde `sitio-web/vercel.json` con `node herramientas/redirecciones.mjs` (`revisteros.mjs` lo llama solo y la acción de GitHub lo sube). No lo edites a mano: cambia `vercel.json` y vuelve a generarlo.
+- **www → sin www**: no cabe en `_redirects`. En Cloudflare, en cada dominio: **Rules → Redirect Rules → plantilla «Redirect from WWW to root»** (301, conservando la ruta y la consulta).
+- **Tomos y artículos nuevos de Revisteros** (sin página estática todavía): `404.html` carga `revisteros/plantilla.html`, que los pinta con los datos de Supabase. En Vercel lo hacen los `rewrites` de `vercel.json`.
+- **Probar en local**: `npx wrangler dev` dentro de `sitio-web/` o en la raíz.
+- **Correo**: al pasar un dominio a Cloudflare, los registros `MX` y `TXT` (SPF, DKIM, DMARC, Resend, Google) deben quedar idénticos y en **DNS only** (nube gris), o dejan de funcionar los correos de @spectrumpro.cl y los envíos de Resend.
+
 ### Google (SEO)
 
 - `sitio-web/404.html` es la página de «no encontrada»: Vercel la muestra sola (con código 404) ante cualquier dirección que no exista. Lleva la cabecera y el pie del sitio, accesos a las secciones y no se indexa en Google.
@@ -412,6 +428,8 @@ Para activarla, ejecuta en **SQL Editor** `supabase/migrations/20261125000000_fi
 | `supabase/functions/comunidad`, `enviar-boletin`, `_compartido` | Suscripción con doble confirmación, envío de boletines y plantilla común de los correos |
 | `herramientas/campos-sitio.mjs` | Marca los textos e imágenes de `sitio-web/*.html` y genera el catálogo `sitio-web/sitio/campos.js` |
 | `herramientas/sitio-estatico.mjs` | Escribe en `sitio-web/*.html` las listas y párrafos de la plataforma (lo que lee Google) y actualiza `sitemap.xml`; `--supabase` usa lo publicado |
+| `herramientas/redirecciones.mjs` | Escribe `sitio-web/_redirects` (Cloudflare) a partir de las redirecciones de `sitio-web/vercel.json` |
+| `wrangler.jsonc`, `.assetsignore`, `sitio-web/wrangler.jsonc` | Publicación en Cloudflare de la plataforma y del sitio (ver «Publicar en Cloudflare») |
 | `sw.js`, `manifest.webmanifest` | Instalación como app y uso básico sin conexión. Al publicar cambios, sube `VERSION` en `sw.js` |
 | `assets/` | Logo, íconos de la app e imágenes de la Muestra (las de vista previa están en `assets/og/`) |
 | `supabase/migrations/…sql` | Tablas, RLS, auditoría, cumpleaños, rol Equipo y encuesta (ver la tabla de arriba) |

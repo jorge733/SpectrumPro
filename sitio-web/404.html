@@ -2,6 +2,17 @@
 <html lang="es-CL">
 <head>
 <meta charset="utf-8">
+<script>
+  // Cloudflare: los tomos y artículos de Revisteros creados en la plataforma que aún no tienen página estática
+  // se abren con la plantilla de la revista (en Vercel lo hacen los «rewrites» de vercel.json).
+  (function () {
+    if (!/^\/revisteros\/tomo-[^/]+(\/[^/]+)?\/?$/.test(location.pathname)) return;
+    document.documentElement.style.visibility = 'hidden';
+    fetch('/revisteros/plantilla').then(function (r) { if (!r.ok) throw r; return r.text(); })
+      .then(function (html) { document.open(); document.write(html); document.close(); })
+      .catch(function () { document.documentElement.style.visibility = ''; });
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Página no encontrada · SpectrumPro</title>
 <meta name="description" content="La página que buscas no existe o cambió de lugar. Vuelve al inicio de SpectrumPro o elige una sección.">

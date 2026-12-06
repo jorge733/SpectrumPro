@@ -1,0 +1,12 @@
+// Cloudflare: publica la plataforma del equipo (https://gestionspectrumpro.cl) como un Worker de solo archivos estáticos.
+// En Cloudflare (Workers Builds) el proyecto usa «Root directory» = / (la raíz del repositorio), sin comando de build.
+// Lo que no se publica está en .assetsignore.
+{
+  "name": "spectrumpro-plataforma",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}

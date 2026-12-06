@@ -1,0 +1,5 @@
+# Archivos de configuración que no se publican como páginas del sitio.
+wrangler.jsonc
+vercel.json
+.assetsignore
+.wrangler
