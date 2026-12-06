@@ -5,13 +5,13 @@
 const fs = require('fs'), path = require('path'); const { chromium } = require('playwright');
 const logo = 'data:image/svg+xml;base64,' + fs.readFileSync(path.resolve(__dirname, '../sitio-web/assets/logo.svg')).toString('base64');
 const T = [   // taller, fechas, color (datos de sitio-web/sitio/contenido.js)
-  ['Animación Digital', '11 al 19 dic', '#30b4e7'],
-  ['Stop Motion', '11 al 19 dic', '#e55dbe'],
-  ['Videojuegos', 'dic y ene', '#11b351'],
-  ['Corto de Navidad', '14 al 18 dic', '#f6364b'],
-  ['Máscaras', '14 y 21 dic', '#f8dd40'],
-  ['Universo Tolkien', '15 al 18 dic', '#30b4e7'],
-  ['Cortometraje', '4 al 15 ene', '#e55dbe'],
+  ['Animación Digital', '11 al 19 de diciembre', '#30b4e7'],
+  ['Stop Motion', '11 al 19 de diciembre', '#e55dbe'],
+  ['Videojuegos', 'diciembre y enero', '#11b351'],
+  ['Corto de Navidad', '14 al 18 de diciembre', '#f6364b'],
+  ['Máscaras', '14 y 21 de diciembre', '#f8dd40'],
+  ['Universo Tolkien', '15 al 18 de diciembre', '#30b4e7'],
+  ['Cortometraje', '4 al 15 de enero', '#e55dbe'],
   ['¡Y más!', 'mira todos', '#11b351'],
 ];
 const html = (fondo) => `<!DOCTYPE html><html><head><meta charset="utf-8">
