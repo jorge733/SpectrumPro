@@ -1,14 +1,18 @@
-# Video para historia (1080x1920, 10 s, 30 fps) del diseño «luces sobre fondo negro», con las luces brillando.
+# Video vertical (1080x1920, 30 fps) para historia o reel del diseño «luces sobre fondo negro», con las luces brillando.
 # 0–1,6 s las luces se encienden una a una · 1,6–5 s titilan alternadas · 5–7 s corre una luz por la guirnalda
 # · 7–10 s laten todas juntas. Nieve cayendo suave.
-# Uso: python3 luces_anim.py <capas> <salida-cuadros>
+# Uso: python3 luces_anim.py <capas> <salida-cuadros> [reel]
+#   reel: encendido lento (4 s), 14 s en total y todo un poco más arriba (abajo Instagram pone el texto del reel)
 import sys, os, numpy as np, cv2
-CAP, OUT = sys.argv[1:3]; os.makedirs(OUT, exist_ok=True)
-W, H, FPS, DUR = 1080, 1920, 30, 10.0
+CAP, OUT = sys.argv[1:3]; os.makedirs(OUT, exist_ok=True); REEL = len(sys.argv) > 3 and sys.argv[3] == 'reel'
+W, H, FPS = 1080, 1920, 30
+# tiempos: encendido, fin del titileo, fin de la luz que corre, duración
+T_ENC, FADE, T_TIT, T_COR, DUR = (4.0, .45, 8.0, 10.2, 14.0) if REEL else (1.4, .12, 5.0, 7.0, 10.0)
+SUBIR = 110 if REEL else 0
 rng = np.random.default_rng(12)
 lg = cv2.imread(os.path.join(CAP, 'logo-color.png'), cv2.IMREAD_UNCHANGED).astype(np.float32)
 COL = lg[..., :3]; A = lg[..., 3] / 255; LH, LW = A.shape
-ESC = 860 / LW; LX, LY = (W - 860) // 2, 430
+ESC = 860 / LW; LX, LY = (W - 860) // 2, 430 - SUBIR
 def hexbgr(h): h = h.lstrip('#'); return np.array([int(h[4:6], 16), int(h[2:4], 16), int(h[0:2], 16)], np.float32)
 COLORES = [hexbgr(c) for c in ('#f8dd40', '#e55dbe', '#30b4e7', '#11b351', '#f6364b', '#ffffff')]
 ease = lambda p: 1 - (1 - min(max(p, 0), 1)) ** 3
@@ -37,22 +41,22 @@ def poner(f, rgb, alfa, x, y):
 poner(base, np.zeros(a.shape + (3,), np.float32), cv2.GaussianBlur(a, (0, 0), 12) * .5, x0, y0 + 16)
 poner(base, ar, a, x0, y0)
 tx = cv2.imread(os.path.join(CAP, 'texto-claro.png'), cv2.IMREAD_UNCHANGED).astype(np.float32)
-poner(base, tx[..., :3], tx[..., 3] / 255, 0, 1320)
+poner(base, tx[..., :3], tx[..., 3] / 255, 0, 1320 - SUBIR)
 
 # --- brillo de cada foco en el tiempo ---
 N = len(focos); orden = np.argsort([f[3] * 100 + f[4] for f in focos])   # orden a lo largo de las guirnaldas
 pos = np.empty(N, int); pos[orden] = np.arange(N)
 fase = rng.uniform(0, 1, N); periodo = rng.choice([1.0, 2.0, 4 / 3], N)
 def brillo(k, t):
-    enc = ease((t - pos[k] * 1.4 / N) / .12)                                  # encendido uno a uno
-    if t < 1.6: return enc
+    enc = ease((t - pos[k] * T_ENC / N) / FADE)                               # encendido uno a uno
+    if t < T_ENC + FADE: return enc
     tw = .5 + .5 * np.cos(2 * np.pi * (t / periodo[k] + fase[k]))            # titileo
     alterno = .5 + .5 * np.cos(np.pi * (2 * t + (focos[k][4] % 2)))           # pares e impares se turnan
-    if t < 5: return .35 + .65 * (.6 * alterno + .4 * tw)
-    if t < 7:                                                                 # una luz que corre
-        d = (pos[k] - (t - 5) * N / 1.6) % N; correr = np.exp(-(min(d, N - d) / 2.2) ** 2)
+    if t < T_TIT: return .35 + .65 * (.6 * alterno + .4 * tw)
+    if t < T_COR:                                                             # una luz que corre
+        d = (pos[k] - (t - T_TIT) * N / 1.6) % N; correr = np.exp(-(min(d, N - d) / 2.2) ** 2)
         return .3 + .7 * max(correr, .25 * tw)
-    juntos = .5 + .5 * np.cos(2 * np.pi * (t - 7) / 1.0)                      # laten todas juntas
+    juntos = .5 + .5 * np.cos(2 * np.pi * (t - T_COR) / 1.0)                      # laten todas juntas
     return .45 + .55 * (.75 * juntos + .25 * tw)
 
 # sprites de resplandor

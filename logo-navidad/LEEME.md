@@ -12,3 +12,4 @@ Variantes elegidas:
 - `3b-peludo-colores-con-gorro.png`: letras peludas con los colores del logo y gorro de Santa, fondo verde muy oscuro.
 - `4b-luces-fondo-negro.png`: luces sobre las letras, fondo negro.
 - `historia-luces-animadas.mp4`: el diseño de luces sobre negro animado (10 s, sin música): las luces se encienden una a una, titilan, corre una luz por la guirnalda y al final laten juntas. `python3 luces_anim.py <capas> <cuadros>`.
+- `reel-luces-animadas.mp4`: versión para reel (14 s, sin música): las luces se encienden lento (unos 4 s) y todo va un poco más arriba para que no lo tape el texto del reel. `python3 luces_anim.py <capas> <cuadros> reel`.
