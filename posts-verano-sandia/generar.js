@@ -34,7 +34,7 @@ const TALLERES = [
     i: [['Horario', 'Lunes · 11:00 a 12:45'], ['Enfoque', 'Arteterapia']] },
   { t: 'Universo<br>Tolkien', ic: 'dados', f: '15 al 18 de diciembre', d: 'Semana intensiva: diseña un juego de aventuras de la Tierra Media con tablero, fichas, dados y cartas.',
     i: [['Horario', 'Martes a viernes · 9:00 a 13:00']] },
-  { t: 'Preparación<br>física', ic: 'fisica', f: '15 de diciembre', d: 'Habilidades sociales en movimiento: caminata activa, juegos cooperativos y picnic saludable.',
+  { t: 'Habilidades<br>sociales y<br>preparación física', ic: 'fisica', f: '15 de diciembre', d: 'Caminata activa, juegos cooperativos y picnic saludable para moverse, compartir y conectar.',
     i: [['Horario', 'Martes · 9:00 a 13:00'], ['Incluye', 'Colación']] },
   { t: 'Cortometraje<br>de verano', ic: 'camara', f: 'Enero · 2 semanas', d: 'Vive un rodaje real frente y detrás de cámara, ¡y estrena tu película en familia!',
     i: [['Semana 1', '4 al 8 de enero'], ['Semana 2', '11 al 15 de enero'], ['Horario', 'Lun a vie · 10:00 a 13:00']] },
@@ -94,7 +94,7 @@ const taller = (T, k) => pagina(`
 
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1350 } });
-  const nombre = s => s.replace('<br>', '-').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ /g, '-');
+  const nombre = s => s.replace(/<br>/g, '-').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ /g, '-');
   const piezas = [['01-portada', portada], ...TALLERES.map((T, k) => [`${String(k + 2).padStart(2, '0')}-${nombre(T.t)}`, taller(T, k)])];
   for (const [n, h] of piezas) {
     await p.setContent(h, { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready);
@@ -102,7 +102,11 @@ const taller = (T, k) => pagina(`
       const t = document.querySelector('.titulo'), d = document.querySelector('.desc'), c = document.querySelector('.tarjeta');
       if (!t) return;
       const ancho = () => { const r = document.createRange(); r.selectNodeContents(t); return r.getBoundingClientRect().right; };
-      let fs = 100; while (ancho() > 810 && fs > 70) { fs -= 2; t.style.fontSize = fs + 'px'; }
+      t.innerHTML = t.innerHTML.split('<br>').map(x => `<span style="display:block;white-space:nowrap;width:max-content">${x}</span>`).join('');
+      const choca = () => [...t.children].some(l => { const r = l.getBoundingClientRect(); return r.right > ((r.top + r.bottom) / 2 < 390 ? 810 : 1016); });
+      let fs = 100; while (choca() && fs > 60) { fs -= 2; t.style.fontSize = fs + 'px'; }
+      const pill = t.nextElementSibling, y = t.getBoundingClientRect().bottom + 24;
+      const dy = Math.max(0, y - pill.offsetTop); pill.style.top = pill.offsetTop + dy + 'px'; d.style.top = d.offsetTop + dy + 'px';
       const libre0 = d.getBoundingClientRect().bottom, libre1 = 1200;
       c.style.top = Math.round(libre0 + (libre1 - libre0 - c.offsetHeight) / 2) + 'px';
     });

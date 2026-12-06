@@ -9,7 +9,7 @@ Este diciembre y enero: animación, videojuegos, cine, arte y mucho más, en un 
 🎄 Corto de Navidad · 14, 16 y 18 dic
 🎭 Creación de máscaras · 14 y 21 dic
 🗺️ Universo Tolkien · 15 al 18 dic
-🏃 Preparación física · 15 dic
+🏃 Habilidades sociales y preparación física · 15 dic
 🎥 Cortometraje de verano · enero (2 semanas)
 
 👉 Desliza para ver cada taller y ¡inscríbete con el link en la bio! Cupos limitados · Providencia.
