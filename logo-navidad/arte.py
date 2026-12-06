@@ -117,8 +117,8 @@ def gorro(img, al, cx, cy, s=1.0, giro=-18):
     capa = capa[oy:oy + hh, ox:ox + ww]; a = capa[..., 3:] / 255
     # sombreado suave del gorro
     img[:] = img * (1 - a) + capa[..., :3] * a; al[:] = np.maximum(al, a[..., 0])
-def verde():
-    f = degradado('#c8102e', '#8e0b22'); copos(f, 220, alfa=.55)
+def verde(colores=False, fondo=('#c8102e', '#8e0b22'), nombre='3-verde-con-gorro'):
+    f = degradado(*fondo); copos(f, 220, alfa=.55)
     # borde peludo: la silueta se deforma con ruido fino
     n1 = cv2.GaussianBlur(rng.random((LH, LW)).astype(np.float32), (0, 0), 1.6)
     piel = cv2.GaussianBlur(A, (0, 0), 6) + (n1 - .5) * .9
@@ -127,18 +127,18 @@ def verde():
     n2 = rng.random((LH, LW)).astype(np.float32)
     k = np.zeros((25, 25), np.float32); cv2.line(k, (3, 21), (21, 3), 1, 1); k /= k.sum()
     pelos = cv2.filter2D(n2, -1, k); pelos = (pelos - pelos.mean()) / (pelos.std() + 1e-6)
-    base = lleno('#4fb83b'); osc = lleno('#2f7d22')
+    base = cv2.dilate(COL, np.ones((25, 25), np.uint8)) if colores else lleno('#4fb83b')   # colores del logo (extendidos al borde peludo)
     luz = np.clip(cv2.GaussianBlur(A, (0, 0), 18), 0, 1)[..., None]
     arte = base * (.75 + .25 * luz) + 26 * pelos[..., None]
-    arte = arte * (1 - .35 * (1 - luz)) + osc * .0
+    arte = arte * (1 - .35 * (1 - luz))
     arte, al = margen(arte), margen(al)
     gorro(arte, al, cx=MG + 250, cy=MG + 55, s=1.15, giro=-12)
     colocar(f, arte, al, dy=70, sdy=20, fuerza=.5)
-    texto(f, y=1350); guardar('3-verde-con-gorro', f)
+    texto(f, y=1350); guardar(nombre, f)
 
 # ---------- 4. Luces ----------
-def luces():
-    f = degradado('#141432', '#24204f'); copos(f, 120, rmin=1, rmax=3, alfa=.6)
+def luces(fondo=('#141432', '#24204f'), nombre='4-luces'):
+    f = degradado(*fondo); copos(f, 120, rmin=1, rmax=3, alfa=.6)
     arte = COL.copy(); al = A.copy()
     filas = [(0, 470), (500, 960), (990, 1557)]          # filas de letras (SPEC / TRUM / PRO)
     colores = ['#f8dd40', '#e55dbe', '#30b4e7', '#11b351', '#f6364b', '#ffffff']
@@ -162,7 +162,7 @@ def luces():
         xa, ya = max(0, fx), max(0, fy); xb, yb = min(W, fx + hal.shape[1]), min(H, fy + hal.shape[0])
         f[ya:yb, xa:xb] += hal[ya - fy:yb - fy, xa - fx:xb - fx] * k
     sumar(.8); colocar(f, arte, al, sdy=16, fuerza=.5); sumar(.35)
-    texto(f); guardar('4-luces', f)
+    texto(f); guardar(nombre, f)
 
 # ---------- 5. Galleta de jengibre ----------
 def jengibre():
@@ -188,3 +188,6 @@ def jengibre():
     texto(f, 'texto-oscuro'); guardar('5-galleta-de-jengibre', f)
 
 for fn in (nevado, caramelo, verde, luces, jengibre): fn()
+# variantes elegidas: peludo con los colores del logo (fondo verde muy oscuro) y luces sobre negro
+verde(colores=True, fondo=('#123524', '#07170f'), nombre='3b-peludo-colores-con-gorro')
+luces(fondo=('#121212', '#050505'), nombre='4b-luces-fondo-negro')

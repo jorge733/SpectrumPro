@@ -7,3 +7,7 @@
 5. `5-galleta-de-jengibre.png`: letras de galleta de jengibre con glaseado y chispitas.
 
 Cómo se arman: `node capas.js <carpeta>` (logo y texto) y `python3 arte.py <carpeta> <salida>`.
+
+Variantes elegidas:
+- `3b-peludo-colores-con-gorro.png`: letras peludas con los colores del logo y gorro de Santa, fondo verde muy oscuro.
+- `4b-luces-fondo-negro.png`: luces sobre las letras, fondo negro.
