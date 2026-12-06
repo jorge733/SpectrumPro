@@ -34,6 +34,11 @@ const piezas = {
     cta: `<div class="cta" style="left:72px;right:72px;top:1300px;height:250px;border-radius:44px;flex-direction:column;justify-content:center;gap:16px"><b class="bw" style="font-size:90px;line-height:1">¡Inscríbete ya!</b><span style="font-weight:800;font-size:38px">Toca abajo para inscribirte</span><i></i></div>`,
     pie: `<div class="c pie" style="top:1584px;font-size:32px">Providencia · Cupos limitados</div>`,
   }),
+  // reel publicado: no admite links, así que el recuadro remite al link de la bio
+  bio: t => Object.assign(piezas.reel(t), {
+    cta: `<div class="cta" style="left:72px;right:72px;top:1300px;height:250px;border-radius:44px;flex-direction:column;justify-content:center;gap:18px"><b class="bw" style="font-size:90px;line-height:1">¡Inscríbete ya!</b><span style="font-weight:800;font-size:44px">Link en la bio</span></div>`,
+    pie: `<div class="c pie" style="top:1584px;font-size:32px">Providencia · Cupos limitados</div>`,
+  }),
   post: t => ({
     logo: `<img src="${logo}" style="position:absolute;left:50%;top:76px;width:250px;transform:translateX(-50%)">`,
     talleres: `<div class="c bw a" style="top:372px;font-size:168px">Talleres</div>`,
@@ -48,13 +53,13 @@ const pagina = (t, alto, cuerpo, conFondo) => `<!DOCTYPE html><html><head><meta 
 (async () => {
   const b = await chromium.launch();
   for (const [nt, t] of Object.entries(TEMAS)) {
-    for (const [formato, alto] of [['post', 1350], ['reel', 1920], ['pauta', 1920]]) {
+    for (const [formato, alto] of [['post', 1350], ['reel', 1920], ['pauta', 1920], ['bio', 1920]]) {
       const p = await b.newPage({ viewport: { width: 1080, height: alto } }); const pz = piezas[formato](t);
       await p.setContent(pagina(t, alto, Object.values(pz).join(''), true), { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready);
-      const nombre = { post: `post-talleres-verano-${nt}.png`, reel: `portada-reel-${nt}.png`, pauta: `historia-pauta-${nt}.png` }[formato];
+      const nombre = { post: `post-talleres-verano-${nt}.png`, reel: `portada-historia-link-${nt}.png`, pauta: `historia-pauta-${nt}.png`, bio: `portada-reel-${nt}.png` }[formato];
       await p.screenshot({ path: path.join(__dirname, nombre) }); console.log(nombre);
       if (formato !== 'post' && CAPAS) {   // capas sueltas para animar
-        const dir = path.join(CAPAS, formato === 'reel' ? nt : nt + '-pauta'); fs.mkdirSync(dir, { recursive: true });
+        const dir = path.join(CAPAS, formato === 'reel' ? nt : nt + '-' + formato); fs.mkdirSync(dir, { recursive: true });
         for (const [n, h] of Object.entries(pz)) {
           await p.setContent(pagina(t, alto, h, false), { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready);
           await p.screenshot({ path: path.join(dir, n + '.png'), omitBackground: true });
