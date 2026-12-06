@@ -3,7 +3,7 @@
 ## Caption para Instagram
 🧱 ¡Estamos buscando terapeuta ocupacional! 🧱
 
-En SpectrumPro buscamos terapeuta ocupacional certificado/a en Terapia Basada en LEGO® para sumarse a nuestros talleres con niños y niñas de 8 a 12 años en enero y marzo 2027, en Providencia. 🌈
+En SpectrumPro buscamos terapeuta ocupacional certificado/a en Terapia Basada en LEGO® para trabajar con niños y niñas de 8 a 12 años en Providencia. 🌈
 
 ✅ Título de Terapeuta Ocupacional
 ✅ Certificación en Terapia Basada en LEGO® (Brick-by-Brick® u otra acreditación oficial)
@@ -21,7 +21,7 @@ LEGO® es una marca registrada del Grupo LEGO, que no patrocina ni respalda este
 ## Texto para LinkedIn / grupos de terapeutas
 **SpectrumPro busca Terapeuta Ocupacional certificado/a en Terapia Basada en LEGO®**
 
-SpectrumPro es una productora audiovisual en Providencia que crea talleres para niños, niñas y jóvenes neurodivergentes. Para enero y marzo de 2027 buscamos un/a terapeuta ocupacional que guíe talleres con niños y niñas de 8 a 12 años.
+SpectrumPro es una productora audiovisual en Providencia que crea talleres para niños, niñas y jóvenes neurodivergentes. Buscamos un/a terapeuta ocupacional certificado/a para trabajar con niños y niñas de 8 a 12 años.
 
 **Requisitos**
 - Título de Terapeuta Ocupacional.

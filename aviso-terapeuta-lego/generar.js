@@ -1,4 +1,4 @@
-// Aviso de búsqueda: terapeuta ocupacional certificado/a en Terapia Basada en LEGO® para talleres de enero y marzo 2027,
+// Aviso de búsqueda: terapeuta ocupacional certificado/a en Terapia Basada en LEGO® para trabajar con
 // niños y niñas de 8 a 12 años. Genera post 4:5 (1080x1350) e historia (1080x1920).
 // Certificaciones aceptadas: Brick-by-Brick® (Play Included, avalada por la LEGO Foundation) u otra acreditación oficial
 // en Terapia Basada en LEGO® (p. ej. la de ADIPA en Chile). Los ladrillos son genéricos (sin logo ni marca LEGO).
@@ -39,34 +39,34 @@ h1{position:absolute;font-weight:900;line-height:.98;letter-spacing:-1px}
 .franja{position:absolute;left:0;right:0;bottom:0;height:18px;display:flex}.franja i{flex:1}
 </style>`;
 const franja = `<div class="franja">${FRANJA.map(c => `<i style="background:${c}"></i>`).join('')}</div>`;
-const datos = [[RJ, 'Niños y niñas de 8 a 12 años'], [VE, 'Talleres en enero y marzo 2027'], [AZ, 'Providencia, Santiago']];
+const datos = [[RJ, 'Niños y niñas de 8 a 12 años'], [AZ, 'Providencia, Santiago']];
 const requisitos = ['Título de Terapeuta Ocupacional', 'Certificación en Terapia Basada en LEGO® (Brick‑by‑Brick® u otra acreditación oficial)', 'Experiencia con niñez neurodivergente (deseable)'];
 const lista = (fs, pl) => requisitos.map((r, i) => `<li style="font-size:${fs}px;padding-left:${pl}px;margin-top:14px">${r}<span style="position:absolute;left:0;top:${fs * .38}px;width:${fs * .55}px;height:${fs * .55}px;border-radius:4px;background:${[RJ, VE, AZ][i]}"></span></li>`).join('');
 const NOTA = 'LEGO® es una marca registrada del Grupo LEGO, que no patrocina ni respalda este aviso.';
 
 const post = `<!DOCTYPE html><html><head><meta charset="utf-8">${css}<style>body{height:1350px}</style></head><body>
-<div class="chip" style="left:64px;top:66px;font-size:34px;padding:14px 32px">¡Estamos buscando!</div>
 <img class="logo" src="${logo}" style="right:64px;top:56px;width:128px">
-<h1 style="left:64px;top:190px;font-size:112px">Terapeuta<br>ocupacional</h1>
-<p class="sub" style="left:64px;top:425px;font-size:46px">certificado/a en Terapia<br>Basada en LEGO®</p>
-<div class="datos" style="left:64px;top:575px">${datos.map(([c, t]) => `<div style="font-size:33px"><i style="width:22px;height:22px;background:${c}"></i>${t}</div>`).join('')}</div>
-<svg style="position:absolute;left:710px;top:465px" width="285" height="360" viewBox="-40 -20 420 560">${torre(0, 0, 1)}</svg>
-<ul class="req" style="left:64px;right:64px;top:850px;padding:26px 36px 30px"><b style="font-size:26px">Requisitos</b>${lista(29, 40)}</ul>
+<h1 style="left:64px;top:150px;font-size:120px;color:${AM}">¡Estamos<br>buscando!</h1>
+<p style="position:absolute;left:64px;top:405px;font-size:74px;font-weight:900;letter-spacing:-1px">Terapeuta ocupacional</p>
+<p class="sub" style="left:64px;top:500px;font-size:40px">certificado/a en Terapia Basada en LEGO®</p>
+<div class="datos" style="left:64px;top:620px">${datos.map(([c, t]) => `<div style="font-size:33px"><i style="width:22px;height:22px;background:${c}"></i>${t}</div>`).join('')}</div>
+<svg style="position:absolute;left:730px;top:548px" width="250" height="300" viewBox="-40 -20 420 560">${torre(0, 0, 1)}</svg>
+<ul class="req" style="left:64px;right:64px;top:852px;padding:26px 36px 30px"><b style="font-size:26px">Requisitos</b>${lista(29, 40)}</ul>
 <div class="cta" style="left:64px;right:64px;top:1162px;font-size:46px;padding:22px 0">Postula: envía tu CV por DM 📩</div>
 <p class="nota" style="top:1288px;font-size:17px">${NOTA}</p>
 ${franja}</body></html>`;
 
 // historia: zonas seguras (250 px arriba, 300 abajo)
 const historia = `<!DOCTYPE html><html><head><meta charset="utf-8">${css}<style>body{height:1920px}</style></head><body>
-<div class="chip" style="left:72px;top:262px;font-size:38px;padding:16px 36px">¡Estamos buscando!</div>
 <img class="logo" src="${logo}" style="right:72px;top:252px;width:140px">
-<h1 style="left:72px;top:400px;font-size:122px">Terapeuta<br>ocupacional</h1>
-<p class="sub" style="left:72px;top:655px;font-size:52px">certificado/a en Terapia<br>Basada en LEGO®</p>
-<div class="datos" style="left:72px;top:830px;gap:20px">${datos.map(([c, t]) => `<div style="font-size:36px"><i style="width:24px;height:24px;background:${c}"></i>${t}</div>`).join('')}</div>
-<svg style="position:absolute;left:720px;top:740px" width="290" height="360" viewBox="-40 -20 420 560">${torre(0, 0, 1)}</svg>
-<ul class="req" style="left:72px;right:72px;top:1110px;padding:30px 40px 34px"><b style="font-size:28px">Requisitos</b>${lista(33, 44)}</ul>
-<div class="cta" style="left:72px;right:72px;top:1488px;font-size:50px;padding:24px 0">Postula: envía tu CV por DM 📩</div>
-<p class="nota" style="top:1612px;font-size:19px">${NOTA}</p>
+<h1 style="left:72px;top:330px;font-size:132px;color:${AM}">¡Estamos<br>buscando!</h1>
+<p style="position:absolute;left:72px;top:610px;font-size:82px;font-weight:900;letter-spacing:-1px;line-height:1">Terapeuta<br>ocupacional</p>
+<p class="sub" style="left:72px;top:800px;font-size:46px">certificado/a en Terapia<br>Basada en LEGO®</p>
+<div class="datos" style="left:72px;top:960px;gap:20px">${datos.map(([c, t]) => `<div style="font-size:36px"><i style="width:24px;height:24px;background:${c}"></i>${t}</div>`).join('')}</div>
+<svg style="position:absolute;left:740px;top:600px" width="260" height="320" viewBox="-40 -20 420 560">${torre(0, 0, 1)}</svg>
+<ul class="req" style="left:72px;right:72px;top:1112px;padding:30px 40px 34px"><b style="font-size:28px">Requisitos</b>${lista(33, 44)}</ul>
+<div class="cta" style="left:72px;right:72px;top:1500px;font-size:50px;padding:24px 0">Postula: envía tu CV por DM 📩</div>
+<p class="nota" style="top:1622px;font-size:19px">${NOTA}</p>
 ${franja}</body></html>`;
 
 (async () => {
