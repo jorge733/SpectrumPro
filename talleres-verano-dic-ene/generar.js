@@ -1,4 +1,4 @@
-// «Talleres de verano · Enero y Febrero»: post 4:5 y capas del reel 9:16, en fondo negro y fondo blanco.
+// «Talleres de verano · Diciembre y Enero»: post 4:5 y capas del reel 9:16, en fondo negro y fondo blanco.
 // Misma línea que historia-talleres-verano: Bowlby One SC (parecida a la letra del logo), Montserrat y el logo a color.
 // Uso: node generar.js [carpeta-capas]   (sin carpeta solo genera los posts y las portadas)
 const fs = require('fs'), path = require('path'); const { chromium } = require('playwright');
@@ -23,19 +23,19 @@ const piezas = {
     logo: `<img src="${logo}" style="position:absolute;left:50%;top:250px;width:380px;transform:translateX(-50%)">`,
     talleres: `<div class="c bw a" style="top:690px;font-size:200px">Talleres</div>`,
     verano: `<div class="c bw" style="top:890px"><span class="b" style="font-size:138px;padding:10px 36px 0">de verano</span></div>`,
-    enero: `<div class="c meses bw" style="top:1112px"><span class="" style="background:${AZ};font-size:64px;padding:22px 40px 16px">Enero</span><span class="oc" style="background:${RO};font-size:64px;padding:22px 40px 16px">Febrero</span></div>`,
-    febrero: `<div class="c meses bw" style="top:1112px"><span class="oc" style="background:${AZ};font-size:64px;padding:22px 40px 16px">Enero</span><span class="" style="background:${RO};font-size:64px;padding:22px 40px 16px">Febrero</span></div>`,
+    mes1: `<div class="c meses bw" style="top:1112px"><span class="" style="background:${AZ};font-size:64px;padding:22px 40px 16px">Diciembre</span><span class="oc" style="background:${RO};font-size:64px;padding:22px 40px 16px">Enero</span></div>`,
+    mes2: `<div class="c meses bw" style="top:1112px"><span class="oc" style="background:${AZ};font-size:64px;padding:22px 40px 16px">Diciembre</span><span class="" style="background:${RO};font-size:64px;padding:22px 40px 16px">Enero</span></div>`,
     cta: `<div class="cta" style="left:72px;right:72px;top:1300px;height:330px;border-radius:44px;flex-direction:column;padding-top:34px"><b class="bw" style="font-size:90px;line-height:1">¡Inscríbete ya!</b><i style="margin-top:14px"></i></div>`,
-    pie: `<div class="c pie" style="top:1688px;font-size:32px">Verano 2027 · Providencia · Cupos limitados</div>`,
+    pie: `<div class="c pie" style="top:1688px;font-size:32px">Providencia · Cupos limitados</div>`,
   }),
   post: t => ({
     logo: `<img src="${logo}" style="position:absolute;left:50%;top:76px;width:250px;transform:translateX(-50%)">`,
     talleres: `<div class="c bw a" style="top:372px;font-size:168px">Talleres</div>`,
     verano: `<div class="c bw" style="top:540px"><span class="b" style="font-size:118px;padding:8px 32px 0">de verano</span></div>`,
-    enero: `<div class="c meses bw" style="top:732px"><span class="" style="background:${AZ};font-size:56px;padding:20px 36px 14px">Enero</span><span class="oc" style="background:${RO};font-size:56px;padding:20px 36px 14px">Febrero</span></div>`,
-    febrero: `<div class="c meses bw" style="top:732px"><span class="oc" style="background:${AZ};font-size:56px;padding:20px 36px 14px">Enero</span><span class="" style="background:${RO};font-size:56px;padding:20px 36px 14px">Febrero</span></div>`,
+    mes1: `<div class="c meses bw" style="top:732px"><span class="" style="background:${AZ};font-size:56px;padding:20px 36px 14px">Diciembre</span><span class="oc" style="background:${RO};font-size:56px;padding:20px 36px 14px">Enero</span></div>`,
+    mes2: `<div class="c meses bw" style="top:732px"><span class="oc" style="background:${AZ};font-size:56px;padding:20px 36px 14px">Diciembre</span><span class="" style="background:${RO};font-size:56px;padding:20px 36px 14px">Enero</span></div>`,
     cta: `<div class="cta" style="left:110px;right:110px;top:900px;height:150px;border-radius:999px;justify-content:center;gap:26px"><b class="bw" style="font-size:66px;line-height:1">¡Inscríbete ya!</b><span style="font-weight:800;font-size:32px">link en la bio</span></div>`,
-    pie: `<div class="c pie" style="top:1150px;font-size:30px">Verano 2027 · Providencia · Cupos limitados</div>`,
+    pie: `<div class="c pie" style="top:1150px;font-size:30px">Providencia · Cupos limitados</div>`,
   }),
 };
 const pagina = (t, alto, cuerpo, conFondo) => `<!DOCTYPE html><html><head><meta charset="utf-8">${fuentes}<style>${css(t, alto)}</style></head><body>${conFondo ? '<div class="fondo"></div>' : ''}${cuerpo}</body></html>`;
