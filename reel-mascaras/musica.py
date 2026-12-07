@@ -1,62 +1,53 @@
-# Pista original para el reel de máscaras (18 s, 90 BPM): kalimba suave, bajo cálido y shaker, más sonidos
-# «hechos a mano» sincronizados con el video: papel que cae, tijeras al cortar los ojos y pincel en cada trazo.
+# Pista original para el reel moderno de máscaras (16 s, 120 BPM): bombo en negras, palmas en 2 y 4, shaker,
+# sub bajo y marimba, más un golpe de papel/cartón en cada cambio de máscara (sincronizado con reel.py).
 # Todo generado por código: sin derechos de terceros.  Uso: python3 musica.py salida.wav
 import sys, wave, numpy as np
-SR = 44100; DUR = 18.0; B = 60 / 90; N = int(SR * DUR); mix = np.zeros(N); rng = np.random.default_rng(9)
-def at(t): return int(t * SR)
+SR = 44100; DUR = 16.0; B = .5; N = int(SR * DUR); mix = np.zeros(N); rng = np.random.default_rng(11)
+def at(t): return int(round(t * SR))
 def add(s, t, g=1.0):
-    i = at(t); j = min(N, i + len(s)); mix[i:j] += g * s[:j - i]
+    i = at(t); j = min(N, i + len(s))
+    if i < N: mix[i:j] += g * s[:j - i]
 def nota(m): return 440 * 2 ** ((m - 69) / 12)
-def lp(x, k):
-    y = np.empty_like(x); a = 0.
-    for i, v in enumerate(x): a += k * (v - a); y[i] = a
-    return y
-def kalimba(m, d=1.4):
-    n = at(d); t = np.arange(n) / SR; f = nota(m)
-    x = np.sin(2 * np.pi * f * t) + .35 * np.sin(2 * np.pi * f * 5.4 * t) * np.exp(-t * 18) + .15 * np.sin(2 * np.pi * f * 2 * t)
-    return x * np.minimum(1, t / .002) * np.exp(-t * 3.2)
-def bajo(m, d):
-    n = at(d); t = np.arange(n) / SR; x = np.sin(2 * np.pi * nota(m) * t) + .3 * np.sin(4 * np.pi * nota(m) * t)
-    return x * np.minimum(1, t / .02) * np.minimum(1, (d - t) / .1) * .8
-def shaker():
-    n = at(.09); x = rng.standard_normal(n); x = x - lp(x, .5); t = np.arange(n) / SR
-    return x * np.minimum(1, t / .01) * np.exp(-t * 45) * .25
-def papel():      # papel que cae sobre el cartón
-    n = at(.16); x = rng.standard_normal(n); x = lp(x, .25); t = np.arange(n) / SR
-    golpe = np.sin(2 * np.pi * 95 * t) * np.exp(-t * 40)
-    return (x * np.exp(-t * 30) * .9 + golpe * .6)
-def tijera():
+def env(n, ataque, caida): t = np.arange(n) / SR; return t, np.minimum(1, t / ataque) * np.exp(-t * caida)
+def hp(x): return x - np.convolve(x, np.ones(8) / 8, 'same')
+def lp(x, k=8): return np.convolve(x, np.ones(k) / k, 'same')
+def bombo():
+    t, e = env(at(.35), .002, 9); f = 50 + 90 * np.exp(-t * 30); return np.sin(2 * np.pi * np.cumsum(f) / SR) * e
+def palma():
     s = np.zeros(at(.25))
-    for k, d in enumerate((0, .09)):
-        n = at(.05); x = rng.standard_normal(n); x = x - lp(x, .7); t = np.arange(n) / SR
-        i = at(d); s[i:i + n] += x * np.exp(-t * 90) * (1 if k else .7)
-    return s
-def pincel(d=.45):
-    n = at(d); x = rng.standard_normal(n); x = lp(x, .35) - lp(x, .05); t = np.arange(n) / SR
-    return x * np.sin(np.pi * t / d) ** 2 * 1.4
-# Fa mayor — Re menor — Si♭ — Do (I–vi–IV–V), un acorde por compás de 4 beats (2,67 s)
-ACORDES = [(41, [65, 69, 72]), (38, [62, 65, 69]), (46, [62, 65, 70]), (48, [64, 67, 72])]
-PATRON = [0, 2, 1, 2, 0, 2, 1, 2]
-t = 0.; c = 0
-while t < DUR - .5:
-    raiz, tri = ACORDES[c % 4]
-    for k, idx in enumerate(PATRON):          # kalimba en corcheas
-        tt = t + k * B / 2
-        if tt < DUR - .6: add(kalimba(tri[idx] + (12 if k == 6 else 0)), tt, .22 if t < 1.5 else .3)
-    if t >= 1.5: add(bajo(raiz, 4 * B * .95), t, .35)
-    if t >= 3.4:
-        for k in range(8): add(shaker(), t + k * B / 2 + (B / 4 if k % 2 else 0) * .1, .6 if k % 2 else .35)
-    t += 4 * B; c += 1
-# sonidos sincronizados con el video
-for te in (.25, .75, 1.5, 3.4, 7.0, 10.0, 10.25, 10.75, 12.0, 12.5, 12.85, 14.75, 15.1, 15.6, 16.2): add(papel(), te, .55)
-for te in (3.25, 3.45): add(tijera(), te, .6)
-for k in range(18): add(papel()[:at(.08)], 1.5 + k * 1.6 / 18, .25)   # piezas que se pegan
-for te in (3.6, 4.1, 4.6, 5.1, 5.6, 6.1, 6.5): add(pincel(), te, .45)
-for te, m in ((7.8, 84), (8.6, 77), (9.5, 81)): add(kalimba(m, 1.0), te, .35)
-add(kalimba(77, 2.5), 16.2, .4); add(kalimba(81, 2.5), 16.3, .35); add(kalimba(84, 2.5), 16.4, .3)
+    for d in (0, .011, .022):
+        n = at(.2); t, e = env(n, .001, 28 if d == .022 else 120); i = at(d); s[i:i + n] += hp(rng.standard_normal(n)) * e
+    return s * .6
+def shaker(): t, e = env(at(.07), .004, 60); return hp(hp(rng.standard_normal(len(t)))) * e * .5
+def sub(m, d): t = np.arange(at(d)) / SR; return np.sin(2 * np.pi * nota(m) * t) * np.minimum(1, t / .01) * np.minimum(1, (d - t) / .05)
+def marimba(m, d=.6):
+    t, e = env(at(d), .001, 7); f = nota(m); return (np.sin(2 * np.pi * f * t) + .25 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t * 30)) * e
+def papel(g=1.):   # golpe de cartón: ruido grave filtrado + «tump»
+    t, e = env(at(.14), .001, 35); return (lp(rng.standard_normal(len(t)), 6) * 1.2 + np.sin(2 * np.pi * 120 * t) * .8) * e * g
+# La menor – Fa – Do – Sol, 2 s cada acorde
+ACORDES = [(45, [69, 72, 76]), (41, [69, 72, 77]), (48, [67, 72, 76]), (43, [67, 71, 74])]
+RIT = [0, .75, 1.0, 1.5, 1.75]
+for c in range(8):
+    t0 = c * 2; raiz, tri = ACORDES[c % 4]
+    for k, r in enumerate(RIT):
+        if t0 + r < 15.5: add(marimba(tri[k % 3] + (12 if k == 4 else 0)), t0 + r, .3)
+    if t0 >= 2 and t0 < 14: add(sub(raiz, 1.9), t0, .55)
+for k in range(32):
+    t = k * B
+    if 2 <= t < 13.5 or t >= 14: add(bombo(), t, .9)
+    if t >= 2 and k % 2 == 1 and t < 13.5: add(palma(), t, .45)
+    if t >= 6 and t < 13.5: add(shaker(), t + B / 2, .35); add(shaker(), t, .2)
+for t in np.arange(12.75, 13.5, .125): add(palma(), t, .2 + .3 * (t - 12.75))   # redoble antes del final
+add(bombo(), 13.5, 1.1); add(sub(45, 2.4), 13.5, .6)
+for m in (69, 72, 76, 81): add(marimba(m, 2.0), 13.5, .25)
+# cambios de máscara (igual que reel.py)
+for k in range(8): add(papel(), k * .25, .5)
+for k in range(8): add(papel(), 2 + k * B, .4)
+for k in range(12): add(papel(.7), 6 + k * B, .3)
+for j in range(4): add(papel(), 12 + j * .25, .45)
+for k in range(3): add(papel(), 13.5 + k, .4)
 mix /= np.max(np.abs(mix)) * 1.1
-mix *= np.minimum(1, (N - np.arange(N)) / at(.8))
+mix *= np.minimum(1, (N - np.arange(N)) / at(.6))
 pcm = (np.stack([mix, mix], 1) * 32767).astype('<i2')
-with wave.open(sys.argv[1], 'wb') as w:
-    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+with wave.open(sys.argv[1], 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
 print('ok')

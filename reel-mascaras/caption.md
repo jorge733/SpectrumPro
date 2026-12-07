@@ -1,8 +1,8 @@
 # Caption — reel «Taller de Creación de Máscaras»
 
-🎭 ¿Qué dirías si nadie te juzgara?
+🎭 ¿Quién eres hoy? ¿Un gato, un robot, un sol, un monstruo?
 
-En el Taller de Creación de Máscaras construimos y pintamos una máscara de cartón y papel para expresar lo que sentimos, en un espacio seguro y libre de juicios. Aquí importa más el proceso que el resultado. 🧡
+En el Taller de Creación de Máscaras cortamos, plegamos, pegamos y pintamos máscaras de cartón y papel para expresar lo que sentimos, en un espacio seguro y libre de juicios. Aquí importa más el proceso que el resultado. 🧡
 
 Lo guía Vicente Bernal, psicólogo y arteterapeuta, a cargo del Laboratorio Creativo y de Arte Terapia de SpectrumPro.
 
