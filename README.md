@@ -181,7 +181,21 @@ La publishable key es pública por diseño: la seguridad la dan las políticas R
 
 ### 6. Publicar la plataforma
 
-Son archivos estáticos y se publican en Vercel. El dominio oficial es **https://gestionspectrumpro.cl**: en Vercel, *Project → Settings → Domains → Add*, escribe `gestionspectrumpro.cl` (y `www.gestionspectrumpro.cl`, que Vercel redirige al principal) y crea en el DNS del dominio los registros que Vercel indica (hoy: un `A` de `gestionspectrumpro.cl` hacia `216.150.1.1` y un `CNAME` de `www` hacia `gestionspectrumpro.cl`). Las etiquetas Open Graph de `index.html` y `encuesta.html` ya apuntan a este dominio. La encuesta queda en https://gestionspectrumpro.cl/encuesta.html. La tienda está en el sitio público (https://spectrumpro.cl/tienda); `tienda/index.html` de la plataforma solo redirige allá los enlaces antiguos.
+Son archivos estáticos y se publican en **Cloudflare** como un Worker de solo archivos estáticos (`wrangler.jsonc`), sin comando de build. El dominio oficial es **https://gestionspectrumpro.cl**. Lo que no se publica (README, `herramientas/`, migraciones, el código de las Edge Functions, `.github/`…) está en `.assetsignore`.
+
+**Pasar de Vercel a Cloudflare** (una sola vez):
+
+1. **Anota los registros DNS actuales** de `gestionspectrumpro.cl`, sobre todo los de correo y Resend (`MX`, `TXT` de SPF, DKIM y DMARC, y los `CNAME`/`TXT` de `send.gestionspectrumpro.cl` o `resend._domainkey`): de ellos dependen los correos de cumpleaños, comunidad y boletín que salen desde `no-responder@gestionspectrumpro.cl`.
+2. En Cloudflare: **Add a domain** → `gestionspectrumpro.cl` (plan Free). Revisa que haya importado todos los registros anotados; los de correo y Resend deben quedar en **DNS only** (nube gris). **Borra** el `A` hacia `216.150.1.1` y el `CNAME` de `www` (eran de Vercel) para que no choquen con el dominio del Worker.
+3. Donde está registrado el dominio (NIC Chile), cambia los **servidores de nombre** por los dos que indica Cloudflare y espera a que Cloudflare marque el dominio como *Active* (minutos a unas horas).
+4. **Workers & Pages → Create → Import a repository**: elige este repositorio, rama `main`, **Root directory** `/`, sin comando de build (el comando de despliegue queda en `npx wrangler deploy`). El nombre del proyecto debe ser `spectrumpro-plataforma` (el de `wrangler.jsonc`). Desde ahí, cada cambio que llegue a `main` se publica solo.
+5. En ese Worker: **Settings → Domains & Routes → Add → Custom domain** → `gestionspectrumpro.cl`, y otro con `www.gestionspectrumpro.cl`. Luego, en el dominio: **Rules → Redirect Rules → plantilla «Redirect from WWW to root»** (301, conservando ruta y consulta).
+6. Prueba: iniciar sesión, «Olvidé mi contraseña» (el enlace del correo vuelve a `https://gestionspectrumpro.cl/`), la encuesta y la ficha. En Supabase no hay que cambiar nada: la dirección es la misma (**Authentication → URL Configuration** sigue con `https://gestionspectrumpro.cl`).
+7. Cuando todo funcione, en Vercel quita el dominio del proyecto de la plataforma (o borra el proyecto) para que no vuelva a publicar.
+
+**Direcciones**: Cloudflare sirve las páginas sin `.html` (`/encuesta`, `/ficha-participante`) y redirige las direcciones con `.html` a ellas, así que los enlaces y códigos QR antiguos (`…/encuesta.html`) siguen funcionando; `/index.html` lleva a `/`. Las etiquetas Open Graph de `index.html` y `encuesta.html` ya apuntan a este dominio. La tienda está en el sitio público (https://spectrumpro.cl/tienda); `tienda/index.html` de la plataforma solo redirige allá los enlaces antiguos.
+
+**Probar en local**: `npx wrangler dev` en la raíz del repositorio (abre http://localhost:8787). `npx wrangler deploy --dry-run` revisa la configuración sin publicar.
 
 ## Inventario
 
