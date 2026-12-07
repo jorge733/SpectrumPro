@@ -17,27 +17,33 @@ const rasgado = (n = 26, a = 1.4) => {
 };
 const cinta = (x, y, w, rot) => `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:46px;background:rgba(238,228,196,.82);${papel};transform:rotate(${rot}deg);box-shadow:0 2px 4px rgba(0,0,0,.15);${rasgado(10, 0)};clip-path:polygon(0 8%,3% 50%,0 92%,100% 100%,97% 50%,100% 0)"></div>`;
 const tira = (txt, x, y, rot, bg, color, fs) => `<div style="position:absolute;left:${x}px;top:${y}px;transform:rotate(${rot}deg);background:${bg};${papel};color:${color};font-family:'Archivo Black';font-size:${fs}px;line-height:1;padding:14px 26px 18px;box-shadow:0 8px 14px rgba(40,20,0,.35)">${txt}</div>`;
-// máscara de cartón: piezas superpuestas con textura y sombra
-const mascara = `<svg width="330" height="361" viewBox="0 0 430 470" style="position:absolute;right:62px;top:130px;transform:rotate(8deg);overflow:visible">
+// máscara de cartón tridimensional facetada (papercraft): cada cara se sombrea según su inclinación
+const V = { C0: [0, 0, .5], C1: [0, 110, .65], C2: [0, 200, .8], C3: [0, 300, 1], C4: [0, 345, .8], C5: [0, 400, .72], C6: [0, 470, .6],
+  R0: [110, 20, .35], R1: [190, 95, 0], R2: [90, 120, .55], R3: [180, 175, .2], R4: [62, 215, .66], R5: [200, 265, 0], R6: [122, 285, .45],
+  R7: [45, 322, .72], R8: [168, 372, .1], R9: [78, 410, .52], R10: [108, 452, .32] };
+const CARAS = 'C0 R0 R2|C0 R2 C1|R0 R1 R2|R1 R3 R2|C1 R2 C2|R2 R4 C2|R2 R3 R4|R3 R5 R6|R3 R6 R4|R4 R6 R7|C2 R4 C3|R4 R7 C3|C3 R7 C4|R6 R5 R8|R6 R8 R9|R6 R9 R7|R7 R9 C4|C4 R9 C5|R9 R8 R10|R9 R10 C5|C5 R10 C6'.split('|').map(c => c.split(' '));
+const pt = (n, lado) => { const [x, y, z] = V[n]; return [x * lado, y, z * 170]; };
+const LUZ = (() => { const l = [-.55, -.6, .58], m = Math.hypot(...l); return l.map(v => v / m); })();
+let caras = '';
+for (const lado of [1, -1]) for (const c of CARAS) {
+  const [a, b, d] = c.map(n => pt(n, lado));
+  const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [d[0] - a[0], d[1] - a[1], d[2] - a[2]];
+  let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; if (n[2] < 0) n = n.map(x => -x);
+  const m = Math.hypot(...n), k = Math.max(0, (n[0] * LUZ[0] + n[1] * LUZ[1] + n[2] * LUZ[2]) / m);
+  const f = .5 + .68 * k, col = [200, 151, 96].map(x => Math.min(255, Math.round(x * f)));
+  caras += `<polygon points="${[a, b, d].map(p => p[0] + ',' + p[1]).join(' ')}" fill="rgb(${col})" stroke="rgba(255,236,200,.55)" stroke-width="1.6" stroke-linejoin="round"/>`;
+}
+const ojo = x => `M${x - 62} 182 L${x - 22} 152 L${x + 34} 158 L${x + 60} 186 L${x + 18} 206 L${x - 34} 202Z`;
+const mascara = `<svg width="370" height="434" viewBox="-230 -20 460 540" style="position:absolute;right:44px;top:108px;transform:rotate(6deg);overflow:visible">
 <defs>
- <filter id="carton" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".02 .9" numOctaves="2" result="t"/>
-  <feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .25 0" result="tt"/><feComposite in="tt" in2="SourceGraphic" operator="in" result="tx"/>
+ <filter id="tex" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="t"/>
+  <feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0" result="tt"/><feComposite in="tt" in2="SourceGraphic" operator="in" result="tx"/>
   <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tx"/></feMerge></filter>
- <filter id="som"><feDropShadow dx="8" dy="12" stdDeviation="7" flood-color="#2a1500" flood-opacity=".45"/></filter>
- <mask id="ojos"><rect width="430" height="470" fill="#fff"/>
-  <path d="M95 205 Q140 165 185 205 Q140 232 95 205Z M245 205 Q290 165 335 205 Q290 232 245 205Z" fill="#000"/></mask>
+ <filter id="som" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="10" dy="16" stdDeviation="10" flood-color="#2a1500" flood-opacity=".5"/></filter>
+ <mask id="ojos" maskUnits="userSpaceOnUse" x="-300" y="-100" width="600" height="700"><rect x="-300" y="-100" width="600" height="700" fill="#fff"/>
+  <path d="${ojo(-115)} ${ojo(115).replace(/M(-?\d+)/, 'M$1')}" fill="#000" transform="translate(0 0)"/></mask>
 </defs>
-<g filter="url(#som)"><g mask="url(#ojos)">
- <path d="M60 60 L120 150 L310 150 L370 60 L395 210 Q400 390 215 450 Q30 390 35 210Z" fill="#c4935b" filter="url(#carton)"/>
- <path d="M70 75 L112 140 L82 150Z M360 75 L318 140 L348 150Z" fill="${RO}"/>
- <path d="M215 160 L255 230 L215 300 L175 230Z" fill="${AZ}" filter="url(#carton)"/>
- <path d="M70 180 Q140 140 200 190 L200 235 Q140 255 70 225Z" fill="${AM}" filter="url(#carton)"/>
- <path d="M360 180 Q290 140 230 190 L230 235 Q290 255 360 225Z" fill="${AM}" filter="url(#carton)"/>
- <path d="M90 300 Q150 280 175 320 Q140 360 95 340Z M340 300 Q280 280 255 320 Q290 360 335 340Z" fill="${RJ}" opacity=".9"/>
- <path d="M150 375 Q215 410 280 375" stroke="${TN}" stroke-width="12" fill="none" stroke-linecap="round"/>
-</g></g>
-<path d="M95 205 Q140 165 185 205 Q140 232 95 205Z M245 205 Q290 165 335 205 Q290 232 245 205Z" fill="none" stroke="#6b4320" stroke-width="5"/>
-<path d="M35 215 Q0 205 -20 235 M395 215 Q470 200 495 250" stroke="${RJ}" stroke-width="7" fill="none" stroke-linecap="round"/>
+<g filter="url(#som)"><g mask="url(#ojos)" filter="url(#tex)">${caras}</g></g>
 </svg>`;
 const DATOS = [['Fechas', '14 y 21 de diciembre'], ['Horario', 'Lunes · 11:00 a 12:45'], ['Guía', 'Vicente Bernal<br><span style="font-weight:700;font-size:28px">Psicólogo y arteterapeuta</span>'], ['Lugar', 'Providencia']];
 const html = `<!DOCTYPE html><html><head><meta charset="utf-8">
@@ -47,9 +53,8 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:Mo
  background:${ruido(.75, .22)},repeating-linear-gradient(90deg,rgba(90,50,10,.06) 0 9px,rgba(255,240,210,.05) 9px 18px),radial-gradient(circle at 30% 20%,#d3a56d,#b8864e 75%)}
 .mk{font-family:'Permanent Marker'}
 </style></head><body>
-<div style="position:absolute;left:52px;top:48px;width:200px;height:120px;background:#fff;${papel};transform:rotate(-3deg);box-shadow:0 6px 12px rgba(40,20,0,.3);display:flex;align-items:center;justify-content:center"><img src="${logo}" style="width:150px"></div>
-${cinta(105, 30, 110, -8)}
-<div class="mk" style="position:absolute;left:300px;top:70px;font-size:40px;color:#fff;transform:rotate(-4deg);text-shadow:0 3px 0 rgba(60,30,0,.35)">Talleres de verano</div>
+<img src="${logo}" style="position:absolute;left:60px;top:58px;width:120px;filter:brightness(0) invert(1) drop-shadow(0 3px 0 rgba(60,30,0,.35))">
+<div class="mk" style="position:absolute;left:220px;top:88px;font-size:36px;color:#fff;transform:rotate(-4deg);text-shadow:0 3px 0 rgba(60,30,0,.35)">Talleres de verano</div>
 ${tira('TALLER DE', 58, 250, -3, TN, '#fff', 40)}
 ${tira('Creación', 52, 330, 2, AM, TN, 104)}
 ${tira('de', 60, 470, -2, '#fff', TN, 80)}
