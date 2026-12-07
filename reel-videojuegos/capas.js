@@ -19,6 +19,7 @@ const CAPAS = {
   // escena 3: barra de carga (la barra la dibuja reel.py)
   carga: [px('CARGANDO NIVEL...', 40), 820],
   pct: [px('100%', 64, '#f8dd40'), 1080],
+  tt: [bw('Taller de<br>creación de<br>videojuegos', 118), 860], tm: [mo('Diciembre y enero · Providencia', 46, '#f8dd40'), 1130],
   // escena 4: lo que se hace en el taller (una por beat doble)
   l1: [px('NIVEL 1', 40, AM), 560], f1: [bw('Diseña<br>tu nivel', 150), 1080],
   l2: [px('NIVEL 2', 40, AM), 560], f2: [bw('Crea<br>pixel art', 150), 1080],
