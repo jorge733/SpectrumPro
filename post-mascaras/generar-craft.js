@@ -1,5 +1,5 @@
 // Post 4:5 (1080x1350) del «Taller de Creación de Máscaras» en estilo craft: fondo de cartón kraft corrugado,
-// papeles recortados de colores de la marca, cinta de enmascarar y una máscara de cartón con volumen (mascara3d.py).
+// papeles recortados de colores de la marca, cinta de enmascarar y una máscara de cartón con volumen en láminas (mascara_capas.py).
 const fs = require('fs'), path = require('path'); const { chromium } = require('playwright');
 const DIR = __dirname;
 const logo = 'data:image/svg+xml;base64,' + fs.readFileSync(path.resolve(DIR, '../sitio-web/assets/logo.svg')).toString('base64');
@@ -16,9 +16,9 @@ const rasgado = (n = 26, a = 1.4) => {
 };
 const cinta = (x, y, w, rot) => `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:46px;background:rgba(238,228,196,.82);${papel};transform:rotate(${rot}deg);box-shadow:0 2px 4px rgba(0,0,0,.15);${rasgado(10, 0)};clip-path:polygon(0 8%,3% 50%,0 92%,100% 100%,97% 50%,100% 0)"></div>`;
 const tira = (txt, x, y, rot, bg, color, fs) => `<div style="position:absolute;left:${x}px;top:${y}px;transform:rotate(${rot}deg);background:${bg};${papel};color:${color};font-family:'Archivo Black';font-size:${fs}px;line-height:1;padding:14px 26px 18px;box-shadow:0 8px 14px rgba(40,20,0,.35)">${txt}</div>`;
-// máscara de cartón con volumen (la genera mascara3d.py → mascara-carton.png)
-const imgMascara = 'data:image/png;base64,' + fs.readFileSync(path.join(DIR, 'mascara-carton.png')).toString('base64');
-const mascara = `<img src="${imgMascara}" style="position:absolute;right:70px;top:110px;width:300px;transform:rotate(8deg);filter:drop-shadow(12px 18px 14px rgba(42,21,0,.5))">`;
+// máscara de cartón en capas (la genera mascara_capas.py → mascara-capas.png)
+const imgMascara = 'data:image/png;base64,' + fs.readFileSync(path.join(DIR, 'mascara-capas.png')).toString('base64');
+const mascara = `<img src="${imgMascara}" style="position:absolute;right:58px;top:100px;width:320px;transform:rotate(7deg);filter:drop-shadow(12px 18px 14px rgba(42,21,0,.5))">`;
 const DATOS = [['Fechas', '14 y 21 de diciembre'], ['Horario', 'Lunes · 11:00 a 12:45'], ['Guía', 'Vicente Bernal<br><span style="font-weight:700;font-size:28px">Psicólogo y arteterapeuta</span>'], ['Lugar', 'Providencia']];
 const html = `<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Permanent+Marker&family=Montserrat:wght@600;700;800&display=block" rel="stylesheet">
