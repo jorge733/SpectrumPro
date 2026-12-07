@@ -49,7 +49,8 @@ while t < DUR - .5:
     t += 4 * B; c += 1
 # sonidos sincronizados con el video
 for te in (.25, .75, 1.5, 3.4, 7.0, 10.0, 10.25, 10.75, 12.0, 12.5, 12.85, 14.75, 15.1, 15.6, 16.2): add(papel(), te, .55)
-for te in (2.25, 2.75): add(tijera(), te, .6)
+for te in (3.25, 3.45): add(tijera(), te, .6)
+for k in range(18): add(papel()[:at(.08)], 1.5 + k * 1.6 / 18, .25)   # piezas que se pegan
 for te in (3.6, 4.1, 4.6, 5.1, 5.6, 6.1, 6.5): add(pincel(), te, .45)
 for te, m in ((7.8, 84), (8.6, 77), (9.5, 81)): add(kalimba(m, 1.0), te, .35)
 add(kalimba(77, 2.5), 16.2, .4); add(kalimba(81, 2.5), 16.3, .35); add(kalimba(84, 2.5), 16.4, .3)

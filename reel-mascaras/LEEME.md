@@ -1,8 +1,8 @@
 # Reel «Taller de Creación de Máscaras»
 
-Reel vertical (1080x1920, 24 fps, 18 s) en estilo stop motion de recortes de papel sobre cartón: una máscara de cartón aparece, se le cortan los ojos, se pinta con los colores de la marca y cambia de expresión. Cierra con el título del taller, Vicente Bernal (psicólogo y arteterapeuta, foto de `sitio-web/sitio/img/eq-vicente-bernal.webp`), las fechas y «¡Inscríbete! Link en la bio».
+Reel vertical (1080x1920, 24 fps, 18 s) en estilo stop motion sobre papel oscuro: una máscara de zorro low poly de cartón se arma pieza a pieza, se le cortan los ojos, se pintan algunas caras con los colores de la marca y cobra vida (mueve la cabeza y las orejas). Cierra con el título del taller, Vicente Bernal (psicólogo y arteterapeuta, foto de `sitio-web/sitio/img/eq-vicente-bernal.webp`), las fechas y «¡Inscríbete! Link en la bio».
 
-- `reel-mascaras.mp4`: con música original (kalimba) y sonidos de papel, tijeras y pincel.
+- `reel-mascaras.mp4`: con música original (kalimba) y sonidos de piezas que se pegan, tijeras y pincel.
 - `reel-mascaras-sin-musica.mp4`: sin audio.
 - `portada-reel.png`, `caption.md`.
 

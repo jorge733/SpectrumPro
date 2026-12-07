@@ -1,8 +1,8 @@
 # Reel «Taller de Creación de Máscaras» (1080x1920, 18 s) en estilo stop motion de recortes de papel sobre cartón.
 # Se anima a 12 dibujos por segundo (cada dibujo dura 2 cuadros de un video a 24 fps), con el «temblor» típico
 # del stop motion: cada recorte se mueve apenas entre un dibujo y otro.
-# Historia: ¿Qué dirías si nadie te juzgara? · aparece una máscara de cartón, se le cortan los ojos · se pinta con los
-# colores de la marca · cambia de expresión (alegría, sorpresa, calma) · título del taller · Vicente Bernal,
+# Historia: ¿Qué dirías si nadie te juzgara? · una máscara de zorro low poly se arma pieza a pieza, se le cortan los ojos
+# · se pinta con los colores de la marca · cobra vida (mueve la cabeza y las orejas) · título del taller · Vicente Bernal,
 # psicólogo y arteterapeuta · fechas y «¡Inscríbete! Link en la bio».
 # Uso: python3 reel.py <capas> <foto-vicente> <salida-cuadros>
 import sys, os, zlib, numpy as np, cv2
@@ -15,8 +15,8 @@ R0 = np.random.default_rng(11)
 def ruido(h, w, s): return cv2.GaussianBlur(R0.random((h, w)).astype(np.float32), (0, 0), s)
 def norm(x): return (x - x.min()) / (x.max() - x.min() + 1e-6)
 
-# ---------- fondo de cartón kraft ----------
-fondo = np.empty((H, W, 3), np.float32); fondo[:] = hexbgr('#c99f69')
+# ---------- fondo: papel oscuro (para que el cartón resalte) ----------
+fondo = np.empty((H, W, 3), np.float32); fondo[:] = hexbgr('#2a2623')
 fondo *= (.9 + .2 * norm(ruido(H, W, 80)))[..., None]
 fibras = cv2.filter2D(R0.random((H, W)).astype(np.float32), -1, np.ones((1, 31), np.float32) / 31)
 fondo *= (.94 + .12 * norm(fibras))[..., None]
@@ -70,72 +70,85 @@ def temblor(nombre, paso):   # el «boil» del stop motion
 ENTRADA = [(1.3, 7), (1.1, 2.5), (.97, -1), (1.0, 0)]        # escala y giro extra en los primeros dibujos (cae y se asienta)
 SALIDA = [0, 90, 330, 900]
 
-# ---------- la máscara de cartón ----------
-MH, MW = 860, 740; MC = (370, 440)
-ym, xm = np.mgrid[:MH, :MW].astype(np.float32)
-CART = np.empty((MH, MW, 3), np.float32); CART[:] = hexbgr('#b0804c')
-CART *= (1 + .045 * np.sin(ym / 16 * 2 * np.pi))[..., None]                       # cartón corrugado
-CART *= (.93 + .14 * norm(ruido(MH, MW, 25)))[..., None]; CART += (R0.random((MH, MW, 1)).astype(np.float32) - .5) * 12
-N_BORDE = [ruido(MH, MW, 2.5) for _ in range(4)]
-N_PINT = ruido(MH, MW, 1.6); CERDAS = norm(cv2.filter2D(R0.random((MH, MW)).astype(np.float32), -1, np.ones((1, 25), np.float32) / 25))
-def almendra(cx, cy, w=88, h=44):
-    t = np.linspace(0, np.pi, 30); arr = np.stack([cx + w * np.cos(t), cy - h * np.sin(t)], 1); ab = np.stack([cx - w * np.cos(t), cy + h * .8 * np.sin(t)], 1)
+# ---------- la máscara: zorro low poly de cartón ----------
+# Caras triangulares de cartón que llegan volando una a una (stop motion), se le cortan los ojos, se pintan algunas
+# caras con los colores de la marca y al final mueve la cabeza y las orejas.
+MH, MW = 860, 740; CX = MW / 2
+V = {'A': (118, 40, 60), 'B': (232, 250, 40), 'C': (58, 330, 0), 'O': (292, 255, 70), 'D': (370, 215, 60),
+     'E': (250, 335, 50), 'F': (140, 415, 20), 'G': (305, 425, 40), 'H': (80, 545, 0), 'I': (228, 565, 50),
+     'J': (370, 475, 90), 'K': (300, 660, 70), 'L': (185, 705, 10), 'M': (370, 835, 40), 'N': (370, 710, 120)}
+CARAS = [('A', 'C', 'B'), ('A', 'B', 'O'), ('O', 'D', 'E'), ('B', 'O', 'E'), ('C', 'B', 'E'), ('C', 'E', 'F'),
+         ('E', 'D', 'J'), ('E', 'J', 'G'), ('C', 'F', 'H'), ('F', 'G', 'I'), ('F', 'I', 'H'), ('G', 'J', 'I'),
+         ('I', 'J', 'K'), ('J', 'N', 'K'), ('H', 'I', 'L'), ('I', 'K', 'L'), ('L', 'K', 'M'), ('K', 'N', 'M')]
+def vert(n, lado, oreja=0.):
+    x, y, z = V[n]
+    if n == 'A': x, y = x - 16 * oreja, y + 14 * oreja     # la punta de la oreja se mueve
+    return (x if lado < 0 else 2 * CX - x, y, z)
+LUZ = np.array([-.45, -.6, .66]); LUZ /= np.linalg.norm(LUZ)
+PINTURA = {1: RO, 2: AM, 6: AM, 9: AZ, 10: RJ, 13: MO, 17: VE}      # cara → color (se pinta en ambos lados)
+T_PINTA = {1: 3.6, 2: 4.1, 6: 4.25, 9: 4.6, 10: 4.85, 13: 5.1, 17: 5.6}
+ORDEN = [16, 17, 13, 14, 12, 6, 2, 7, 11, 10, 15, 3, 4, 5, 8, 9, 0, 1]        # se arma desde la barbilla hasta las orejas
+T_ARMA = {c: 1.5 + k * 1.6 / len(ORDEN) for k, c in enumerate(ORDEN)}
+N_BORDE = ruido(MH, MW, 2); CERDAS = norm(cv2.filter2D(R0.random((MH, MW)).astype(np.float32), -1, np.ones((1, 25), np.float32) / 25))
+def almendra(cx, cy, w=70, h=34):
+    t = np.linspace(0, np.pi, 30); arr = np.stack([cx + w * np.cos(t), cy - h * np.sin(t) - 6 * np.sin(t) * np.sign(cx - CX)], 1); ab = np.stack([cx - w * np.cos(t), cy + h * .7 * np.sin(t)], 1)
     return np.concatenate([arr, ab]).astype(np.int32)
-OJOS = [almendra(240, 380), almendra(500, 380)]
-def curva(p0, p1, p2, n=24):
-    t = np.linspace(0, 1, n)[:, None]; return ((1 - t) ** 2 * p0 + 2 * (1 - t) * t * np.array(p1, np.float32) + t ** 2 * np.array(p2, np.float32))
-BOCA = {'alegria': curva((265, 640), (370, 735), (475, 640)), 'calma': curva((285, 668), (370, 684), (455, 668)),
-        'sorpresa': np.stack([370 + 42 * np.cos(np.linspace(0, 2 * np.pi, 30)), 680 + 56 * np.sin(np.linspace(0, 2 * np.pi, 30))], 1)}
-CEJAS = {'alegria': [curva((165, 300), (240, 262), (315, 296)), curva((425, 296), (500, 262), (575, 300))],
-         'sorpresa': [curva((165, 262), (240, 205), (315, 255)), curva((425, 255), (500, 205), (575, 262))],
-         'calma': [curva((165, 300), (240, 290), (315, 300)), curva((425, 300), (500, 290), (575, 300))]}
-def trazo(img, puntos, color, ancho, prog, sem, alfa_max):
-    """Pincelada con borde irregular y marcas de cerdas; prog (0–1) revela el trazo a lo largo de su largo."""
-    if prog <= 0: return
-    p = np.asarray(puntos, np.float32); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
-    m = np.zeros((MH, MW), np.float32); hasta = prog * d[-1]; q = p[d <= hasta]
-    if len(q) < 2: q = p[:2] if prog >= 1 else np.vstack([p[0], p[0] + (p[1] - p[0]) * min(1, hasta / max(d[1], 1e-3))])
-    cv2.polylines(m, [q.astype(np.int32)], False, 1, ancho, cv2.LINE_AA)
-    m = cv2.GaussianBlur(m, (0, 0), 2); n = np.roll(N_PINT, sem * 37, (0, 1))
-    m = np.clip((m - .5 + (n - .5) * .7) * 5 + .5, 0, 1) * alfa_max
-    m *= .82 + .18 * np.roll(CERDAS, sem * 53, 0)
-    c = color * (.9 + .2 * np.roll(CERDAS, sem * 19, 1))[..., None]
-    img[:] = img * (1 - m[..., None]) + c * m[..., None]
+OJOS = [almendra(225, 450), almendra(2 * CX - 225, 450)]
 def suave(t, t0, dur=.5): return float(np.clip(np.floor((t - t0) / dur * 6) / 6, 0, 1))   # avanza a saltos (stop motion)
 def mascara(t, paso):
-    img = CART.copy()
-    base = np.zeros((MH, MW), np.float32); cv2.ellipse(base, MC, (300, 395), 0, 0, 360, 1, -1, cv2.LINE_AA)
-    base = cv2.GaussianBlur(base, (0, 0), 3); al = np.clip((base - .5 + (N_BORDE[paso % 4] - .5) * .5) * 8 + .5, 0, 1)
-    # lápiz: bocetos de lo que se va a pintar
-    lapiz = np.zeros((MH, MW), np.float32)
-    cv2.polylines(lapiz, [curva((140, 230), (370, 120), (600, 230)).astype(np.int32), BOCA['alegria'].astype(np.int32)], False, 1, 3, cv2.LINE_AA)
-    cv2.polylines(lapiz, [np.array([[370, 400], [345, 540], [385, 555]], np.int32)], False, 1, 4, cv2.LINE_AA)   # nariz
-    for o in OJOS: cv2.polylines(lapiz, [o], True, 1, 3, cv2.LINE_AA)
-    img[:] = img * (1 - .55 * lapiz[..., None]) + TINTA * .55 * lapiz[..., None]
-    # pinceladas con los colores de la marca
-    trazo(img, curva((130, 235), (370, 95), (610, 235)), AM, 70, suave(t, 3.6), 1, .95)
-    for k, cx in enumerate((210, 530)):
-        trazo(img, np.stack([cx + 48 * np.cos(np.linspace(0, 6.3, 30)), 540 + 40 * np.sin(np.linspace(0, 6.3, 30))], 1), RO, 34, suave(t, 4.1), 2 + k, .95)
-    for k, (x0, x1) in enumerate(((235, 222), (505, 518))):
-        trazo(img, [(x0, 430), (x0 + (x1 - x0) * .5, 470), (x1, 515)], AZ, 24, suave(t, 4.6), 4 + k, .95)
-    for k, o in enumerate(OJOS): trazo(img, np.vstack([o, o[:1]]), MO, 22, suave(t, 5.1), 6 + k, .95)
-    trazo(img, [(225, 790), (275, 750), (320, 790), (370, 750), (420, 790), (465, 750), (515, 790)], VE, 26, suave(t, 5.6), 8, .95)
-    emo = 'alegria' if t < 7.8 or t >= 9.5 else ('sorpresa' if t < 8.6 else 'calma')
-    trazo(img, BOCA[emo], RJ, 30, suave(t, 6.1, .4), 9, .97)
-    for k, c in enumerate(CEJAS[emo]): trazo(img, c, TINTA, 20, suave(t, 6.5, .3), 10 + k, .95)
-    # los ojos recortados (dejan ver el fondo) con su borde de cartón cortado
-    for o, tc in zip(OJOS, (2.25, 2.75)):
+    img = np.zeros((MH, MW, 3), np.float32); al = np.zeros((MH, MW), np.float32); pliegues = np.zeros((MH, MW), np.float32)
+    oreja = 1.0 if any(0 <= t - te < .25 for te in (8.0, 8.8)) else 0.
+    for ci, cara in enumerate(CARAS):
+        e = int(np.floor((t - T_ARMA[ci]) * PASO))
+        if e < 0: continue
+        for lado in (-1, 1):
+            p3 = np.array([vert(n, lado, oreja) for n in cara], np.float32)
+            nrm = np.cross(p3[1] - p3[0], p3[2] - p3[0]) * np.array([1, 1, -.35]); nrm /= np.linalg.norm(nrm) + 1e-6
+            if nrm[2] < 0: nrm = -nrm
+            luz = .62 + .55 * max(0, float(nrm @ LUZ))
+            pts = p3[:, :2].copy()
+            if e < 2:                                     # llega volando: lejos, más cerca, en su lugar
+                c = pts.mean(0); d = c - np.array([CX, 430]); d /= np.linalg.norm(d) + 1e-6
+                pts += d * (140, 45)[e] + np.array([0, -30 if e == 0 else -8]); ang = (25, 8)[e] * lado * np.pi / 180
+                R = np.array([[np.cos(ang), -np.sin(ang)], [np.sin(ang), np.cos(ang)]]); pts = (pts - c) @ R.T + c
+            m = np.zeros((MH, MW), np.float32); cv2.fillPoly(m, [pts.astype(np.int32)], 1, cv2.LINE_AA)
+            r = np.random.default_rng(ci * 2 + (lado > 0)); tono = hexbgr('#b3834e') * r.uniform(.94, 1.06)
+            col = tono * luz
+            if ci in PINTURA:                              # pintura con brocha: se revela de arriba hacia abajo
+                pr = suave(t, T_PINTA[ci], .4)
+                if pr > 0:
+                    y0, y1 = pts[:, 1].min(), pts[:, 1].max(); lim = y0 + (y1 - y0 + 20) * pr
+                    w = np.clip((lim - np.arange(MH)[:, None] + (N_BORDE - .5) * 60) / 12, 0, 1) * m
+                    pint = PINTURA[ci] * (.85 + .35 * luz - .2) * (.9 + .15 * CERDAS)[..., None]
+                    img[:] = img * (1 - m[..., None]) + col * m[..., None]
+                    img[:] = img * (1 - w[..., None] * .95) + pint * w[..., None] * .95
+                    al[:] = np.maximum(al, m); cv2.polylines(pliegues, [pts.astype(np.int32)], True, 1, 3, cv2.LINE_AA); continue
+            img[:] = img * (1 - m[..., None]) + col * m[..., None]; al[:] = np.maximum(al, m)
+            cv2.polylines(pliegues, [pts.astype(np.int32)], True, 1, 3, cv2.LINE_AA)
+    img *= (1 + .035 * np.sin(np.arange(MH) / 14 * 2 * np.pi))[:, None, None]                 # cartón corrugado
+    img[:] = img * (1 - .5 * pliegues[..., None]) + hexbgr('#e6c995') * .5 * pliegues[..., None]   # pliegues claros
+    # rayas blancas en las mejillas y nariz negra
+    if t >= 6.1:
+        k = suave(t, 6.1, .3)
+        for lado in (-1, 1):
+            for j in range(3):
+                x = CX + lado * (250 - 10 * j); y = 600 + 26 * j
+                cv2.line(img, (int(x - lado * 50 * k), int(y)), (int(x + lado * 30 * k), int(y + 6)), (245, 245, 245), 11, cv2.LINE_AA)
+    if t >= 6.5: cv2.fillPoly(img, [np.array([[CX, 735], [CX - 34, 690], [CX + 34, 690]], np.int32)], TINTA.tolist(), cv2.LINE_AA)
+    for o, tc in zip(OJOS, (3.25, 3.45)):                # los ojos recortados
         if t >= tc:
             h_ = np.zeros((MH, MW), np.float32); cv2.fillPoly(h_, [o], 1, cv2.LINE_AA); h_ = cv2.GaussianBlur(h_, (0, 0), 1.2)
             rim = np.clip(cv2.dilate(h_, np.ones((9, 9), np.uint8)) - h_, 0, 1)
-            img[:] = img * (1 - rim[..., None] * .6) + hexbgr('#e2c08c') * rim[..., None] * .6; al = al * (1 - h_)
-    rim = np.clip(al - cv2.erode(al, np.ones((9, 9), np.uint8)), 0, 1)       # canto del cartón, más claro
-    img[:] = img * (1 - rim[..., None] * .55) + hexbgr('#dcb983') * rim[..., None] * .55
+            img[:] = img * (1 - rim[..., None] * .7) + TINTA * rim[..., None] * .7; al = al * (1 - h_)
+        elif t >= 3.0: cv2.polylines(img, [o], True, (TINTA * .8).tolist(), 3, cv2.LINE_AA)   # trazo a lápiz antes del corte
     spr = np.zeros((MH + 2 * PAD, MW + 2 * PAD, 4), np.float32); spr[PAD:-PAD, PAD:-PAD, :3] = img; spr[PAD:-PAD, PAD:-PAD, 3] = al
     return spr
 def mascara_pos(t):
     """Centro, escala y giro de la máscara, a saltos de stop motion."""
-    if t < 9.5: return 540, 830, 1.0, 0
+    if t < 7.0: return 540, 830, 1.0, 0
+    if t < 9.5:                                          # cobra vida: inclina la cabeza y da saltitos
+        g = -7 if 7.8 <= t < 8.6 else (7 if 8.6 <= t < 9.2 else 0); salto = -18 if int(t * PASO) % 6 in (0, 1) else 0
+        return 540, 830 + salto, 1.0, g
     if t < 10.0: p = np.floor((t - 9.5) / .5 * 4) / 4; return 540, 830 - 300 * p, 1 - .5 * p, -3 * p
     if t < 12.0: return 540, 530, .5, -3
     if t < 14.75: return None
