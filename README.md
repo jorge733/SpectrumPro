@@ -181,7 +181,34 @@ La publishable key es pública por diseño: la seguridad la dan las políticas R
 
 ### 6. Publicar la plataforma
 
-Son archivos estáticos y se publican en Vercel. El dominio oficial es **https://gestionspectrumpro.cl**: en Vercel, *Project → Settings → Domains → Add*, escribe `gestionspectrumpro.cl` (y `www.gestionspectrumpro.cl`, que Vercel redirige al principal) y crea en el DNS del dominio los registros que Vercel indica (hoy: un `A` de `gestionspectrumpro.cl` hacia `216.150.1.1` y un `CNAME` de `www` hacia `gestionspectrumpro.cl`). Las etiquetas Open Graph de `index.html` y `encuesta.html` ya apuntan a este dominio. La encuesta queda en https://gestionspectrumpro.cl/encuesta.html. La tienda está en el sitio público (https://spectrumpro.cl/tienda); `tienda/index.html` de la plataforma solo redirige allá los enlaces antiguos.
+Son archivos estáticos y se publican en **Cloudflare** como un Worker de solo archivos estáticos (`wrangler.jsonc`), sin comando de build. El dominio oficial es **https://gestionspectrumpro.cl** y su DNS está en Cloudflare. Lo que no se publica (README, `herramientas/`, migraciones, el código de las Edge Functions, `.github/`…) está en `.assetsignore`. Cada cambio que llega a `main` se publica solo (Workers Builds).
+
+**Cómo está armado en Cloudflare**:
+
+| Dónde | Qué |
+| --- | --- |
+| Workers & Pages → `spectrumpro-plataforma` | Conectado a este repositorio, rama `main`, ruta `/`, sin build, despliegue `npx wrangler deploy`. El nombre debe coincidir con el de `wrangler.jsonc` |
+| Ese Worker → **Domains** | Dominios propios `gestionspectrumpro.cl` y `www.gestionspectrumpro.cl` (Cloudflare crea sus registros DNS y el certificado) |
+| Dominio → **Rules** | Regla de redirección «Redirect from WWW to root» (301, con *Preserve query string*) |
+| Dominio → **DNS → Records** | Solo los de Resend, todos en **DNS only** (nube gris): `TXT resend._domainkey` (DKIM), `CNAME rsend → rsend-sae1.forge.rmta.net`, `CNAME send → send.forge.rmta.net` y `TXT _dmarc` (`v=DMARC1; p=none;`) |
+
+Los correos de cumpleaños, comunidad y boletín salen de `no-responder@gestionspectrumpro.cl` por Resend: si se borran esos registros o quedan *Proxied* (nube naranja), dejan de enviarse. Resend → **Domains → gestionspectrumpro.cl** muestra los que pide y si están verificados.
+
+**Cómo se movió desde Vercel** (diciembre de 2026; sirve de guía para mover `spectrumpro.cl`). El orden evita cortes:
+
+1. **Publicar el Worker primero**: Workers & Pages → **Create → Import a repository** con la configuración de la tabla. Revisar que la dirección de prueba `…workers.dev` cargue (el inicio de sesión solo funciona en el dominio verdadero, porque Supabase solo acepta ese).
+2. **Agregar el dominio** a Cloudflare (**Domains → Onboard a domain**, plan Free) y comparar los registros que encontró con los de Resend y los del DNS anterior. **El escaneo no encontró los dos `CNAME` de Resend** (`rsend` y `send`): hubo que agregarlos a mano. Los registros de Vercel (`A` → `216.150.1.1` y `CNAME www`) se dejaron en **DNS only** para que la plataforma siguiera en Vercel durante el cambio. El aviso *«Proxying is required…»* se ignora.
+3. En **NIC Chile**, cambiar los servidores de nombre por los dos de Cloudflare (desactivar antes DNSSEC si estuviera activo) y esperar a que el dominio diga **Active** (en **Domains**, o con *Check nameservers now* en su Overview).
+4. **Pasar al Worker** (corte de uno o dos minutos): borrar el `A` y el `CNAME www` de Vercel y, enseguida, en el Worker → **Domains → Add Domain**, agregar el dominio con *Subdomain* vacío y otra vez con `www`, ambos en *Production*. Si un registro anterior sigue en el DNS, el dominio no se agrega (a veces sin mostrar error).
+5. **Regla de `www`**: al publicarla, Cloudflare avisa *«This rule may not apply to your traffic»* porque no ve un registro proxied de `www`. Es un falso aviso (`www` es dominio del Worker): elegir **Ignore and deploy rule anyway** y **no** crear el registro que ofrece.
+6. **Probar**: iniciar sesión, «¿Olvidaste tu contraseña?» (llega el correo, lo que confirma Resend, y su enlace vuelve a `https://gestionspectrumpro.cl/`), `…/encuesta.html` y `www` → sin `www`. En Supabase no se cambia nada: la dirección es la misma. Quien tenga la plataforma instalada como app puede ver la versión guardada la primera vez; basta con recargar.
+7. Quitar `gestionspectrumpro.cl` y `www` del proyecto de la plataforma en Vercel.
+
+**Volver atrás** (si hiciera falta): en el Worker, quitar los dos dominios y crear de nuevo en Cloudflare el `A` → `216.150.1.1` y el `CNAME www` → `gestionspectrumpro.cl` en DNS only, y volver a agregar el dominio en Vercel.
+
+**Direcciones**: Cloudflare sirve las páginas sin `.html` (`/encuesta`, `/ficha-participante`) y redirige las direcciones con `.html` a ellas, así que los enlaces y códigos QR antiguos (`…/encuesta.html`) siguen funcionando; `/index.html` lleva a `/`. Las etiquetas Open Graph de `index.html` y `encuesta.html` ya apuntan a este dominio. La tienda está en el sitio público (https://spectrumpro.cl/tienda); `tienda/index.html` de la plataforma solo redirige allá los enlaces antiguos.
+
+**Probar en local**: `npx wrangler dev` en la raíz del repositorio (abre http://localhost:8787). `npx wrangler deploy --dry-run` revisa la configuración sin publicar.
 
 ## Inventario
 
@@ -225,7 +252,7 @@ Los dos sitios también se pueden publicar en Cloudflare, cada uno como un **Wor
 - **www → sin www**: no cabe en `_redirects`. En Cloudflare, en cada dominio: **Rules → Redirect Rules → plantilla «Redirect from WWW to root»** (301, conservando la ruta y la consulta).
 - **Tomos y artículos nuevos de Revisteros** (sin página estática todavía): `404.html` carga `revisteros/plantilla.html`, que los pinta con los datos de Supabase. En Vercel lo hacen los `rewrites` de `vercel.json`.
 - **Probar en local**: `npx wrangler dev` dentro de `sitio-web/` o en la raíz.
-- **Correo**: al pasar un dominio a Cloudflare, los registros `MX` y `TXT` (SPF, DKIM, DMARC, Resend, Google) deben quedar idénticos y en **DNS only** (nube gris), o dejan de funcionar los correos de @spectrumpro.cl y los envíos de Resend.
+- **Correo**: al pasar un dominio a Cloudflare, los registros `MX` y `TXT` (SPF, DKIM, DMARC, Resend, Google) deben quedar idénticos y en **DNS only** (nube gris), o dejan de funcionar los correos de @spectrumpro.cl y los envíos de Resend. El escaneo de Cloudflare no siempre los encuentra todos: compáralos con el DNS anterior y con Resend → Domains antes de cambiar los servidores de nombre (ver «6. Publicar la plataforma», donde faltaron los `CNAME` de Resend).
 
 ### Google (SEO)
 
