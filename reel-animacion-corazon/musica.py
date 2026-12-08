@@ -1,6 +1,6 @@
 # Música original para el reel emotivo (37 s): piano suave en La menor (Am–F–C–G, 66 BPM), colchón de cuerdas y
 # latidos de corazón en el mismo pulso que reel.py (B0 + k*P). Todo generado por código: sin derechos de terceros.
-# Uso: python3 musica.py salida.wav
+# Uso: python3 musica.py salida.wav [sin-latidos]
 import sys, wave, numpy as np
 SR = 44100; DUR = 37.0; N = int(SR * DUR); P = 60 / 66; B0 = .3
 L_ = np.zeros(N); R_ = np.zeros(N); rng = np.random.default_rng(5)
@@ -33,7 +33,7 @@ while True:
     if 13.9 < t < 29.6: g = .35
     elif 9.0 < t <= 13.9 or t >= 29.6: g = 1.0
     else: g = .45 + .3 * t / 9
-    add(latido(), t, g * .9)
+    if 'sin-latidos' not in sys.argv: add(latido(), t, g * .9)
 # piano: entra a los 3 s; arpegio en negras, más notas a partir de 14 s; sube en el momento en que «lo decimos» (25,3 s)
 t0 = 3.0; c = 0
 while t0 < 29.6:
