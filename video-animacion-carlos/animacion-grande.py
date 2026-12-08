@@ -20,7 +20,7 @@ L = {f[:-4]: cv2.imread(os.path.join(CAP, f), cv2.IMREAD_UNCHANGED).astype(np.fl
 SUBS = [(.25, 1.29), (1.29, 2.79), (2.79, 4.17), (4.17, 5.25), (5.25, 6.67), (6.67, 8.38), (8.38, 10.38), (10.38, 12.12),
         (12.12, 15.12), (15.12, 16.12), (16.12, 18.75), (19.04, 20.08), (21.2, DUR)]
 AY, DY = 120, 25                  # animación desde y=120; barras 25 px más abajo que en capas.js
-PR, PX, PY = 190, 855, 1010       # círculo de Carlos: radio y centro
+PR, PX, PY = 245, 805, 960       # círculo de Carlos: radio y centro
 yy, xx = np.mgrid[-PR:PR, -PR:PR]; dist = np.sqrt(xx ** 2 + yy ** 2)
 M_IN = np.clip(PR - 12 - dist, 0, 1)[..., None]; M_ARO = np.clip(PR - dist, 0, 1)[..., None]
 SOMBRA = cv2.GaussianBlur(np.pad(M_ARO[..., 0], 30), (0, 0), 12)[..., None] * .35
