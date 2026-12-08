@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'); const { chromium } = require('playwright');
 const OUT = process.argv[2]; fs.mkdirSync(OUT, { recursive: true });
 const INFO = [
-  ['Animación hecha a mano<br>en nuestro taller', '#e55dbe', '#fff'],
+  ['Arte animado', '#e55dbe', '#fff'],
   ['11, 12, 18 y 19<br>de diciembre', '#11b351', '#fff'],
   ['Viernes y sábado<br>16:00 a 18:00 hrs', '#f6364b', '#fff'],
   ['Desde 14 años<br>8 horas en total', '#e55dbe', '#fff'],
