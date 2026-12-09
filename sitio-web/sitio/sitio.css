@@ -512,9 +512,9 @@ a.contacto-item:hover { translate: 0 -5px; rotate: -.5deg; box-shadow: 0 20px 40
   .valor:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--linea); }
   .cabeza .caja, .llamado-caja { grid-template-columns: 1fr; }
   .recurso { grid-template-columns: 88px 1fr; gap: 16px; padding: 18px; }
-  .cabeza .ave { width: 150px; padding: 14px; position: absolute; top: 22px; right: 18px; box-shadow: 5px 5px 0 var(--sobre); }
+  .cabeza .ave { width: 150px; padding: 14px; position: static; order: -1; justify-self: end; box-shadow: 5px 5px 0 var(--sobre); }
   .cabeza .ave.logo { padding: 24px; }
-  .cabeza .caja > div { padding-top: 150px; }
+  .cabeza .caja { gap: 24px; }
   .collage .foto { inset: 2% 0 4% 2%; }
   .llamado-caja .circulo.a { width: 200px; height: 200px; right: -90px; top: -110px; }
   .llamado-caja .circulo.b { display: none; }
@@ -524,7 +524,6 @@ a.contacto-item:hover { translate: 0 -5px; rotate: -.5deg; box-shadow: 0 20px 40
   body { font-size: 17px; }
   .cabeza .ave { width: 120px; }
   .cabeza .ave.logo { padding: 19px; }
-  .cabeza .caja > div { padding-top: 120px; }
   .valores { grid-template-columns: 1fr; }
   .valor, .valor + .valor, .valor:nth-child(even) { padding: 20px 0; border-left: 0; flex-direction: row; align-items: flex-start; gap: 16px; }
   .valor .punto { width: 28px; height: 28px; flex: none; margin-top: 2px; }
