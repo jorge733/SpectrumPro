@@ -18,3 +18,5 @@ sitio-web/.assetsignore
 sitio-web/_redirects
 .gitignore
 .wrangler
+# Video promocional para TV (no se publica)
+promo-tv
