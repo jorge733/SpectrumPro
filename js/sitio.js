@@ -39,6 +39,7 @@ const AVISO = [
   { clave: 'aviso_boton', etiqueta: 'Texto del enlace', tipo: 'linea', defecto: 'Ver más', ayuda: 'Solo se muestra si hay un enlace.' },
   { clave: 'aviso_enlace', etiqueta: 'Enlace', tipo: 'enlace', ayuda: 'Opcional. Puede ser una página del sitio (/formacion) o una dirección completa (https://…).' },
   { clave: 'aviso_color', etiqueta: 'Color', tipo: 'opciones', opciones: COLORES_AVISO, defecto: 'amarillo' },
+  { clave: 'aviso_hasta', etiqueta: 'Mostrar hasta el', tipo: 'fecha', ayuda: 'Opcional. El aviso se ve hasta el final de ese día y después se apaga solo. Vacío = sin fecha de término.' },
 ];
 
 /* ---------- listas del sitio ----------
@@ -212,7 +213,7 @@ function campo(c, { etiqueta = c.etiqueta } = {}) {
   }
   const largo = c.tipo === 'parrafos' || c.tipo === 'parrafo' || (c.tipo === 'resaltado' && String(v).length > 70) || (c.tipo === 'linea' && String(v).length > 90);
   const filas = Math.min(10, Math.max(2, Math.ceil(String(v).length / 80) + (String(v).match(/\n/g) || []).length));
-  const tipoInput = c.tipo === 'enlace' ? 'url' : c.tipo === 'correo' ? 'email' : c.tipo === 'whatsapp' ? 'tel' : 'text';
+  const tipoInput = c.tipo === 'enlace' ? 'url' : c.tipo === 'correo' ? 'email' : c.tipo === 'whatsapp' ? 'tel' : c.tipo === 'fecha' ? 'date' : 'text';
   const ph = c.tipo === 'enlace' ? 'https://…' : c.tipo === 'whatsapp' ? '56912345678' : '';
   const max = c.tipo === 'parrafos' ? 3000 : c.tipo === 'parrafo' ? 300 : 500;
   const ayudaTipo = c.tipo === 'parrafos' ? 'Cada salto de línea empieza un párrafo nuevo.' : c.tipo === 'resaltado' ? c.ayuda : '';
@@ -316,8 +317,10 @@ function pintarVistaAviso() {
   if (!caja) return;
   const v = k => valor(TODOS.get(k));
   const txt = v('aviso_texto').trim();
+  const hasta = v('aviso_hasta').trim();
+  const vencido = hasta && new Date().toLocaleDateString('en-CA', { timeZone: 'America/Santiago' }) > hasta;
   caja.className = `vista-aviso color-${v('aviso_color')}`;
-  caja.innerHTML = txt && v('aviso_activo') !== 'no'
+  caja.innerHTML = txt && v('aviso_activo') !== 'no' && !vencido
     ? `<span>${esc(txt)}${v('aviso_enlace').trim() ? ` <u>${esc(v('aviso_boton') || 'Ver más')} →</u>` : ''}</span><span aria-hidden="true">✕</span>`
     : '<em>Sin aviso: el sitio se ve como siempre.</em>';
 }
