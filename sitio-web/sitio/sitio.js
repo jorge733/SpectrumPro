@@ -269,7 +269,9 @@
     const txt = (T.aviso_texto || '').trim();
     let cerrado = '';
     try { cerrado = sessionStorage.getItem('spectrumpro:aviso-cerrado') || ''; } catch { /* sin almacenamiento */ }
-    if (!txt || T.aviso_activo === 'no' || (cerrado === txt && !enVistaPrevia)) { if (bar) bar.remove(); return; }
+    const hasta = (T.aviso_hasta || '').trim();
+    const vencido = /^\d{4}-\d{2}-\d{2}$/.test(hasta) && new Date().toLocaleDateString('en-CA', { timeZone: 'America/Santiago' }) > hasta;
+    if (!txt || T.aviso_activo === 'no' || vencido || (cerrado === txt && !enVistaPrevia)) { if (bar) bar.remove(); return; }
     if (!bar) {
       bar = document.createElement('div');
       bar.className = 'aviso-sitio';
