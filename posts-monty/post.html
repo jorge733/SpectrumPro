@@ -49,6 +49,19 @@
   .pie .colab .x { color:var(--rosado); padding:0 10px; }
   .pie .bajada { font-size:22px; font-weight:500; color:#bdbdbd; margin-top:8px; }
   .logo { position:absolute; right:60px; bottom:50px; width:100px; z-index:2; }
+  /* ---- formato reel / historia 9:16 (?f=reel): deja libre arriba y abajo lo que tapa Instagram ---- */
+  .lamina.reel { height:1920px; }
+  .reel .chips { top:170px; }
+  .reel .chips .c1 { font-size:42px; padding-top:26px; padding-bottom:24px; }
+  .reel .chips .c2 { font-size:84px; padding-top:26px; padding-bottom:24px; }
+  .reel .monty { top:420px; height:1040px; }
+  .reel .cta { top:1470px; }
+  .reel .pie { bottom:250px; }
+  .reel .logo { bottom:244px; width:110px; }
+  /* capas para animar el reel: solo fondo (sin Monty) o solo Monty (fondo transparente) */
+  .capa-fondo .monty { visibility:hidden; }
+  html.capa-monty, html.capa-monty body, .capa-monty .lamina { background:transparent; }
+  .capa-monty .lamina > :not(.monty) { visibility:hidden; }
 </style>
 </head>
 <body>
@@ -72,6 +85,12 @@
   // ?v=medalla (por defecto) | bici | portada   ·   o ?img=ruta/a/imagen.png
   const q = new URLSearchParams(location.search), v = q.get('v') || 'medalla';
   const caja = document.getElementById('monty');
+  const lamina = document.getElementById('lamina');
+  if (q.get('f') === 'reel') {
+    lamina.classList.add('reel');
+    document.querySelector('.cta .chip').textContent = 'Vota en el link de la bio';
+  }
+  if (q.get('capa')) { lamina.classList.add('capa-' + q.get('capa')); document.documentElement.classList.add('capa-' + q.get('capa')); }
   if (v === 'portada') {
     // Composición de la portada de la lámina: Monty con medalla, el nombre MONTY y stickers alrededor.
     caja.innerHTML = `<div class="portada">
