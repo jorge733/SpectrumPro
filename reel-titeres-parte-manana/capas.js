@@ -11,6 +11,7 @@ const css = `*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;ov
 .tag{display:inline-block;padding:14px 34px 4px;box-shadow:0 12px 28px rgba(0,0,0,.45)}
 .c{position:absolute;left:0;right:0;text-align:center}`;
 const TEXTOS = {
+  logo: `<img src="${logo}" style="position:absolute;left:50%;top:1470px;width:170px;transform:translateX(-50%);filter:brightness(0) drop-shadow(0 0 10px rgba(255,255,255,.55))">`,
   t1: `<div class="c" style="top:300px"><span class="tag bw" style="background:#fff;color:${GR};font-size:92px;transform:rotate(-2deg)">¿Quieres crear</span><br>
        <span class="tag bw" style="background:${AM};color:${GR};font-size:92px;margin-top:14px;transform:rotate(1.5deg)">tu propio corto?</span></div>`,
   t2: `<div class="c" style="top:320px"><span class="tag bw" style="background:${RO};font-size:100px;transform:rotate(-2deg)">Inventa personajes</span></div>`,

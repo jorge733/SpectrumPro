@@ -19,7 +19,7 @@ for i, (t, d, cx) in enumerate(TOMAS):
     f.append(f'[0:v]trim={t}:{t + d},setpts=PTS-STARTPTS,crop={W}:{H}:{x}:0,scale=1080:1920:flags=lanczos,fps=30,setsar=1,'
              f'eq=contrast=1.05:saturation=1.15[s{i}]')
 f.append(''.join(f'[s{i}]' for i in range(len(TOMAS))) + f'concat=n={len(TOMAS)}:v=1:a=0[mon]')
-TXT = [('t1', .15, 3), ('t2', 3, 5), ('t3', 5, 7), ('t4', 7, 9), ('t5', 11, 13)]
+TXT = [('logo', 0, 13), ('t1', .15, 3), ('t2', 3, 5), ('t3', 5, 7), ('t4', 7, 9), ('t5', 11, 13)]
 prev = 'mon'
 for k, (n, a, b) in enumerate(TXT):
     f.append(f'[{prev}][{k + 1}:v]overlay=0:0:enable=\'between(t,{a},{b - .001})\'[o{k}]'); prev = f'o{k}'
