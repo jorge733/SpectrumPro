@@ -35,7 +35,7 @@ body{background:${GR}}
   <b class="bw" style="font-size:64px">Corto de Títeres<br>de Navidad</b>
   <span style="font-weight:800;font-size:40px;margin-top:16px">14, 16 y 18 de diciembre</span>
   <span style="font-weight:700;font-size:36px;opacity:.92;margin-top:4px">15:30 a 18:30 · Providencia</span></div>
-<div class="c a" style="top:1290px;font-weight:800;font-size:44px;animation-delay:2.2s">Para jóvenes neurodivergentes 🌈</div>
+<div class="c a" style="top:1290px;font-weight:800;font-size:44px;animation-delay:2.2s">Para jóvenes neurodivergentes 🎥</div>
 <div class="a" style="position:absolute;left:72px;right:72px;top:1400px;height:170px;animation-delay:2.8s">
  <div style="height:100%;background:${AM};color:${GR};border-radius:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:late 1s ease-in-out 3.4s infinite">
   <b class="bw" style="font-size:80px">¡Inscríbete!</b><span style="font-weight:800;font-size:36px;margin-top:4px">link en la bio · últimos cupos</span></div></div>
