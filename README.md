@@ -182,7 +182,7 @@ La publishable key es pública por diseño: la seguridad la dan las políticas R
 
 ### 6. Publicar la plataforma
 
-Son archivos estáticos y se publican en Vercel. El dominio oficial es **https://gestionspectrumpro.cl**: en Vercel, *Project → Settings → Domains → Add*, escribe `gestionspectrumpro.cl` (y `www.gestionspectrumpro.cl`, que Vercel redirige al principal) y crea en el DNS del dominio los registros que Vercel indica (hoy: un `A` de `gestionspectrumpro.cl` hacia `216.150.1.1` y un `CNAME` de `www` hacia `gestionspectrumpro.cl`). Las etiquetas Open Graph de `index.html` y `encuesta.html` ya apuntan a este dominio. La encuesta queda en https://gestionspectrumpro.cl/encuesta.html. La tienda está en el sitio público (https://spectrumpro.cl/tienda); `tienda/index.html` de la plataforma solo redirige allá los enlaces antiguos.
+Son archivos estáticos y se publican en Vercel. El dominio oficial es **https://gestionspectrumpro.cl**: en Vercel, *Project → Settings → Domains → Add*, escribe `gestionspectrumpro.cl` (y `www.gestionspectrumpro.cl`, que Vercel redirige al principal) y crea en el DNS del dominio los registros que Vercel indica (hoy: un `A` de `gestionspectrumpro.cl` hacia `216.150.1.1` y un `CNAME` de `www` hacia `gestionspectrumpro.cl`). Las etiquetas Open Graph de `index.html` ya apuntan a este dominio. La tienda está en el sitio público (https://spectrumpro.cl/tienda); `tienda/index.html` de la plataforma solo redirige allá los enlaces antiguos.
 
 ## Inventario
 
@@ -376,14 +376,7 @@ Si el equipo decide no seguir, se quita en dos pasos:
 
 ## Encuesta de la Muestra Audiovisual
 
-`encuesta.html` es una página pública, con la gráfica del afiche, para quienes asistirán a la Muestra Audiovisual (viernes 11 de diciembre, 11:00, Centro Cultural La Moneda). No pide iniciar sesión. Pregunta nombre, correo, teléfono (opcional), cuántas personas acompañan, la relación con SpectrumPro, cómo se enteraron, qué necesitan para estar cómodos (silla de ruedas, espacio de calma, protectores auditivos, subtítulos, Lengua de Señas Chilena…) y qué esperan de la muestra.
-
-Para activarla:
-
-1. Asegúrate de haber ejecutado `supabase/migrations/20261124050000_encuesta_muestra.sql` (crea la tabla `encuesta_evento`).
-2. Publica el sitio y comparte el enlace `…/encuesta.html` (o un código QR que apunte a él).
-
-El público solo puede **enviar** respuestas: no puede leer las de otras personas. Las ven dirección y terapeutas en **Table Editor → encuesta_evento**, desde donde se exportan a CSV. Si `config.js` no tiene datos de Supabase, la encuesta funciona en modo de prueba y no guarda nada.
+La página pública `encuesta.html` se retiró después de la muestra (11 de diciembre). Las respuestas siguen en la tabla `encuesta_evento` de Supabase: las ven dirección y terapeutas en **Table Editor → encuesta_evento**, desde donde se exportan a CSV.
 
 ## Tienda
 
@@ -416,7 +409,6 @@ Para activarla, ejecuta en **SQL Editor** `supabase/migrations/20261125000000_fi
 | Archivo | Contenido |
 | --- | --- |
 | `index.html` | Pantalla de carga, acceso, estructura y diálogos |
-| `encuesta.html` | Encuesta pública para la Muestra Audiovisual |
 | `tienda/` | Redirige a la tienda, que ahora está en `sitio-web/tienda/` (spectrumpro.cl/tienda) |
 | `assets/og/` | Imágenes de 1200×630 para la vista previa al compartir cada página (Open Graph) |
 | `ficha-participante.html` | Ficha cualitativa del participante, para completar en la web |
