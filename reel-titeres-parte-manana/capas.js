@@ -27,7 +27,7 @@ body{background:${GR}}
 @keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 .a{animation:e .45s cubic-bezier(.2,.9,.3,1.2) both}
 </style></head><body>
-<img src="${logo}" class="a" style="position:absolute;left:446px;top:236px;width:188px;animation-delay:.1s">
+<div class="a" style="position:absolute;left:425px;top:215px;width:230px;height:230px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;animation-delay:.1s"><img src="${logo}" style="width:172px;filter:brightness(0)"></div>
 <div class="c bw a" style="top:470px;font-size:150px;animation-delay:.3s">¡Parte</div>
 <div class="c" style="top:610px"><span class="tag bw" style="background:${AM};color:${GR};font-size:150px;padding:12px 40px 0;box-shadow:none;animation:eR .45s cubic-bezier(.2,.9,.3,1.2) .6s both">mañana!</span></div>
 <div class="c a" style="top:830px;animation-delay:1.1s"><span style="display:inline-block;background:#fff;color:${GR};font-weight:800;font-size:44px;padding:12px 40px;border-radius:999px">Lunes 14 de diciembre</span></div>
