@@ -1,5 +1,5 @@
 # Pista original y alegre para el reel «¡Partimos mañana!» (12 s, 120 BPM): bombo, palmas, marimba y un golpe en cada
-# entrada de elementos (0,2 · 0,5 · 0,9 · 1,6 · 2,4 · 3,4 · 4,6 · 5,2 s, igual que generar.js). Sin derechos de terceros.
+# entrada de elementos (0,2 · 0,5 · 0,9 · 1,6 · 2,4 · 3,2 · 4,0 · 4,8 · 5,3 s, igual que generar.js). Sin derechos de terceros.
 # Uso: python3 musica.py salida.wav
 import sys, wave, numpy as np
 SR = 44100; DUR = 12.0; B = .5; N = int(SR * DUR); mix = np.zeros(N); rng = np.random.default_rng(4)
@@ -23,7 +23,7 @@ for k in range(24):
     t = k * B
     if t >= 2: add(bombo(), t, .9)
     if t >= 2 and k % 2: add(palma(), t, .45)
-for t, m in zip((.2, .5, .9, 1.6, 2.4, 3.4, 4.6, 5.2), (72, 76, 79, 84, 79, 84, 88, 91)): add(pop(m), t, .35)
+for t, m in zip((.2, .5, .9, 1.6, 2.4, 3.2, 4.0, 4.8, 5.3), (72, 76, 79, 84, 79, 83, 86, 88, 91)): add(pop(m), t, .35)
 mix /= np.abs(mix).max() * 1.1; mix *= np.minimum(1, (N - np.arange(N)) / at(.8))
 pcm = (np.stack([mix, mix], 1) * 32767).astype('<i2')
 with wave.open(sys.argv[1], 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
