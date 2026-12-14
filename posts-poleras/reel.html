@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel · Poleras SpectrumPro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap">
+<style>
+  /* Reel 1080×1920 con la gráfica del estudio de posts: fondo negro, Montserrat Bold,
+     etiquetas rectangulares de color. Se dibuja con render(t) para grabarlo cuadro a cuadro.
+     Abrir en el navegador lo reproduce en bucle. */
+  :root { --amarillo:#f8dd40; --rosado:#e55dbe; --celeste:#30b4e7; --verde:#11b351; --rojo:#f6364b; --morado:#8d5dc5; --grafito:#21221c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:#000; }
+  #reel { position:relative; width:1080px; height:1920px; overflow:hidden; background:#000;
+          font-family:Montserrat, "Segoe UI", sans-serif; font-weight:700; color:#fff; }
+  .abs { position:absolute; }
+  .chip { position:absolute; white-space:nowrap; line-height:1; padding:0 36px; }
+  .tee { position:absolute; width:760px; height:800px; perspective:2400px; }
+  .tee .giro { position:absolute; inset:0; transform-style:preserve-3d; }
+  .tee svg { position:absolute; inset:0; width:100%; height:100%; backface-visibility:hidden; overflow:visible; }
+  .tee svg.atras { transform:rotateY(180deg); }
+  .rayo { position:absolute; left:0; right:0; height:14px; display:flex; }
+  .rayo span { flex:1; }
+</style>
+</head>
+<body>
+<div id="reel">
+  <!-- etiquetas: se posicionan y animan desde render(t) -->
+  <div class="chip" id="k1"></div>
+  <div class="chip" id="k2"></div>
+  <div class="chip" id="k3"></div>
+  <div class="tee" id="teeN"><div class="giro"></div></div>
+  <div class="tee" id="teeB"><div class="giro"></div></div>
+  <img class="abs" id="logoFin" src="../assets/logo.svg" alt="SpectrumPro">
+  <div class="rayo" id="rayo" style="bottom:0"><span style="background:var(--rojo)"></span><span style="background:var(--morado)"></span><span style="background:var(--verde)"></span><span style="background:var(--celeste)"></span><span style="background:var(--amarillo)"></span><span style="background:var(--rosado)"></span></div>
+</div>
+
+<script>
+'use strict';
+const DUR = 14;                     // segundos
+const W = 1080, H = 1920;
+
+/* ---------- poleras en SVG ---------- */
+const CUERPO = 'M262,52 Q380,118 498,52 L620,92 Q700,150 752,262 L650,328 L600,270 L606,770 Q380,796 154,770 L160,270 L110,328 L8,262 Q60,150 140,92 Z';
+function polera(color, logo, lado) {
+  const oscura = color === 'negra';
+  const tela = oscura ? '#1b1b1b' : '#f4f2ee';
+  const sombra = oscura ? 'rgba(0,0,0,.55)' : 'rgba(60,50,40,.16)';
+  const luz = oscura ? 'rgba(255,255,255,.07)' : 'rgba(255,255,255,.6)';
+  const borde = oscura ? '#3a3a3a' : '#d9d5cd';
+  const cuello = lado === 'frente' ? 'M262,52 Q380,118 498,52 Q380,150 262,52 Z' : 'M262,52 Q380,80 498,52 Q380,98 262,52 Z';
+  // logo: chico en el pecho adelante, grande en la espalda
+  const [lw, lx, ly] = lado === 'frente' ? [150, 380 - 75, 200] : [400, 380 - 200, 220];
+  const id = color + lado;
+  return `<svg class="${lado === 'frente' ? 'frente' : 'atras'}" viewBox="0 0 760 800">
+    <defs>
+      <linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="${sombra}"/><stop offset=".22" stop-color="rgba(0,0,0,0)"/>
+        <stop offset=".5" stop-color="${luz}"/><stop offset=".78" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="${sombra}"/>
+      </linearGradient>
+      <clipPath id="c${id}"><path d="${CUERPO}"/></clipPath>
+    </defs>
+    <path d="${CUERPO}" fill="${tela}" stroke="${borde}" stroke-width="3"/>
+    <g clip-path="url(#c${id})">
+      <rect width="760" height="800" fill="url(#g${id})"/>
+      <path d="M160,270 Q170,200 140,92 M600,270 Q590,200 620,92" stroke="${borde}" stroke-width="3" fill="none" opacity=".8"/>
+      <path d="M230,560 Q300,600 270,700 M520,600 Q480,650 500,740" stroke="${sombra}" stroke-width="10" fill="none" opacity=".35" stroke-linecap="round"/>
+    </g>
+    <path d="${cuello}" fill="${oscura ? '#111' : '#e4e0d8'}" stroke="${borde}" stroke-width="3"/>
+    <image href="${logo}" x="${lx}" y="${ly}" width="${lw}" height="${lw * 73 / 75}"/>
+  </svg>`;
+}
+
+/* ---------- utilidades de animación ---------- */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const tramo = (t, a, b) => clamp((t - a) / (b - a));            // 0→1 entre a y b
+const suave = x => x * x * (3 - 2 * x);
+const salida = x => 1 - Math.pow(1 - x, 3);
+const rebote = x => { const c = 1.70158, d = c + 1; return 1 + d * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const $ = id => document.getElementById(id);
+
+function chip(el, txt, { x, y, px, fondo, tinta = '#fff', vis = 1, dx = 0, ancla = 'left' }) {
+  el.textContent = txt;
+  el.style.fontSize = px + 'px';
+  el.style.padding = `${px * .36}px ${px * .5}px ${px * .32}px`;
+  el.style.background = fondo; el.style.color = tinta;
+  el.style.opacity = vis > 0 ? 1 : 0;
+  // entra deslizando desde un lado con una máscara (como etiquetas que se «pintan»)
+  el.style.clipPath = `inset(0 ${100 - vis * 100}% 0 0)`;
+  const w = el.offsetWidth;
+  const left = ancla === 'center' ? x - w / 2 : x;
+  el.style.left = left + dx + 'px'; el.style.top = y + 'px';
+}
+function tee(el, { x, y, s = 1, giro = 0, vis = 1, rot = 0 }) {
+  el.style.left = (x - 380) + 'px'; el.style.top = (y - 400) + 'px';
+  el.style.transform = `scale(${s}) rotate(${rot}deg)`;
+  el.style.opacity = vis;
+  el.querySelector('.giro').style.transform = `rotateY(${giro}deg)`;
+}
+
+/* ---------- guion ----------
+   0.0–2.6  Gancho: «Nuevas poleras» + las dos poleras entran
+   2.6–6.0  Negra: logo blanco (gira para mostrar la espalda)
+   6.0–9.4  Blanca: logo a color (gira)
+   9.4–11.6 Las dos: unisex, adelante y atrás; cada compra apoya los talleres
+   11.6–14  Cierre: «Pídela por WhatsApp» · link en la bio · logo                 */
+function render(t) {
+  const [k1, k2, k3] = [$('k1'), $('k2'), $('k3')];
+  const N = $('teeN'), B = $('teeB');
+  let e;
+
+  if (t < 2.6) {
+    e = salida(tramo(t, 0, .5));
+    chip(k1, 'Nuevas', { x: 90, y: 300, px: 64, fondo: 'var(--amarillo)', tinta: 'var(--grafito)', vis: e });
+    chip(k2, 'poleras SpectrumPro', { x: 150, y: 300 + 64 * 1.68, px: 70, fondo: 'var(--rosado)', vis: salida(tramo(t, .25, .75)) });
+    chip(k3, '¿Negra o blanca?', { x: W / 2, y: 1500, px: 66, fondo: 'var(--celeste)', vis: salida(tramo(t, 1.3, 1.8)), ancla: 'center' });
+    const a = rebote(tramo(t, .4, 1.1)), b = rebote(tramo(t, .6, 1.3));
+    const sal = suave(tramo(t, 2.2, 2.6));
+    tee(N, { x: 330 - sal * 600, y: 1000, s: .62 * a, rot: -6, vis: a > 0 ? 1 : 0 });
+    tee(B, { x: 750 + sal * 600, y: 1030, s: .62 * b, rot: 6, vis: b > 0 ? 1 : 0 });
+  } else if (t < 6.0) {
+    const u = t - 2.6;
+    chip(k1, 'Polera negra', { x: 90, y: 280, px: 64, fondo: 'var(--amarillo)', tinta: 'var(--grafito)', vis: salida(tramo(u, 0, .4)) });
+    chip(k2, 'Logo blanco', { x: 150, y: 280 + 64 * 1.68, px: 88, fondo: '#fff', tinta: '#000', vis: salida(tramo(u, .15, .55)) });
+    const lado = u < 1.9 ? 'Adelante' : 'En la espalda';
+    chip(k3, lado, { x: W / 2, y: 1560, px: 56, fondo: 'var(--grafito)', vis: 1, ancla: 'center' });
+    const ent = salida(tramo(u, 0, .6)), sal = suave(tramo(u, 3.0, 3.4));
+    tee(N, { x: W / 2 - (1 - ent) * 900 - sal * 900, y: 1010, s: 1.12, giro: 180 * suave(tramo(u, 1.6, 2.2)) });
+    tee(B, { x: -2000, y: 1000, vis: 0 });
+  } else if (t < 9.4) {
+    const u = t - 6.0;
+    chip(k1, 'Polera blanca', { x: 90, y: 280, px: 64, fondo: 'var(--amarillo)', tinta: 'var(--grafito)', vis: salida(tramo(u, 0, .4)) });
+    chip(k2, 'Logo a color', { x: 150, y: 280 + 64 * 1.68, px: 88, fondo: 'var(--morado)', vis: salida(tramo(u, .15, .55)) });
+    const lado = u < 1.9 ? 'Adelante' : 'En la espalda';
+    chip(k3, lado, { x: W / 2, y: 1560, px: 56, fondo: 'var(--grafito)', vis: 1, ancla: 'center' });
+    const ent = salida(tramo(u, 0, .6)), sal = suave(tramo(u, 3.0, 3.4));
+    tee(B, { x: W / 2 + (1 - ent) * 900 + sal * 900, y: 1010, s: 1.12, giro: 180 * suave(tramo(u, 1.6, 2.2)) });
+    tee(N, { x: -2000, y: 1000, vis: 0 });
+  } else if (t < 11.6) {
+    const u = t - 9.4;
+    chip(k1, 'Unisex', { x: 90, y: 280, px: 64, fondo: 'var(--verde)', vis: salida(tramo(u, 0, .4)) });
+    chip(k2, 'Logo adelante y atrás', { x: 150, y: 280 + 64 * 1.68, px: 72, fondo: 'var(--rosado)', vis: salida(tramo(u, .15, .55)) });
+    chip(k3, 'Cada compra apoya los talleres', { x: W / 2, y: 1520, px: 50, fondo: 'var(--celeste)', vis: salida(tramo(u, .6, 1.0)), ancla: 'center' });
+    const a = salida(tramo(u, 0, .6)), b = salida(tramo(u, .1, .7));
+    // la negra muestra el frente, la blanca la espalda: se ven los dos logos
+    tee(N, { x: 330 - (1 - a) * 700, y: 1000, s: .66, rot: -5 });
+    tee(B, { x: 750 + (1 - b) * 700, y: 1030, s: .66, rot: 5, giro: 180 });
+  } else {
+    const u = t - 11.6;
+    const sal = suave(tramo(u, 0, .4));
+    tee(N, { x: 330 - sal * 800, y: 1000, s: .66, rot: -5 });
+    tee(B, { x: 750 + sal * 800, y: 1030, s: .66, rot: 5, giro: 180 });
+    chip(k1, 'Pídela por', { x: 90, y: 560, px: 64, fondo: 'var(--amarillo)', tinta: 'var(--grafito)', vis: salida(tramo(u, .3, .7)) });
+    chip(k2, 'WhatsApp', { x: 150, y: 560 + 64 * 1.68, px: 120, fondo: 'var(--verde)', vis: salida(tramo(u, .45, .85)) });
+    chip(k3, 'Link en la bio', { x: 90, y: 1030, px: 64, fondo: 'var(--celeste)', vis: salida(tramo(u, .7, 1.1)) });
+  }
+  // logo grande del cierre
+  const lf = $('logoFin'), lv = rebote(tramo(t, 12.5, 13.1));
+  lf.style.width = '300px'; lf.style.left = (W / 2 - 150) + 'px'; lf.style.top = '1250px';
+  lf.style.transform = `scale(${lv})`; lf.style.opacity = t > 12.5 ? 1 : 0;
+}
+
+/* ---------- arranque ---------- */
+// Logo de SpectrumPro (copia de assets/logo.svg) incrustado para que funcione al abrir el archivo directo.
+const LOGO_SVG = "<svg width=\"75\" height=\"73\" viewBox=\"0 0 75 73\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<g clip-path=\"url(#clip0_252_3217)\">\n<path d=\"M11.1752 8.65575C12.282 8.75721 13.4831 8.86501 14.6529 8.97915C16.2376 9.13768 17.4577 10.7547 17.4577 12.7014V14.2614C17.4577 17.5144 15.3006 20.146 12.6467 20.146H4.43359C1.77344 20.1524 0 17.5144 0 14.2677V12.4985H6.48373C6.48373 12.4985 6.40198 13.1961 7.45849 13.1961H10.4268C11.0871 13.1961 11.2695 11.9976 10.6469 11.8644C10.6469 11.8644 8.6345 11.6615 6.2762 11.3888C5.10649 11.2556 3.84873 11.1035 2.71675 10.9513C1.16971 10.742 0 9.14402 0 7.23532V5.89098C0 4.33105 0.503102 2.82818 1.40869 1.72481C2.30798 0.615097 3.53429 0 4.81092 0H11.8481C14.6025 0.196577 17.4577 0.646803 17.4577 7.65384H10.9739C10.9739 7.65384 11.0557 6.95631 9.99916 6.95631H7.03715C6.37682 6.95631 6.18816 8.15479 6.81704 8.28796C6.81704 8.28796 8.76027 8.44015 11.1815 8.65575H11.1752Z\" fill=\"#635CC7\"/>\n<path d=\"M36.4061 7.06408C36.4061 16.6964 27.8219 15.9418 27.8219 15.9418H24.7656V26.3794H18.6592V0.0380249H29.7903C33.1611 0.0380249 36.4061 2.08624 36.4061 7.05774V7.06408ZM29.4822 9.44838C29.7211 9.08693 29.7903 8.54159 29.6583 8.066C29.5262 7.5904 29.2306 7.27969 28.891 7.27969H24.7593V9.81617H28.891C29.1111 9.81617 29.325 9.683 29.4759 9.44204L29.4822 9.44838Z\" fill=\"#635CC7\"/>\n<path d=\"M43.3924 9.03622V11.1796H50.7754V15.2379H46.411V17.3813H55.731V26.4175H37.6885V0H55.731V9.03622H43.3924Z\" fill=\"#31B4E7\"/>\n<path d=\"M68.5225 9.51816V8.2626C68.5225 7.72993 68.3464 7.22264 68.0445 6.84851C67.7364 6.47437 67.3213 6.26511 66.8874 6.26511H65.1076C64.6737 6.26511 64.2587 6.47437 63.9505 6.84851C63.6424 7.22264 63.4726 7.72993 63.4726 8.2626V12.5049C63.4726 13.6082 64.2021 14.5023 65.1076 14.5023H66.8874C67.793 14.5023 68.5225 13.6082 68.5225 12.5049V11.2493H74.9999V14.6989C74.9999 16.3096 74.4779 17.8505 73.5472 18.9919C72.6164 20.127 71.3524 20.7675 70.0381 20.7675H61.957C60.6426 20.7675 59.3786 20.127 58.4478 18.9919C57.5171 17.8568 56.9951 16.3096 56.9951 14.6989V6.06854C56.9951 4.45787 57.5171 2.91696 58.4478 1.77554C59.3786 0.640462 60.6426 0 61.957 0H70.0381C71.3524 0 72.6164 0.640462 73.5472 1.77554C74.4779 2.91061 74.9999 4.45787 74.9999 6.06854V9.51816H68.5225Z\" fill=\"#31B4E7\"/>\n<path d=\"M17.4451 21.3826L17.4577 27.6477L11.4141 29.011V44.7499H6.04981V29.7783L0 27.6033V22.5684L17.4451 21.3762V21.3826Z\" fill=\"#00BC70\"/>\n<path d=\"M36.6632 44.7562H29.0978V38.935C29.0978 37.7999 27.6703 37.9204 27.6703 37.9204H24.8843V44.7562H18.6836V27.6096H30.4751C33.5566 27.6096 36.5186 28.9349 36.5186 32.1689C36.5186 35.403 33.588 36.538 33.588 36.538C36.8707 37.5463 36.6695 44.7626 36.6695 44.7626L36.6632 44.7562ZM29.1921 34.6103C29.406 34.3757 29.4751 34.0206 29.3557 33.7162C29.2362 33.4118 28.9658 33.2089 28.6576 33.2089H24.8843V34.8576H28.6576C28.8588 34.8576 29.0538 34.7688 29.1921 34.6167V34.6103Z\" fill=\"#00BC70\"/>\n<path d=\"M55.7881 27.6033V39.7657C55.7881 42.4861 53.3291 44.6928 50.298 44.6928H43.2294C40.1982 44.6928 37.7393 42.4861 37.7393 39.7657V27.6033H44.2356V37.2102C44.2356 37.4004 44.3173 37.578 44.4683 37.7112C44.6192 37.8443 44.8204 37.9204 45.028 37.9141H48.4994C48.7069 37.9141 48.9081 37.838 49.0591 37.7112C49.21 37.5843 49.2917 37.4004 49.2917 37.2102V27.6033H55.7881Z\" fill=\"#FADD41\"/>\n<path d=\"M74.9438 21.9977V44.7436H70.4284V30.1652L67.8626 44.7436H63.9698L61.404 30.1652V44.7436H56.8887V21.9977H63.6617L65.9194 29.9496L68.177 21.9977H74.9501H74.9438Z\" fill=\"#FADD41\"/>\n<path d=\"M17.4448 53.5008C17.4448 62.6321 9.36368 61.9092 9.36368 61.9092H5.7665V72.3912H0.0185547V45.9738H11.2189C14.3947 45.9738 17.4448 48.7829 17.4448 53.4944V53.5008ZM10.2064 56.2085C10.4265 55.866 10.4957 55.3461 10.3762 54.8958C10.2567 54.4456 9.97369 54.1539 9.65926 54.1539H5.77279V56.5572H9.65926C9.86679 56.5572 10.0617 56.4304 10.2127 56.2021L10.2064 56.2085Z\" fill=\"#F8384B\"/>\n<path d=\"M36.4748 72.3912H29.3433V63.4882C29.3433 61.7317 27.7963 61.9219 27.7963 61.9219H24.7714V72.3912H18.709V45.9738H29.7521C33.0977 45.9738 36.3113 48.0283 36.3113 53.0188C36.3113 58.0094 33.1229 59.7722 33.1229 59.7722C36.6886 61.3322 36.4685 72.3849 36.4685 72.3849L36.4748 72.3912ZM29.4439 56.2592C29.6766 55.8977 29.7458 55.3461 29.62 54.8705C29.4942 54.3949 29.1924 54.0842 28.8591 54.0842H24.7651V56.627H28.8591C29.0792 56.627 29.2867 56.4938 29.4376 56.2529L29.4439 56.2592Z\" fill=\"#F8384B\"/>\n<path d=\"M55.7561 53.6973V64.674C55.7561 68.9353 53.5298 72.3912 50.7879 72.3912H42.7006C41.3799 72.3912 40.1159 71.5795 39.1851 70.1337C38.2544 68.6879 37.7324 66.7222 37.7324 64.674V53.6973C37.7324 51.6491 38.2544 49.6897 39.1851 48.2375C40.1159 46.7918 41.3799 45.9737 42.7006 45.9801H50.7879C53.5298 45.9801 55.7561 49.436 55.7561 53.6973ZM49.2723 57.6289C49.2723 56.8172 48.5365 56.1577 47.631 56.1577H45.8512C44.9457 56.1577 44.2162 56.8172 44.2162 57.6289V60.7424C44.2162 61.5541 44.9519 62.2136 45.8512 62.2136H47.631C48.5365 62.2136 49.266 61.5541 49.2723 60.7424V57.6289Z\" fill=\"#F8384B\"/>\n<path d=\"M57.0018 45.9738C57.0018 45.9738 56.9011 72.3912 57.0018 72.3912C57.1024 72.3912 65.8123 59.1825 65.8123 59.1825L57.0018 45.9738Z\" fill=\"#E65EBE\"/>\n<path d=\"M65.8309 46.5825C65.8309 46.5825 65.7302 73 65.8309 73C65.9315 73 74.8049 59.7913 74.8049 59.7913L65.8309 46.5825Z\" fill=\"#E65EBE\"/>\n</g>\n<defs>\n<clipPath id=\"clip0_252_3217\">\n<rect width=\"75\" height=\"73\" fill=\"white\"/>\n</clipPath>\n</defs>\n</svg>\n";
+let LOGO_BLANCO = '';
+async function preparar() {
+  const svg = LOGO_SVG;
+  LOGO_BLANCO = 'data:image/svg+xml;base64,' + btoa(svg.replace(/fill="#[0-9a-f]{6}"/gi, 'fill="#ffffff"'));
+  const color = 'data:image/svg+xml;base64,' + btoa(svg);
+  $('teeN').querySelector('.giro').innerHTML = polera('negra', LOGO_BLANCO, 'frente') + polera('negra', LOGO_BLANCO, 'atras');
+  $('teeB').querySelector('.giro').innerHTML = polera('blanca', color, 'frente') + polera('blanca', color, 'atras');
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = r)));
+}
+window.listo = preparar().then(() => {
+  render(0);
+  if (!new URLSearchParams(location.search).has('grabar')) {
+    const t0 = performance.now();
+    const loop = () => { render(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); };
+    loop();
+  }
+});
+window.render = render; window.DUR = DUR;
+</script>
+</body>
+</html>
