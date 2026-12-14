@@ -1,2 +1,5 @@
 # Archivos locales de «wrangler dev» (Cloudflare)
 .wrangler/
+
+# Dependencias de las herramientas (npm ci --prefix herramientas)
+node_modules/

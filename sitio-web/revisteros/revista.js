@@ -69,6 +69,33 @@ const rutaMigas = items => `<nav class="rv-migas" aria-label="Estás en">${items
 const folio = (T, centro, pag) => `<p class="rv-folio" aria-hidden="true"><span>Revisteros · Tomo ${T.tomo}</span><span>${esc(centro)}</span><span>${typeof pag === 'number' ? 'Pág. ' + dos(pag) : esc(pag)}</span></p>`;
 const img = (i, extra = '', lazy = true) => i && i.src ? `<img${extra} src="${esc(i.src)}" alt="${esc(i.alt || '')}"${i.w ? ` width="${i.w}" height="${i.h}"` : ''}${lazy ? ' loading="lazy"' : ''}>` : '';
 
+// Botones para compartir una página. Funcionan sin JavaScript (enlaces normales); «Compartir…» (el menú del
+// teléfono, que incluye Instagram) y «Copiar enlace» los activa /revisteros/revisteros.js donde el navegador los permite.
+const ICONOS = {
+  nativo: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>',
+  fb: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9a23 23 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.3h2.8V22h3.4Z"/></svg>',
+  x: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.9 1.2h3.7l-8 9.1L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9Zm-1.3 19.5h2L6.5 3.2H4.3l13.3 17.5Z"/></svg>',
+  correo: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  copiar: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>'
+};
+function compartir(ruta, titulo, texto, pregunta) {
+  const url = DOMINIO + ruta, u = encodeURIComponent(url), msj = encodeURIComponent(`${texto} ${url}`);
+  const enlace = (clase, href, icono, nombre, etiqueta) => `<a class="rv-c ${clase}" href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(etiqueta)}">${ICONOS[icono]}<span>${nombre}</span></a>`;
+  return `<div class="rv-compartir" data-url="${esc(url)}" data-titulo="${esc(titulo)}" data-texto="${esc(texto)}">
+      <p class="eyebrow">${esc(pregunta)}</p>
+      <div class="rv-compartir-botones">
+        <button type="button" class="rv-c nativo" data-compartir hidden>${ICONOS.nativo}<span>Compartir…</span></button>
+        ${enlace('wa', `https://wa.me/?text=${msj}`, 'wa', 'WhatsApp', 'Compartir por WhatsApp')}
+        ${enlace('fb', `https://www.facebook.com/sharer/sharer.php?u=${u}`, 'fb', 'Facebook', 'Compartir en Facebook')}
+        ${enlace('x', `https://x.com/intent/post?text=${encodeURIComponent(texto)}&url=${u}`, 'x', 'X', 'Compartir en X')}
+        <a class="rv-c correo" href="${esc(`mailto:?subject=${encodeURIComponent(titulo)}&body=${msj}`)}" aria-label="Enviar por correo">${ICONOS.correo}<span>Correo</span></a>
+        <button type="button" class="rv-c copiar" data-copiar hidden>${ICONOS.copiar}<span>Copiar enlace</span></button>
+      </div>
+      <p class="rv-compartir-aviso" role="status" aria-live="polite"></p>
+    </div>`;
+}
+
 /* ---------- Piezas ---------- */
 function tapa(T, { chica = false, enlace = true } = {}) {
   // La portada del tomo, armada con HTML para que el texto se lea y se adapte a cualquier tamaño.
@@ -182,6 +209,7 @@ function paginaArticulo(T, slug) {
       ${cuerpo(a)}
     </div>
     <p class="rv-fin-marca" aria-hidden="true"><span></span></p>
+    ${compartir(a.ruta, a.titulo, `«${a.titulo}», de ${p.nombre}, en ${T.nombre}, la revista audiovisual de SpectrumPro:`, '¿Te gustó? Compártelo')}
   </div>
 </article>
 
@@ -348,6 +376,7 @@ ${fa ? `<section class="banda" id="${esc(fondo.id)}">
     <div class="rv-juegos">
       ${T.juegos.map((j, i) => `<a style="--k:${SUAVES[(i + 3) % SUAVES.length]};--kc:${COLORES[(i + 3) % COLORES.length]}" href="${esc(j.url)}" target="_blank" rel="noopener"><span class="rv-num" aria-hidden="true">${i + 1}</span><h3>${esc(j.titulo)}</h3><p>${esc(j.texto)}</p><span class="enlace-flecha">Jugar <span aria-hidden="true">↗</span></span></a>`).join('\n      ')}
     </div>` : ''}
+    ${compartir(T.ruta, T.nombre, `${T.nombre}: cine, series, animación y videojuegos escritos por jóvenes de SpectrumPro.`, `Comparte el Tomo ${T.tomo}`)}
     <nav class="rv-pasos rv-otros-tomos" aria-label="Otros tomos">
       ${nuevo ? `<a class="ant" href="${nuevo.ruta}"><span>← Tomo más nuevo</span><b>${esc(nuevo.nombre)} · ${esc(nuevo.anio)}</b></a>` : `<a class="ant" href="/revisteros"><span>← Revistero</span><b>Todos los tomos de Revisteros</b></a>`}
       ${viejo ? `<a class="sig" href="${viejo.ruta}"><span>Tomo anterior →</span><b>${esc(viejo.nombre)} · ${esc(viejo.anio)}</b></a>` : `<a class="sig" href="#sumario"><span>Volver arriba ↑</span><b>Sumario del Tomo ${T.tomo}</b></a>`}

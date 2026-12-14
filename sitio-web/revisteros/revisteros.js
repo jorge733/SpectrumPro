@@ -78,6 +78,33 @@
     v.play().catch(() => {});
   });
 
+  /* ---------- Compartir: «Compartir…» (menú del teléfono) y «Copiar enlace» ----------
+     Los botones vienen ocultos en el HTML y se muestran solo si el navegador puede hacerlo.
+     Se vuelve a llamar cada vez que la página se pinta de nuevo con lo de la plataforma. */
+  const puedeCompartir = typeof navigator.share === 'function';
+  const puedeCopiar = !!(navigator.clipboard && window.isSecureContext);
+  function activarCompartir() {
+    document.querySelectorAll('.rv-compartir [data-compartir]').forEach(b => { b.hidden = !puedeCompartir; });
+    document.querySelectorAll('.rv-compartir [data-copiar]').forEach(b => { b.hidden = !puedeCopiar; });
+  }
+  activarCompartir();
+  const avisar = (caja, txt) => {
+    const a = caja.querySelector('.rv-compartir-aviso'); if (!a) return;
+    a.textContent = txt; clearTimeout(a._t); a._t = setTimeout(() => { a.textContent = ''; }, 3500);
+  };
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.rv-compartir [data-compartir], .rv-compartir [data-copiar]');
+    if (!b) return;
+    const caja = b.closest('.rv-compartir'), { url, titulo, texto } = caja.dataset;
+    if (b.hasAttribute('data-compartir')) {
+      try { await navigator.share({ title: titulo, text: texto, url }); }
+      catch (err) { if (err && err.name !== 'AbortError') avisar(caja, 'No se pudo abrir el menú para compartir. Prueba con los otros botones.'); }
+      return;
+    }
+    try { await navigator.clipboard.writeText(url); avisar(caja, '¡Enlace copiado! Pégalo donde quieras compartirlo.'); }
+    catch { avisar(caja, 'No se pudo copiar. El enlace es: ' + url); }
+  });
+
   /* ---------- Contenido de la plataforma ---------- */
   const R = window.Revista;
   const ruta = R && R.leerRuta(location.pathname);
@@ -117,6 +144,7 @@
     cuerpo.classList.remove('rv-pag-revistero', 'rv-pag-tomo', 'rv-pag-articulo');
     cuerpo.classList.add(...p.clase.split(' '));
     if (p.estilo) cuerpo.setAttribute('style', p.estilo); else cuerpo.removeAttribute('style');
+    activarCompartir();
     if (location.hash) { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView(); }
   }
   async function pintar() {
