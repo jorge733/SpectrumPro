@@ -677,6 +677,65 @@ a.contacto-item:hover { translate: 0 -5px; rotate: -.5deg; box-shadow: 0 20px 40
 .elegir-mentoria select, .form-psi select { font: 600 16px/1.3 var(--texto); padding: 13px 14px; border-radius: 12px; border: 2px solid var(--linea); background: var(--papel); color: var(--tinta); width: 100%; }
 .elegir-mentoria select:focus, .form-psi select:focus { outline: none; border-color: var(--c5); box-shadow: 0 0 0 3px rgb(99 92 199 / .25); }
 
+/* Inscripción (inscripcion.html y sitio/inscripcion.js) */
+.form-insc { max-width: 760px; margin-inline: auto; }
+.form-insc textarea { font: 500 17px/1.4 var(--texto); padding: 13px 14px; border-radius: 12px; border: 2px solid var(--linea); background: var(--papel); color: var(--tinta); width: 100%; resize: vertical; }
+.form-insc textarea:focus, .form-insc input[type="search"]:focus { outline: none; border-color: var(--c5); box-shadow: 0 0 0 3px rgb(99 92 199 / .25); }
+.form-insc input[type="search"] { font: 500 17px/1.3 var(--texto); padding: 13px 14px; border-radius: 12px; border: 2px solid var(--linea); background: var(--papel); color: var(--tinta); width: 100%; }
+.campo-insc { display: grid; gap: 12px; }
+.campo-insc[hidden], .form-insc [hidden] { display: none; }
+.nota-insc { margin: 0; font-size: 15px; color: var(--suave); }
+.error-insc { margin: 0; font-weight: 600; font-size: 15px; color: #c0172b; }
+.error-insc:empty { display: none; }
+.aviso-insc { margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--papel-2); font-size: 15px; line-height: 1.5; }
+.aviso-insc.alerta { background: #fff3cd; color: #5c4400; }
+.aviso-insc.info { background: var(--p4); color: var(--sobre); }
+.enlace-insc { justify-self: start; background: none; border: 0; padding: 4px 0; font: 700 15px/1.2 var(--texto); color: var(--c5); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.enlace-insc:hover { color: var(--tinta); }
+.form-insc .btn.btn-insc, .dialogo-insc .btn-insc { width: auto; justify-self: start; padding: 12px 20px; font-size: 15px; }
+.lista-insc { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.actividad-item { display: flex; align-items: flex-start; gap: 12px; border: 2px solid var(--linea); border-radius: 16px; background: var(--papel); padding: 4px 14px 4px 4px; transition: border-color .2s, background .2s; }
+.actividad-item.seleccionada { border-color: var(--c3); background: var(--p3); color: var(--sobre); }
+.actividad-item.sin-cupo.seleccionada { border-color: #f0a500; background: #fff3d6; }
+.elegir-actividad { flex: 1; display: flex; align-items: flex-start; gap: 12px; text-align: left; background: none; border: 0; padding: 10px; color: inherit; font: inherit; cursor: pointer; border-radius: 12px; }
+.elegir-actividad .marca { flex: none; width: 22px; height: 22px; margin-top: 2px; border-radius: 7px; border: 2px solid currentColor; display: grid; place-items: center; opacity: .6; }
+.seleccionada .elegir-actividad .marca { background: var(--sobre); border-color: var(--sobre); opacity: 1; }
+.seleccionada .elegir-actividad .marca::after { content: "✓"; color: #fff; font-size: 14px; font-weight: 700; line-height: 1; }
+.elegir-actividad .txt { display: grid; gap: 2px; }
+.elegir-actividad strong { font-size: 16px; line-height: 1.3; }
+.elegir-actividad small { font-size: 14px; color: var(--suave); }
+.seleccionada .elegir-actividad small { color: rgb(23 21 31 / .72); }
+.actividad-item .ver-programa { flex: none; margin-top: 12px; font-size: 14px; white-space: nowrap; }
+.seleccionada .ver-programa { color: var(--sobre); }
+.etiqueta-sincupo { justify-self: start; margin-top: 4px; background: #fff3cd; color: #7a5a00; border: 1px solid #ffe08a; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+.horario-insc { overflow-x: auto; }
+.tabla-horario { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 13px; }
+.tabla-horario th, .tabla-horario td { border: 1px solid var(--linea); padding: 4px; vertical-align: top; text-align: center; }
+.tabla-horario thead th, .tabla-horario .celda-hora { background: var(--papel-2); font-weight: 700; font-size: 12px; white-space: nowrap; }
+.pildora-actividad { display: block; width: 100%; margin: 2px 0; padding: 5px 6px; border-radius: 8px; border: 1.5px solid var(--c5); background: var(--p5); color: var(--sobre); font: 600 12px/1.2 var(--texto); cursor: pointer; }
+.pildora-actividad.seleccionada { background: var(--c3); border-color: var(--c3); color: #fff; }
+.pildora-actividad.sin-cupo { background: #fff8e6; border-color: #f0c040; }
+.pildora-actividad.sin-cupo.seleccionada { background: #ffd77a; border-color: #f0a500; color: var(--sobre); }
+.pildora-actividad .continua { opacity: .65; }
+.pildora-actividad .marca-sincupo { display: block; font-size: 10px; font-weight: 700; color: #7a5a00; }
+.exito-insc { text-align: center; display: grid; gap: 12px; }
+.exito-insc h2 { font-size: clamp(28px, 4vw, 40px); }
+.exito-insc p { margin: 0; }
+.dialogo-insc { width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 0; border-radius: var(--radio); background: var(--blanco); color: var(--tinta); box-shadow: 0 24px 80px rgb(0 0 0 / .35); }
+.dialogo-insc[open] { display: flex; flex-direction: column; }
+.dialogo-insc::backdrop { background: rgb(18 16 25 / .55); }
+.dialogo-cab { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px 12px; }
+.dialogo-cab h2 { font-size: 24px; margin: 0; }
+.cerrar-insc { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--linea); background: none; color: var(--tinta); font: 700 22px/1 var(--texto); cursor: pointer; }
+.cerrar-insc:hover { border-color: var(--c5); color: var(--c5); }
+.dialogo-cuerpo { padding: 0 26px; overflow-y: auto; font-size: 16px; }
+.dialogo-cuerpo ul { padding-left: 1.2em; }
+.dialogo-pie { padding: 14px 26px 22px; display: flex; justify-content: flex-end; }
+@media (max-width: 560px) {
+  .actividad-item { flex-wrap: wrap; padding-right: 4px; }
+  .actividad-item .ver-programa { margin: -6px 0 8px 44px; }
+}
+
 /* ---------- Modo calma (botón en la cabecera; lo pone sitio.js) ---------- */
 .boton-calma { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 999px; border: 2px solid var(--linea); background: transparent; color: var(--tinta); font: 700 15px/1 var(--texto); cursor: pointer; transition: background .2s, border-color .2s; }
 .boton-calma svg { width: 18px; height: 18px; flex: none; }
