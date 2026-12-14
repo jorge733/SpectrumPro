@@ -27,7 +27,7 @@ const PAGINAS = [
 ];
 // Claves que se editan en la pestaña «Contacto y enlaces» y no en las páginas.
 const GLOBALES = new Set(['direccion', 'whatsapp', 'correo', 'instagram', 'youtube', 'linkedin', 'patreon', 'enlace_inscripcion']);
-const INSCRIPCION = 'https://inscripcion-spectrum.netlify.app/';
+const INSCRIPCION = '/inscripcion';
 // Nombres para las claves que ya existían.
 const NOMBRES = {
   inicio_bajada: 'Bajada bajo el título', inicio_comunidad: 'Texto de la comunidad', inicio_video: 'Video del reel (enlace de YouTube)',

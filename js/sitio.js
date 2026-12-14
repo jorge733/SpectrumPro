@@ -21,7 +21,7 @@ const esCorreo = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const fechaEdicion = s => { if (!s) return ''; const d = new Date(s); return `${d.getDate()} ${MESES[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; };
 
 /* ---------- campos fijos (fuera del catálogo de páginas) ---------- */
-const INSCRIPCION = 'https://inscripcion-spectrum.netlify.app/';
+const INSCRIPCION = '/inscripcion';
 const CONTACTO = [
   { clave: 'direccion', etiqueta: 'Dirección', tipo: 'linea', ayuda: 'Aparece en Contacto, en el pie de todas las páginas y en el mapa.' },
   { clave: 'whatsapp', etiqueta: 'WhatsApp', tipo: 'whatsapp', ayuda: 'Solo números, con el código de país (56). Lo usan todos los botones de WhatsApp.' },
