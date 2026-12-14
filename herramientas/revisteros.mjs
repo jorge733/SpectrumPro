@@ -22,6 +22,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { escribirRedirects } from './redirecciones.mjs';
+import * as Compartir from './imagenes-compartir.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITIO = join(RAIZ, 'sitio-web');
@@ -53,6 +54,9 @@ if (process.argv.includes('--supabase')) {
 const DATOS_TOMOS = readdirSync(DATOS).filter(f => /^tomo-\d+\.json$/.test(f)).map(f => JSON.parse(readFileSync(join(DATOS, f), 'utf8')));
 const TOMOS = Revista.ordenar(DATOS_TOMOS.map(Revista.armar));
 
+// Imágenes para compartir (JPG 1200 × 630): la tarjeta que se ve al pegar el enlace en WhatsApp, Facebook, X…
+const IMAGENES = await Compartir.generar(Compartir.tarjetas(TOMOS));
+
 const base = readFileSync(join(SITIO, 'psicologia.html'), 'utf8');
 const cabecera = base.slice(base.indexOf('<a class="saltar"'), base.indexOf('</header>') + 9);
 const pie = base.slice(base.indexOf('<footer class="pie-sitio">'), base.indexOf('</footer>') + 9);
@@ -60,6 +64,9 @@ const estaticos = TOMOS.map(t => t.tomo).join(',');
 
 function documento(p, { indexar = true, plantilla = false } = {}) {
   const url = DOMINIO + p.ruta;
+  const tarjeta = plantilla ? null : IMAGENES.get(p.ruta);
+  const imagen = tarjeta ? DOMINIO + tarjeta.src : p.imagen;
+  const datosImagen = tarjeta ? `\n<meta property="og:image:type" content="image/jpeg">\n<meta property="og:image:width" content="${tarjeta.w}">\n<meta property="og:image:height" content="${tarjeta.h}">\n<meta property="og:image:alt" content="${esc(tarjeta.alt)}">` : '';
   return `<!doctype html>
 <html lang="es-CL">
 <head>
@@ -75,8 +82,9 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<meta name="theme-co
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(p.titulo)}">
 <meta property="og:description" content="${esc(p.descripcion)}">
-<meta property="og:image" content="${esc(p.imagen)}">
+<meta property="og:image" content="${esc(imagen)}">${datosImagen}
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${esc(imagen)}">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icono-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">

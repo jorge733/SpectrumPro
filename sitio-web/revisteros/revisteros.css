@@ -233,6 +233,24 @@ a.rv-tapa:hover, a.rv-tapa:focus-visible { rotate: -1.5deg; translate: 0 -6px; b
 .rv-pasos b { font: 400 20px/1.15 var(--display); letter-spacing: -.015em; }
 .rv-cab-sigue { margin-bottom: 32px; }
 
+/* Compartir (al final de cada artículo y del tomo) */
+.rv-compartir { max-width: 760px; margin: clamp(40px, 5vw, 56px) auto 0; padding: 26px 28px 22px; border-radius: var(--radio); background: var(--blanco); border: 2px solid var(--tinta); box-shadow: 6px 6px 0 var(--kk, var(--c5)); }
+.rv-compartir .eyebrow { margin: 0 0 16px; }
+.rv-compartir-botones { display: flex; flex-wrap: wrap; gap: 10px; }
+.rv-c { display: inline-flex; align-items: center; gap: 9px; padding: 12px 18px; border-radius: 999px; border: 2px solid transparent; font: 700 15px/1 var(--texto); text-decoration: none; cursor: pointer; color: #fff; transition: translate .25s var(--ease), box-shadow .25s var(--ease); }
+.rv-c:hover { translate: 0 -2px; box-shadow: 0 6px 0 -2px rgb(var(--sombra) / .2); }
+.rv-c:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+.rv-c svg { width: 18px; height: 18px; flex: none; }
+.rv-c[hidden] { display: none; }
+.rv-c.nativo { background: var(--c5); }
+.rv-c.wa { background: var(--wa); }
+.rv-c.fb { background: #1461d6; }
+.rv-c.x { background: var(--tinta); color: var(--papel); }
+.rv-c.correo, .rv-c.copiar { background: transparent; color: var(--tinta); border-color: currentColor; }
+.rv-compartir-aviso { margin: 12px 0 0; min-height: 1.4em; font-weight: 600; font-size: 15px; color: var(--suave); }
+.rv-compartir-aviso:empty { margin: 0; min-height: 0; }
+.rv-pag-tomo .rv-compartir { margin-inline: 0; margin-bottom: clamp(40px, 5vw, 56px); }
+
 /* Visor de imágenes */
 .rv-visor { padding: 0; border: 0; background: transparent; max-width: none; max-height: none; width: 100vw; height: 100dvh; display: none; place-items: center; }
 .rv-visor[open] { display: grid; }
@@ -261,6 +279,8 @@ a.rv-tapa:hover, a.rv-tapa:focus-visible { rotate: -1.5deg; translate: 0 -6px; b
 }
 @media (max-width: 640px) {
   .rv-pasos { grid-template-columns: 1fr; }
+  .rv-compartir { padding: 22px 20px 18px; }
+  .rv-c { padding: 11px 15px; }
   .rv-pasos .sig { text-align: left; }
   .rv-texto { font-size: 18px; }
   .rv-galeria.dos { grid-template-columns: 1fr; }

@@ -1,0 +1,9 @@
+{
+  "name": "spectrumpro-herramientas",
+  "private": true,
+  "description": "Herramientas del sitio. Solo revisteros.mjs usa una dependencia (sharp) para las imágenes al compartir.",
+  "type": "module",
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}
