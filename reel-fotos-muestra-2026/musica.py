@@ -1,9 +1,9 @@
-# Pista original pop electrónica para el reel de fotos de la Muestra (39,6 s, 100 BPM: un cambio de foto cada 2 tiempos):
+# Pista original pop electrónica para el reel de fotos de la Muestra (76,8 s, 100 BPM: un cambio de foto por compás):
 # bombo a negras, acordes «supersaw» con bombeo, sub-bajo, palmas, hi-hats y pluck. Subida antes de la foto grupal final
-# (36 s) y golpe al entrar. Hecha desde cero con numpy (adaptada de la pista del reel de Títeres): sin derechos de terceros.
+# (72 s) y golpe al entrar. Hecha desde cero con numpy (adaptada de la pista del reel de Títeres): sin derechos de terceros.
 # Uso: python3 musica.py salida.wav
 import sys, wave, numpy as np
-SR = 44100; DUR = 39.6; B = .6; N = int(SR * DUR); rng = np.random.default_rng(7)
+SR = 44100; DUR = 76.8; B = .6; N = int(SR * DUR); rng = np.random.default_rng(7)
 L = np.zeros(N); R = np.zeros(N)
 def at(t): return int(t * SR)
 def add(s, t, g=1., pan=0.):
@@ -65,16 +65,17 @@ def bombeo(t0, t1, prof=.75):           # sidechain: baja el volumen tras cada b
         g = 1 - prof * np.exp(-x / .09); yield i, j, g
 
 # Pad y bombeo se mezclan aparte
-pad(0, 33.6, .5, .05); pad(33.6, 36, .5, .12); pad(36, DUR, .55, .1)
-for i, j, g in bombeo(2.4, DUR): L[i:j] *= g; R[i:j] *= g
+pad(0, 69.6, .5, .05); pad(69.6, 72, .5, .12); pad(72, DUR, .55, .1)
+for i, j, g in bombeo(4.8, DUR): L[i:j] *= g; R[i:j] *= g
 pL, pR = L.copy(), R.copy(); L[:] = 0; R[:] = 0
-# 0–2,4 s intro · 2,4–33,6 s groove (pluck desde 9,6 s) · 33,6–36 s subida · 36 s golpe y final
-ritmo(0, 2.4, kick=False, clap=False, jingle=False)
-ritmo(2.4, 33.6, jingle=False); sub(2.4, 33.6); pluck(9.6, 33.6, .14)
-for k in range(16): add(palma(), 33.6 + k * B / 4, .12 + .02 * k)
-n = at(2.4); add(lowpass(rng.standard_normal(n), .05 + .4 * np.arange(n) / n) * np.linspace(0, .5, n), 33.6, 1)
-add(bombo(), 36, 1.2); add(lowpass(rng.standard_normal(at(1.5)), .2) * env(at(1.5), .002, .4), 36, .5)
-ritmo(36, 38.4, jingle=False); sub(36, 38.4); pluck(36, 38.4, .18)
+# 0–4,8 s intro · 4,8–69,6 s groove (pluck desde 14,4 s, pausa de bombo 38,4–43,2 s) · 69,6–72 s subida · 72 s golpe y final
+ritmo(0, 4.8, kick=False, clap=False, jingle=False)
+ritmo(4.8, 38.4, jingle=False); ritmo(38.4, 43.2, kick=False, jingle=False); ritmo(43.2, 69.6, jingle=False)
+sub(4.8, 38.4); sub(43.2, 69.6); pluck(14.4, 38.4, .12); pluck(43.2, 69.6, .14)
+for k in range(16): add(palma(), 69.6 + k * B / 4, .12 + .02 * k)
+n = at(2.4); add(lowpass(rng.standard_normal(n), .05 + .4 * np.arange(n) / n) * np.linspace(0, .5, n), 69.6, 1)
+add(bombo(), 72, 1.2); add(lowpass(rng.standard_normal(at(1.5)), .2) * env(at(1.5), .002, .4), 72, .5)
+ritmo(72, 75.6, jingle=False); sub(72, 75.6); pluck(72, 75.6, .18)
 L += pL; R += pR
 fin = np.minimum(1, (N - np.arange(N)) / (SR * 1.5)); L *= fin; R *= fin
 m = max(np.abs(L).max(), np.abs(R).max()); L = np.tanh(L / m * 1.5) * .85; R = np.tanh(R / m * 1.5) * .85

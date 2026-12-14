@@ -1,5 +1,5 @@
 // Reel de fotos de la Muestra SpectrumPro 2026 en el Centro Cultural La Moneda: cada foto a pantalla completa, con
-// paneo suave y un golpe de zoom en cada cambio, con la placa de colores (barra roja «Muestra SpectrumPro 2026» + cuadro fucsia, barra
+// paneo lento y fundido entre fotos, con la placa de colores (barra roja «Muestra SpectrumPro 2026» + cuadro fucsia, barra
 // amarilla «CCLM») y abajo el logo de SpectrumPro en negro y, si existe el archivo logo-cclm.png/.svg, el del CCLM.
 // Uso: node reel.js <carpeta-cuadros>   (fotos en fotos/01.jpg…, en orden)
 const fs = require('fs'), path = require('path'); const { chromium } = require('playwright');
@@ -9,9 +9,9 @@ const logo = b64(path.resolve(__dirname, '../sitio-web/assets/logo.svg'), 'image
 const cclmF = ['logo-cclm.svg', 'logo-cclm.png'].map(f => path.join(__dirname, f)).find(fs.existsSync);
 const cclm = cclmF ? b64(cclmF, cclmF.endsWith('svg') ? 'image/svg+xml' : 'image/png') : null;
 const N = fs.readdirSync(path.join(__dirname, 'fotos')).filter(f => f.endsWith('.jpg')).length;
-const DT = 1.2, FIN = 3.6, FPS = 30, DUR = Math.round(((N - 1) * DT + FIN) * 10) / 10;   // un cambio cada 2 tiempos (100 BPM)
+const DT = 2.4, FIN = 4.8, FUN = .6, FPS = 30, DUR = Math.round(((N - 1) * DT + FIN) * 10) / 10;   // un cambio por compás (4 tiempos a 100 BPM), con fundido
 // Paneo horizontal de cada foto (fracción del sobrante): [desde, hasta]; la última recorre casi toda la foto grupal.
-const PAN = i => i === N - 1 ? [.1, .9] : (i % 2 ? [.68, .32] : [.32, .68]);
+const PAN = i => i === N - 1 ? [.1, .9] : (i % 2 ? [.64, .36] : [.36, .64]);
 const fotos = Array.from({ length: N }, (_, i) => {
   const f = path.join(__dirname, 'fotos', String(i + 1).padStart(2, '0') + '.jpg');
   const [p0, p1] = PAN(i);
@@ -35,9 +35,10 @@ const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3);
 function render(t) {
   document.querySelectorAll('.foto').forEach(e => {
     const a = +e.dataset.a, d = +e.dataset.d;
-    if (t < a || t >= a + d) { e.style.display = 'none'; return; }
-    e.style.display = 'block';
-    const u = (t - a) / d, z = 1 + .1 * Math.pow(1 - Math.min(1, (t - a) / .25), 2) + .04 * u;   // golpe de zoom al entrar
+    const f = a > 0 ? ${FUN} : 0, a0 = a - f;                       // entra con fundido sobre la anterior
+    if (t < a0 || t >= a + d) { e.style.display = 'none'; return; }
+    e.style.display = 'block'; e.style.opacity = f ? Math.min(1, (t - a0) / f) : 1;
+    const u = (t - a0) / (d + f), z = 1.02 + .05 * u;                          // acercamiento lento
     const w = e.naturalWidth * 1920 / e.naturalHeight * z, h = 1920 * z;
     const p = +e.dataset.p0 + (+e.dataset.p1 - +e.dataset.p0) * (u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2);
     e.style.transform = 'translate(' + (-(w - 1080) * p) + 'px,' + (-(h - 1920) / 2) + 'px) scale(' + z + ')';
