@@ -2,7 +2,7 @@
 
 ¿Te gustaría estar en las grandes ligas y vivir todo lo de un cortometraje? 🎬🚀
 
-En nuestros Talleres de Cortometraje de Verano, jóvenes neurodivergentes viven el proceso real de una película: guion, cámara, actuación, sonido y rodaje, para terminar estrenando su propio corto en familia.
+En nuestros Talleres de Cortometraje de Verano, jóvenes neurodivergentes viven el proceso real de una película: guión, cámara, actuación, sonido y rodaje, para terminar estrenando su propio corto en familia.
 
 🎥 Corto 1: 4 al 8 de enero
 🎥 Corto 2: 11 al 15 de enero

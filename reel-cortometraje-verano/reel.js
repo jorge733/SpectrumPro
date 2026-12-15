@@ -8,7 +8,7 @@ const [VID, OUT] = process.argv.slice(2); fs.mkdirSync(OUT, { recursive: true })
 const logo = 'data:image/svg+xml;base64,' + fs.readFileSync(path.resolve(__dirname, '../sitio-web/assets/logo.svg')).toString('base64');
 const AZ = '#30b4e7', RO = '#e55dbe', RJ = '#f6364b', AM = '#f8dd40', VE = '#11b351', MO = '#8d5dc5', GR = '#21221c';
 const FPS = 30, DUR = 22, NV = fs.readdirSync(VID).length, ATERRIZA = 6.2, B2 = 12.6;
-const ROLES = [['Guion', AZ], ['Cámara', RJ], ['Actuación', VE], ['Sonido', MO], ['Rodaje', RO], ['¡Estreno!', AM]];
+const ROLES = [['Guión', AZ], ['Cámara', RJ], ['Actuación', VE], ['Sonido', MO], ['Rodaje', RO], ['¡Estreno!', AM]];
 const html = `<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Montserrat:wght@700;800;900&display=block" rel="stylesheet"><style>
 *{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#fff;color:${GR};font-family:Montserrat,sans-serif;font-weight:800}
