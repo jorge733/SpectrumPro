@@ -24,3 +24,16 @@ Viernes y sábados · 18:00 a 20:00 hrs. · 8, 9, 15 y 16 de enero. Inscríbete 
 ## Juegos de Mesa
 Estrategia, risas y amistad alrededor de la mesa. ♟️
 Martes y jueves · 10:00 a 12:00 hrs. · 19, 21, 26 y 28 de enero. Inscríbete en el link de la bio.
+
+## Carrusel (1080x1920, 6 láminas, sin música)
+¡Llegan los talleres de enero! 🎬 Desliza y elige el tuyo 👉
+
+🔴 Animación Stop Motion: lunes y martes, 10:00 a 12:00 · 4, 5, 11 y 12 de enero
+🔵 Animación Digital: jueves 17:00 a 19:00 y sábados 16:00 a 18:00 · 7, 9, 14 y 16 de enero
+🟣 Juegos de Rol: viernes y sábados, 18:00 a 20:00 · 8, 9, 15 y 16 de enero
+🟢 Juegos de Mesa: martes y jueves, 10:00 a 12:00 · 19, 21, 26 y 28 de enero
+
+Talleres para jóvenes neurodivergentes, en un espacio pensado para crear, jugar y aprender a su ritmo.
+Cupos limitados: inscríbete en el link de la bio.
+
+#SpectrumPro #TalleresDeVerano #Neurodiversidad #JóvenesNeurodivergentes #StopMotion #AnimaciónDigital #JuegosDeRol #JuegosDeMesa
