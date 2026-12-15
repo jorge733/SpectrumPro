@@ -8,3 +8,9 @@
 - `portada-reel.png`, `caption.md`.
 - Armar: `node reel.js c`, `python3 musica.py m.wav`, y
   `ffmpeg -framerate 30 -i c/%04d.png -i m.wav -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -shortest -movflags +faststart reel-preparacion-fisica.mp4`.
+
+## Versión con fotos del taller
+- `reel-preparacion-fisica-fotos.mp4`: 29 s, 7 fotos reales (`fotos/01–07.jpg`, ampliadas a 1080 de ancho) a pantalla
+  completa, 3 s cada una con paneo vertical y fundido, una etiqueta por foto, mismas barras tipo Paco y logo negro; cierre
+  en blanco a los 21 s. Música original `musica-fotos.py` (80 BPM, un compás por foto).
+- Armar: `node reel-fotos.js c`, `python3 musica-fotos.py m.wav`, y ffmpeg igual que arriba. Portada: `portada-reel-fotos.png`.
