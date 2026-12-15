@@ -33,6 +33,8 @@ Martes y jueves · 10:00 a 12:00 hrs. · 19, 21, 26 y 28 de enero. Inscríbete e
 🟣 Juegos de Rol: viernes y sábados, 18:00 a 20:00 · 8, 9, 15 y 16 de enero
 🟢 Juegos de Mesa: martes y jueves, 10:00 a 12:00 · 19, 21, 26 y 28 de enero
 
+✨ ¡Y se sumarán más talleres! Atentos a nuestras redes.
+
 Talleres para jóvenes neurodivergentes, en un espacio pensado para crear, jugar y aprender a su ritmo.
 Cupos limitados: inscríbete en el link de la bio.
 
