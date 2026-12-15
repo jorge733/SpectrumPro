@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Post · Conoce a la creadora de Monty</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap">
+<style>
+  /* Misma gráfica que post.html: fondo negro, Montserrat Bold, etiquetas de color. 1080×1350 (4:5). */
+  :root { --amarillo:#f8dd40; --rosado:#e55dbe; --celeste:#30b4e7; --verde:#11b351; --rojo:#f6364b; --morado:#8d5dc5; --grafito:#21221c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:#000; }
+  .lamina { position:relative; width:1080px; height:1350px; overflow:hidden; background:#000;
+            font-family:Montserrat, "Segoe UI", sans-serif; font-weight:700; color:#fff; }
+  .chip { display:inline-block; padding:0 34px; line-height:1; white-space:nowrap; }
+  .arriba { position:absolute; left:60px; top:56px; z-index:3; }
+  .arriba .c1 { background:var(--amarillo); color:var(--grafito); font-size:40px; padding-top:24px; padding-bottom:22px; }
+  .arriba .nombre-monty { display:block; width:520px; margin:24px 0 0 60px; }
+    .rotacion { position:absolute; left:50%; transform:translateX(-50%); top:330px; width:1000px; z-index:1; }
+  .persona { position:absolute; left:60px; top:760px; z-index:3; }
+  .persona .n { display:block; width:max-content; background:#fff; color:#000; font-size:76px; padding-top:24px; padding-bottom:22px; }
+  .persona .ig { display:block; width:max-content; background:var(--rosado); color:#fff; font-size:48px; padding-top:20px; padding-bottom:18px; margin-left:64px; }
+  .persona .rol { font-size:34px; margin-top:34px; line-height:1.35; }
+  .persona .rol b { color:var(--celeste); }
+  .pie { position:absolute; left:60px; bottom:56px; z-index:2; }
+  .pie .colab { font-size:30px; }
+  .pie .colab .x { color:var(--rosado); padding:0 10px; }
+  .pie .bajada { font-size:22px; font-weight:500; color:#bdbdbd; margin-top:8px; }
+  .logo { position:absolute; right:60px; bottom:50px; width:100px; z-index:2; }
+</style>
+</head>
+<body>
+<div class="lamina" id="lamina">
+  <div class="arriba">
+    <span class="chip c1">Conoce a la creadora de</span>
+    <img class="nombre-monty" src="img/monty-nombre.png" alt="MONTY">
+  </div>
+  <img class="rotacion" src="img/monty-rotacion.png" alt="Rotación del personaje: frontal, lateral, dorsal y tres cuartos">
+
+  <div class="persona">
+    <span class="chip n">Genesis Contreras</span>
+    <span class="chip ig">@kotty.art</span>
+    <p class="rol">Estudiante de Ilustración de <b>Duoc UC</b><br>y creadora de Monty junto a SpectrumPro</p>
+  </div>
+
+  <div class="pie">
+    <div class="colab">Duoc UC<span class="x">×</span>SpectrumPro</div>
+    <div class="bajada">La primera productora neurodivergente de Chile</div>
+  </div>
+  <img class="logo" src="../assets/logo.svg" alt="SpectrumPro">
+</div>
+</body>
+</html>
