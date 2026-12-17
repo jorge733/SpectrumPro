@@ -10,9 +10,9 @@
   `ffmpeg -framerate 30 -i c/%04d.png -i m.wav -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -shortest -movflags +faststart reel-preparacion-fisica.mp4`.
 
 ## Versión con fotos del taller
-- `reel-preparacion-fisica-fotos.mp4`: 35 s, 9 imágenes a pantalla completa (`fotos/01–09.jpg`), 3 s cada una con paneo
-  vertical y fundido, una etiqueta por imagen, barras tipo Paco y logo negro; cierre en blanco a los 27 s.
-  Música original `musica-fotos.py` (80 BPM, un compás por imagen).
-- `fotos/02.jpg` (zapatillas caminando) y `fotos/09.jpg` (manos jugando cartas en un picnic) son imágenes generadas con IA
+- `reel-preparacion-fisica-fotos.mp4`: 38 s, 10 imágenes a pantalla completa (`fotos/01–10.jpg`), 3 s cada una con paneo
+  vertical y fundido, una etiqueta por imagen, barras tipo Paco y logo negro; cierre en blanco a los 30 s.
+  Música original `musica-fotos.py` (acústica: guitarra Karplus-Strong, bajo, palmas, shaker y silbido; 80 BPM, un compás por imagen).
+- `fotos/02.jpg` (zapatillas caminando), `fotos/06.jpg` (juego de la cuerda) y `fotos/10.jpg` (cartas en un picnic) son imágenes generadas con IA
   en Canva para ilustrar el texto; las demás son fotos reales del taller.
 - Armar: `node reel-fotos.js c`, `python3 musica-fotos.py m.wav`, y ffmpeg igual que arriba. Portada: `portada-reel-fotos.png`.

@@ -1,85 +1,75 @@
-# Pista original para el reel con fotos (35 s, 80 BPM, un compás de 3 s por foto): intro, entra el groove en la 2.ª foto
-# (3 s), subida y golpe al cierre (27 s). Hecha desde cero con numpy: sin derechos de terceros.
+# Pista original para el reel con fotos (38 s, 80 BPM, un compás de 3 s por imagen), estilo acústico luminoso:
+# guitarra rasgueada (síntesis Karplus-Strong), bajo, palmas, shaker y una melodía silbada; entra completa en la
+# 2.ª imagen (3 s), sube y abre al cierre (30 s). Hecha desde cero con numpy: sin derechos de terceros.
 # Uso: python3 musica-fotos.py salida.wav
-# Uso: python3 musica.py salida.wav [sonido-nave.wav]
 import sys, wave, numpy as np
-SR = 44100; DUR = 35.0; B = .75; N = int(SR * DUR); rng = np.random.default_rng(7)
+SR = 44100; DUR = 38.0; FIN = 30.0; B = .75; N = int(SR * DUR); rng = np.random.default_rng(11)
 L = np.zeros(N); R = np.zeros(N)
 def at(t): return int(t * SR)
 def add(s, t, g=1., pan=0.):
-    i = at(t); j = min(N, i + len(s)); s = s[:j - i] * g
-    L[i:j] += s * (1 - max(0, pan)); R[i:j] += s * (1 + min(0, pan))
+    i = at(t); j = min(N, i + len(s));
+    if j <= i: return
+    s = s[:j - i] * g; L[i:j] += s * (1 - max(0, pan)); R[i:j] += s * (1 + min(0, pan))
 def nota(m): return 440 * 2 ** ((m - 69) / 12)
 def env(n, a, d): t = np.arange(n) / SR; return np.minimum(1, t / a) * np.exp(-t / d)
-def saw(f, n, det=0.):
-    t = np.arange(n) / SR; ph = rng.random(); return 2 * ((t * f * (1 + det) + ph) % 1) - 1
-def lowpass(x, a):
-    y = np.empty_like(x); v = 0.; a = np.broadcast_to(a, x.shape)
-    for i in range(len(x)): v += a[i] * (x[i] - v); y[i] = v
-    return y
-def bombo():
-    n = at(.35); t = np.arange(n) / SR; f = 45 + 140 * np.exp(-t * 40)
-    return np.tanh(2 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 7))
+def cuerda(f, dur=1.2, brillo=.5):          # Karplus-Strong
+    n = at(dur); p = max(2, int(SR / f)); buf = rng.uniform(-1, 1, p) * brillo + rng.uniform(-1, 1, p) * (1 - brillo) * .3
+    out = np.empty(n); k = 0
+    for i in range(n):
+        out[i] = buf[k]; nk = (k + 1) % p; buf[k] = .996 * .5 * (buf[k] + buf[nk]); k = nk
+    return out
+# Do – Sol – Lam – Fa (un acorde por compás)
+AC = [(48, [52, 55, 60, 64, 67]), (43, [50, 55, 59, 62, 67]), (45, [52, 57, 60, 64, 69]), (41, [53, 57, 60, 65, 69])]
+def acorde(t): return AC[int(t / 3) % 4]
+cache = {}
+def cuerda_c(m, d):
+    if (m, d) not in cache: cache[(m, d)] = cuerda(nota(m), 1.4, .6 if d else .4)
+    return cache[(m, d)]
+def rasgueo(t, abajo, g):
+    _, tri = acorde(t); notas = tri if abajo else tri[::-1][:4]
+    for k, m in enumerate(notas): add(cuerda_c(m, abajo), t + k * .012, g * (1 if abajo else .6), -.25 + .1 * k)
+PATRON = [(0, 1), (1, 1), (1.5, 0), (2.5, 0), (3, 1), (3.5, 0), (4, 1), (5, 1), (5.5, 0)]   # en corcheas (de 8 por compás)
+def guitarra(t0, t1, g=.32):
+    for c in np.arange(t0, t1 - 1e-6, 3):
+        for x, ab in PATRON:
+            t = c + x * B / 2
+            if t < t1: rasgueo(t, ab, g)
+def bajo(t0, t1, g=.55):
+    for c in np.arange(t0, t1 - 1e-6, 3):
+        b, _ = acorde(c)
+        for x, dm in ((0, 0), (1.5, 0), (2.25, 7)):
+            n = at(.6); s = np.sin(2 * np.pi * nota(b + dm) * np.arange(n) / SR); s += .3 * np.sin(4 * np.pi * nota(b + dm) * np.arange(n) / SR)
+            add(s * env(n, .01, .25), c + x, g)
 def palma():
     n = at(.25); x = rng.standard_normal(n); e = np.zeros(n)
     for k in range(3): e[at(k * .01):] += np.exp(-np.arange(n - at(k * .01)) / SR / (.008 if k < 2 else .07))
     return np.diff(x, prepend=0) * e * .5
-def hat(d=.04): n = at(d); return np.diff(rng.standard_normal(n), prepend=0) * env(n, .001, d / 4) * .25
-def cascabel():
-    n = at(.15); x = np.zeros(n)
-    for f in (5200, 6900, 8400): x += np.sin(2 * np.pi * f * np.arange(n) / SR + rng.random() * 6)
-    return x * env(n, .002, .04) * rng.random(n) * .4
-# Progresión moderna: Fa – Do – Rem – Sib (un acorde cada 2 s)
-AC = [(41, [65, 69, 72]), (36, [64, 67, 72]), (38, [65, 69, 74]), (34, [65, 70, 74])]
-def acorde(t): return AC[int(t / 3) % 4]
-def pad(t0, t1, g, corte=.08):
-    t = t0
-    while t < t1 - 1e-6:
-        b, tri = acorde(t); n = at(min(3, t1 - t)); x = np.zeros(n)
-        for m in tri + [tri[0] + 12]:
-            for d in (-.006, 0, .006): x += saw(nota(m), n, d)
-        x = lowpass(x / 12, corte) * np.minimum(1, np.arange(n) / at(.01)) * np.minimum(1, (n - np.arange(n)) / at(.02))
-        add(x, t, g, -.3); add(x, t, g * .9, .3); t += 3
-def sub(t0, t1, g=.5):
-    t = t0
-    while t < t1 - 1e-6:
-        b, _ = acorde(t); n = at(B * .95)
-        add(np.sin(2 * np.pi * nota(b + 12) * np.arange(n) / SR) * env(n, .005, .4), t + B / 2, g); t += B
-def pluck(t0, t1, g=.18):
-    PAT = [0, 2, 1, 2, 0, 2, 1, 3]; t = t0; k = 0
-    while t < t1 - 1e-6:
-        _, tri = acorde(t); m = (tri + [tri[0] + 12])[PAT[k % 8]] + 12; n = at(.2)
-        x = lowpass(saw(nota(m), n) + saw(nota(m), n, .004), .3) * env(n, .002, .06)
-        add(x, t, g, .4 if k % 2 else -.4); t += B / 2; k += 1
-def ritmo(t0, t1, kick=True, clap=True, hats=True, jingle=True):
-    t = t0; k = 0
-    while t < t1 - 1e-6:
-        if kick and k % 2 == 0: add(bombo(), t, .9)
-        if clap and k % 4 == 2: add(palma(), t, .55)
-        if hats: add(hat(), t + B / 4, .9, .2); add(hat(.02), t, .4, -.2)
-        if jingle: add(cascabel(), t, .5, .5); add(cascabel(), t + B / 4, .35, -.5)
-        t += B / 2; k += 1
-def bombeo(t0, t1, prof=.75):           # sidechain: baja el volumen tras cada bombo
-    for t in np.arange(t0, t1, B):
-        i = at(t); j = min(N, at(t + B)); x = np.arange(j - i) / SR
-        g = 1 - prof * np.exp(-x / .09); yield i, j, g
-
-padL = L.copy(); padR = R.copy(); L[:] = 0; R[:] = 0
-pad(0, 3, .4, .04); pad(3, 27, .5, .09); pad(27, DUR, .55, .12)
-for i, j, g in bombeo(3, DUR): L[i:j] *= g; R[i:j] *= g
-pL, pR = L.copy(), R.copy(); L[:] = 0; R[:] = 0
-for k in range(4): add(bombo(), k * B, .45)
-ritmo(0, 3, kick=False, clap=False, jingle=False); pluck(0, 3, .08)
-for k in range(8): add(palma(), 2.25 + k * B / 8, .1 + .03 * k)
-add(bombo(), 3, 1.3); add(lowpass(rng.standard_normal(at(1.5)), .15) * env(at(1.5), .002, .45), 3, .5)
-ritmo(3, 27, jingle=False); sub(3, 27); pluck(6, 27, .15)
-n = at(2.25); add(lowpass(rng.standard_normal(n), .02 + .3 * (np.arange(n) / n) ** 2) * np.linspace(0, .35, n), 24.75, 1)
-for k in range(8): add(palma(), 26.25 + k * B / 8, .12 + .03 * k)
-add(bombo(), 27, 1.3); add(lowpass(rng.standard_normal(at(1.2)), .2) * env(at(1.2), .002, .4), 27, .5)
-ritmo(27, 34.5, jingle=False); sub(27, 34.5); pluck(27, 34.5, .19)
-add(bombo(), 34.5, 1)
-L += pL; R += pR
+def shaker(g=.18): n = at(.07); return np.diff(rng.standard_normal(n), prepend=0) * env(n, .015, .025) * g
+def bombo():
+    n = at(.3); t = np.arange(n) / SR; f = 50 + 110 * np.exp(-t * 35)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 9)
+def ritmo(t0, t1, palmas=True):
+    for t in np.arange(t0, t1 - 1e-6, B / 4): add(shaker(.22 if int(round((t - t0) / (B / 4))) % 2 else .12), t, 1, .3)
+    for t in np.arange(t0, t1 - 1e-6, B): add(bombo(), t, .55 if int(round((t - t0) / B)) % 2 == 0 else .3)
+    if palmas:
+        for t in np.arange(t0 + B, t1 - 1e-6, 2 * B): add(palma(), t, .45, -.2)
+def silbido(t0, frases, g=.16):            # melodía silbada: (tiempo relativo en corcheas, nota, duración en corcheas)
+    for x, m, d in frases:
+        n = at(d * B / 2); tt = np.arange(n) / SR; f = nota(m) * (1 + .006 * np.sin(2 * np.pi * 5.5 * tt) * np.minimum(1, tt / .15))
+        s = np.sin(2 * np.pi * np.cumsum(f) / SR) + rng.standard_normal(n) * .03
+        add(s * np.minimum(1, tt / .03) * np.minimum(1, (n - np.arange(n)) / at(.06)), t0 + x * B / 2, g, .2)
+MEL = [(0, 76, 2), (2, 79, 2), (4, 81, 1), (5, 79, 3), (8, 74, 2), (10, 79, 2), (12, 76, 4),
+       (16, 72, 2), (18, 76, 2), (20, 79, 1), (21, 81, 3), (24, 77, 2), (26, 76, 2), (28, 74, 4)]
+# 0–3 s: guitarra sola; 3–27 s: banda completa; subida y cierre (30 s) más abierto
+guitarra(0, DUR - 1.5, .3)
+ritmo(3, FIN - .75); bajo(3, FIN)
+for c in (6, 18): silbido(c, MEL)
+n = at(1.5); add(np.convolve(rng.standard_normal(n), np.ones(40) / 40, 'same') * np.linspace(0, .5, n) ** 2, FIN - 1.5, 1)
+for k in range(4): add(palma(), FIN - .75 + k * B / 4, .25 + .08 * k)
+add(bombo(), FIN, 1.1)
+ritmo(FIN, DUR - 1.5); bajo(FIN, DUR - 1.5, .6); silbido(FIN, MEL[:7], .18)
+for k in range(5): rasgueo(DUR - 1.5 + k * .01, 1, .35)
 fin = np.minimum(1, (N - np.arange(N)) / (SR * 1.0)); L *= fin; R *= fin
-m = max(np.abs(L).max(), np.abs(R).max()); L = np.tanh(L / m * 1.5) * .85; R = np.tanh(R / m * 1.5) * .85
+m = max(np.abs(L).max(), np.abs(R).max()); L = np.tanh(L / m * 1.4) * .85; R = np.tanh(R / m * 1.4) * .85
 w = wave.open(sys.argv[1], 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
 w.writeframes((np.stack([L, R], 1) * 32767).astype(np.int16).tobytes()); w.close()
