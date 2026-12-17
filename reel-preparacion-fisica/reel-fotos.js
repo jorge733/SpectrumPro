@@ -10,12 +10,14 @@ const FPS = 30, DT = 3, FUN = .5;
 // [etiquetas (texto, fondo, color), paneo vertical desde → hasta (fracción del sobrante)]
 const F = [
   [[['¡Menos pantallas,', '#fff', '#21221c'], ['más encuentro!', '#f5d637', '#21221c']], 0, 0],
-  [[['Caminata activa', '#11b351', '#fff']], .65, 1],
-  [[['Explorar juntos', '#30b4e7', '#fff']], .25, .6],
+  [[['Caminata activa', '#11b351', '#fff']], .1, .5],
+  [[['Al aire libre', '#30b4e7', '#fff']], .65, 1],
+  [[['Explorar juntos', '#e050b6', '#fff']], .25, .6],
   [[['Juegos cooperativos', '#e050b6', '#fff', 68]], .1, .4],
   [[['Trabajo en equipo', '#f5d637', '#21221c']], 0, .15],
   [[['Cuerpo y mente', '#8d5dc5', '#fff']], 0, .12],
-  [[['Picnic y', '#f6364b', '#fff'], ['conversación', '#fff', '#21221c']], .3, .7],
+  [[['Juegos de cartas', '#30b4e7', '#fff']], .3, .7],
+  [[['Picnic y', '#f6364b', '#fff'], ['conversación', '#fff', '#21221c']], .2, .6],
 ];
 const N = F.length, FIN = N * DT, DUR = FIN + 8;
 const fotos = F.map(([tags, p0, p1], i) => `<img class="foto" data-a="${i * DT}" data-p0="${p0}" data-p1="${p1}" src="${b64(path.join(__dirname, 'fotos', String(i + 1).padStart(2, '0') + '.jpg'), 'image/jpeg')}">

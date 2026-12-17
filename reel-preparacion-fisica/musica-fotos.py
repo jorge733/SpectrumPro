@@ -1,9 +1,9 @@
-# Pista original para el reel con fotos (29 s, 80 BPM, un compás de 3 s por foto): intro, entra el groove en la 2.ª foto
-# (3 s), subida y golpe al cierre (21 s). Hecha desde cero con numpy: sin derechos de terceros.
+# Pista original para el reel con fotos (35 s, 80 BPM, un compás de 3 s por foto): intro, entra el groove en la 2.ª foto
+# (3 s), subida y golpe al cierre (27 s). Hecha desde cero con numpy: sin derechos de terceros.
 # Uso: python3 musica-fotos.py salida.wav
 # Uso: python3 musica.py salida.wav [sonido-nave.wav]
 import sys, wave, numpy as np
-SR = 44100; DUR = 29.0; B = .75; N = int(SR * DUR); rng = np.random.default_rng(7)
+SR = 44100; DUR = 35.0; B = .75; N = int(SR * DUR); rng = np.random.default_rng(7)
 L = np.zeros(N); R = np.zeros(N)
 def at(t): return int(t * SR)
 def add(s, t, g=1., pan=0.):
@@ -65,19 +65,19 @@ def bombeo(t0, t1, prof=.75):           # sidechain: baja el volumen tras cada b
         g = 1 - prof * np.exp(-x / .09); yield i, j, g
 
 padL = L.copy(); padR = R.copy(); L[:] = 0; R[:] = 0
-pad(0, 3, .4, .04); pad(3, 21, .5, .09); pad(21, DUR, .55, .12)
+pad(0, 3, .4, .04); pad(3, 27, .5, .09); pad(27, DUR, .55, .12)
 for i, j, g in bombeo(3, DUR): L[i:j] *= g; R[i:j] *= g
 pL, pR = L.copy(), R.copy(); L[:] = 0; R[:] = 0
 for k in range(4): add(bombo(), k * B, .45)
 ritmo(0, 3, kick=False, clap=False, jingle=False); pluck(0, 3, .08)
 for k in range(8): add(palma(), 2.25 + k * B / 8, .1 + .03 * k)
 add(bombo(), 3, 1.3); add(lowpass(rng.standard_normal(at(1.5)), .15) * env(at(1.5), .002, .45), 3, .5)
-ritmo(3, 21, jingle=False); sub(3, 21); pluck(6, 21, .15)
-n = at(2.25); add(lowpass(rng.standard_normal(n), .02 + .3 * (np.arange(n) / n) ** 2) * np.linspace(0, .35, n), 18.75, 1)
-for k in range(8): add(palma(), 20.25 + k * B / 8, .12 + .03 * k)
-add(bombo(), 21, 1.3); add(lowpass(rng.standard_normal(at(1.2)), .2) * env(at(1.2), .002, .4), 21, .5)
-ritmo(21, 28.5, jingle=False); sub(21, 28.5); pluck(21, 28.5, .19)
-add(bombo(), 28.5, 1)
+ritmo(3, 27, jingle=False); sub(3, 27); pluck(6, 27, .15)
+n = at(2.25); add(lowpass(rng.standard_normal(n), .02 + .3 * (np.arange(n) / n) ** 2) * np.linspace(0, .35, n), 24.75, 1)
+for k in range(8): add(palma(), 26.25 + k * B / 8, .12 + .03 * k)
+add(bombo(), 27, 1.3); add(lowpass(rng.standard_normal(at(1.2)), .2) * env(at(1.2), .002, .4), 27, .5)
+ritmo(27, 34.5, jingle=False); sub(27, 34.5); pluck(27, 34.5, .19)
+add(bombo(), 34.5, 1)
 L += pL; R += pR
 fin = np.minimum(1, (N - np.arange(N)) / (SR * 1.0)); L *= fin; R *= fin
 m = max(np.abs(L).max(), np.abs(R).max()); L = np.tanh(L / m * 1.5) * .85; R = np.tanh(R / m * 1.5) * .85
