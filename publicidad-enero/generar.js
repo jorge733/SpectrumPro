@@ -47,7 +47,7 @@ h1 .a{font-size:70px;display:block;margin-bottom:8px}h1 .b{font-size:${t.nom[0].
 const resumen = th => `${head(th)}
 h1{position:absolute;left:70px;top:180px;font-size:96px;font-weight:900;line-height:1;letter-spacing:-2px}h1 b{color:${acento(AM, th)}}
 .g{position:absolute;left:70px;right:70px;top:400px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.t{border-radius:28px;padding:24px 26px;height:268px;position:relative;color:#fff;overflow:hidden}
+.t{border-radius:28px;padding:22px 26px;height:252px;position:relative;color:#fff;overflow:hidden}
 .t h2{font-size:40px;font-weight:900;line-height:1.02}.t p{font-size:24px;line-height:1.3;margin-top:10px;font-weight:800}
 .t svg{position:absolute;right:12px;bottom:10px;width:84px;opacity:.95}
 .k{background:${RO};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 10px 0 #a23a87}
@@ -57,7 +57,8 @@ h1{position:absolute;left:70px;top:180px;font-size:96px;font-weight:900;line-hei
 <h1>Talleres<br>de <b>enero</b></h1>
 <div class="g">${T.map(t => `<div class="t" style="background:${t.c}${t.c === AM ? ';color:#111' : ''}"><h2>${t.nom.filter(Boolean).join('<br>')}</h2><p>${t.corto}</p>${IC[t.ic]('#000')}</div>`).join('')}
 <div class="t k"><b>¡Inscríbete!</b><span>link en la bio<br>cupos limitados</span></div></div>
-<div style="position:absolute;left:0;right:0;bottom:56px;text-align:center;font-size:34px;color:${th.sub}">Para jóvenes neurodivergentes 🎬</div>${franja}</body></html>`;
+<div style="position:absolute;left:0;right:0;bottom:96px;text-align:center;font-size:30px;color:${th.sub}">Para jóvenes neurodivergentes 🎬</div>
+<div style="position:absolute;left:0;right:0;bottom:38px;text-align:center;font-size:36px;font-weight:900">🌐 spectrumpro.cl &nbsp;·&nbsp; 📱 +56 9 9638 9673</div>${franja}</body></html>`;
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1350 } });
   for (const [tn, th] of Object.entries(TEMAS)) {
