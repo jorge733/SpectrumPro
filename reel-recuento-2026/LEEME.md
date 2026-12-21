@@ -9,12 +9,16 @@ y amarilla desplazada). Logo Spectrum chico durante todo el video y grande en el
 - `reel.js`: genera los cuadros (`node reel.js carpeta`); los textos y las fotos están en la lista `S`.
 - `musica.py`: pista original hecha desde cero con numpy (`python3 musica.py m.wav`); sin derechos de terceros.
 - `fotos/`: fotos propias de SpectrumPro. `video/inicio.mp4`: video de inicio (se usa sin su audio).
-- Render: `ffmpeg -i video/inicio.mp4 -vf fps=30 -q:v 2 vf/%04d.jpg` y luego `VID=vf node reel.js carpeta`.
+- Render (máxima calidad): `ffmpeg -i video/inicio.mp4 -vf fps=30 vf/%04d.png`, `ffmpeg -ss 2.5 -i video/giro.mp4 -t 1.6 -vf fps=30 vw/%04d.png`,
+  `VID=vf VID2=vw node reel.js cuadros`, y codificar con `-c:v libx264 -preset slow -crf 14 -c:a aac -b:a 320k`.
 
-**Fotos reales de cada salida:** video caminando (inicio), Museo Violeta Parra (105), Planetario (109),
-Palacio Cousiño (110), expo Víctor Castillo «La jaula invisible» (112), Bellas Artes (113), Museo del Sonido (111) y ciudad/parque/plato del Museo del Sonido para el cierre (106, 107, 108).
-**Aún de reemplazo** (fotos del evento CCLM/Cineteca): Taller de Referentes, Museo San Francisco,
-los 4 aprendizajes y el montaje «¡Y pasarlo increíble!». Para cambiarlas: archivo en `fotos/` y número en la lista `S`.
+**Material real de cada salida:** video caminando (inicio), CCLM (115), Museo Violeta Parra (105), Planetario (114),
+Palacio Cousiño (110), expo Víctor Castillo «La jaula invisible» (112), Bellas Artes (113), Museo del Sonido (111),
+video de la cúpula entre los árboles (giro «Pero en realidad…»), cruzando la calle (116, «Movernos»), grupo en la banca
+(109, en «¡Y pasarlo increíble!») y ciudad/parque/plato del Museo del Sonido para el cierre (106, 107, 108).
+**Aún de reemplazo** (fotos del evento CCLM/Cineteca): Taller de Referentes, Museo San Francisco, Pagar, Comprar,
+Conversar y parte del montaje final. Para cambiarlas: archivo en `fotos/` y número en la lista `S` de `reel.js`.
+Fotos sin recomprimir (originales tal como llegaron).
 Se dejaron fuera las fotos con credenciales donde se leen nombre y RUT (88, 89, 90 y 99). No hay imágenes hechas con IA.
 
 Estructura: gancho (0–3 s) → «Spoiler» (3 s) → 9 lugares (4,5–18 s) → «Pero en realidad aprendimos a…» →

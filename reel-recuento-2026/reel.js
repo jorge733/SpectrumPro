@@ -3,7 +3,7 @@
 // (roja + cuadro magenta, amarilla desplazada). Logo Spectrum siempre visible y grande en el cierre.
 // Fotos y video reales de las salidas (Violeta Parra, Planetario, Palacio Cousiño, Museo del Sonido, ciudad);
 // el resto son fotos del evento CCLM/Cineteca usadas de reemplazo hasta tener las reales.
-// Uso: VID=<carpeta con cuadros jpg del video> node reel.js <carpeta-cuadros> [cuadros,sueltos]
+// Uso: VID=<cuadros png de video/inicio.mp4> VID2=<cuadros png de video/giro.mp4 desde 2,5 s> node reel.js <carpeta-cuadros> [cuadros,sueltos]
 const fs = require('fs'), path = require('path'); const { chromium } = require('playwright');
 const OUT = process.argv[2]; fs.mkdirSync(OUT, { recursive: true });
 const b64 = (f, t) => `data:${t};base64,` + fs.readFileSync(f).toString('base64');
@@ -14,32 +14,35 @@ const S = [
   [0, 3, 'v', .58, .62, 'Mucha gente cree', 'que solo salíamos de paseo', 'gancho'],
   [3, 1.5, 92, .84, .84, 'Spoiler:', 'NO ERAN PASEOS', 'spoiler'],
   [4.5, 1.5, 85, .26, .32, 'Taller de Referentes', 'crear como los grandes'],
-  [6, 1.5, 87, .45, .55, 'CCLM', 'cine chileno en pantalla grande'],
+  [6, 1.5, 115, .5, .58, 'CCLM', 'cine chileno en pantalla grande'],
   [7.5, 1.5, 105, .38, .62, 'Museo Violeta Parra', 'arte con raíces'],
-  [9, 1.5, 109, .4, .58, 'Planetario', 'mirar más lejos'],
+  [9, 1.5, 114, .44, .52, 'Planetario', 'mirar más lejos'],
   [10.5, 1.5, 91, .28, .36, 'Museo San Francisco', 'historia viva'],
   [12, 1.5, 110, .5, .5, 'Palacio Cousiño', 'entrar al pasado'],
   [13.5, 1.5, 112, .5, .5, 'Víctor Castillo', 'La jaula invisible'],
   [15, 1.5, 113, .45, .5, 'Bellas Artes', 'mirar sin apuro'],
   [16.5, 1.5, 111, .45, .55, 'Museo del Sonido', 'escuchar distinto'],
-  [18, 1.5, 86, .2, .3, 'Pero en realidad', 'aprendimos a…', 'giro'],
-  [19.5, 1.5, 94, .5, .58, 'Movernos', 'por la ciudad'],
+  [18, 1.5, 'w', .5, .5, 'Pero en realidad', 'aprendimos a…', 'giro'],
+  [19.5, 1.5, 116, .45, .55, 'Movernos', 'por la ciudad'],
   [21, 1.5, 100, .3, .36, 'Pagar', 'con tarjeta y efectivo'],
   [22.5, 1.5, 104, .34, .4, 'Comprar', 'elegir, pedir, pagar'],
   [24, 1.5, 102, .4, .5, 'Conversar', 'con gente nueva'],
   [25.5, .75, 101, .5, .5, '¡Y pasarlo', 'increíble!', 'fiesta'],
   [26.25, .75, 93, .55, .55, '¡Y pasarlo', 'increíble!', 'fiesta'],
-  [27, .75, 94, .2, .2, '¡Y pasarlo', 'increíble!', 'fiesta'],
+  [27, .75, 109, .5, .5, '¡Y pasarlo', 'increíble!', 'fiesta'],
   [27.75, .75, 92, .84, .84, '¡Y pasarlo', 'increíble!', 'fiesta'],
   [28.5, 2, 106, .3, .36, '', '', 'cierre'],
   [30.5, 2, 107, .36, .46, '', '', 'cierre'],
   [32.5, 2, 108, .5, .5, '', '', 'cierre'],
 ];
-const ids = [...new Set(S.map(s => s[2]))].filter(n => n !== 'v');
+const ids = [...new Set(S.map(s => s[2]))].filter(n => n !== 'v' && n !== 'w');
 // video de inicio: cuadros extraídos con ffmpeg (sin su audio)
 const VID = process.env.VID;
-const vframes = fs.readdirSync(VID).sort().map(f => b64(path.join(VID, f), 'image/jpeg'));
-const imgs = `<img class="foto" id="pv" src="${vframes[0]}">` + ids.map(n => `<img class="foto" id="p${n}" src="${b64(path.join(__dirname, 'fotos', n + '.jpg'), 'image/jpeg')}">`).join('');
+const vframes = fs.readdirSync(VID).sort().map(f => b64(path.join(VID, f), 'image/png'));
+// video del giro (cúpula entre los árboles, se usa desde 2,5 s); VID2 = sus cuadros jpg
+const VID2 = process.env.VID2, T_W = 18;
+const wframes = fs.readdirSync(VID2).sort().map(f => b64(path.join(VID2, f), 'image/png'));
+const imgs = `<img class="foto" id="pv" src="${vframes[0]}"><img class="foto" id="pw" src="${wframes[0]}">` + ids.map(n => `<img class="foto" id="p${n}" src="${b64(path.join(__dirname, 'fotos', n + '.jpg'), 'image/jpeg')}">`).join('');
 const html = `<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Montserrat:wght@700;800;900&display=block" rel="stylesheet"><style>
 *{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Montserrat;background:#000}
@@ -121,6 +124,7 @@ function render(t) {
   for (let k = 0; k < DUR * FPS; k++) {
     if (solo && !solo.includes(k)) continue;
     if (k < vframes.length) await p.evaluate(async src => { const e = document.getElementById('pv'); e.src = src; await e.decode(); }, vframes[k]);
+    const kw = k - T_W * FPS; if (kw >= 0 && kw < wframes.length) await p.evaluate(async src => { const e = document.getElementById('pw'); e.src = src; await e.decode(); }, wframes[kw]);
     await p.evaluate(t => render(t), k / FPS);
     await p.screenshot({ path: path.join(OUT, String(k).padStart(4, '0') + '.png') });
   }
