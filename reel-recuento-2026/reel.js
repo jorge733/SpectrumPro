@@ -19,7 +19,7 @@ const S = [
   [9, 1.5, 109, .4, .58, 'Planetario', 'mirar más lejos'],
   [10.5, 1.5, 91, .28, .36, 'Museo San Francisco', 'historia viva'],
   [12, 1.5, 110, .5, .5, 'Palacio Cousiño', 'entrar al pasado'],
-  [13.5, 1.5, 97, .38, .44, 'Bellas Artes', 'la expo de Castillo'],
+  [13.5, 1.5, 57, .45, .55, 'Bellas Artes', 'la expo de Castillo'],
   [15, 1.5, 111, .45, .55, 'Museo del Sonido', 'escuchar distinto'],
   [16.5, 1.5, 86, .2, .3, 'Pero en realidad', 'aprendimos a…', 'giro'],
   [18, 1.5, 94, .5, .58, 'Movernos', 'por la ciudad'],
