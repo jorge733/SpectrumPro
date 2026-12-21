@@ -8,11 +8,13 @@ y amarilla desplazada). Logo Spectrum chico durante todo el video y grande en el
 - `portada-reel.png`: portada «Spoiler: NO ERAN PASEOS».
 - `reel.js`: genera los cuadros (`node reel.js carpeta`); los textos y las fotos están en la lista `S`.
 - `musica.py`: pista original hecha desde cero con numpy (`python3 musica.py m.wav`); sin derechos de terceros.
-- `fotos/`: fotos propias de SpectrumPro (evento CCLM/Cineteca).
+- `fotos/`: fotos propias de SpectrumPro. `video/inicio.mp4`: video de inicio (se usa sin su audio).
+- Render: `ffmpeg -i video/inicio.mp4 -vf fps=30 -q:v 2 vf/%04d.jpg` y luego `VID=vf node reel.js carpeta`.
 
-**Importante: es un ejemplo.** Las fotos se usan como reemplazo de las de cada salida (Planetario, Palacio Cousiño,
-etc.), así que los nombres de lugar sobre cada foto son ilustrativos. Para la versión final se cambia el archivo en
-`fotos/` y el número en la lista `S` de `reel.js`.
+**Fotos reales de cada salida:** video caminando (inicio), Museo Violeta Parra (105), Planetario (109),
+Palacio Cousiño (110), Museo del Sonido (111) y ciudad/parque/plato del Museo del Sonido para el cierre (106, 107, 108).
+**Aún de reemplazo** (fotos del evento CCLM/Cineteca): Taller de Referentes, Museo San Francisco, Bellas Artes,
+los 4 aprendizajes y el montaje «¡Y pasarlo increíble!». Para cambiarlas: archivo en `fotos/` y número en la lista `S`.
 Se dejaron fuera las fotos con credenciales donde se leen nombre y RUT (88, 89, 90 y 99). No hay imágenes hechas con IA.
 
 Estructura: gancho (0–3 s) → «Spoiler» (3 s) → 8 lugares (4,5–16,5 s) → «Pero en realidad aprendimos a…» →

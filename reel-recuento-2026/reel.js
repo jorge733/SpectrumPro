@@ -1,8 +1,9 @@
 // Reel «Recuento 2026: no eran paseos» — estilo live action en tendencia: fotos a pantalla completa con cortes al
 // pulso (80 BPM), zoom de golpe en cada corte, destello de obturador y SOLO barras estilo gráficas Spectrum
 // (roja + cuadro magenta, amarilla desplazada). Logo Spectrum siempre visible y grande en el cierre.
-// Fotos de ejemplo (evento CCLM/Cineteca) usadas como reemplazo de las fotos reales de cada salida.
-// Uso: node reel.js <carpeta-cuadros> [cuadros,sueltos]
+// Fotos y video reales de las salidas (Violeta Parra, Planetario, Palacio Cousiño, Museo del Sonido, ciudad);
+// el resto son fotos del evento CCLM/Cineteca usadas de reemplazo hasta tener las reales.
+// Uso: VID=<carpeta con cuadros jpg del video> node reel.js <carpeta-cuadros> [cuadros,sueltos]
 const fs = require('fs'), path = require('path'); const { chromium } = require('playwright');
 const OUT = process.argv[2]; fs.mkdirSync(OUT, { recursive: true });
 const b64 = (f, t) => `data:${t};base64,` + fs.readFileSync(f).toString('base64');
@@ -10,16 +11,16 @@ const logo = b64(path.resolve(__dirname, '../sitio-web/assets/logo.svg'), 'image
 const FPS = 30, B = .75, FIN = 27, DUR = 33;
 // [inicio, duración, foto, centro x desde → hasta (fracción del ancho), barra roja, barra amarilla, tipo]
 const S = [
-  [0, 3, 86, .62, .78, 'Mucha gente cree', 'que solo salíamos de paseo', 'gancho'],
+  [0, 3, 'v', .58, .62, 'Mucha gente cree', 'que solo salíamos de paseo', 'gancho'],
   [3, 1.5, 92, .84, .84, 'Spoiler:', 'NO ERAN PASEOS', 'spoiler'],
   [4.5, 1.5, 85, .26, .32, 'Taller de Referentes', 'crear como los grandes'],
   [6, 1.5, 87, .45, .55, 'CCLM', 'cine chileno en pantalla grande'],
-  [7.5, 1.5, 96, .36, .44, 'Museo Violeta Parra', 'arte con raíces'],
-  [9, 1.5, 103, .42, .58, 'Planetario', 'mirar más lejos'],
+  [7.5, 1.5, 105, .38, .62, 'Museo Violeta Parra', 'arte con raíces'],
+  [9, 1.5, 109, .4, .58, 'Planetario', 'mirar más lejos'],
   [10.5, 1.5, 91, .28, .36, 'Museo San Francisco', 'historia viva'],
-  [12, 1.5, 95, .66, .72, 'Palacio Cousiño', 'entrar al pasado'],
+  [12, 1.5, 110, .5, .5, 'Palacio Cousiño', 'entrar al pasado'],
   [13.5, 1.5, 97, .38, .44, 'Bellas Artes', 'la expo de Castillo'],
-  [15, 1.5, 98, .52, .58, 'Museo del Sonido', 'escuchar distinto'],
+  [15, 1.5, 111, .45, .55, 'Museo del Sonido', 'escuchar distinto'],
   [16.5, 1.5, 86, .2, .3, 'Pero en realidad', 'aprendimos a…', 'giro'],
   [18, 1.5, 94, .5, .58, 'Movernos', 'por la ciudad'],
   [19.5, 1.5, 100, .3, .36, 'Pagar', 'con tarjeta y efectivo'],
@@ -29,10 +30,15 @@ const S = [
   [24.75, .75, 93, .55, .55, '¡Y pasarlo', 'increíble!', 'fiesta'],
   [25.5, .75, 94, .2, .2, '¡Y pasarlo', 'increíble!', 'fiesta'],
   [26.25, .75, 92, .84, .84, '¡Y pasarlo', 'increíble!', 'fiesta'],
-  [27, 6, 104, .5, .52, '', '', 'cierre'],
+  [27, 2, 106, .3, .36, '', '', 'cierre'],
+  [29, 2, 107, .36, .46, '', '', 'cierre'],
+  [31, 2, 108, .5, .5, '', '', 'cierre'],
 ];
-const ids = [...new Set(S.map(s => s[2]))];
-const imgs = ids.map(n => `<img class="foto" id="p${n}" src="${b64(path.join(__dirname, 'fotos', n + '.jpg'), 'image/jpeg')}">`).join('');
+const ids = [...new Set(S.map(s => s[2]))].filter(n => n !== 'v');
+// video de inicio: cuadros extraídos con ffmpeg (sin su audio)
+const VID = process.env.VID;
+const vframes = fs.readdirSync(VID).sort().map(f => b64(path.join(VID, f), 'image/jpeg'));
+const imgs = `<img class="foto" id="pv" src="${vframes[0]}">` + ids.map(n => `<img class="foto" id="p${n}" src="${b64(path.join(__dirname, 'fotos', n + '.jpg'), 'image/jpeg')}">`).join('');
 const html = `<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Montserrat:wght@700;800;900&display=block" rel="stylesheet"><style>
 *{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Montserrat;background:#000}
@@ -84,8 +90,8 @@ function render(t) {
   if (tipo === 'spoiler' && t - a < .5) { const k = 1 - (t - a) / .5; sx = 22 * k * Math.sin(t * 90); sy = 14 * k * Math.cos(t * 77); }
   e.style.transform = 'translate(' + (left + sx) + 'px,' + ((1920 - h) / 2 + sy) + 'px) scale(' + z + ')';
   // destello de obturador en cada corte
-  $('flash').style.opacity = i > 0 ? .85 * cl(1 - (t - a) / .12) : 0;
-  $('osc').style.opacity = tipo === 'giro' ? .45 : tipo === 'cierre' ? .55 * E((t - a) / .6) : 0;
+  $('flash').style.opacity = i > 0 ? (tipo === 'cierre' && a > ${FIN} ? .3 : .85) * cl(1 - (t - a) / .12) : 0;
+  $('osc').style.opacity = tipo === 'giro' ? .45 : tipo === 'cierre' ? .5 * E((t - ${FIN}) / .6) : 0;
   // barras: entran en cada corte (las de la fiesta quedan fijas)
   const g = $('g'); g.style.display = tipo === 'cierre' ? 'none' : 'flex';
   $('t1').textContent = r; $('b2').textContent = y; $('b2').classList.toggle('big', tipo === 'spoiler');
@@ -96,7 +102,7 @@ function render(t) {
   if (i >= 2 && i <= 9) c.textContent = (i - 1) + '/8';
   if (i >= 11 && i <= 14) c.textContent = '✓ ' + (i - 10) + '/4';
   // logo chico siempre, se oculta en el cierre (aparece grande)
-  const l = E(t / .5); $('lg').style.opacity = tipo === 'cierre' ? 1 - E((t - a) / .3) : l;
+  const l = E(t / .5); $('lg').style.opacity = tipo === 'cierre' ? 1 - E((t - ${FIN}) / .3) : l;
   const ci = $('cierre'); ci.style.display = t < ${FIN} ? 'none' : 'flex';
   if (t >= ${FIN}) {
     pop($('lgG'), ${FIN} + .2, t, .5); pop($('c1'), ${FIN} + .9, t, .7);
@@ -113,6 +119,7 @@ function render(t) {
   const solo = process.argv[3] ? process.argv[3].split(',').map(Number) : null;
   for (let k = 0; k < DUR * FPS; k++) {
     if (solo && !solo.includes(k)) continue;
+    if (k < vframes.length) await p.evaluate(async src => { const e = document.getElementById('pv'); e.src = src; await e.decode(); }, vframes[k]);
     await p.evaluate(t => render(t), k / FPS);
     await p.screenshot({ path: path.join(OUT, String(k).padStart(4, '0') + '.png') });
   }
