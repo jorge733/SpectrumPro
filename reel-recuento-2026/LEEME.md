@@ -1,7 +1,19 @@
-# Reel «Recuento 2026: no eran paseos» (en preparación)
+# Reel «Recuento 2026: no eran paseos» (ejemplo con fotos)
 
-- Concepto: reel live action con fotos y clips reales a pantalla completa, cortes al ritmo y las barras rojo/amarillo
-  de SpectrumPro. Muestra las salidas (Taller de Referentes, CCLM, Violeta Parra, Planetario, San Francisco,
-  Palacio Cousiño, Bellas Artes, Museo del Sonido) y lo aprendido (movernos por la ciudad, pagar, comprar, pasarlo bien).
-- `musica.py`: pista acústica original (numpy, sin derechos de terceros), base para el montaje.
-- Falta: fotos y clips de cada salida.
+Reel vertical 1080×1920, 33 s, estilo live action en tendencia: fotos a pantalla completa con cortes al pulso,
+zoom de golpe y destello de obturador en cada corte, y solo barras estilo gráficas Spectrum (roja con cuadro magenta
+y amarilla desplazada). Logo Spectrum chico durante todo el video y grande en el cierre.
+
+- `reel-recuento-2026.mp4`: video final con música.
+- `portada-reel.png`: portada «Spoiler: NO ERAN PASEOS».
+- `reel.js`: genera los cuadros (`node reel.js carpeta`); los textos y las fotos están en la lista `S`.
+- `musica.py`: pista original hecha desde cero con numpy (`python3 musica.py m.wav`); sin derechos de terceros.
+- `fotos/`: fotos propias de SpectrumPro (evento CCLM/Cineteca).
+
+**Importante: es un ejemplo.** Las fotos se usan como reemplazo de las de cada salida (Planetario, Palacio Cousiño,
+etc.), así que los nombres de lugar sobre cada foto son ilustrativos. Para la versión final se cambia el archivo en
+`fotos/` y el número en la lista `S` de `reel.js`.
+Se dejaron fuera las fotos con credenciales donde se leen nombre y RUT (88, 89, 90 y 99). No hay imágenes hechas con IA.
+
+Estructura: gancho (0–3 s) → «Spoiler» (3 s) → 8 lugares (4,5–16,5 s) → «Pero en realidad aprendimos a…» →
+4 aprendizajes: moverse, pagar, comprar, conversar (18–24 s) → «¡Y pasarlo increíble!» (24–27 s) → cierre con logo (27–33 s).

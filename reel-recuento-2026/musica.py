@@ -1,9 +1,9 @@
-# Pista original para el reel «Recuento 2026: no eran paseos» (27 s, 80 BPM), estilo acústico luminoso:
-# guitarra sola en el gancho, la banda entra con golpe en «Spoiler» (3,75 s), un «tic» en cada casilla marcada,
-# y se abre en el cierre (21 s). Hecha desde cero con numpy: sin derechos de terceros.
+# Pista original para el reel «Recuento 2026: no eran paseos» (33 s, 80 BPM), estilo acústico luminoso:
+# guitarra sola en el gancho, la banda entra con golpe en «Spoiler» (3 s), obturador en cada lugar, «tic» en cada
+# aprendizaje, subida a «¡Y pasarlo increíble!» (24 s) y se abre en el cierre (27 s). Hecha desde cero con numpy: sin derechos de terceros.
 # Uso: python3 musica.py salida.wav
 import sys, wave, numpy as np
-SR = 44100; DUR = 27.0; FIN = 21.0; B = .75; N = int(SR * DUR); rng = np.random.default_rng(11)
+SR = 44100; DUR = 33.0; FIN = 27.0; B = .75; N = int(SR * DUR); rng = np.random.default_rng(11)
 L = np.zeros(N); R = np.zeros(N)
 def at(t): return int(t * SR)
 def add(s, t, g=1., pan=0.):
@@ -60,17 +60,23 @@ def silbido(t0, frases, g=.16):            # melodía silbada: (tiempo relativo 
         add(s * np.minimum(1, tt / .03) * np.minimum(1, (n - np.arange(n)) / at(.06)), t0 + x * B / 2, g, .2)
 MEL = [(0, 76, 2), (2, 79, 2), (4, 81, 1), (5, 79, 3), (8, 74, 2), (10, 79, 2), (12, 76, 4),
        (16, 72, 2), (18, 76, 2), (20, 79, 1), (21, 81, 3), (24, 77, 2), (26, 76, 2), (28, 74, 4)]
-T_SP, T_N1, T_N2 = 5 * B, 7 * B, 18 * B; P1, P2 = 1.25 * B, 1.5 * B
+T_SP, T_N1, T_N2 = 4 * B, 6 * B, 24 * B; P1, P2 = 2 * B, 2 * B
 def tic(f=1800):
     n = at(.08); t = np.arange(n) / SR; return (np.sin(2 * np.pi * f * t) + .5 * np.sin(2 * np.pi * f * 2.01 * t)) * np.exp(-t * 60)
+def obturador():
+    n = at(.09); x = np.diff(rng.standard_normal(n), prepend=0); e = np.zeros(n); e[:at(.012)] = 1; e[at(.05):at(.062)] = .8
+    return x * e * .6
 guitarra(0, T_SP, .3)
 n = at(.8); add(np.convolve(rng.standard_normal(n), np.ones(40) / 40, 'same') * np.linspace(0, .5, n) ** 2, T_SP - .8, 1)
 add(bombo(), T_SP, 1.2); add(palma(), T_SP, .6)
 guitarra(T_SP, DUR - 1.5, .3); ritmo(T_N1, FIN - .75); bajo(T_SP, FIN)
-silbido(T_N2 - 12 * B, MEL[:7]); silbido(T_N2, MEL)
-for i in range(8): add(tic(1700 + 60 * i), T_N1 + .55 + i * P1, .5, .3 if i % 2 else -.3)
-for i in range(6): add(tic(2000 + 80 * i), T_N2 + .55 + i * P2, .55, .3 if i % 2 else -.3)
-tc = T_N2 + .55 + 5 * P2
+silbido(T_N1, MEL); silbido(18, MEL[:7])
+for i in range(8): add(obturador(), T_N1 + i * P1, .7, .3 if i % 2 else -.3)
+for i in range(4): add(tic(2000 + 120 * i), 18 + i * P2, .55, .3 if i % 2 else -.3)
+n = at(1.5); add(np.convolve(rng.standard_normal(n), np.ones(40) / 40, 'same') * np.linspace(0, .5, n) ** 2, 24 - 1.5, 1)
+add(bombo(), 24, 1.1)
+for i in range(4): add(obturador(), 24 + i * B, .6)
+tc = 24.2
 for k in range(14): add(palma(), tc + k * .045 + rng.random() * .02, .25, rng.uniform(-.6, .6))
 n = at(1.5); add(np.convolve(rng.standard_normal(n), np.ones(40) / 40, 'same') * np.linspace(0, .5, n) ** 2, FIN - 1.5, 1)
 for k in range(4): add(palma(), FIN - .75 + k * B / 4, .25 + .08 * k)
