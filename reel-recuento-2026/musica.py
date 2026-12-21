@@ -1,9 +1,9 @@
 # Pista original para el reel «Recuento 2026: no eran paseos» (33 s, 80 BPM), estilo acústico luminoso:
 # guitarra sola en el gancho, la banda entra con golpe en «Spoiler» (3 s), obturador en cada lugar, «tic» en cada
-# aprendizaje, subida a «¡Y pasarlo increíble!» (24 s) y se abre en el cierre (27 s). Hecha desde cero con numpy: sin derechos de terceros.
+# aprendizaje, subida a «¡Y pasarlo increíble!» (25,5 s) y se abre en el cierre (28,5 s). Hecha desde cero con numpy: sin derechos de terceros.
 # Uso: python3 musica.py salida.wav
 import sys, wave, numpy as np
-SR = 44100; DUR = 33.0; FIN = 27.0; B = .75; N = int(SR * DUR); rng = np.random.default_rng(11)
+SR = 44100; DUR = 34.5; FIN = 28.5; B = .75; N = int(SR * DUR); rng = np.random.default_rng(11)
 L = np.zeros(N); R = np.zeros(N)
 def at(t): return int(t * SR)
 def add(s, t, g=1., pan=0.):
@@ -70,13 +70,13 @@ guitarra(0, T_SP, .3)
 n = at(.8); add(np.convolve(rng.standard_normal(n), np.ones(40) / 40, 'same') * np.linspace(0, .5, n) ** 2, T_SP - .8, 1)
 add(bombo(), T_SP, 1.2); add(palma(), T_SP, .6)
 guitarra(T_SP, DUR - 1.5, .3); ritmo(T_N1, FIN - .75); bajo(T_SP, FIN)
-silbido(T_N1, MEL); silbido(18, MEL[:7])
-for i in range(8): add(obturador(), T_N1 + i * P1, .7, .3 if i % 2 else -.3)
-for i in range(4): add(tic(2000 + 120 * i), 18 + i * P2, .55, .3 if i % 2 else -.3)
-n = at(1.5); add(np.convolve(rng.standard_normal(n), np.ones(40) / 40, 'same') * np.linspace(0, .5, n) ** 2, 24 - 1.5, 1)
-add(bombo(), 24, 1.1)
-for i in range(4): add(obturador(), 24 + i * B, .6)
-tc = 24.2
+silbido(T_N1, MEL); silbido(19.5, MEL[:7])
+for i in range(9): add(obturador(), T_N1 + i * P1, .7, .3 if i % 2 else -.3)
+for i in range(4): add(tic(2000 + 120 * i), 19.5 + i * P2, .55, .3 if i % 2 else -.3)
+n = at(1.5); add(np.convolve(rng.standard_normal(n), np.ones(40) / 40, 'same') * np.linspace(0, .5, n) ** 2, 25.5 - 1.5, 1)
+add(bombo(), 25.5, 1.1)
+for i in range(4): add(obturador(), 25.5 + i * B, .6)
+tc = 25.7
 for k in range(14): add(palma(), tc + k * .045 + rng.random() * .02, .25, rng.uniform(-.6, .6))
 n = at(1.5); add(np.convolve(rng.standard_normal(n), np.ones(40) / 40, 'same') * np.linspace(0, .5, n) ** 2, FIN - 1.5, 1)
 for k in range(4): add(palma(), FIN - .75 + k * B / 4, .25 + .08 * k)

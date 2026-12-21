@@ -8,7 +8,7 @@ const fs = require('fs'), path = require('path'); const { chromium } = require('
 const OUT = process.argv[2]; fs.mkdirSync(OUT, { recursive: true });
 const b64 = (f, t) => `data:${t};base64,` + fs.readFileSync(f).toString('base64');
 const logo = b64(path.resolve(__dirname, '../sitio-web/assets/logo.svg'), 'image/svg+xml');
-const FPS = 30, B = .75, FIN = 27, DUR = 33;
+const FPS = 30, B = .75, FIN = 28.5, DUR = 34.5;
 // [inicio, duración, foto, centro x desde → hasta (fracción del ancho), barra roja, barra amarilla, tipo]
 const S = [
   [0, 3, 'v', .58, .62, 'Mucha gente cree', 'que solo salíamos de paseo', 'gancho'],
@@ -19,20 +19,21 @@ const S = [
   [9, 1.5, 109, .4, .58, 'Planetario', 'mirar más lejos'],
   [10.5, 1.5, 91, .28, .36, 'Museo San Francisco', 'historia viva'],
   [12, 1.5, 110, .5, .5, 'Palacio Cousiño', 'entrar al pasado'],
-  [13.5, 1.5, 57, .45, .55, 'Bellas Artes', 'la expo de Castillo'],
-  [15, 1.5, 111, .45, .55, 'Museo del Sonido', 'escuchar distinto'],
-  [16.5, 1.5, 86, .2, .3, 'Pero en realidad', 'aprendimos a…', 'giro'],
-  [18, 1.5, 94, .5, .58, 'Movernos', 'por la ciudad'],
-  [19.5, 1.5, 100, .3, .36, 'Pagar', 'con tarjeta y efectivo'],
-  [21, 1.5, 104, .34, .4, 'Comprar', 'elegir, pedir, pagar'],
-  [22.5, 1.5, 102, .4, .5, 'Conversar', 'con gente nueva'],
-  [24, .75, 101, .5, .5, '¡Y pasarlo', 'increíble!', 'fiesta'],
-  [24.75, .75, 93, .55, .55, '¡Y pasarlo', 'increíble!', 'fiesta'],
-  [25.5, .75, 94, .2, .2, '¡Y pasarlo', 'increíble!', 'fiesta'],
-  [26.25, .75, 92, .84, .84, '¡Y pasarlo', 'increíble!', 'fiesta'],
-  [27, 2, 106, .3, .36, '', '', 'cierre'],
-  [29, 2, 107, .36, .46, '', '', 'cierre'],
-  [31, 2, 108, .5, .5, '', '', 'cierre'],
+  [13.5, 1.5, 112, .5, .5, 'Víctor Castillo', 'La jaula invisible'],
+  [15, 1.5, 113, .45, .5, 'Bellas Artes', 'mirar sin apuro'],
+  [16.5, 1.5, 111, .45, .55, 'Museo del Sonido', 'escuchar distinto'],
+  [18, 1.5, 86, .2, .3, 'Pero en realidad', 'aprendimos a…', 'giro'],
+  [19.5, 1.5, 94, .5, .58, 'Movernos', 'por la ciudad'],
+  [21, 1.5, 100, .3, .36, 'Pagar', 'con tarjeta y efectivo'],
+  [22.5, 1.5, 104, .34, .4, 'Comprar', 'elegir, pedir, pagar'],
+  [24, 1.5, 102, .4, .5, 'Conversar', 'con gente nueva'],
+  [25.5, .75, 101, .5, .5, '¡Y pasarlo', 'increíble!', 'fiesta'],
+  [26.25, .75, 93, .55, .55, '¡Y pasarlo', 'increíble!', 'fiesta'],
+  [27, .75, 94, .2, .2, '¡Y pasarlo', 'increíble!', 'fiesta'],
+  [27.75, .75, 92, .84, .84, '¡Y pasarlo', 'increíble!', 'fiesta'],
+  [28.5, 2, 106, .3, .36, '', '', 'cierre'],
+  [30.5, 2, 107, .36, .46, '', '', 'cierre'],
+  [32.5, 2, 108, .5, .5, '', '', 'cierre'],
 ];
 const ids = [...new Set(S.map(s => s[2]))].filter(n => n !== 'v');
 // video de inicio: cuadros extraídos con ffmpeg (sin su audio)
@@ -95,12 +96,12 @@ function render(t) {
   // barras: entran en cada corte (las de la fiesta quedan fijas)
   const g = $('g'); g.style.display = tipo === 'cierre' ? 'none' : 'flex';
   $('t1').textContent = r; $('b2').textContent = y; $('b2').classList.toggle('big', tipo === 'spoiler');
-  const a0 = tipo === 'fiesta' ? 24 : a;
+  const a0 = tipo === 'fiesta' ? 25.5 : a;
   slide($('b1'), a0 + .02, t, -1); slide($('b2'), a0 + .12, t, 1);
-  // contador de lugares 1/8 … 8/8 y de aprendizajes
+  // contador de lugares 1/9 … 9/9 y de aprendizajes
   const c = $('cont'); c.textContent = '';
-  if (i >= 2 && i <= 9) c.textContent = (i - 1) + '/8';
-  if (i >= 11 && i <= 14) c.textContent = '✓ ' + (i - 10) + '/4';
+  if (i >= 2 && i <= 10) c.textContent = (i - 1) + '/9';
+  if (i >= 12 && i <= 15) c.textContent = '✓ ' + (i - 11) + '/4';
   // logo chico siempre, se oculta en el cierre (aparece grande)
   const l = E(t / .5); $('lg').style.opacity = tipo === 'cierre' ? 1 - E((t - ${FIN}) / .3) : l;
   const ci = $('cierre'); ci.style.display = t < ${FIN} ? 'none' : 'flex';
