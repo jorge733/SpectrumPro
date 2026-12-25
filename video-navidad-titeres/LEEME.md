@@ -20,3 +20,13 @@ de Nicolás (dólar, Uber, código de descuento), «maltrato animal», parte de 
 «¿es normal que se mueva tanto?», «esa noche volé con un limón y un cocodrilo» y el plano de la chimenea antes de los créditos. Los créditos con los nombres sí van. Los cortes van entre frases, con un fundido de audio corto.
 Tramos usados (segundos del original): 0–14,4 · 22,9–44,7 · 89,6–101 · 105,6–120,5 · 125,8–140,4 · 147,3–154,5 ·
 163,4–174,2 · 177,9–185,5 · 188,2–196,9 · 200,3–221,9 · 223,6–232,9 · 246,4–265,9 · 269,9–284,2.
+
+## Tráiler
+
+`navidad-trailer-9x16.mp4` (1080×1920, 43 s, 18 MB): 8 frases del corto completas y seguidas («Hola, mis queridos seguidores…
+Aquí Santa Rosa@21», «Pero la Navidad es en tres días», «Papá, los renos no tenían engagement…», «Sin renos no hay trineo…
+La única esperanza sería Rodrigo», «Ahí quedó mi cuerno», «Eres el único que puede salvar la Navidad. —No.», «Será Santa@22»,
+«Un reno no se mide por sus cuernos…») y cierre con logo, «Feliz Navidad, les desea Spectrum Pro» y «El corto completo,
+en nuestro perfil». Gráficas: `node trailer-graficas.js cuadro.png .` → `trailer-capa.png` (barras y logo sobre el video)
+y `trailer-cierre.png`. Tramos (s del original): 0,3–6,1 · 41,2–44,6 · 94,1–101 · 107,7–114,8 · 172,6–174,2 ·
+182,8–186,9 · 208,6–211,8 · 227–232,9; audio del cierre: 276–281,5.
