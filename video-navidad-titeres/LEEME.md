@@ -13,10 +13,10 @@ Link para ver el video (página privada en claude.ai hasta que se comparta): htt
 
 ## Versión reel (menos de 3 min)
 
-`navidad-reel-3min-9x16.mp4` (1080×1920, 2:55, 64 MB): corte del corto para subirlo como reel. Se mantiene la historia
+`navidad-reel-3min-9x16.mp4` (1080×1920, 2:56, con créditos): corte del corto para subirlo como reel. Se mantiene la historia
 completa (Santa@21 y el duende, Nicolás y los renos despedidos, la búsqueda de Rodrigo en el bar, el limón y el cocodrilo,
 la moraleja y el cierre con el saludo de Spectrum Pro). Se sacaron: «dale like y suscríbete», los chistes de economía
 de Nicolás (dólar, Uber, código de descuento), «maltrato animal», parte de la historia de Rodrigo en el bar,
-«¿es normal que se mueva tanto?» y los créditos con nombres. Los cortes van entre frases, con un fundido de audio corto.
+«¿es normal que se mueva tanto?», «esa noche volé con un limón y un cocodrilo» y el plano de la chimenea antes de los créditos. Los créditos con los nombres sí van. Los cortes van entre frases, con un fundido de audio corto.
 Tramos usados (segundos del original): 0–14,4 · 22,9–44,7 · 89,6–101 · 105,6–120,5 · 125,8–140,4 · 147,3–154,5 ·
-163,4–174,2 · 177,9–185,5 · 188,2–196,9 · 200,3–221,9 · 223,6–237,6 · 246,4–265,9 · 275,6–284,7.
+163,4–174,2 · 177,9–185,5 · 188,2–196,9 · 200,3–221,9 · 223,6–232,9 · 246,4–265,9 · 269,9–284,2.
