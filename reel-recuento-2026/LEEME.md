@@ -23,3 +23,8 @@ Se dejaron fuera las fotos con credenciales donde se leen nombre y RUT (88, 89, 
 
 Estructura: gancho (0–3 s) → «Spoiler» (3 s) → 9 lugares (4,5–18 s) → «Pero en realidad aprendimos a…» →
 4 aprendizajes: moverse, pagar, comprar, conversar (19,5–25,5 s) → «¡Y pasarlo increíble!» (25,5–28,5 s) → cierre con logo (28,5–34,5 s).
+
+Versiones de peso:
+- `reel-recuento-2026.mp4`: máxima calidad (40 MB).
+- `reel-recuento-2026-liviano.mp4`: 1080×1920, 13 MB, para subir a Instagram cuando el original no carga.
+- `reel-recuento-2026-whatsapp.mp4`: 720×1280, 5,6 MB, para mandar por WhatsApp.
