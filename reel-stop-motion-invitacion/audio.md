@@ -14,3 +14,10 @@ Cadena aplicada con ffmpeg (en este orden):
 
 Resultado: las dos tomas suenan iguales (−13 y −14 dB), con el mismo timbre; 27 dB entre voz y silencio; −14,5 LUFS.
 La cadena exacta está en `audio-cadena.txt`.
+
+## Música de fondo
+
+`reel-stop-motion.mp4` lleva ahora una cama musical original (`musica.py`: guitarra acústica suave, bajo y shaker livianos,
+80 BPM) unos 22 dB bajo la voz. Se agacha sola cuando él habla (compresor sidechain) y sube en el cuadro final, donde
+termina con un rasgueo. La mezcla queda en −14 LUFS con limitador (cadena en `audio-mezcla.txt`).
+La versión solo con la voz tratada es `reel-stop-motion-sin-musica.mp4`.
