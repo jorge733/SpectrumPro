@@ -1,10 +1,11 @@
 // Reel «Esto no se grabó» (20 s, 1080x1920): animación original en estilo stop motion (se mueve a 12 cuadros por
-// segundo, con un leve temblor por cuadro, como las fotos reales) de un personaje sobre una mesa, con un contador de fotos.
+// segundo, con un leve temblor por cuadro, como las fotos reales) de Pipiripiolo, el dibujo de la web de Spectrum, como recorte de papel sobre una mesa, con un contador de fotos.
 // Remata con las barras Spectrum del Taller de Stop Motion de enero y un cierre con logo e inscripción.
 // Sin destellos ni parpadeos fuertes. Uso: node reel.js carpeta [cuadros,separados,por,coma]
 const fs = require('fs'), path = require('path'); const { chromium } = require('playwright');
 const OUT = process.argv[2]; fs.mkdirSync(OUT, { recursive: true });
 const FPS = 30, DUR = 20;
+const pipi = 'data:image/webp;base64,' + fs.readFileSync(path.resolve(__dirname, '../sitio-web/sitio/img/ta-pipiripiolo.webp')).toString('base64');
 const logo = 'data:image/svg+xml;base64,' + fs.readFileSync(path.resolve(__dirname, '../sitio-web/assets/logo.svg')).toString('base64');
 const html = `<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Montserrat:wght@700;800;900&display=block" rel="stylesheet"><style>
@@ -13,8 +14,9 @@ const html = `<!DOCTYPE html><html><head><meta charset="utf-8">
 #muro{position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 58%,#3a3b33 0%,#24251f 55%,#141510 100%)}
 #mesa{position:absolute;left:-60px;right:-60px;top:1430px;bottom:0;background:linear-gradient(#e0a86e,#c98d52 30%,#a8703c)}
 #mesa:after{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:rgba(255,255,255,.18)}
-#sombra{position:absolute;width:380px;height:54px;border-radius:50%;background:rgba(0,0,0,.35);top:1446px}
-#mono{position:absolute;width:520px;height:520px;top:956px}
+#sombra{position:absolute;width:420px;height:54px;border-radius:50%;background:rgba(0,0,0,.35);top:1446px}
+#mono{position:absolute;width:560px;height:577px;top:893px;transform-origin:50% 95%}
+#mono img{width:100%;height:100%;filter:drop-shadow(7px 0 0 #fff) drop-shadow(-7px 0 0 #fff) drop-shadow(0 7px 0 #fff) drop-shadow(0 -7px 0 #fff) drop-shadow(10px 14px 6px rgba(0,0,0,.45))}
 #cam{position:absolute;left:-30px;top:1190px;width:260px;transform:rotate(-4deg)}
 #logo{position:absolute;left:60px;top:230px;width:120px}
 #cont{position:absolute;right:60px;top:250px;background:rgba(0,0,0,.55);border:3px solid #f8dd40;border-radius:999px;padding:12px 28px;font-weight:900;font-size:38px;letter-spacing:.06em;color:#f8dd40;font-variant-numeric:tabular-nums}
@@ -25,12 +27,12 @@ const html = `<!DOCTYPE html><html><head><meta charset="utf-8">
 .fila{display:flex}.roja{background:#f6364b;color:#fff;font-family:"Bowlby One SC";font-size:64px;line-height:1;height:112px;display:flex;align-items:center;padding:12px 34px 0}
 .mag{background:#e050b6;width:112px}.amar{background:#f5d637;color:#1d1a16;font-weight:800;font-size:46px;height:90px;display:flex;align-items:center;padding:0 30px;margin-left:auto;margin-right:-30px}
 .blan{background:#fff;color:#1d1a16;font-weight:800;font-size:44px;height:92px;display:flex;align-items:center;padding:0 30px;margin-top:22px;width:max-content}
-#cierre{position:absolute;left:0;right:0;top:300px;text-align:center;opacity:0}
-#cierre img{width:300px}#cierre .pill{display:inline-block;margin-top:56px;background:#e55dbe;color:#fff;font-weight:900;font-size:80px;padding:26px 64px;border-radius:999px;box-shadow:0 10px 0 #a23a87}
-#cierre p{margin-top:40px;font-weight:800;font-size:46px}#cierre p small{display:block;color:#f8dd40;font-size:40px;margin-top:14px}
+#cierre{position:absolute;left:0;right:0;top:220px;text-align:center;opacity:0}
+#cierre img{width:250px}#cierre .pill{display:inline-block;margin-top:40px;background:#e55dbe;color:#fff;font-weight:900;font-size:80px;padding:26px 64px;border-radius:999px;box-shadow:0 10px 0 #a23a87}
+#cierre p{margin-top:30px;font-weight:800;font-size:46px}#cierre p small{display:block;color:#f8dd40;font-size:40px;margin-top:14px}
 #franja{position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(90deg,#f6364b 0 16.6%,#f8dd40 0 33.3%,#11b351 0 50%,#30b4e7 0 66.6%,#8d5dc5 0 83.3%,#e55dbe 0)}
 </style></head><body>
-<div id="set"><div id="muro"></div><div id="mesa"></div><div id="cam"></div><div id="sombra"></div><div id="mono"></div></div>
+<div id="set"><div id="muro"></div><div id="mesa"></div><div id="cam"></div><div id="sombra"></div><div id="mono"><img src="${pipi}"></div></div>
 <img id="logo" src="${logo}"><div id="cont"><i>FOTO</i><span>001</span></div>
 <div class="txt" id="t0">Esto <b>no</b><br>se grabó.</div>
 <div class="txt" id="t1">Son <b>fotos.</b><br>Muchas fotos.</div>
@@ -67,17 +69,16 @@ window.render=function(T){
   const k=Math.floor(T*12), t=k/12;            // todo se mueve a 12 cuadros por segundo
   const jx=(rnd(k)-.5)*6, jy=(rnd(k+99)-.5)*5, jr=(rnd(k+7)-.5)*.8;
   $('set').style.filter='brightness('+(1+(rnd(k+31)-.5)*.04)+')';
-  // posición y acción del personaje
-  let x=360,y=0,o={ad:20,ai:20,mira:0};
-  if(t<2.6){ o.sq=1-.05*Math.abs(Math.sin(t*Math.PI*1.33)); o.mira=Math.sin(t*2)*3; }
-  else if(t<5.6){ const u=(t-2.6)/3; x=360+420*u; o.pie=(k%4<2)?1:-1; y=-Math.abs(Math.sin(u*Math.PI*6))*14; o.ai=20+25*o.pie; o.ad=20-25*o.pie; o.mira=4; }
-  else if(t<8.6){ const u=Math.min(1,(t-5.6)/1.2); x=780-340*u; o.pie=u<1?((k%4<2)?1:-1):0; o.mira=u<1?-4:0; if(u>=1){o.ad=130+30*Math.sin((t-6.8)*9); o.mira=2;} }
-  else if(t<11.5){ x=440; const c=((t-8.6)%1.45)/1.45; y=c<.7?-Math.sin(c/.7*Math.PI)*200:0; o.sq=c>=.7&&c<.82?.86:(c<.1?.92:1); o.ai=o.ad=c<.7?150:20; }
-  else { x=620; o.ad=125+30*Math.sin((t-11.5)*9); o.mira=-3; if(t>16.5){x=390;} }
-  if(Math.floor(t*12)%37===0) o.ojo=1;
-  const mo=$('mono'); mo.innerHTML=mono(o);
-  mo.style.left=(x-260+jx)+'px'; mo.style.transform='translateY('+(y+jy)+'px) rotate('+jr+'deg)';
-  const sh=$('sombra'); sh.style.left=(x-190+jx)+'px'; const s=1+y*1.3/400; sh.style.transform='scale('+s+')'; sh.style.opacity=.4+.6*s;
+  // posición y acción de Pipiripiolo (recorte de papel movido cuadro a cuadro)
+  let x=380,y=0,rot=0,sq=1,flip=1;
+  if(t<2.6){ rot=(k%6<3)?-3:3; }
+  else if(t<5.6){ const u=(t-2.6)/3; x=380+360*u; rot=(k%4<2)?-6:5; y=-((k%4<2)?18:0); }
+  else if(t<8.6){ const u=Math.min(1,(t-5.6)/1.2); x=740-260*u; flip=-1; if(u<1){rot=(k%4<2)?6:-5; y=-((k%4<2)?18:0);} else {flip=1; rot=[0,-4,-8,-4][k%4];} }
+  else if(t<11.5){ x=480; const c=((t-8.6)%1.45)/1.45; y=c<.7?-Math.sin(c/.7*Math.PI)*220:0; sq=c>=.7&&c<.82?.88:(c<.1?.92:1); rot=c<.7?(c<.35?-6:6):0; }
+  else { x=t>16.5?540:620; rot=(k%8<4)?-3:3; }
+  const mo=$('mono');
+  mo.style.left=(x-280+jx)+'px'; mo.style.transform='translateY('+(y+jy)+'px) rotate('+(rot+jr)+'deg) scale('+flip+','+sq+')';
+  const sh=$('sombra'); sh.style.left=(x-210+jx)+'px'; const s=1+y*1.2/400; sh.style.transform='scale('+s+')'; sh.style.opacity=.4+.6*s;
   $('cam').style.transform='rotate(-4deg) translate('+(-jx*.5)+'px,'+(-jy*.5)+'px)';
   $('rec').style.opacity=(t<11.5&&k%6<3)?1:.25;
   // contador de fotos
