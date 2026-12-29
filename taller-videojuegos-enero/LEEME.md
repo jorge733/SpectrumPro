@@ -9,7 +9,7 @@ Actualización: el Grupo 1 se llenó, así que las piezas solo muestran el grupo
 
 Piezas, en negro y celeste (#30b4e7) con el logo en blanco:
 - `post-videojuegos.png` (1080×1350): `node post.js`.
-- `reel-videojuegos.mp4` (1080×1920, 19,5 s) y `portada-reel.png`: `node reel.js carpeta` y ffmpeg con `musica.py` (chiptune original).
+- `reel-videojuegos.mp4` (1080×1920, 16,25 s; velocidad `V` en reel.js y musica.py) y `portada-reel.png`: `node reel.js carpeta` y ffmpeg con `musica.py` (chiptune original).
 - `textos.md`: correo, WhatsApp y captions. En el correo falta el valor.
 - `comun.js`: el sprite pixel art (original), la moneda y los datos.
 Sin imágenes de IA ni de terceros. Construct 3 y Aseprite aparecen solo como nombres, sin logos.

@@ -1,10 +1,10 @@
-// Reel 9:16 (19,5 s) del Taller de Videojuegos, negro + celeste: un personaje pixel art recorre un nivel y junta monedas
+// Reel 9:16 (16,25 s) del Taller de Videojuegos, negro + celeste: un personaje pixel art recorre un nivel y junta monedas
 // (suben los puntos) mientras pasan los textos. Termina con los dos grupos, el profe y la inscripción.
 // Sin destellos. Uso: node reel.js carpeta [cuadros]
 const fs = require('fs'), path = require('path'); const { chromium } = require('playwright');
 const { CE, logo, sprite, moneda, G2, FUENTES } = require('./comun');
 const OUT = process.argv[2]; fs.mkdirSync(OUT, { recursive: true });
-const FPS = 30, DUR = 19.5;
+const FPS = 30, V = 1.2, DUR = 19.5 / V;   // V: velocidad (1,2 = un 20 % más rápido)
 const S = [[0, 2.8], [2.8, 5.2], [5.2, 7.6], [7.6, 10.4], [10.4, 14.2], [14.2, 16.4], [16.4, 99]];
 const html = `<!DOCTYPE html><html><head><meta charset="utf-8">${FUENTES}<style>
 *{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#000;color:#fff;font-family:Montserrat,sans-serif;font-weight:900}
@@ -75,6 +75,6 @@ window.render=function(t){
   await p.setContent(html, { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready);
   const solo = process.argv[3] ? process.argv[3].split(',').map(Number) : null;
   for (let k = 0; k < DUR * FPS; k++) { if (solo && !solo.includes(k)) continue;
-    await p.evaluate(t => render(t), k / FPS); await p.screenshot({ path: path.join(OUT, String(k).padStart(4, '0') + '.png') }); }
+    await p.evaluate(t => render(t), k / FPS * V); await p.screenshot({ path: path.join(OUT, String(k).padStart(4, '0') + '.png') }); }
   await b.close(); console.log(DUR, 's');
 })();
