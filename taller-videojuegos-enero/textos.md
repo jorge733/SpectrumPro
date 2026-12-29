@@ -4,9 +4,9 @@
 
 **Asunto:** Taller de Videojuegos en Spectrum Pro: fechas y detalles
 
-Hola, [nombre]:
+Hola, Álvaro:
 
-Gracias por tu interés en que [nombre del joven] participe en nuestro nuevo Taller de Videojuegos.
+Gracias por tu interés en que tu hijo participe en nuestro nuevo Taller de Videojuegos.
 
 Son 4 sesiones intensivas en las que cada participante trabaja en su propio proyecto: programa su juego en Construct 3 y crea los gráficos en Aseprite, para lograr un estilo visual único. Es un espacio para aprender a programar y usar toda su creatividad, pensado para jóvenes neurodivergentes.
 
@@ -19,7 +19,8 @@ El primer grupo ya completó sus cupos, así que abrimos un nuevo grupo en la ta
 Valor: [valor].
 Lugar: Spectrum Pro, Providencia. Quedan pocos cupos.
 
-Para inscribirse: https://inscripcion-spectrum.netlify.app/
+👉 **Inscríbelo aquí:** https://inscripcion-spectrum.netlify.app/
+
 Si tienes dudas o quieres conversar antes, escríbenos a este correo o al WhatsApp +56 9 9638 9673.
 
 Saludos,
