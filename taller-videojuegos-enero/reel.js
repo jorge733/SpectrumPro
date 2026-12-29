@@ -2,7 +2,7 @@
 // (suben los puntos) mientras pasan los textos. Termina con los dos grupos, el profe y la inscripción.
 // Sin destellos. Uso: node reel.js carpeta [cuadros]
 const fs = require('fs'), path = require('path'); const { chromium } = require('playwright');
-const { CE, logo, sprite, moneda, G1, G2, FUENTES } = require('./comun');
+const { CE, logo, sprite, moneda, G2, FUENTES } = require('./comun');
 const OUT = process.argv[2]; fs.mkdirSync(OUT, { recursive: true });
 const FPS = 30, DUR = 19.5;
 const S = [[0, 2.8], [2.8, 5.2], [5.2, 7.6], [7.6, 10.4], [10.4, 14.2], [14.2, 16.4], [16.4, 99]];
@@ -35,7 +35,7 @@ const html = `<!DOCTYPE html><html><head><meta charset="utf-8">${FUENTES}<style>
 <div class="s" id="s1"><div class="big">Lo <b>programas</b><br>tú.</div><div class="tag">CONSTRUCT 3</div></div>
 <div class="s" id="s2"><div class="big">Lo <b>dibujas</b><br>tú.</div><div class="tag">ASEPRITE</div></div>
 <div class="s" id="s3"><div class="big" style="font-size:64px">Taller de</div><div class="vj">Videojuegos</div><div class="pill">Para jóvenes neurodivergentes</div></div>
-<div class="s" id="s4" style="top:430px">${[G1, G2].map((g, i) => `<div class="g" id="g${i}"><h3>${g.n.toUpperCase()}</h3><p>${g.f}</p><small>${g.h}</small></div>`).join('')}<div class="mid">Lunes, miércoles y viernes · Providencia</div></div>
+<div class="s" id="s4" style="top:430px"><div id="g0" style="display:inline-block;background:${CE};color:#000;font-size:54px;padding:16px 28px;margin-bottom:50px">¡El primer grupo se llenó!</div><div class="g" id="g1"><h3>NUEVO GRUPO · TARDE</h3><p>${G2.f}</p><small>${G2.h}</small></div><div class="mid">Lunes, miércoles y viernes · Providencia</div></div>
 <div class="s" id="s5"><div class="big"><b>4 sesiones</b><br>intensivas.</div><div class="mid" style="margin-top:34px;font-size:48px;line-height:1.3">Cada joven crea <b style="color:${CE}">su propio juego</b>.<br>Profe: Bruno Díaz,<br>diseñador de videojuegos.</div></div>
 <div class="s" id="cierre"><img src="${logo}"><br><div class="cta">¡Inscríbete!</div><p>Link en la bio<small>WhatsApp +56 9 9638 9673</small></p><div id="press">PRESS START ▶</div></div>
 <div id="dibujo"></div>

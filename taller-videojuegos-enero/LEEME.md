@@ -5,7 +5,7 @@ Datos (de Rosario, 29-12-2026): dos grupos de 4 sesiones, lunes, miércoles y vi
 - Grupo 2: 11, 13, 15 y 18 de enero, de 15:00 a 17:00.
 - Programas: Construct 3 y Aseprite. Profe: Bruno Díaz (nombre como aparece en la web).
 
-Ojo: `publicidad-enero` todavía dice 11:00 a 12:45 para el grupo de la mañana.
+Actualización: el Grupo 1 se llenó, así que las piezas solo muestran el grupo de la tarde, con «¡El primer grupo se llenó!».
 
 Piezas, en negro y celeste (#30b4e7) con el logo en blanco:
 - `post-videojuegos.png` (1080×1350): `node post.js`.

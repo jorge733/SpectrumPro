@@ -15,7 +15,7 @@ function sprite(px, f = 0, flip = false) {
 const MONEDA = ['.CCCC.', 'CCWWCC', 'CWCCWC', 'CWCCWC', 'CCWWCC', '.CCCC.'];
 function moneda(px) { let r = ''; MONEDA.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== '.') r += `<rect x="${x * px}" y="${y * px}" width="${px + .5}" height="${px + .5}" fill="${ch === 'C' ? CE : '#fff'}"/>`; }));
   return `<svg width="${6 * px}" height="${6 * px}" shape-rendering="crispEdges">${r}</svg>`; }
-const G1 = { n: 'Grupo 1 · Mañana', f: '4, 6, 8 y 11 de enero', h: '11:00 a 13:00 hrs.' };
-const G2 = { n: 'Grupo 2 · Tarde', f: '11, 13, 15 y 18 de enero', h: '15:00 a 17:00 hrs.' };
+// El grupo de la mañana (4, 6, 8 y 11 de enero) ya se llenó: solo se promociona el de la tarde.
+const G2 = { n: 'Nuevo grupo · Tarde', f: '11, 13, 15 y 18 de enero', h: '15:00 a 17:00 hrs.' };
 const FUENTES = '<link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Press+Start+2P&family=Montserrat:wght@600;700;800;900&display=block" rel="stylesheet">';
-module.exports = { CE, NE, logo, sprite, moneda, G1, G2, FUENTES };
+module.exports = { CE, NE, logo, sprite, moneda, G2, FUENTES };
