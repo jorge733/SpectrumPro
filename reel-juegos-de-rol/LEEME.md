@@ -34,3 +34,5 @@ originales). Fondo crema de papel con verde y amarillo de Spectrum y logo a colo
 huellas une 7 estaciones numeradas, cada una con un ícono SVG original: brújula (qué es), libro (historia entre todos),
 máscara (personaje), corona (narrador), globos (conversan y deciden), cofre (beneficios) y bandera (taller, 4 sesiones, datos).
 Cierre con logo, inscripción y los íconos. Caption en `caption-mapa-del-rol.md`.
+Música actual del reel: `musica-mapa-lofi.py`, lo-fi hip hop original a 88 BPM (Rhodes, bajo sub, batería con swing, vinilo).
+Reemplazó a la marimba (`musica-mapa.py`). Es original y sin derechos de terceros, así que se puede usar en anuncios pagados.
