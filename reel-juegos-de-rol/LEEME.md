@@ -26,3 +26,11 @@ Reel 1080×1920 de 17 s, en negro, morado (#8d5dc5) y rosado (#e55dbe), con el l
 7. Cierre.
 
 Se entiende sin sonido. Caption y texto del anuncio en `caption-que-es-rol.md`.
+
+## Reel «El mapa del rol» (versión distinta, para promocionar)
+
+`reel-mapa-del-rol.mp4` (24 s) y `portada-mapa-del-rol.png`, generados con `reel-mapa.js` y `musica-mapa.py` (marimba y pizzicato,
+originales). Fondo crema de papel con verde y amarillo de Spectrum y logo a color. La cámara baja por un mapa y un camino de
+huellas une 7 estaciones numeradas, cada una con un ícono SVG original: brújula (qué es), libro (historia entre todos),
+máscara (personaje), corona (narrador), globos (conversan y deciden), cofre (beneficios) y bandera (taller, 4 sesiones, datos).
+Cierre con logo, inscripción y los íconos. Caption en `caption-mapa-del-rol.md`.
