@@ -13,3 +13,16 @@ Reel 1080×1920 de 17 s, en negro, morado (#8d5dc5) y rosado (#e55dbe), con el l
 - `musica.py`: pista original de aventura hecha con numpy (dados, arpa, tambores, flauta).
 - Dado, mesa y hoja dibujados en SVG/CSS. Los íconos de las fichas son emojis Noto (licencia libre). Sin imágenes de IA.
 - Datos tomados de `publicidad-enero/generar.js` y de la web (profes).
+
+## Reel explicativo «¿Qué es un juego de rol?» (para promocionar)
+
+`reel-que-es-rol.mp4` (25 s) y `portada-que-es-rol.png`, generados con `reel-explica.js` y `musica-explica.py`. Escenas:
+1. «¿Qué es un juego de rol?»
+2. «Es contar una historia entre todos» (mesa).
+3. «Cada uno crea su personaje» (hoja).
+4. «Un narrador guía la aventura y los dados deciden qué pasa»: el dado saca 20 y aparece «¡Sacaste 20! En rol eso es un "crítico": tu acción sale perfecta».
+5. «¿Por qué en SpectrumPro?» con 4 beneficios (de la web).
+6. 4 sesiones con fechas y profes.
+7. Cierre.
+
+Se entiende sin sonido. Caption y texto del anuncio en `caption-que-es-rol.md`.
